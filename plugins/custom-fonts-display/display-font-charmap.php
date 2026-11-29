@@ -110,16 +110,16 @@ h1, h2, h3 { font-family: sans-serif;
 .issue-missing { background-color: #d9d9d9; }
 .issue-position { background-color: #f6d98b; }
 /* Cells not checked. Yellow: the checker can't measure this cell yet (ours to fix).
-   Dashed blue: this browser's Unicode data is too old to attach the mark (nothing to fix here). */
+   Light blue: this browser's Unicode data is too old to attach the mark (nothing to fix here). */
 .issue-unchecked { box-shadow: inset 0 0 0 3px #e0b400; }
-.issue-unchecked-browser { outline: 2px dashed #3b6fb6; outline-offset: -5px; }
+.issue-unchecked-browser { box-shadow: inset 0 0 0 3px #8ec5f0; }
 table:not(.hide-issues) td.issue-missing a.ex4 { color: #9e9e9e;
  font-family: 'HebrewReference', 'Ezra SIL', 'SBL Hebrew', 'Noto Serif Hebrew', serif; }
 table.hide-issues td.issue-missing, table.hide-issues td.issue-position { background-color: #eeeeee; }
 table.hide-issues td.issue-unchecked { box-shadow: none; }
-table.hide-issues td.issue-unchecked-browser { outline: none; }
+table.hide-issues td.issue-unchecked-browser { box-shadow: none; }
 .swatch.issue-unchecked, .swatch.issue-unchecked-browser { background-color: #eeeeee; }
-.swatch.issue-unchecked-browser { outline-offset: -4px; }
+.legend-item { white-space: nowrap; display: inline-block; margin: 0 0.6em; }
 .swatch { display: inline-block; width: 1.2em; border: 1px solid #000000; }
 
 .colhead { font-family: 'SimpleCLM'; direction: rtl; font-size: 2em; }
@@ -162,11 +162,11 @@ Note: Unsupported characters and diacritics in $fnt are represented by a <a href
 <div class='vanilla' style='text-align: center; font-size: 0.5em; margin-bottom: 0.8em;'>Mouseover for reference implementation in Simple CLM.</div>
 <div class='vanilla' style='text-align: center; font-size: 0.5em; margin-bottom: 1em;'>
 <strong>LEGEND:</strong> &nbsp;
-<label><input type='checkbox' id='charmap-toggle' checked> highlight</label> &nbsp;&nbsp;
-<span class='swatch issue-missing'>&nbsp;</span> not yet supported in $fnt (shown in gray from the reference font) &nbsp;&nbsp;
-<span class='swatch issue-position'>&nbsp;</span> mark may be misplaced (automatic check, worth a look) &nbsp;&nbsp;
-<span class='swatch issue-unchecked-browser'>&nbsp;</span> not checked (browser) &nbsp;&nbsp;
-<span class='swatch issue-unchecked'>&nbsp;</span> not checked (checker)
+<span class='legend-item'><label><input type='checkbox' id='charmap-toggle' checked> highlight</label></span>
+<span class='legend-item'><span class='swatch issue-missing'>&nbsp;</span> not yet supported in $fnt (shown in gray from the reference font)</span>
+<span class='legend-item'><span class='swatch issue-position'>&nbsp;</span> mark may be misplaced (automatic check, worth a look)</span>
+<span class='legend-item'><span class='swatch issue-unchecked-browser'>&nbsp;</span> not checked (Unicode requirements exceed this browser’s support)</span>
+<span class='legend-item'><span class='swatch issue-unchecked'>&nbsp;</span> not checked (currently unmeasurable, we’re working on it)</span>
 </div>
 <table id='charmap' data-fnt='$fnt' data-version='$charmapVersion'>
 <thead><tr><th></th><th class='colhead' title='HEBREW POINT SHEVA (U+05B0)'><div>◌ְ</div></th><th class='colhead' title='HEBREW POINT SHEVA NA MUDGASH (U+05C8)'><div>◌׈</div></th><th class='colhead' title='HEBREW POINT HATAF SEGOL (U+05B1)'><div>◌ֱ</div></th><th class='colhead' title='HEBREW POINT HATAF PATAH (U+05B2)'><div>◌ֲ</div></th><th class='colhead' title='HEBREW POINT HATAF QAMATS (U+05B3)'><div>◌ֳ</div></th><th class='colhead' title='HEBREW POINT HIRIQ (U+05B4)'><div>◌ִ</div></th><th class='colhead' title='HEBREW POINT TSERE (U+05B5)'><div>◌ֵ</div></th><th class='colhead' title='HEBREW POINT SEGOL (U+05B6)'><div>◌ֶ</div></th><th class='colhead' title='HEBREW POINT PATAH (U+05B7)'><div>◌ַ</div></th><th class='colhead' title='HEBREW POINT QAMATS (U+05B8)'><div>◌ָ</div></th><th class='colhead' title='HEBREW POINT QAMATS QATAN (U+05C7)'><div>◌ׇ</div></th><th class='colhead' title='HEBREW POINT HOLAM (U+05B9)'><div>◌ֹ</div></th><th class='colhead' title='HEBREW POINT HOLAM HASER FOR VAV (U+05BA)'><div>◌ֺ</div></th><th class='colhead' title='HEBREW POINT QUBUTS (U+05BB)'><div>◌ֻ</div></th><th class='colhead' title='HEBREW POINT DAGESH OR MAPIQ (U+05BC)'><div>◌ּ</div></th><th class='colhead' title='HEBREW POINT DAGESH HAZAQ MUDGASH (U+05C9)'><div>◌׉</div></th><th class='colhead' title='HEBREW POINT METEG (U+05BD)'><div>◌ֽ</div></th><th class='colhead' title='HEBREW POINT RAFE (U+05BF)'><div>◌ֿ</div></th><th class='colhead' title='HEBREW POINT JUDEO-SPANISH VARIKA (U+FB1E)'><div>◌ﬞ</div></th><th class='colhead' title='HEBREW LETTER ALEF WITH PATAH (U+FB2E)&#10;HEBREW LIGATURE YIDDISH DOUBLE VAV (U+05F0)&#10;HEBREW LETTER YOD WITH HIRIQ (U+FB1D)'><div>◌</div></th><th class='colhead' title='HEBREW LETTER ALEF WITH QAMATS (U+FB2F)&#10;HEBREW LIGATURE YIDDISH VAV YOD (U+05F1)&#10;HEBREW LIGATURE YIDDISH YOD YOD PATAH (U+FB1F)'><div>◌</div></th><th class='colhead' title='HEBREW LIGATURE YIDDISH DOUBLE YOD (U+05F2)'><div>◌</div></th><th class='colhead' title='HEBREW PUNCTUATION GERESH (U+05F3)&#10;HEBREW PUNCTUATION GERSHAYIM (U+05F4)'><div>׳״</div></th><th class='colhead' title='HEBREW LIGATURE ALEF LAMED (U+FB4F)&#10;HEBREW YOD TRIANGLE (U+05EF)&#10;HEBREW PUNCTUATION NUN HAFUKHA (U+05C6)&#10;HEBREW LETTER ALTERNATIVE AYIN (U+FB20)'><div>◌</div></th><th class='colhead' title='HEBREW LETTER WIDE ALEF (U+FB21)&#10;HEBREW LETTER WIDE DALET (U+FB22)&#10;HEBREW LETTER WIDE HE (U+FB23)&#10;HEBREW LETTER WIDE KAF (U+FB24)&#10;HEBREW LETTER WIDE LAMED (U+FB25)&#10;HEBREW LETTER WIDE FINAL MEM (U+FB26)&#10;HEBREW LETTER WIDE RESH (U+FB27)&#10;HEBREW LETTER WIDE TAV (U+FB28)'><div>◌</div></th><th class='colhead' title='HEBREW MARK MASORA CIRCLE (U+05AF)'><div>◌֯</div></th><th class='colhead' title='HEBREW MARK UPPER DOT (U+05C4)'><div>◌ׄ</div></th><th class='colhead' title='HEBREW MARK LOWER DOT (U+05C5)'><div>◌ׅ</div></th></tr></thead>
@@ -256,7 +256,7 @@ echo <<<'CHARMAPJS'
    meteg this way), the cell is redrawn shifted so the letter lines up, then measured. If it swaps
    ayin for the alternative ayin (U+FB20) under a vowel, the mark is measured against U+FB20. Any
    other change of letter shape means the mark can't be isolated: the cell is left unchecked,
-   outlined in yellow. Cells skipped because the browser's Unicode data is too old get a dashed
+   outlined in yellow. Cells skipped because the browser's Unicode data is too old get a light
    blue outline instead.
    These are geometric heuristics, so amber means "worth a look", not "certainly wrong".
    All distances are in em (fractions of the font size). */
@@ -914,7 +914,7 @@ echo <<<'CHARMAPJS'
       ' characters not yet supported in ' + FNT + '; ' +
       cells(nPosition) + (nPosition === 1 ? ' has' : ' have') + ' marks that may be misplaced' +
       (skippedShape ? '; ' + cells(skippedShape) + ' the checker can’t measure yet (yellow outline)' : '') +
-      (skippedU18 ? '; ' + cells(skippedU18) + ' not checked because this browser lacks Unicode 18.0 (dashed blue outline)' : '') +
+      (skippedU18 ? '; ' + cells(skippedU18) + ' not checked because this browser lacks Unicode 18.0 (light blue outline)' : '') +
       '. Hover a highlighted or outlined cell for details.' +
       (qatan.length ? ' Qamats qatan (column header): ' + qatan.join('; ') + '.' : '')));
     // Which browser ran this check and how far its Unicode data goes (measured above, not assumed)
