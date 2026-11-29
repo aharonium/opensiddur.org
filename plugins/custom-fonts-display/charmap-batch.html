@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Batch diacritic-positioning check</title>
+<!--
+  Runs display-font-charmap.php's automatic check on the fonts you select from fonts.json, one at a
+  time, and merges the results into positioning-results.json for generate_coverage.py --positioning-json.
+
+  Every font in fonts.json is listed with a checkbox (none checked to start). Check one font, a group,
+  or use "Select all", then Start. "Download" saves the existing positioning-results.json with the
+  fonts you just checked replaced by their new results; fonts you didn't check keep their old results.
+  Upload the download back to data/positioning-results.json.
+
+  Put this file in the plugin root, beside display-font-charmap.php. Optional URL parameters:
+    ?json=<url of fonts.json>                  default: data/fonts.json
+    &results=<url of positioning-results.json> default: data/positioning-results.json
+    &viewer=<url of the viewer>                default: display-font-charmap.php (same folder)
+
+  The check measures what THIS browser draws, so run it in a browser whose Unicode data includes
+  the newest marks (e.g. Firefox Nightly for Unicode 18.0); otherwise sheva na and dagesh hazaq
+  are left unchecked, and the results say so.
+
+  By Aharon Varady for the Open Siddur Project, shared under an LGPL 3.0 Free Software license.
+-->
+<style>
+  body { background-color: #cccccc; font-family: sans-serif; margin: 2em; }
+  h1 { text-align: center; font-size: 1.4em; }
+  #controls { text-align: center; margin-bottom: 1em; line-height: 2; }
+  #categories button { font-size: 0.85em; padding: 0.15em 0.6em; }
+  button { font-size: 1em; padding: 0.3em 1em; margin: 0 0.3em; }
+  #progress, #loaded { text-align: center; margin: 0.5em 0; }
+  table { border-collapse: collapse; margin: 0 auto; background-color: #eeeeee; max-width: 100%; }
+  th, td { border: 1px solid #000000; padding: 6px 10px; vertical-align: top; text-align: left; }
+  th.pick, td.pick { text-align: center; width: 2em; }
+  tr.selected td { background-color: #f7f3e8; }
+  td.changed { background-color: #f6d98b !important; }
+  td.error { background-color: #f2b8b5 !important; }
+  td.running { background-color: #cfe3f5 !important; }
+  .muted { color: #666666; }
+  .small { font-size: 0.85em; }
+  #runner { position: absolute; left: -10000px; top: 0; width: 1600px; height: 1200px; border: 0; }
+</style>
+</head>
+<body>
+<h1>Batch diacritic-positioning check</h1>
+<div id="controls">
+  <span id="categories"></span><br>
+  <button id="start" disabled>Start</button>
+  <button id="stop" disabled>Stop</button>
+  <button id="download" disabled>Download positioning-results.json</button>
+  <span id="count" class="muted"></span>
+</div>
+<div id="loaded" class="muted small">Loading fonts.json…</div>
+<div id="progress" class="muted"></div>
+<table id="results">
+  <thead><tr>
+    <th class="pick"><input type="checkbox" id="all" title="Select all" aria-label="Select all"></th>
+    <th>Font</th>
+    <th>Now in fonts.json (positioningErrors)</th>
+    <th>Last saved check</th>
+    <th>This check found</th>
+    <th>Not supported</th>
+  </tr></thead>
+  <tbody></tbody>
+</table>
+<iframe id="runner" title="viewer"></iframe>
+
+<script>
+(function () {
+  var params = new URLSearchParams(location.search);
+  var JSON_URL = params.get('json') || 'data/fonts.json';
+  var RESULTS_URL = params.get('results') || 'data/positioning-results.json';
+  var VIEWER = params.get('viewer') || 'display-font-charmap.php';
+  var TIMEOUT_MS = 90000;
+
+  var fontsJson = null, saved = { fonts: {} }, results = {}, queue = [], running = false, timer = null, current = null;
+  var rows = {}; // family -> <tr>
+  var $ = function (id) { return document.getElementById(id); };
+  var tbody = document.querySelector('#results tbody');
+  var runner = $('runner');
+
+  function esc(t) { var d = document.createElement('div'); d.textContent = t == null ? '' : String(t); return d.innerHTML; }
+  function same(a, b) { return JSON.stringify((a || []).slice().sort()) === JSON.stringify((b || []).slice().sort()); }
+  function none() { return '<span class="muted">none</span>'; }
+  function boxes() { return Array.prototype.slice.call(tbody.querySelectorAll('input.pick')); }
+  function chosen() { return boxes().filter(function (b) { return b.checked; }).map(function (b) { return b.value; }); }
+
+  function describe(res) {
+    if (!res) return '<span class="muted">not checked</span>';
+    if (res.error) return esc(res.error);
+    var s = esc((res.summary || []).join(', ')) || none();
+    if (res.counts && res.counts.uncheckedUnicode18) {
+      s += '<br><span class="muted">(' + res.counts.uncheckedUnicode18 + ' Unicode 18.0 cells not checked in this browser)</span>';
+    }
+    return s;
+  }
+  function stamp(res) {
+    if (!res || !res.checkedAt) return '';
+    return '<br><span class="muted small">' + esc(res.checkedAt.slice(0, 10)) + (res.browser ? ', ' + esc(res.browser) : '') + '</span>';
+  }
+
+  // Load fonts.json, and the existing results (missing or unreadable results just start empty)
+  Promise.all([
+    fetch(JSON_URL, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw r.status; return r.json(); }),
+    fetch(RESULTS_URL, { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }, function () { return null; })
+  ]).then(function (both) {
+    fontsJson = both[0];
+    if (both[1] && both[1].fonts) saved = both[1];
+    buildTable();
+    var n = Object.keys(saved.fonts).length;
+    $('loaded').textContent = fontsJson.fonts.length + ' fonts in ' + JSON_URL + '; ' +
+      (n ? n + ' with saved results in ' + RESULTS_URL + (saved.generatedAt ? ' (last saved ' + saved.generatedAt.slice(0, 10) + ')' : '')
+         : 'no saved results found at ' + RESULTS_URL + ' — the download will hold only this run') + '.';
+  }, function (e) {
+    $('loaded').textContent = 'Could not load ' + JSON_URL + ': ' + e;
+  });
+
+  function buildTable() {
+    fontsJson.fonts.forEach(function (f) {
+      var tr = document.createElement('tr');
+      tr.innerHTML =
+        '<td class="pick"><input type="checkbox" class="pick" value="' + esc(f.family) + '" aria-label="Check ' + esc(f.name || f.family) + '"></td>' +
+        '<td>' + esc(f.name || f.family) + (f.name && f.name !== f.family ? '<br><span class="muted small">' + esc(f.family) + '</span>' : '') + '</td>' +
+        '<td>' + (esc((f.positioningErrors || []).join(', ')) || none()) + '</td>' +
+        '<td>' + describe(saved.fonts[f.family]) + stamp(saved.fonts[f.family]) + '</td>' +
+        '<td class="now"></td><td class="ns"></td>';
+      rows[f.family] = tr;
+      tbody.appendChild(tr);
+    });
+
+    // Quick-select by category (adds to the current selection)
+    var cats = fontsJson.categories || {};
+    $('categories').innerHTML = 'Select: ' + Object.keys(cats).map(function (k) {
+      var n = fontsJson.fonts.filter(function (f) { return (f.categories || []).indexOf(k) >= 0; }).length;
+      return '<button type="button" data-cat="' + esc(k) + '">' + esc(cats[k].title || k) + ' (' + n + ')</button>';
+    }).join(' ') + ' <button type="button" data-cat="">Clear</button>';
+    $('categories').onclick = function (ev) {
+      var k = ev.target.getAttribute && ev.target.getAttribute('data-cat');
+      if (k === null || running) return;
+      fontsJson.fonts.forEach(function (f) {
+        var b = rows[f.family].querySelector('input.pick');
+        if (k === '') b.checked = false;
+        else if ((f.categories || []).indexOf(k) >= 0) b.checked = true;
+      });
+      refresh();
+    };
+    tbody.addEventListener('change', refresh);
+    $('all').onchange = function () { var on = this.checked; boxes().forEach(function (b) { b.checked = on; }); refresh(); };
+    refresh();
+  }
+
+  function refresh() {
+    var all = boxes(), n = chosen().length;
+    all.forEach(function (b) { b.closest('tr').classList.toggle('selected', b.checked); });
+    $('all').checked = n > 0 && n === all.length;
+    $('all').indeterminate = n > 0 && n < all.length;
+    $('count').textContent = n + ' of ' + all.length + ' selected';
+    $('start').disabled = running || !n;
+  }
+
+  function lock(on) {
+    boxes().concat([$('all')]).forEach(function (b) { b.disabled = on; });
+  }
+
+  $('start').onclick = function () {
+    var pick = chosen();
+    queue = fontsJson.fonts.filter(function (f) { return pick.indexOf(f.family) >= 0; });
+    queue.forEach(function (f) {
+      var tr = rows[f.family];
+      tr.querySelector('.now').className = 'now'; tr.querySelector('.now').innerHTML = '<span class="muted">queued</span>';
+      tr.querySelector('.ns').className = 'ns'; tr.querySelector('.ns').innerHTML = '';
+    });
+    running = true; lock(true);
+    $('start').disabled = true; $('stop').disabled = false; $('download').disabled = true;
+    next();
+  };
+  $('stop').onclick = function () {
+    queue.forEach(function (f) { rows[f.family].querySelector('.now').innerHTML = ''; });
+    queue = [];
+    if (current && !results[current.family]) rows[current.family].querySelector('.now').className = 'now';
+    if (current && !results[current.family]) rows[current.family].querySelector('.now').innerHTML = '<span class="muted">stopped</span>';
+    finish('Stopped.');
+  };
+
+  function next() {
+    clearTimeout(timer);
+    if (!running) return;
+    if (!queue.length) { finish('Done.'); return; }
+    current = queue.shift();
+    var cell = rows[current.family].querySelector('.now');
+    cell.className = 'now running'; cell.textContent = 'checking…';
+    $('progress').textContent = 'Checking ' + current.family + '… (' + queue.length + ' left)';
+    timer = setTimeout(function () { record({ font: current.family, error: 'Timed out.', checkedAt: new Date().toISOString() }); }, TIMEOUT_MS);
+    runner.src = VIEWER + '?fnt=' + encodeURIComponent(current.family);
+  }
+
+  window.addEventListener('message', function (ev) {
+    if (!running || ev.source !== runner.contentWindow || !ev.data || ev.data.type !== 'charmap-results') return;
+    if (!current || ev.data.results.font !== current.family) return;
+    record(ev.data.results);
+  });
+
+  function record(res) {
+    clearTimeout(timer);
+    if (!res.checkedAt) res.checkedAt = new Date().toISOString();
+    results[current.family] = res;
+    var tr = rows[current.family], now = tr.querySelector('.now'), ns = tr.querySelector('.ns');
+    if (res.error) {
+      now.className = 'now error'; now.textContent = res.error; ns.innerHTML = '';
+    } else {
+      now.className = 'now' + (same(current.positioningErrors, res.summary) ? '' : ' changed');
+      now.innerHTML = describe(res);
+      ns.textContent = res.findings.filter(function (f) { return f.kind !== 'position'; }).length + ' cells';
+    }
+    setTimeout(next, 50);
+  }
+
+  function finish(msg) {
+    running = false; clearTimeout(timer); current = null;
+    runner.src = 'about:blank';
+    lock(false); refresh();
+    var n = Object.keys(results).length;
+    $('progress').textContent = msg + ' ' + n + ' font(s) checked this session.' +
+      (n ? ' Download merges them into the saved results.' : '');
+    $('stop').disabled = true; $('download').disabled = !n;
+  }
+
+  $('download').onclick = function () {
+    // Start from the saved file, replace the fonts checked this session, keep everything else
+    var merged = {};
+    Object.keys(saved.fonts || {}).forEach(function (k) { merged[k] = saved.fonts[k]; });
+    Object.keys(results).forEach(function (k) { merged[k] = results[k]; });
+    // Keep fonts.json order, then anything saved that's no longer in fonts.json
+    var ordered = {};
+    fontsJson.fonts.forEach(function (f) { if (merged[f.family]) ordered[f.family] = merged[f.family]; });
+    Object.keys(merged).forEach(function (k) { if (!ordered[k]) ordered[k] = merged[k]; });
+
+    var latest = results[Object.keys(results).filter(function (k) { return !results[k].error; }).pop()] || {};
+    var out = {
+      generatedAt: new Date().toISOString(),
+      browser: latest.browser || saved.browser, browserUnicode: latest.browserUnicode || saved.browserUnicode,
+      checkerVersion: latest.checkerVersion || saved.checkerVersion,
+      fontsJson: JSON_URL,
+      fonts: ordered
+    };
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 2)], { type: 'application/json' }));
+    a.download = 'positioning-results.json';
+    document.body.appendChild(a); a.click(); a.remove();
+  };
+})();
+</script>
+</body>
+</html>

@@ -5,7 +5,7 @@
  * Description:  Renders the Open Siddur Hebrew font catalogue via [custom_fonts_display].
  *               Data source of truth is data/fonts.json in this plugin's own directory —
  *               no custom post type, no ACF, no GitHub dependency at render time.
- * Version:      0.26.1
+ * Version:      0.27.0
  * Author:       Aharon Varady
  * Author URI:   https://aharon.varady.net/
  * License:      GNU Lesser General Public License v3.0 or later
@@ -812,6 +812,15 @@
  *          (10->11) alongside generate_coverage.py's SAMPLE_STRINGS_VERSION;
  *          fonts.json's missingChars must be regenerated with
  *          generate_coverage.py before rows color glyphs again.
+ *   0.27.0 The charmap link moves out of Notes and into the Diacritic
+ *          Support cell, renamed "view niqqud diacritic support and
+ *          positioning". The Notes cell now only appears when a font
+ *          actually has notes. cfd_charmap_url() points at
+ *          display-font-charmap.php in this plugin's own root (PHP no
+ *          longer runs in /uploads/fonts). positioning-results.json
+ *          moves into data/ beside fonts.json. charmap-batch.html (plugin
+ *          root) now lists every font with a checkbox, and merges the
+ *          checked fonts' results into the saved positioning-results.json.
  * -------------------------------------------------------------------
  *
  * Usage:
@@ -871,7 +880,7 @@
 
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'CFD_VERSION', '0.26.1' );
+define( 'CFD_VERSION', '0.27.0' );
 define( 'CFD_DIR', plugin_dir_path( __FILE__ ) );
 define( 'CFD_URL', plugin_dir_url( __FILE__ ) );
 define( 'CFD_DATA_FILE', CFD_DIR . 'data/fonts.json' );
@@ -1969,7 +1978,8 @@ function cfd_render_font_row( $font, $sample_strings_current = false ) {
 	$out .= '<div class="cfd-font-row-details"><div class="cfd-font-row-details-inner">';
 
 	$out .= '<dl class="cfd-details-grid">';
-	$out .= '<div><dt>Diacritic Support</dt><dd>' . esc_html( $font['diacriticSupport'] ) . '</dd></div>';
+	$out .= '<div><dt>Diacritic Support</dt><dd>' . esc_html( $font['diacriticSupport'] ) . ' — '
+		. '<a href="' . esc_url( cfd_charmap_url( $font ) ) . '" data-lightbox-type="iframe" target="_blank" rel="noopener">view niqqud diacritic support and positioning</a></dd></div>';
 
 	$positioning_errors = $font['positioningErrors'] ?? $font['flags'] ?? array();
 	if ( ! empty( $positioning_errors ) ) {
@@ -1993,12 +2003,9 @@ function cfd_render_font_row( $font, $sample_strings_current = false ) {
 
 	$out .= cfd_render_alternate_forms( $font );
 
-	$out .= '<div class="cfd-notes-cell"><dt>Notes</dt><dd>';
 	if ( ! empty( $font['notes'] ) ) {
-		$out .= esc_html( $font['notes'] ) . ' — ';
+		$out .= '<div class="cfd-notes-cell"><dt>Notes</dt><dd>' . esc_html( $font['notes'] ) . '</dd></div>';
 	}
-	$out .= '<a href="' . esc_url( cfd_charmap_url( $font ) ) . '" data-lightbox-type="iframe" target="_blank" rel="noopener">Diacritic positioning across the AlefBet</a>';
-	$out .= '</dd></div>';
 	$out .= '</dl>';
 
 	$out .= '<div class="cfd-custom-text">';
@@ -2045,9 +2052,9 @@ function cfd_zip_url( $font ) {
 /** Generic download icon (tray + arrow) — currentColor so it inherits the
  * link's color automatically, including in dark mode, no separate SVG
  * asset to host. */
-/** Link target for the font name — same charmap lightbox script as today. */
+/** Link target for the per-font charmap viewer (in this plugin's root). */
 function cfd_charmap_url( $font ) {
-	return content_url( 'uploads/fonts/display-font-charmap.php?fnt=' . rawurlencode( $font['family'] ) );
+	return CFD_URL . 'display-font-charmap.php?fnt=' . rawurlencode( $font['family'] );
 }
 
 function cfd_render_toolbar() {
