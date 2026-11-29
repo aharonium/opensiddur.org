@@ -5,7 +5,7 @@
 <title>Batch diacritic-positioning check</title>
 <!--
   Runs display-font-charmap.php's automatic check on the fonts you select from fonts.json, one at a
-  time, and merges the results into positioning-results.json for generate_coverage.py --positioning-json.
+  time, and merges the results into positioning-results.json, which custom-fonts-display.php reads.
 
   Every font in fonts.json is listed with a checkbox (none checked to start). Check one font, a group,
   or use "Select all", then Start. "Download" saves the existing positioning-results.json with the
@@ -57,7 +57,6 @@
   <thead><tr>
     <th class="pick"><input type="checkbox" id="all" title="Select all" aria-label="Select all"></th>
     <th>Font</th>
-    <th>Now in fonts.json (positioningErrors)</th>
     <th>Last saved check</th>
     <th>This check found</th>
     <th>Not supported</th>
@@ -86,8 +85,9 @@
   function boxes() { return Array.prototype.slice.call(tbody.querySelectorAll('input.pick')); }
   function chosen() { return boxes().filter(function (b) { return b.checked; }).map(function (b) { return b.value; }); }
 
+  function checked(res) { return res && (res.summary || res.error); }
   function describe(res) {
-    if (!res) return '<span class="muted">not checked</span>';
+    if (!checked(res)) return '<span class="muted">not checked</span>';
     if (res.error) return esc(res.error);
     var s = esc((res.summary || []).join(', ')) || none();
     if (res.counts && res.counts.uncheckedUnicode18) {
@@ -108,7 +108,7 @@
     fontsJson = both[0];
     if (both[1] && both[1].fonts) saved = both[1];
     buildTable();
-    var n = Object.keys(saved.fonts).length;
+    var n = Object.keys(saved.fonts).filter(function (k) { return checked(saved.fonts[k]); }).length;
     $('loaded').textContent = fontsJson.fonts.length + ' fonts in ' + JSON_URL + '; ' +
       (n ? n + ' with saved results in ' + RESULTS_URL + (saved.generatedAt ? ' (last saved ' + saved.generatedAt.slice(0, 10) + ')' : '')
          : 'no saved results found at ' + RESULTS_URL + ' — the download will hold only this run') + '.';
@@ -122,7 +122,6 @@
       tr.innerHTML =
         '<td class="pick"><input type="checkbox" class="pick" value="' + esc(f.family) + '" aria-label="Check ' + esc(f.name || f.family) + '"></td>' +
         '<td>' + esc(f.name || f.family) + (f.name && f.name !== f.family ? '<br><span class="muted small">' + esc(f.family) + '</span>' : '') + '</td>' +
-        '<td>' + (esc((f.positioningErrors || []).join(', ')) || none()) + '</td>' +
         '<td>' + describe(saved.fonts[f.family]) + stamp(saved.fonts[f.family]) + '</td>' +
         '<td class="now"></td><td class="ns"></td>';
       rows[f.family] = tr;
@@ -209,7 +208,8 @@
     if (res.error) {
       now.className = 'now error'; now.textContent = res.error; ns.innerHTML = '';
     } else {
-      now.className = 'now' + (same(current.positioningErrors, res.summary) ? '' : ' changed');
+      var before = saved.fonts[current.family];
+      now.className = 'now' + (checked(before) && same(before.summary, res.summary) ? '' : ' changed');
       now.innerHTML = describe(res);
       ns.textContent = res.findings.filter(function (f) { return f.kind !== 'position'; }).length + ' cells';
     }
