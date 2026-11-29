@@ -26,7 +26,7 @@
       "ladino": "Ladino"
     },
     "positioningChecked": {
-      "generatedAt": "2026-11-29T02:36:32.951Z",
+      "generatedAt": "2026-11-29T07:17:28.230Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -44896,49 +44896,14 @@
             "name": "LAST QUARTER MOON"
           },
           {
-            "char": "☿",
-            "codepoint": "U+263F",
-            "name": "MERCURY"
-          },
-          {
             "char": "🌟",
             "codepoint": "U+1F31F",
             "name": "GLOWING STAR"
           },
           {
-            "char": "♁",
-            "codepoint": "U+2641",
-            "name": "EARTH"
-          },
-          {
             "char": "⚔",
             "codepoint": "U+2694",
             "name": "CROSSED SWORDS"
-          },
-          {
-            "char": "♃",
-            "codepoint": "U+2643",
-            "name": "JUPITER"
-          },
-          {
-            "char": "♄",
-            "codepoint": "U+2644",
-            "name": "SATURN"
-          },
-          {
-            "char": "♅",
-            "codepoint": "U+2645",
-            "name": "URANUS"
-          },
-          {
-            "char": "♆",
-            "codepoint": "U+2646",
-            "name": "NEPTUNE"
-          },
-          {
-            "char": "♇",
-            "codepoint": "U+2647",
-            "name": "PLUTO"
           },
           {
             "char": "♈",
