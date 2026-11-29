@@ -1,5 +1,9 @@
 <html>
 <?php
+// Display Font Charmap version (date-based: YYYY.MM.DD). Bump it with every change to this page.
+// It is shown in the results note and the footer, and saved with each result as checkerVersion.
+$charmapVersion = '2026.11.29';
+
 // Initialize $fnt to a default value
 $fnt = '';
 
@@ -16,29 +20,43 @@ if ($fnt !== '' && (!preg_match('/^[A-Za-z0-9 _.+-]+$/', $fnt) || strpos($fnt, '
 }
 
 if (!empty($fnt)) {     // Safe to use $fnt
+
+// Version each font URL by its file's modification time (?v=...), so a replaced font file is
+// fetched fresh instead of served from the browser's or Cloudflare's cache under the same URL.
+$fontsDir = __DIR__ . '/../../uploads/fonts';
+$ver = function ($rel) use ($fontsDir) {
+    $t = @filemtime($fontsDir . '/' . $rel);
+    return $t ? '?v=' . $t : '';
+};
+$vFnt2  = $ver("$fnt/$fnt.woff2");
+$vFnt   = $ver("$fnt/$fnt.woff");
+$vRef2  = $ver('SimpleCLM/SimpleCLM.woff2');
+$vRef   = $ver('SimpleCLM/SimpleCLM.woff');
+$vBlank2 = $ver('FallbackFont/AdobeBlack2VF.woff2');
+$vBlank  = $ver('FallbackFont/AdobeBlack2VF.woff');
     
 echo "
 <head>
 <title>Unicode Hebrew Support & Diacritic Positioning in $fnt</title>
 <style type='text/css'>
 @font-face { font-family: '$fnt';
-src: url('/wp-content/uploads/fonts/$fnt/$fnt.woff2') format('woff2'),  
-    url('/wp-content/uploads/fonts/$fnt/$fnt.woff') format('woff');
+src: url('/wp-content/uploads/fonts/$fnt/$fnt.woff2$vFnt2') format('woff2'),  
+    url('/wp-content/uploads/fonts/$fnt/$fnt.woff$vFnt') format('woff');
 }
 
 @font-face { font-family: 'FallbackFont';
-src: url('/wp-content/uploads/fonts/FallbackFont/AdobeBlack2VF.woff2') format('woff2'),
-    url('/wp-content/uploads/fonts/FallbackFont/AdobeBlack2VF.woff') format('woff');
+src: url('/wp-content/uploads/fonts/FallbackFont/AdobeBlack2VF.woff2$vBlank2') format('woff2'),
+    url('/wp-content/uploads/fonts/FallbackFont/AdobeBlack2VF.woff$vBlank') format('woff');
 }
 
 @font-face { font-family: 'HebrewReference';
-src: url('/wp-content/uploads/fonts/SimpleCLM/SimpleCLM.woff2') format('woff2'), 
-    url('/wp-content/uploads/fonts/SimpleCLM/SimpleCLM.woff') format('woff');
+src: url('/wp-content/uploads/fonts/SimpleCLM/SimpleCLM.woff2$vRef2') format('woff2'), 
+    url('/wp-content/uploads/fonts/SimpleCLM/SimpleCLM.woff$vRef') format('woff');
 }
 
 @font-face { font-family: 'SimpleCLM';
-src: url('/wp-content/uploads/fonts/SimpleCLM/SimpleCLM.woff2') format('woff2'), 
-    url('/wp-content/uploads/fonts/SimpleCLM/SimpleCLM.woff') format('woff');
+src: url('/wp-content/uploads/fonts/SimpleCLM/SimpleCLM.woff2$vRef2') format('woff2'), 
+    url('/wp-content/uploads/fonts/SimpleCLM/SimpleCLM.woff$vRef') format('woff');
 }
 
 
@@ -98,7 +116,16 @@ table.hide-issues td.issue-missing, table.hide-issues td.issue-position { backgr
 
 .colhead { font-family: 'SimpleCLM'; direction: rtl; font-size: 2em; }
 
-.vanilla { font-family: 'SimpleCLM',sans-serif; direction: ltr; font-size: 0.8em; }
+.vanilla { font-family: 'SimpleCLM',sans-serif; direction: ltr; font-size: 0.8em; line-height: 1.4; }
+
+/* The automatic check's results: a notice describing this run, set apart from the page's own notes */
+.charmap-results { font-family: 'SimpleCLM',sans-serif; direction: ltr; text-align: left;
+ font-size: 0.5em; line-height: 1.45; max-width: 60em; margin: 0.5em auto 1.2em; padding: 0.7em 1em;
+ background-color: #f4f4f4; border: 1px solid #999999; border-left: 5px solid #F8991D; border-radius: 4px; }
+.charmap-results p { margin: 0.5em 0 0; }
+.charmap-results-heading { font-weight: bold; margin-bottom: 0.3em; }
+.charmap-results code { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace;
+ font-size: 0.92em; font-weight: normal; background-color: #e6e6e6; padding: 0.05em 0.3em; border-radius: 3px; }
  </style>
 </head>
 
@@ -123,15 +150,16 @@ Note: Unsupported characters and diacritics in $fnt are represented by a <a href
 </div>
 
 <div class='font'>
-<div class='vanilla' style='text-align: center; font-size: 0.5em;'>Mouseover for reference implementation in Dyslexia Hebrew.</div>
-<div class='vanilla' style='text-align: center; font-size: 0.5em;'>
+<div class='charmap-results' id='charmap-status'>Checking {$fnt}…</div>
+<div class='vanilla' style='text-align: center; font-size: 0.5em; margin-bottom: 0.8em;'>Mouseover for reference implementation in Simple CLM.</div>
+<div class='vanilla' style='text-align: center; font-size: 0.5em; margin-bottom: 1em;'>
+<strong>LEGEND:</strong> &nbsp;
+<label><input type='checkbox' id='charmap-toggle' checked> highlight</label> &nbsp;&nbsp;
 <span class='swatch issue-missing'>&nbsp;</span> not yet supported in $fnt (shown in gray from the reference font) &nbsp;&nbsp;
-<span class='swatch issue-position'>&nbsp;</span> mark may be misplaced (automatic check, worth a look) &nbsp;&nbsp;
-<label><input type='checkbox' id='charmap-toggle' checked> highlight</label><br />
-<span id='charmap-status'>Checking {$fnt}…</span>
+<span class='swatch issue-position'>&nbsp;</span> mark may be misplaced (automatic check, worth a look)
 </div>
-<table id='charmap' data-fnt='$fnt'>
-<thead><tr><th></th><th class='colhead' title='HEBREW POINT SHEVA (U+05B0)'><div>◌ְ</div></th><th class='colhead' title='HEBREW POINT SHEVA NA MUDGASH (U+05C8)'><div>◌׈</div></th><th class='colhead' title='HEBREW POINT HATAF SEGOL (U+05B1)'><div>◌ֱ</div></th><th class='colhead' title='HEBREW POINT HATAF PATAH (U+05B2)'><div>◌ֲ</div></th><th class='colhead' title='HEBREW POINT HATAF QAMATS (U+05B3)'><div>◌ֳ</div></th><th class='colhead' title='HEBREW POINT HIRIQ (U+05B4)'><div>◌ִ</div></th><th class='colhead' title='HEBREW POINT TSERE (U+05B5)'><div>◌ֵ</div></th><th class='colhead' title='HEBREW POINT SEGOL (U+05B6)'><div>◌ֶ</div></th><th class='colhead' title='HEBREW POINT PATAH (U+05B7)'><div>◌ַ</div></th><th class='colhead' title='HEBREW POINT QAMATS (U+05B8)'><div>◌ָ</div></th><th class='colhead' title='HEBREW POINT QAMATS QATAN (U+05C7)'><div>◌ׇ</div></th><th class='colhead' title='HEBREW POINT HOLAM (U+05B9)'><div>◌ֹ</div></th><th class='colhead' title='HEBREW POINT HOLAM HASER FOR VAV (U+05BA)'><div>◌ֺ</div></th><th class='colhead' title='HEBREW POINT QUBUTS (U+05BB)'><div>◌ֻ</div></th><th class='colhead' title='HEBREW POINT DAGESH OR MAPIQ (U+05BC)'><div>◌ּ</div></th><th class='colhead' title='HEBREW POINT DAGESH HAZAQ MUDGASH (U+05C9)'><div>◌׉</div></th><th class='colhead' title='HEBREW POINT METEG (U+05BD)'><div>◌ֽ</div></th><th class='colhead' title='HEBREW POINT RAFE (U+05BF)'><div>◌ֿ</div></th><th class='colhead' title='HEBREW POINT JUDEO-SPANISH VARIKA (U+FB1E)'><div>◌ﬞ</div></th><th class='colhead' title='HEBREW LETTER ALEF WITH PATAH (U+FB2E)&#10;HEBREW LIGATURE YIDDISH DOUBLE VAV (U+05F0)&#10;HEBREW LETTER YOD WITH HIRIQ (U+FB1D)'><div>◌</div></th><th class='colhead' title='HEBREW LETTER ALEF WITH QAMATS (U+FB2F)&#10;HEBREW LIGATURE YIDDISH VAV YOD (U+05F1)&#10;HEBREW LIGATURE YIDDISH YOD YOD PATAH (U+FB1F)'><div>◌</div></th><th class='colhead' title='HEBREW LIGATURE YIDDISH DOUBLE YOD (U+05F2)'><div>◌</div></th><th class='colhead' title='HEBREW PUNCTUATION GERESH (U+05F3)&#10;HEBREW PUNCTUATION GERSHAYIM (U+05F4)&#10;HEBREW YOD TRIANGLE (U+05EF)'><div>׳״</div></th><th class='colhead' title='HEBREW LIGATURE ALEF LAMED (U+FB4F)&#10;HEBREW PUNCTUATION NUN HAFUKHA (U+05C6)'><div>◌</div></th><th class='colhead' title='HEBREW LETTER WIDE ALEF (U+FB21)&#10;HEBREW LETTER WIDE DALET (U+FB22)&#10;HEBREW LETTER WIDE HE (U+FB23)&#10;HEBREW LETTER WIDE KAF (U+FB24)&#10;HEBREW LETTER WIDE LAMED (U+FB25)&#10;HEBREW LETTER WIDE FINAL MEM (U+FB26)&#10;HEBREW LETTER ALTERNATIVE AYIN (U+FB20)&#10;HEBREW LETTER WIDE RESH (U+FB27)&#10;HEBREW LETTER WIDE TAV (U+FB28)'><div>◌</div></th><th class='colhead' title='HEBREW MARK MASORA CIRCLE (U+05AF)'><div>◌֯</div></th><th class='colhead' title='HEBREW MARK UPPER DOT (U+05C4)'><div>◌ׄ</div></th><th class='colhead' title='HEBREW MARK LOWER DOT (U+05C5)'><div>◌ׅ</div></th></tr></thead>
+<table id='charmap' data-fnt='$fnt' data-version='$charmapVersion'>
+<thead><tr><th></th><th class='colhead' title='HEBREW POINT SHEVA (U+05B0)'><div>◌ְ</div></th><th class='colhead' title='HEBREW POINT SHEVA NA MUDGASH (U+05C8)'><div>◌׈</div></th><th class='colhead' title='HEBREW POINT HATAF SEGOL (U+05B1)'><div>◌ֱ</div></th><th class='colhead' title='HEBREW POINT HATAF PATAH (U+05B2)'><div>◌ֲ</div></th><th class='colhead' title='HEBREW POINT HATAF QAMATS (U+05B3)'><div>◌ֳ</div></th><th class='colhead' title='HEBREW POINT HIRIQ (U+05B4)'><div>◌ִ</div></th><th class='colhead' title='HEBREW POINT TSERE (U+05B5)'><div>◌ֵ</div></th><th class='colhead' title='HEBREW POINT SEGOL (U+05B6)'><div>◌ֶ</div></th><th class='colhead' title='HEBREW POINT PATAH (U+05B7)'><div>◌ַ</div></th><th class='colhead' title='HEBREW POINT QAMATS (U+05B8)'><div>◌ָ</div></th><th class='colhead' title='HEBREW POINT QAMATS QATAN (U+05C7)'><div>◌ׇ</div></th><th class='colhead' title='HEBREW POINT HOLAM (U+05B9)'><div>◌ֹ</div></th><th class='colhead' title='HEBREW POINT HOLAM HASER FOR VAV (U+05BA)'><div>◌ֺ</div></th><th class='colhead' title='HEBREW POINT QUBUTS (U+05BB)'><div>◌ֻ</div></th><th class='colhead' title='HEBREW POINT DAGESH OR MAPIQ (U+05BC)'><div>◌ּ</div></th><th class='colhead' title='HEBREW POINT DAGESH HAZAQ MUDGASH (U+05C9)'><div>◌׉</div></th><th class='colhead' title='HEBREW POINT METEG (U+05BD)'><div>◌ֽ</div></th><th class='colhead' title='HEBREW POINT RAFE (U+05BF)'><div>◌ֿ</div></th><th class='colhead' title='HEBREW POINT JUDEO-SPANISH VARIKA (U+FB1E)'><div>◌ﬞ</div></th><th class='colhead' title='HEBREW LETTER ALEF WITH PATAH (U+FB2E)&#10;HEBREW LIGATURE YIDDISH DOUBLE VAV (U+05F0)&#10;HEBREW LETTER YOD WITH HIRIQ (U+FB1D)'><div>◌</div></th><th class='colhead' title='HEBREW LETTER ALEF WITH QAMATS (U+FB2F)&#10;HEBREW LIGATURE YIDDISH VAV YOD (U+05F1)&#10;HEBREW LIGATURE YIDDISH YOD YOD PATAH (U+FB1F)'><div>◌</div></th><th class='colhead' title='HEBREW LIGATURE YIDDISH DOUBLE YOD (U+05F2)'><div>◌</div></th><th class='colhead' title='HEBREW PUNCTUATION GERESH (U+05F3)&#10;HEBREW PUNCTUATION GERSHAYIM (U+05F4)'><div>׳״</div></th><th class='colhead' title='HEBREW LIGATURE ALEF LAMED (U+FB4F)&#10;HEBREW YOD TRIANGLE (U+05EF)&#10;HEBREW PUNCTUATION NUN HAFUKHA (U+05C6)&#10;HEBREW LETTER ALTERNATIVE AYIN (U+FB20)'><div>◌</div></th><th class='colhead' title='HEBREW LETTER WIDE ALEF (U+FB21)&#10;HEBREW LETTER WIDE DALET (U+FB22)&#10;HEBREW LETTER WIDE HE (U+FB23)&#10;HEBREW LETTER WIDE KAF (U+FB24)&#10;HEBREW LETTER WIDE LAMED (U+FB25)&#10;HEBREW LETTER WIDE FINAL MEM (U+FB26)&#10;HEBREW LETTER WIDE RESH (U+FB27)&#10;HEBREW LETTER WIDE TAV (U+FB28)'><div>◌</div></th><th class='colhead' title='HEBREW MARK MASORA CIRCLE (U+05AF)'><div>◌֯</div></th><th class='colhead' title='HEBREW MARK UPPER DOT (U+05C4)'><div>◌ׄ</div></th><th class='colhead' title='HEBREW MARK LOWER DOT (U+05C5)'><div>◌ׅ</div></th></tr></thead>
  <tr><td><div class='font'><a class= 'ex4'>א</a></div></td><td><div class='font'><a class= 'ex4'>אְ</a></div></td><td><div class='font'><a class= 'ex4'>א׈</a></div></td><td><div class='font'><a class= 'ex4'>אֱ</a></div></td><td><div class='font'><a class= 'ex4'>אֲ</a></div></td><td><div class='font'><a class= 'ex4'>אֳ</a></div></td><td><div class='font'><a class= 'ex4'>אִ</a></div></td><td><div class='font'><a class= 'ex4'>אֵ</a></div></td><td><div class='font'><a class= 'ex4'>אֶ</a></div></td><td><div class='font'><a class= 'ex4'>אַ</a></div></td><td><div class='font'><a class= 'ex4'>אָ</a></div></td><td><div class='font'><a class= 'ex4'>אׇ</a></div></td><td><div class='font'><a class= 'ex4'>אֹ</a></div></td><td></td><td><div class='font'><a class= 'ex4'>אֻ</a></div></td><td><div class='font'><a class= 'ex4'>אּ</a></div></td><td><div class='font'><a class= 'ex4'>א׉</a></div></td><td><div class='font'><a class= 'ex4'>אֽ</a></div></td><td><div class='font'><a class= 'ex4'>אֿ</a></div></td><td><div class='font'><a class= 'ex4'>אﬞ</a></div></td><td><div class='font'><a class= 'ex4'>אַ</a></div></td><td><div class='font'><a class= 'ex4'>אָ</a></div></td><td></td><td></td><td><div class='font'><a class= 'ex4'>ﭏ</a></div></td><td><div class='font'><a class= 'ex4'>ﬡ</a></div></td><td><div class='font'><a class= 'ex4'>א֯</a></div></td><td><div class='font'><a class= 'ex4'>אׄ</a></div></td><td><div class='font'><a class= 'ex4'>אׅ </a></div></td></tr>
  <tr><td><div class='font'><a class= 'ex4'>ב</a></div></td><td><div class='font'><a class= 'ex4'>בְ</a></div></td><td><div class='font'><a class= 'ex4'>ב׈</a></div></td><td><div class='font'><a class= 'ex4'>בֱ</a></div></td><td><div class='font'><a class= 'ex4'>בֲ</a></div></td><td><div class='font'><a class= 'ex4'>בֳ</a></div></td><td><div class='font'><a class= 'ex4'>בִ</a></div></td><td><div class='font'><a class= 'ex4'>בֵ</a></div></td><td><div class='font'><a class= 'ex4'>בֶ</a></div></td><td><div class='font'><a class= 'ex4'>בַ</a></div></td><td><div class='font'><a class= 'ex4'>בָ</a></div></td><td><div class='font'><a class= 'ex4'>בׇ</a></div></td><td><div class='font'><a class= 'ex4'>בֹ</a></div></td><td></td><td><div class='font'><a class= 'ex4'>בֻ</a></div></td><td><div class='font'><a class= 'ex4'>בּ</a></div></td><td><div class='font'><a class= 'ex4'>ב׉</a></div></td><td><div class='font'><a class= 'ex4'>בֽ</a></div></td><td><div class='font'><a class= 'ex4'>בֿ</a></div></td><td><div class='font'><a class= 'ex4'>בﬞ</a></div></td><td></td><td></td><td></td><td></td><td></td><td></td><td><div class='font'><a class= 'ex4'>ב֯</a></div></td><td><div class='font'><a class= 'ex4'>בׄ</a></div></td><td><div class='font'><a class= 'ex4'>בׅ </a></div></td></tr>
  <tr><td><div class='font'><a class= 'ex4'>ג</a></div></td><td><div class='font'><a class= 'ex4'>גְ</a></div></td><td><div class='font'><a class= 'ex4'>ג׈</a></div></td><td><div class='font'><a class= 'ex4'>גֱ</a></div></td><td><div class='font'><a class= 'ex4'>גֲ</a></div></td><td><div class='font'><a class= 'ex4'>גֳ</a></div></td><td><div class='font'><a class= 'ex4'>גִ</a></div></td><td><div class='font'><a class= 'ex4'>גֵ</a></div></td><td><div class='font'><a class= 'ex4'>גֶ</a></div></td><td><div class='font'><a class= 'ex4'>גַ</a></div></td><td><div class='font'><a class= 'ex4'>גָ</a></div></td><td><div class='font'><a class= 'ex4'>גׇ</a></div></td><td><div class='font'><a class= 'ex4'>גֹ</a></div></td><td></td><td><div class='font'><a class= 'ex4'>גֻ</a></div></td><td><div class='font'><a class= 'ex4'>גּ</a></div></td><td><div class='font'><a class= 'ex4'>ג׉</a></div></td><td><div class='font'><a class= 'ex4'>גֽ</a></div></td><td><div class='font'><a class= 'ex4'>גֿ</a></div></td><td><div class='font'><a class= 'ex4'>גﬞ</a></div></td><td></td><td></td><td></td><td></td><td></td><td></td><td><div class='font'><a class= 'ex4'>ג֯</a></div></td><td><div class='font'><a class= 'ex4'>גׄ</a></div></td><td><div class='font'><a class= 'ex4'>גׅ </a></div></td></tr>
@@ -150,7 +178,7 @@ Note: Unsupported characters and diacritics in $fnt are represented by a <a href
  <tr><td><div class='font'><a class= 'ex4'>נ</a></div></td><td><div class='font'><a class= 'ex4'>נְ</a></div></td><td><div class='font'><a class= 'ex4'>נ׈</a></div></td><td><div class='font'><a class= 'ex4'>נֱ</a></div></td><td><div class='font'><a class= 'ex4'>נֲ</a></div></td><td><div class='font'><a class= 'ex4'>נֳ</a></div></td><td><div class='font'><a class= 'ex4'>נִ</a></div></td><td><div class='font'><a class= 'ex4'>נֵ</a></div></td><td><div class='font'><a class= 'ex4'>נֶ</a></div></td><td><div class='font'><a class= 'ex4'>נַ</a></div></td><td><div class='font'><a class= 'ex4'>נָ</a></div></td><td><div class='font'><a class= 'ex4'>נׇ</a></div></td><td><div class='font'><a class= 'ex4'>נֹ</a></div></td><td></td><td><div class='font'><a class= 'ex4'>נֻ</a></div></td><td><div class='font'><a class= 'ex4'>נּ</a></div></td><td><div class='font'><a class= 'ex4'>נ׉</a></div></td><td><div class='font'><a class= 'ex4'>נֽ</a></div></td><td><div class='font'><a class= 'ex4'>נֿ</a></div></td><td><div class='font'><a class= 'ex4'>נﬞ</a></div></td><td></td><td></td><td></td><td></td><td><div class='font'><a class= 'ex4'>׆</a></div></td><td></td><td><div class='font'><a class= 'ex4'>נ֯</a></div></td><td><div class='font'><a class= 'ex4'>נׄ</a></div></td><td><div class='font'><a class= 'ex4'>נׅ </a></div></td></tr>
  <tr><td><div class='font'><a class= 'ex4'>ן</a></div></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td><div class='font'><a class= 'ex4'>ןָ</a></div></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td><div class='font'><a class= 'ex4'>ן֯</a></div></td><td><div class='font'><a class= 'ex4'>ןׄ</a></div></td><td><div class='font'><a class= 'ex4'>ןׅ </a></div></td></tr>
  <tr><td><div class='font'><a class= 'ex4'>ס</a></div></td><td><div class='font'><a class= 'ex4'>סְ</a></div></td><td><div class='font'><a class= 'ex4'>ס׈</a></div></td><td><div class='font'><a class= 'ex4'>סֱ</a></div></td><td><div class='font'><a class= 'ex4'>סֲ</a></div></td><td><div class='font'><a class= 'ex4'>סֳ</a></div></td><td><div class='font'><a class= 'ex4'>סִ</a></div></td><td><div class='font'><a class= 'ex4'>סֵ</a></div></td><td><div class='font'><a class= 'ex4'>סֶ</a></div></td><td><div class='font'><a class= 'ex4'>סַ</a></div></td><td><div class='font'><a class= 'ex4'>סָ</a></div></td><td><div class='font'><a class= 'ex4'>סׇ</a></div></td><td><div class='font'><a class= 'ex4'>סֹ</a></div></td><td></td><td><div class='font'><a class= 'ex4'>סֻ</a></div></td><td><div class='font'><a class= 'ex4'>סּ</a></div></td><td><div class='font'><a class= 'ex4'>ס׉</a></div></td><td><div class='font'><a class= 'ex4'>סֽ</a></div></td><td><div class='font'><a class= 'ex4'>סֿ</a></div></td><td><div class='font'><a class= 'ex4'>סﬞ</a></div></td><td></td><td></td><td></td><td></td><td></td><td></td><td><div class='font'><a class= 'ex4'>ס֯</a></div></td><td><div class='font'><a class= 'ex4'>סׄ</a></div></td><td><div class='font'><a class= 'ex4'>סׅ </a></div></td></tr>
- <tr><td><div class='font'><a class= 'ex4'>ע</a></div></td><td><div class='font'><a class= 'ex4'>עְ</a></div></td><td><div class='font'><a class= 'ex4'>ע׈</a></div></td><td><div class='font'><a class= 'ex4'>עֱ</a></div></td><td><div class='font'><a class= 'ex4'>עֲ</a></div></td><td><div class='font'><a class= 'ex4'>עֳ</a></div></td><td><div class='font'><a class= 'ex4'>עִ</a></div></td><td><div class='font'><a class= 'ex4'>עֵ</a></div></td><td><div class='font'><a class= 'ex4'>עֶ</a></div></td><td><div class='font'><a class= 'ex4'>עַ</a></div></td><td><div class='font'><a class= 'ex4'>עָ</a></div></td><td><div class='font'><a class= 'ex4'>עׇ</a></div></td><td><div class='font'><a class= 'ex4'>עֹ</a></div></td><td></td><td><div class='font'><a class= 'ex4'>עֻ</a></div></td><td><div class='font'><a class= 'ex4'>עּ</a></div></td><td><div class='font'><a class= 'ex4'>ע׉</a></div></td><td><div class='font'><a class= 'ex4'>עֽ</a></div></td><td><div class='font'><a class= 'ex4'>עֿ</a></div></td><td><div class='font'><a class= 'ex4'>עﬞ</a></div></td><td></td><td></td><td></td><td></td><td><div class='font'><a class= 'ex4'>ﬠ</a></td><td></div></td><td><div class='font'><a class= 'ex4'>ע֯</a></div></td><td><div class='font'><a class= 'ex4'>עׄ</a></div></td><td><div class='font'><a class= 'ex4'>עׅ </a></div></td></tr>
+ <tr><td><div class='font'><a class= 'ex4'>ע</a></div></td><td><div class='font'><a class= 'ex4'>עְ</a></div></td><td><div class='font'><a class= 'ex4'>ע׈</a></div></td><td><div class='font'><a class= 'ex4'>עֱ</a></div></td><td><div class='font'><a class= 'ex4'>עֲ</a></div></td><td><div class='font'><a class= 'ex4'>עֳ</a></div></td><td><div class='font'><a class= 'ex4'>עִ</a></div></td><td><div class='font'><a class= 'ex4'>עֵ</a></div></td><td><div class='font'><a class= 'ex4'>עֶ</a></div></td><td><div class='font'><a class= 'ex4'>עַ</a></div></td><td><div class='font'><a class= 'ex4'>עָ</a></div></td><td><div class='font'><a class= 'ex4'>עׇ</a></div></td><td><div class='font'><a class= 'ex4'>עֹ</a></div></td><td></td><td><div class='font'><a class= 'ex4'>עֻ</a></div></td><td><div class='font'><a class= 'ex4'>עּ</a></div></td><td><div class='font'><a class= 'ex4'>ע׉</a></div></td><td><div class='font'><a class= 'ex4'>עֽ</a></div></td><td><div class='font'><a class= 'ex4'>עֿ</a></div></td><td><div class='font'><a class= 'ex4'>עﬞ</a></div></td><td></td><td></td><td></td><td></td><td><div class='font'><a class= 'ex4'>ﬠ</a></div></td><td></td><td><div class='font'><a class= 'ex4'>ע֯</a></div></td><td><div class='font'><a class= 'ex4'>עׄ</a></div></td><td><div class='font'><a class= 'ex4'>עׅ </a></div></td></tr>
  <tr><td><div class='font'><a class= 'ex4'>פ</a></div></td><td><div class='font'><a class= 'ex4'>פְ</a></div></td><td><div class='font'><a class= 'ex4'>פ׈</a></div></td><td><div class='font'><a class= 'ex4'>פֱ</a></div></td><td><div class='font'><a class= 'ex4'>פֲ</a></div></td><td><div class='font'><a class= 'ex4'>פֳ</a></div></td><td><div class='font'><a class= 'ex4'>פִ</a></div></td><td><div class='font'><a class= 'ex4'>פֵ</a></div></td><td><div class='font'><a class= 'ex4'>פֶ</a></div></td><td><div class='font'><a class= 'ex4'>פַ</a></div></td><td><div class='font'><a class= 'ex4'>פָ</a></div></td><td><div class='font'><a class= 'ex4'>פׇ</a></div></td><td><div class='font'><a class= 'ex4'>פֹ</a></div></td><td></td><td><div class='font'><a class= 'ex4'>פֻ</a></div></td><td><div class='font'><a class= 'ex4'>פּ</a></div></td><td><div class='font'><a class= 'ex4'>פ׉</a></div></td><td><div class='font'><a class= 'ex4'>פֽ</a></div></td><td><div class='font'><a class= 'ex4'>פֿ</a></div></td><td><div class='font'><a class= 'ex4'>פﬞ</a></div></td><td></td><td></td><td></td><td></td><td></td><td></td><td><div class='font'><a class= 'ex4'>פ֯</a></div></td><td><div class='font'><a class= 'ex4'>פׄ</a></div></td><td><div class='font'><a class= 'ex4'>פׅ </a></div></td></tr>
  <tr><td><div class='font'><a class= 'ex4'>ף</a></div></td><td><div class='font'><a class= 'ex4'>ףְ</a></div></td><td><div class='font'><a class= 'ex4'>ף׈</a></div></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td><div class='font'><a class= 'ex4'>ףּ</a></div></td><td><div class='font'><a class= 'ex4'>ף׉</a></div></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td><div class='font'><a class= 'ex4'>ף֯</a></div></td><td><div class='font'><a class= 'ex4'>ףׄ </a></div></td><td><div class='font'><a class= 'ex4'>ףׅ </a></div></td></tr>
  <tr><td><div class='font'><a class= 'ex4'>צ</a></div></td><td><div class='font'><a class= 'ex4'>צְ</a></div></td><td><div class='font'><a class= 'ex4'>צ׈</a></div></td><td><div class='font'><a class= 'ex4'>צֱ</a></div></td><td><div class='font'><a class= 'ex4'>צֲ</a></div></td><td><div class='font'><a class= 'ex4'>צֳ</a></div></td><td><div class='font'><a class= 'ex4'>צִ</a></div></td><td><div class='font'><a class= 'ex4'>צֵ</a></div></td><td><div class='font'><a class= 'ex4'>צֶ</a></div></td><td><div class='font'><a class= 'ex4'>צַ</a></div></td><td><div class='font'><a class= 'ex4'>צָ</a></div></td><td><div class='font'><a class= 'ex4'>צׇ</a></div></td><td><div class='font'><a class= 'ex4'>צֹ</a></div></td><td></td><td><div class='font'><a class= 'ex4'>צֻ</a></div></td><td><div class='font'><a class= 'ex4'>צּ</a></div></td><td><div class='font'><a class= 'ex4'>צ׉</a></div></td><td><div class='font'><a class= 'ex4'>צֽ</a></div></td><td><div class='font'><a class= 'ex4'>צֿ</a></div></td><td><div class='font'><a class= 'ex4'>צﬞ</a></div></td><td></td><td></td><td></td><td></td><td></td><td></td><td><div class='font'><a class= 'ex4'>צ֯</a></div></td><td><div class='font'><a class= 'ex4'>צׄ</a></div></td><td><div class='font'><a class= 'ex4'>צׅ </a></div></td></tr>
@@ -165,7 +193,7 @@ Note: Unsupported characters and diacritics in $fnt are represented by a <a href
 
 <hr />
 <img src='https://opensiddur.org/wp-content/images/Open-Siddur-Project-Logo.svg.png'>Unicode Hebrew Diacritic Support and Character Display Map by Aharon Varady, 2017-present and shared under an LGPL 3.0 Free Software license. 
-Last updated 2026.11.25.
+Display Font Charmap v. $charmapVersion
 ";
 
 echo <<<'CHARMAPJS'
@@ -251,7 +279,7 @@ echo <<<'CHARMAPJS'
   var SHAPE_CHANGE = 0.05;    // share of the letter's ink that may vanish before we call it a swapped shape
 
   var FNT = table.getAttribute('data-fnt');
-  var CHECKER_VERSION = '2026-11-24c';   // bump when the rules change, so stored results can be told apart
+  var CHECKER_VERSION = table.getAttribute('data-version');   // $charmapVersion at the top of this file
   var DEBUG = /[?&]debug=1\b/.test(location.search);   // add &debug=1 to the URL to see measurements in every tooltip
   var SIZE = 100, W = 360, H = 300, X = 290, Y = 180;
   var STACK = SIZE + 'px "' + FNT + '", "FallbackFont"';
@@ -708,6 +736,21 @@ echo <<<'CHARMAPJS'
     return null;
   }
 
+  // "Results for <browser> <local date and time>", the two values set in monospace
+  var CHECKED_AT = new Date();
+  function resultsHeading() {
+    var h = document.createElement('div'), b = document.createElement('code'), t = document.createElement('code');
+    var d = CHECKED_AT, p2 = function (n) { return (n < 10 ? '0' : '') + n; };
+    h.className = 'charmap-results-heading';
+    b.textContent = browserName();
+    t.textContent = d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()) + ' ' + p2(d.getHours()) + ':' + p2(d.getMinutes());
+    h.appendChild(document.createTextNode('Results for '));
+    h.appendChild(b);
+    h.appendChild(document.createTextNode(' '));
+    h.appendChild(t);
+    return h;
+  }
+
   function median(a) {
     if (!a.length) return null;
     a = a.slice().sort(function (x, y) { return x - y; });
@@ -808,13 +851,28 @@ echo <<<'CHARMAPJS'
       measurements.push({ text: p.td.textContent.trim(), mark: p.r.mark, letter: p.r.letter,
                           flagged: list, metrics: p.r.metrics });
     });
-    status.textContent = nMissing + ' cells use characters not yet supported in ' + FNT + '; ' +
+    status.textContent = '';
+    status.appendChild(resultsHeading());
+    status.appendChild(document.createTextNode(nMissing + ' cells use characters not yet supported in ' + FNT + '; ' +
       nPosition + ' cells have marks that may be misplaced. Hover a highlighted cell for details.' +
-      (qatan.length ? ' Qamats qatan (column header): ' + qatan.join('; ') + '.' : '') +
-      (skippedU18 ? ' ' + browserName() + '’s Unicode character data ' + UNICODE_DATA +
-                    ' and doesn’t yet include the Unicode 18.0 additions, so it can’t attach sheva na and dagesh ḥazaq ' +
-                    'to their letters. They may look misplaced here whatever the font does; those ' + skippedU18 +
-                    ' cells were not checked.' : '');
+      (qatan.length ? ' Qamats qatan (column header): ' + qatan.join('; ') + '.' : '')));
+    // Which browser ran this check and how far its Unicode data goes (measured above, not assumed)
+    var who = browserName(), family = who === 'this browser' ? 'your browser' : who.replace(/ \d+$/, '');
+    var whose = who === 'this browser' ? 'Your browser’s' : who + '’s';
+    var caveat = document.createElement('p');
+    caveat.textContent = 'These results are specific to your browser. ' + whose + ' Unicode character data ' +
+      (BROWSER_HAS_U18
+        ? 'includes Unicode 18.0, so every cell was checked, sheva na and dagesh ḥazaq included.'
+        : UNICODE_DATA + ', which doesn’t include the Unicode 18.0 marks sheva na (U+05C8) and dagesh ḥazaq (U+05C9). ' +
+          family.charAt(0).toUpperCase() + family.slice(1) + ' can’t attach them to their letters, so how they look depends on ' +
+          'whether the font compensates' + (skippedU18 ? ', and the ' + skippedU18 + ' cells using them weren’t checked' : '') +
+          '. When ' + family + ' updates to Unicode 18.0, reload this page to check them too.') +
+      ' (Results generated by ';
+    var gen = document.createElement('code');
+    gen.textContent = 'Display Font Charmap v. ' + CHECKER_VERSION;
+    caveat.appendChild(gen);
+    caveat.appendChild(document.createTextNode('.)'));
+    status.appendChild(caveat);
     table.setAttribute('data-check', 'done');
     report({ counts: { missing: nMissing, position: nPosition, uncheckedUnicode18: skippedU18 },
              summary: summarize(findings), findings: findings });
@@ -889,12 +947,15 @@ echo <<<'CHARMAPJS'
       link.download = FNT + '-positioning.json';
       link.textContent = 'Download these results (JSON)';
       link.style.textDecoration = 'underline';
-      status.appendChild(document.createElement('br'));
-      status.appendChild(link);
+      var linkPara = document.createElement('p');
+      linkPara.appendChild(link);
+      status.appendChild(linkPara);
     }
   }
   function fail(message) {
-    status.textContent = message;
+    status.textContent = '';
+    status.appendChild(resultsHeading());
+    status.appendChild(document.createTextNode(message));
     report({ error: message });
   }
 
