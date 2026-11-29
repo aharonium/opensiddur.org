@@ -5,7 +5,7 @@
  * Description:  Renders the Open Siddur Hebrew font catalogue via [custom_fonts_display].
  *               Data source of truth is data/fonts.json in this plugin's own directory —
  *               no custom post type, no ACF, no GitHub dependency at render time.
- * Version:      0.27.0
+ * Version:      0.27.1
  * Author:       Aharon Varady
  * Author URI:   https://aharon.varady.net/
  * License:      GNU Lesser General Public License v3.0 or later
@@ -812,6 +812,12 @@
  *          (10->11) alongside generate_coverage.py's SAMPLE_STRINGS_VERSION;
  *          fonts.json's missingChars must be regenerated with
  *          generate_coverage.py before rows color glyphs again.
+ *   0.26.2 Font URLs are versioned: new cfd_font_src() adds
+ *          ?v=<file modification time> to each .woff2/.woff URL (via the
+ *          new CFD_FONT_BASE_DIR), used by both the per-row @font-face
+ *          rules and the reference tier. A replaced font file (e.g. a new
+ *          Simple CLM) now reaches visitors at once instead of the
+ *          browser keeping its cached copy of the same URL.
  *   0.27.0 The charmap link moves out of Notes and into the Diacritic
  *          Support cell, renamed "view niqqud diacritic support and
  *          positioning". The Notes cell now only appears when a font
@@ -821,6 +827,10 @@
  *          moves into data/ beside fonts.json. charmap-batch.html (plugin
  *          root) now lists every font with a checkbox, and merges the
  *          checked fonts' results into the saved positioning-results.json.
+ *   0.27.1 Restores 0.26.2's versioned font URLs (cfd_font_src(),
+ *          CFD_FONT_BASE_DIR), which 0.27.0 dropped because it was built
+ *          on 0.26.1. Without them, a replaced font file such as Simple
+ *          CLM 0.141 kept loading from the browser's or Cloudflare's cache.
  * -------------------------------------------------------------------
  *
  * Usage:
@@ -880,13 +890,35 @@
 
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'CFD_VERSION', '0.27.0' );
+define( 'CFD_VERSION', '0.27.1' );
 define( 'CFD_DIR', plugin_dir_path( __FILE__ ) );
 define( 'CFD_URL', plugin_dir_url( __FILE__ ) );
 define( 'CFD_DATA_FILE', CFD_DIR . 'data/fonts.json' );
 
 /* Where per-font binaries live — unchanged from the current abgad.php convention. */
 define( 'CFD_FONT_BASE_URL', content_url( 'uploads/fonts' ) );
+/* Same folder on disk: lets cfd_font_src() version each font URL by the
+   file's modification time, so a replaced font file is fetched fresh
+   instead of served from the browser's (or a proxy's) cache. */
+define( 'CFD_FONT_BASE_DIR', WP_CONTENT_DIR . '/uploads/fonts' );
+
+/**
+ * The src: descriptor for a font family's .woff2 + .woff, each URL carrying
+ * ?v=<file modification time> when the file exists on disk.
+ */
+function cfd_font_src( $family ) {
+	$parts = array();
+	foreach ( array( 'woff2', 'woff' ) as $ext ) {
+		$file  = $family . '/' . $family . '.' . $ext;
+		$url   = trailingslashit( CFD_FONT_BASE_URL ) . rawurlencode( $family ) . '/' . rawurlencode( $family ) . '.' . $ext;
+		$mtime = @filemtime( CFD_FONT_BASE_DIR . '/' . $file );
+		if ( $mtime ) {
+			$url .= '?v=' . $mtime;
+		}
+		$parts[] = "url('" . esc_url( $url ) . "') format('" . $ext . "')";
+	}
+	return implode( ',', $parts );
+}
 
 /* Where the shared fallback font lives: UnicodeHexMono (Pratnomenis,
    MIT licensed — github.com/Pratnomenis/unicode-hex-mono), 20 files
@@ -2155,8 +2187,8 @@ function cfd_render_font_face_css( $fonts ) {
 	$css = '<style>';
 	foreach ( $fonts as $f ) {
 		$family = esc_attr( $f['family'] );
-		$base   = trailingslashit( CFD_FONT_BASE_URL ) . rawurlencode( $f['family'] );
-		$css   .= "@font-face{font-family:'{$family}';src:url('{$base}/{$family}.woff2') format('woff2'),url('{$base}/{$family}.woff') format('woff');font-display:swap;}";
+		$src    = cfd_font_src( $f['family'] );
+		$css   .= "@font-face{font-family:'{$family}';src:{$src};font-display:swap;}";
 	}
 	$css .= '</style>';
 	return $css;
@@ -2187,8 +2219,8 @@ function cfd_inline_css() {
 
 	$reference_font_faces = '';
 	foreach ( CFD_REFERENCE_FAMILIES as $ref ) {
-		$ref_base               = trailingslashit( CFD_FONT_BASE_URL ) . rawurlencode( $ref );
-		$reference_font_faces  .= "@font-face{font-family:'{$ref}';src:url('{$ref_base}/{$ref}.woff2') format('woff2'),url('{$ref_base}/{$ref}.woff') format('woff');font-display:swap;}\n\t";
+		$ref_src                = cfd_font_src( $ref );
+		$reference_font_faces  .= "@font-face{font-family:'{$ref}';src:{$ref_src};font-display:swap;}\n\t";
 	}
 
 	return <<<CSS
