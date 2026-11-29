@@ -17,7 +17,7 @@
       "inscription": "Inscription",
       "sans-sofit": "Sans-Sofit"
     },
-    "sampleStringsVersion": 10,
+    "sampleStringsVersion": 11,
     "scriptTagTitles": {
       "hebrew-latin": "Latin (simple)",
       "hebrew-only": "Hebrew only",
@@ -26,7 +26,7 @@
       "ladino": "Ladino"
     },
     "positioningChecked": {
-      "generatedAt": "2026-11-25T05:46:12.390Z",
+      "generatedAt": "2026-11-29T02:36:32.951Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -74,6 +74,7 @@
         "ḥet w/ rafé",
         "alef w/ varika",
         "ḥet w/ varika",
+        "lower dot",
         "niqqud w/ qof",
         "qamats qatan shape"
       ],
@@ -513,6 +514,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -976,6 +982,7 @@
         "varika",
         "masora circle",
         "upper dot",
+        "lower dot",
         "niqqud w/ pe",
         "niqqud w/ qof",
         "qamats qatan shape"
@@ -1416,6 +1423,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -1879,7 +1891,7 @@
         "varika",
         "masora circle",
         "upper dot",
-        "mem sofit w/ lower dot",
+        "lower dot",
         "Yiddish yud w/ ḥiriq",
         "qamats qatan shape"
       ],
@@ -2339,6 +2351,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -2856,7 +2873,7 @@
         "varika",
         "masora circle",
         "upper dot",
-        "mem sofit w/ lower dot",
+        "lower dot",
         "Yiddish yud w/ ḥiriq",
         "qamats qatan shape"
       ],
@@ -3316,6 +3333,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -3832,7 +3854,7 @@
         "qof w/ dagesh",
         "rafé",
         "nun w/ varika",
-        "resh w/ lower dot",
+        "lower dot",
         "Yiddish yud w/ ḥiriq",
         "Yiddish yud yud w/ pataḥ",
         "qamats qatan shape"
@@ -4293,6 +4315,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -4806,7 +4833,7 @@
       "positioningErrors": [
         "qof w/ ḥataf segol",
         "qof w/ qubutz",
-        "resh w/ lower dot",
+        "lower dot",
         "Yiddish yud w/ ḥiriq",
         "qamats qatan shape"
       ],
@@ -5266,6 +5293,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -5781,7 +5813,7 @@
         "ḥet w/ pataḥ",
         "rafé",
         "varika",
-        "resh w/ lower dot"
+        "lower dot"
       ],
       "scriptTags": [
         "hebrew-latin",
@@ -6239,6 +6271,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -6755,8 +6792,7 @@
         "ḥet w/ pataḥ",
         "rafé",
         "varika",
-        "nun sofit w/ lower dot",
-        "resh w/ lower dot",
+        "lower dot",
         "Yiddish yud w/ ḥiriq",
         "Yiddish yud yud w/ pataḥ"
       ],
@@ -7216,6 +7252,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -7730,7 +7771,7 @@
         "mem sofit w/ ḥiriq",
         "ayin w/ dagesh",
         "masora circle",
-        "mem sofit w/ lower dot",
+        "lower dot",
         "Yiddish yud w/ ḥiriq",
         "qamats qatan shape"
       ],
@@ -8190,6 +8231,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -9156,6 +9202,11 @@
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
           },
           {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
+          },
+          {
             "char": "☩",
             "codepoint": "U+2629",
             "name": "CROSS OF JERUSALEM"
@@ -9666,6 +9717,7 @@
       "notes": "Mekorot Vilna, modified with improvements by Mordechai Shaliehsaboo",
       "positioningErrors": [
         "masora circle",
+        "lower dot",
         "Yiddish yud w/ ḥiriq",
         "qamats qatan shape"
       ],
@@ -10125,6 +10177,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -10635,7 +10692,12 @@
       "license": "GPL 2.0",
       "licenseUrl": "http://en.wikipedia.org/wiki/GNU_General_Public_License",
       "notes": "derived from the Mekorot Vilna font/Drugulin CLM",
-      "positioningErrors": [],
+      "positioningErrors": [
+        "masora circle",
+        "lower dot",
+        "Yiddish yud w/ ḥiriq",
+        "qamats qatan shape"
+      ],
       "scriptTags": [
         "hebrew-latin",
         "yiddish",
@@ -11092,6 +11154,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -11611,8 +11678,7 @@
         "alef w/ dagesh",
         "shin w/ rafé",
         "varika",
-        "zayin w/ lower dot",
-        "resh w/ lower dot",
+        "lower dot",
         "Yiddish yud yud w/ pataḥ",
         "qamats qatan shape"
       ],
@@ -11949,6 +12015,11 @@
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
           },
           {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
+          },
+          {
             "char": "۞",
             "codepoint": "U+06DE",
             "name": "ARABIC START OF RUB EL HIZB"
@@ -12170,8 +12241,7 @@
         "shin/sin w/ varika",
         "shin/sin w/ masora circle",
         "shin/sin w/ upper dot",
-        "nun sofit w/ lower dot",
-        "tsadi sofit w/ lower dot",
+        "lower dot",
         "Yiddish yud w/ ḥiriq",
         "Yiddish yud yud w/ pataḥ",
         "qamats qatan shape"
@@ -12700,6 +12770,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -13483,6 +13558,7 @@
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "",
       "positioningErrors": [
+        "lower dot",
         "qamats qatan shape"
       ],
       "scriptTags": [
@@ -13921,6 +13997,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -14377,6 +14458,7 @@
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "",
       "positioningErrors": [
+        "lower dot",
         "qamats qatan shape"
       ],
       "scriptTags": [
@@ -14815,6 +14897,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -15273,7 +15360,7 @@
       "positioningErrors": [
         "mem sofit w/ ḥiriq",
         "masora circle",
-        "mem sofit w/ lower dot",
+        "lower dot",
         "Yiddish yud w/ ḥiriq",
         "qamats qatan shape"
       ],
@@ -15733,6 +15820,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -16250,6 +16342,7 @@
         "sin w/ rafé",
         "sin w/ masora circle",
         "sin w/ upper dot",
+        "lower dot",
         "niqqud w/ tsadi",
         "qamats qatan shape"
       ],
@@ -16832,6 +16925,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -18066,6 +18164,11 @@
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
           },
           {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
+          },
+          {
             "char": "☩",
             "codepoint": "U+2629",
             "name": "CROSS OF JERUSALEM"
@@ -18463,6 +18566,7 @@
         "yud w/ ḥiriq",
         "qubutz",
         "ayin w/ dagesh",
+        "lower dot",
         "Yiddish yud yud w/ pataḥ",
         "qamats qatan shape"
       ],
@@ -19000,6 +19104,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -19784,7 +19893,7 @@
       "notes": "Modified with improvements by Mordechai Shaliehsaboo",
       "positioningErrors": [
         "tsadi sofit w/ upper dot",
-        "resh w/ lower dot",
+        "lower dot",
         "Yiddish yud w/ ḥiriq",
         "qamats qatan shape"
       ],
@@ -20244,6 +20353,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -20740,7 +20854,7 @@
     {
       "slug": "firago-hebrew",
       "name": "FiraGO Hebrew",
-      "family": "FiraGO",
+      "family": "FiraGOHebrew",
       "categories": [
         "full-diacritic-support"
       ],
@@ -20755,7 +20869,8 @@
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "",
       "positioningErrors": [
-        "vav w/ ḥolam ḥaser for vav"
+        "vav w/ ḥolam ḥaser for vav",
+        "lower dot"
       ],
       "scriptTags": [
         "hebrew-only",
@@ -21242,6 +21357,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -22469,6 +22589,11 @@
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
           },
           {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
+          },
+          {
             "char": "☩",
             "codepoint": "U+2629",
             "name": "CROSS OF JERUSALEM"
@@ -23327,6 +23452,11 @@
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
           },
           {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
+          },
+          {
             "char": "☩",
             "codepoint": "U+2629",
             "name": "CROSS OF JERUSALEM"
@@ -24152,6 +24282,11 @@
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
           },
           {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
+          },
+          {
             "char": "☩",
             "codepoint": "U+2629",
             "name": "CROSS OF JERUSALEM"
@@ -24766,6 +24901,11 @@
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
           },
           {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
+          },
+          {
             "char": "☩",
             "codepoint": "U+2629",
             "name": "CROSS OF JERUSALEM"
@@ -25199,7 +25339,7 @@
       "positioningErrors": [
         "yud w/ ḥiriq",
         "lamed w/ varika",
-        "resh w/ lower dot",
+        "lower dot",
         "Yiddish yud yud w/ pataḥ",
         "qamats qatan shape",
         "maqaf",
@@ -25564,6 +25704,11 @@
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
           },
           {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
+          },
+          {
             "char": "☩",
             "codepoint": "U+2629",
             "name": "CROSS OF JERUSALEM"
@@ -25871,8 +26016,7 @@
         "lamed w/ varika",
         "nun sofit w/ masora circle",
         "shin/sin w/ masora circle",
-        "vav w/ lower dot",
-        "resh w/ lower dot",
+        "lower dot",
         "Yiddish yud yud w/ pataḥ",
         "qamats qatan shape"
       ],
@@ -26039,6 +26183,11 @@
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
           },
           {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
+          },
+          {
             "char": "ﷻ",
             "codepoint": "U+FDFB",
             "name": "ARABIC LIGATURE JALLAJALALOUHOU"
@@ -26168,7 +26317,7 @@
       "positioningErrors": [
         "yud w/ ḥiriq",
         "lamed w/ varika",
-        "resh w/ lower dot",
+        "lower dot",
         "Yiddish yud yud w/ pataḥ",
         "qamats qatan shape",
         "maqaf/t’amim"
@@ -26530,6 +26679,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -27293,6 +27447,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -28309,6 +28468,11 @@
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
           },
           {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
+          },
+          {
             "char": "۞",
             "codepoint": "U+06DE",
             "name": "ARABIC START OF RUB EL HIZB"
@@ -28488,9 +28652,7 @@
         "lamed w/ segol",
         "vav w/ ḥolam ḥaser for vav",
         "lamed w/ varika",
-        "nun sofit w/ lower dot",
-        "tsadi sofit w/ lower dot",
-        "resh w/ lower dot",
+        "lower dot",
         "Yiddish yud yud w/ pataḥ",
         "qamats qatan shape"
       ],
@@ -28851,6 +29013,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -29614,6 +29781,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -30642,6 +30814,11 @@
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
           },
           {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
+          },
+          {
             "char": "☩",
             "codepoint": "U+2629",
             "name": "CROSS OF JERUSALEM"
@@ -31610,6 +31787,11 @@
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
           },
           {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
+          },
+          {
             "char": "☩",
             "codepoint": "U+2629",
             "name": "CROSS OF JERUSALEM"
@@ -32121,6 +32303,7 @@
       "positioningErrors": [
         "nun sofit w/ qamats",
         "vav w/ ḥolam ḥaser for vav",
+        "lower dot",
         "Yiddish yud w/ ḥiriq",
         "Yiddish yud yud w/ pataḥ",
         "qamats qatan shape"
@@ -32538,6 +32721,11 @@
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
           },
           {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
+          },
+          {
             "char": "☩",
             "codepoint": "U+2629",
             "name": "CROSS OF JERUSALEM"
@@ -32869,9 +33057,7 @@
       "positioningErrors": [
         "lamed w/ ḥataf segol",
         "yud w/ ḥiriq",
-        "nun sofit w/ lower dot",
-        "tsadi sofit w/ lower dot",
-        "resh w/ lower dot",
+        "lower dot",
         "Yiddish yud yud w/ pataḥ",
         "qamats qatan shape"
       ],
@@ -33232,6 +33418,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -33966,6 +34157,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -34883,6 +35079,11 @@
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
           },
           {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
+          },
+          {
             "char": "☩",
             "codepoint": "U+2629",
             "name": "CROSS OF JERUSALEM"
@@ -35786,6 +35987,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -37014,6 +37220,11 @@
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
           },
           {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
+          },
+          {
             "char": "☩",
             "codepoint": "U+2629",
             "name": "CROSS OF JERUSALEM"
@@ -37901,6 +38112,11 @@
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
           },
           {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
+          },
+          {
             "char": "☩",
             "codepoint": "U+2629",
             "name": "CROSS OF JERUSALEM"
@@ -38734,6 +38950,11 @@
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
           },
           {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
+          },
+          {
             "char": "☩",
             "codepoint": "U+2629",
             "name": "CROSS OF JERUSALEM"
@@ -39193,16 +39414,13 @@
       "style": "Sans-Serif",
       "foundry": "Culmus Project",
       "foundryUrl": "http://culmus.sourceforge.net/",
-      "typographer": "Maxim Iorsh",
-      "version": "0.140",
-      "versionDate": null,
+      "typographer": "Yoram Gnat (modified by Maxim Iorsh, Aharon Varady, and Mordechai Shaliehsaboo)",
+      "version": "0.141",
+      "versionDate": "2026.11.27",
       "license": "GPL+FE",
       "licenseUrl": "http://en.wikipedia.org/wiki/GNU_GPL_font_exception",
-      "notes": "",
-      "positioningErrors": [
-        "rafé",
-        "Yiddish yud yud w/ pataḥ"
-      ],
+      "notes": "Open Siddur Project build (added glyphs by Aharon Varady).",
+      "positioningErrors": [],
       "scriptTags": [
         "hebrew-latin",
         "latin-extended",
@@ -39211,430 +39429,13 @@
       ],
       "missingChars": {
         "abgad": [],
-        "Numerals & Mathematical Operators": [
-          {
-            "char": "☉",
-            "codepoint": "U+2609",
-            "name": "SUN"
-          }
-        ],
-        "Punctuation": [
-          {
-            "char": "⹂",
-            "codepoint": "U+2E42",
-            "name": "DOUBLE LOW-REVERSED-9 QUOTATION MARK"
-          },
-          {
-            "char": "⸿",
-            "codepoint": "U+2E3F",
-            "name": "CAPITULUM"
-          },
-          {
-            "char": "☜",
-            "codepoint": "U+261C",
-            "name": "WHITE LEFT POINTING INDEX"
-          },
-          {
-            "char": "☞",
-            "codepoint": "U+261E",
-            "name": "WHITE RIGHT POINTING INDEX"
-          },
-          {
-            "char": "☝",
-            "codepoint": "U+261D",
-            "name": "WHITE UP POINTING INDEX"
-          },
-          {
-            "char": "☟",
-            "codepoint": "U+261F",
-            "name": "WHITE DOWN POINTING INDEX"
-          },
-          {
-            "char": "⹝",
-            "codepoint": "U+2E5D",
-            "name": null
-          },
-          {
-            "char": "❦",
-            "codepoint": "U+2766",
-            "name": "FLORAL HEART"
-          },
-          {
-            "char": "❧",
-            "codepoint": "U+2767",
-            "name": "ROTATED FLORAL HEART BULLET"
-          }
-        ],
-        "Miscellaneous Symbols": [
-          {
-            "char": "✍",
-            "codepoint": "U+270D",
-            "name": "WRITING HAND"
-          },
-          {
-            "char": "👂",
-            "codepoint": "U+1F442",
-            "name": "EAR"
-          },
-          {
-            "char": "🧏",
-            "codepoint": "U+1F9CF",
-            "name": "DEAF PERSON"
-          },
-          {
-            "char": "🗣",
-            "codepoint": "U+1F5E3",
-            "name": "SPEAKING HEAD IN SILHOUETTE"
-          },
-          {
-            "char": "🤦",
-            "codepoint": "U+1F926",
-            "name": "FACE PALM"
-          },
-          {
-            "char": "🧎",
-            "codepoint": "U+1F9CE",
-            "name": "KNEELING PERSON"
-          },
-          {
-            "char": "🧘",
-            "codepoint": "U+1F9D8",
-            "name": "PERSON IN LOTUS POSITION"
-          },
-          {
-            "char": "☠",
-            "codepoint": "U+2620",
-            "name": "SKULL AND CROSSBONES"
-          }
-        ],
-        "File Symbols": [
-          {
-            "char": "🗀",
-            "codepoint": "U+1F5C0",
-            "name": "FOLDER"
-          },
-          {
-            "char": "🕮",
-            "codepoint": "U+1F56E",
-            "name": "BOOK"
-          },
-          {
-            "char": "📖",
-            "codepoint": "U+1F4D6",
-            "name": "OPEN BOOK"
-          },
-          {
-            "char": "📃",
-            "codepoint": "U+1F4C3",
-            "name": "PAGE WITH CURL"
-          },
-          {
-            "char": "🗍",
-            "codepoint": "U+1F5CD",
-            "name": "EMPTY PAGES"
-          },
-          {
-            "char": "📚",
-            "codepoint": "U+1F4DA",
-            "name": "BOOKS"
-          },
-          {
-            "char": "🗎",
-            "codepoint": "U+1F5CE",
-            "name": "DOCUMENT"
-          },
-          {
-            "char": "🗐",
-            "codepoint": "U+1F5D0",
-            "name": "PAGES"
-          }
-        ],
-        "Religious Signifiers": [
-          {
-            "char": "🖖",
-            "codepoint": "U+1F596",
-            "name": "RAISED HAND WITH PART BETWEEN MIDDLE AND RING FINGERS"
-          },
-          {
-            "char": "🪬",
-            "codepoint": "U+1FAAC",
-            "name": null
-          },
-          {
-            "char": "🔯",
-            "codepoint": "U+1F52F",
-            "name": "SIX POINTED STAR WITH MIDDLE DOT"
-          },
-          {
-            "char": "꙳",
-            "codepoint": "U+A673",
-            "name": "SLAVONIC ASTERISK"
-          },
-          {
-            "char": "🧿",
-            "codepoint": "U+1F9FF",
-            "name": "NAZAR AMULET"
-          },
-          {
-            "char": "⌘",
-            "codepoint": "U+2318",
-            "name": "PLACE OF INTEREST SIGN"
-          },
-          {
-            "char": "☥",
-            "codepoint": "U+2625",
-            "name": "ANKH"
-          },
-          {
-            "char": "☤",
-            "codepoint": "U+2624",
-            "name": "CADUCEUS"
-          },
-          {
-            "char": "⚚",
-            "codepoint": "U+269A",
-            "name": "STAFF OF HERMES"
-          },
-          {
-            "char": "☸",
-            "codepoint": "U+2638",
-            "name": "WHEEL OF DHARMA"
-          },
-          {
-            "char": "֍",
-            "codepoint": "U+058D",
-            "name": "RIGHT-FACING ARMENIAN ETERNITY SIGN"
-          },
-          {
-            "char": "֎",
-            "codepoint": "U+058E",
-            "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
-          },
-          {
-            "char": "☩",
-            "codepoint": "U+2629",
-            "name": "CROSS OF JERUSALEM"
-          },
-          {
-            "char": "۞",
-            "codepoint": "U+06DE",
-            "name": "ARABIC START OF RUB EL HIZB"
-          },
-          {
-            "char": "ﷻ",
-            "codepoint": "U+FDFB",
-            "name": "ARABIC LIGATURE JALLAJALALOUHOU"
-          },
-          {
-            "char": "☯",
-            "codepoint": "U+262F",
-            "name": "YIN YANG"
-          },
-          {
-            "char": "🔥",
-            "codepoint": "U+1F525",
-            "name": "FIRE"
-          },
-          {
-            "char": "♛",
-            "codepoint": "U+265B",
-            "name": "BLACK CHESS QUEEN"
-          },
-          {
-            "char": "⚡",
-            "codepoint": "U+26A1",
-            "name": "HIGH VOLTAGE SIGN"
-          }
-        ],
-        "Meteorology, Astronomy, and Angelology": [
-          {
-            "char": "☁",
-            "codepoint": "U+2601",
-            "name": "CLOUD"
-          },
-          {
-            "char": "⛈",
-            "codepoint": "U+26C8",
-            "name": "THUNDER CLOUD AND RAIN"
-          },
-          {
-            "char": "☔",
-            "codepoint": "U+2614",
-            "name": "UMBRELLA WITH RAIN DROPS"
-          },
-          {
-            "char": "🌈",
-            "codepoint": "U+1F308",
-            "name": "RAINBOW"
-          },
-          {
-            "char": "🌀",
-            "codepoint": "U+1F300",
-            "name": "CYCLONE"
-          },
-          {
-            "char": "☄",
-            "codepoint": "U+2604",
-            "name": "COMET"
-          },
-          {
-            "char": "🪐",
-            "codepoint": "U+1FA90",
-            "name": "RINGED PLANET"
-          },
-          {
-            "char": "🌌",
-            "codepoint": "U+1F30C",
-            "name": "MILKY WAY"
-          },
-          {
-            "char": "🎡",
-            "codepoint": "U+1F3A1",
-            "name": "FERRIS WHEEL"
-          },
-          {
-            "char": "🌐",
-            "codepoint": "U+1F310",
-            "name": "GLOBE WITH MERIDIANS"
-          },
-          {
-            "char": "🗺",
-            "codepoint": "U+1F5FA",
-            "name": "WORLD MAP"
-          },
-          {
-            "char": "☀",
-            "codepoint": "U+2600",
-            "name": "BLACK SUN WITH RAYS"
-          },
-          {
-            "char": "☿",
-            "codepoint": "U+263F",
-            "name": "MERCURY"
-          },
-          {
-            "char": "🌟",
-            "codepoint": "U+1F31F",
-            "name": "GLOWING STAR"
-          },
-          {
-            "char": "♁",
-            "codepoint": "U+2641",
-            "name": "EARTH"
-          },
-          {
-            "char": "⚔",
-            "codepoint": "U+2694",
-            "name": "CROSSED SWORDS"
-          },
-          {
-            "char": "♃",
-            "codepoint": "U+2643",
-            "name": "JUPITER"
-          },
-          {
-            "char": "♄",
-            "codepoint": "U+2644",
-            "name": "SATURN"
-          },
-          {
-            "char": "♅",
-            "codepoint": "U+2645",
-            "name": "URANUS"
-          },
-          {
-            "char": "♆",
-            "codepoint": "U+2646",
-            "name": "NEPTUNE"
-          },
-          {
-            "char": "♇",
-            "codepoint": "U+2647",
-            "name": "PLUTO"
-          },
-          {
-            "char": "♈",
-            "codepoint": "U+2648",
-            "name": "ARIES"
-          },
-          {
-            "char": "♉",
-            "codepoint": "U+2649",
-            "name": "TAURUS"
-          },
-          {
-            "char": "♊",
-            "codepoint": "U+264A",
-            "name": "GEMINI"
-          },
-          {
-            "char": "♋",
-            "codepoint": "U+264B",
-            "name": "CANCER"
-          },
-          {
-            "char": "♌",
-            "codepoint": "U+264C",
-            "name": "LEO"
-          },
-          {
-            "char": "♍",
-            "codepoint": "U+264D",
-            "name": "VIRGO"
-          },
-          {
-            "char": "♎",
-            "codepoint": "U+264E",
-            "name": "LIBRA"
-          },
-          {
-            "char": "♏",
-            "codepoint": "U+264F",
-            "name": "SCORPIUS"
-          },
-          {
-            "char": "♐",
-            "codepoint": "U+2650",
-            "name": "SAGITTARIUS"
-          },
-          {
-            "char": "♑",
-            "codepoint": "U+2651",
-            "name": "CAPRICORN"
-          },
-          {
-            "char": "♒",
-            "codepoint": "U+2652",
-            "name": "AQUARIUS"
-          },
-          {
-            "char": "♓",
-            "codepoint": "U+2653",
-            "name": "PISCES"
-          },
-          {
-            "char": "⛎",
-            "codepoint": "U+26CE",
-            "name": "OPHIUCHUS"
-          }
-        ],
-        "Gender Symbols": [
-          {
-            "char": "⚲",
-            "codepoint": "U+26B2",
-            "name": "NEUTER"
-          },
-          {
-            "char": "⚥",
-            "codepoint": "U+26A5",
-            "name": "MALE AND FEMALE SIGN"
-          },
-          {
-            "char": "⚧",
-            "codepoint": "U+26A7",
-            "name": "MALE WITH STROKE AND MALE AND FEMALE SIGN"
-          }
-        ],
+        "Numerals & Mathematical Operators": [],
+        "Punctuation": [],
+        "Miscellaneous Symbols": [],
+        "File Symbols": [],
+        "Religious Signifiers": [],
+        "Meteorology, Astronomy, and Angelology": [],
+        "Gender Symbols": [],
         "Latin (simple)": [],
         "Latin (extended)": [],
         "Yiddish": [],
@@ -40128,6 +39929,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -41035,6 +40841,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -41956,6 +41767,11 @@
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
           },
           {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
+          },
+          {
             "char": "☩",
             "codepoint": "U+2629",
             "name": "CROSS OF JERUSALEM"
@@ -42768,11 +42584,20 @@
       "licenseUrl": "https://github.com/dejavu-fonts/dejavu-fonts?tab=License-1-ov-file#",
       "notes": "",
       "positioningErrors": [
+        "qof w/ ḥataf segol",
+        "qof w/ ḥataf pataḥ",
+        "qof w/ ḥataf qamats",
+        "yud w/ ḥiriq",
+        "khaf sofit w/ qamats",
         "nun sofit w/ qamats",
-        "masora circle",
-        "upper dot",
-        "lower dot",
-        "Yiddish yud w/ ḥiriq"
+        "vav w/ ḥolam",
+        "lamed w/ ḥolam",
+        "qof w/ qubutz",
+        "shin/sin w/ dagesh",
+        "rafé",
+        "varika",
+        "niqqud w/ resh",
+        "qamats qatan shape"
       ],
       "scriptTags": [
         "hebrew-latin",
@@ -42945,6 +42770,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "۞",
@@ -43526,6 +43356,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -44231,6 +44066,11 @@
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
           },
           {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
+          },
+          {
             "char": "☩",
             "codepoint": "U+2629",
             "name": "CROSS OF JERUSALEM"
@@ -44541,9 +44381,7 @@
       "positioningErrors": [
         "lamed w/ ḥataf segol",
         "yud w/ ḥiriq",
-        "nun sofit w/ lower dot",
-        "tsadi sofit w/ lower dot",
-        "resh w/ lower dot",
+        "lower dot",
         "Yiddish yud yud w/ pataḥ",
         "qamats qatan shape"
       ],
@@ -44904,6 +44742,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -45748,6 +45591,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -47083,6 +46931,11 @@
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
           },
           {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
+          },
+          {
             "char": "☩",
             "codepoint": "U+2629",
             "name": "CROSS OF JERUSALEM"
@@ -48321,6 +48174,11 @@
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
           },
           {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
+          },
+          {
             "char": "☩",
             "codepoint": "U+2629",
             "name": "CROSS OF JERUSALEM"
@@ -49172,6 +49030,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -50106,6 +49969,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -51068,6 +50936,11 @@
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
           },
           {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
+          },
+          {
             "char": "☩",
             "codepoint": "U+2629",
             "name": "CROSS OF JERUSALEM"
@@ -51970,6 +51843,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -52954,6 +52832,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -54373,6 +54256,11 @@
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
           },
           {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
+          },
+          {
             "char": "☩",
             "codepoint": "U+2629",
             "name": "CROSS OF JERUSALEM"
@@ -55707,6 +55595,11 @@
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
           },
           {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
+          },
+          {
             "char": "☩",
             "codepoint": "U+2629",
             "name": "CROSS OF JERUSALEM"
@@ -56710,6 +56603,11 @@
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
           },
           {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
+          },
+          {
             "char": "☩",
             "codepoint": "U+2629",
             "name": "CROSS OF JERUSALEM"
@@ -57702,6 +57600,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -58984,6 +58887,11 @@
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
           },
           {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
+          },
+          {
             "char": "☩",
             "codepoint": "U+2629",
             "name": "CROSS OF JERUSALEM"
@@ -59520,18 +59428,11 @@
       "licenseUrl": "http://en.wikipedia.org/wiki/LaTeX_Project_Public_License",
       "notes": "Modified with improvements by Mordechai Shaliehsaboo",
       "positioningErrors": [
-        "sheva",
-        "ḥataf segol",
-        "ḥataf pataḥ",
-        "ḥataf qamats",
-        "ḥiriq",
-        "tsere",
-        "segol",
-        "pataḥ",
-        "qamats",
-        "qamats qatan",
-        "qubutz",
-        "rafé"
+        "alef w/ dagesh",
+        "masora circle",
+        "lower dot",
+        "Yiddish yud w/ ḥiriq",
+        "qamats qatan shape"
       ],
       "scriptTags": [
         "hebrew-latin",
@@ -59989,6 +59890,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -60507,6 +60413,7 @@
         "alef w/ varika",
         "lamed w/ varika",
         "tsadi w/ varika",
+        "lower dot",
         "qamats qatan shape"
       ],
       "scriptTags": [
@@ -61035,6 +60942,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -62240,6 +62152,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -63527,6 +63444,11 @@
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
           },
           {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
+          },
+          {
             "char": "☩",
             "codepoint": "U+2629",
             "name": "CROSS OF JERUSALEM"
@@ -64317,7 +64239,7 @@
       }
     },
     {
-      "slug": "máshkit",
+      "slug": "mashkit",
       "name": "Máshkit",
       "family": "Mashkit",
       "categories": [
@@ -64946,6 +64868,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -66066,6 +65993,11 @@
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
           },
           {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
+          },
+          {
             "char": "☩",
             "codepoint": "U+2629",
             "name": "CROSS OF JERUSALEM"
@@ -66589,6 +66521,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -67121,6 +67058,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -67819,6 +67761,11 @@
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
           },
           {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
+          },
+          {
             "char": "☩",
             "codepoint": "U+2629",
             "name": "CROSS OF JERUSALEM"
@@ -68131,6 +68078,7 @@
         "dalet w/ meteg",
         "ayin w/ meteg",
         "lamed w/ rafé",
+        "lower dot",
         "niqqud w/ resh",
         "Yiddish yud w/ ḥiriq",
         "Yiddish yud yud w/ pataḥ",
@@ -68566,6 +68514,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -69340,6 +69293,7 @@
       "positioningErrors": [
         "vav w/ ḥolam ḥaser for vav",
         "meteg",
+        "lower dot",
         "niqqud w/ shin/sin",
         "Yiddish yud yud w/ pataḥ",
         "qamats qatan shape"
@@ -69874,6 +69828,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -70973,6 +70932,11 @@
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
           },
           {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
+          },
+          {
             "char": "☩",
             "codepoint": "U+2629",
             "name": "CROSS OF JERUSALEM"
@@ -71737,6 +71701,11 @@
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
           },
           {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
+          },
+          {
             "char": "☩",
             "codepoint": "U+2629",
             "name": "CROSS OF JERUSALEM"
@@ -72229,7 +72198,7 @@
       }
     },
     {
-      "slug": "osp-le-patin-helvète",
+      "slug": "osp-le-patin-helvete",
       "name": "OSP Le Patin Helvète",
       "family": "OSP_Le-patin-helvete",
       "categories": [
@@ -72559,6 +72528,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -72906,6 +72880,7 @@
         "vav w/ ḥolam",
         "dagesh",
         "rafé",
+        "lower dot",
         "niqqud w/ resh",
         "niqqud w/ shin/sin",
         "Yiddish yud w/ ḥiriq",
@@ -73281,6 +73256,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -73754,6 +73734,7 @@
         "varika",
         "masora circle",
         "upper dot",
+        "lower dot",
         "niqqud w/ he",
         "niqqud w/ shin/sin",
         "niqqud w/ tav",
@@ -74130,6 +74111,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -75210,6 +75196,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -76600,6 +76591,11 @@
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
           },
           {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
+          },
+          {
             "char": "☩",
             "codepoint": "U+2629",
             "name": "CROSS OF JERUSALEM"
@@ -77760,6 +77756,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -79015,6 +79016,11 @@
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
           },
           {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
+          },
+          {
             "char": "☩",
             "codepoint": "U+2629",
             "name": "CROSS OF JERUSALEM"
@@ -79905,6 +79911,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -81248,6 +81259,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -82601,6 +82617,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -83986,6 +84007,11 @@
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
           },
           {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
+          },
+          {
             "char": "☩",
             "codepoint": "U+2629",
             "name": "CROSS OF JERUSALEM"
@@ -85337,6 +85363,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -86712,6 +86743,11 @@
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
           },
           {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
+          },
+          {
             "char": "☩",
             "codepoint": "U+2629",
             "name": "CROSS OF JERUSALEM"
@@ -87880,6 +87916,11 @@
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
           },
           {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
+          },
+          {
             "char": "☩",
             "codepoint": "U+2629",
             "name": "CROSS OF JERUSALEM"
@@ -88800,6 +88841,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -90190,6 +90236,11 @@
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
           },
           {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
+          },
+          {
             "char": "☩",
             "codepoint": "U+2629",
             "name": "CROSS OF JERUSALEM"
@@ -91578,6 +91629,11 @@
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
           },
           {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
+          },
+          {
             "char": "☩",
             "codepoint": "U+2629",
             "name": "CROSS OF JERUSALEM"
@@ -92949,6 +93005,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -94334,6 +94395,11 @@
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
           },
           {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
+          },
+          {
             "char": "☩",
             "codepoint": "U+2629",
             "name": "CROSS OF JERUSALEM"
@@ -95707,6 +95773,11 @@
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
           },
           {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
+          },
+          {
             "char": "☩",
             "codepoint": "U+2629",
             "name": "CROSS OF JERUSALEM"
@@ -97053,6 +97124,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -98408,6 +98484,11 @@
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
           },
           {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
+          },
+          {
             "char": "☩",
             "codepoint": "U+2629",
             "name": "CROSS OF JERUSALEM"
@@ -99719,6 +99800,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -101109,6 +101195,11 @@
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
           },
           {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
+          },
+          {
             "char": "☩",
             "codepoint": "U+2629",
             "name": "CROSS OF JERUSALEM"
@@ -102497,6 +102588,11 @@
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
           },
           {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
+          },
+          {
             "char": "☩",
             "codepoint": "U+2629",
             "name": "CROSS OF JERUSALEM"
@@ -103537,6 +103633,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -104594,6 +104695,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -105984,6 +106090,11 @@
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
           },
           {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
+          },
+          {
             "char": "☩",
             "codepoint": "U+2629",
             "name": "CROSS OF JERUSALEM"
@@ -107342,6 +107453,11 @@
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
           },
           {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
+          },
+          {
             "char": "☩",
             "codepoint": "U+2629",
             "name": "CROSS OF JERUSALEM"
@@ -108595,6 +108711,11 @@
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
           },
           {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
+          },
+          {
             "char": "☩",
             "codepoint": "U+2629",
             "name": "CROSS OF JERUSALEM"
@@ -109561,6 +109682,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -110883,6 +111009,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -112241,6 +112372,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -113621,6 +113757,11 @@
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
           },
           {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
+          },
+          {
             "char": "☩",
             "codepoint": "U+2629",
             "name": "CROSS OF JERUSALEM"
@@ -114910,6 +115051,11 @@
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
           },
           {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
+          },
+          {
             "char": "☩",
             "codepoint": "U+2629",
             "name": "CROSS OF JERUSALEM"
@@ -115805,6 +115951,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -117112,6 +117263,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -118552,6 +118708,11 @@
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
           },
           {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
+          },
+          {
             "char": "☩",
             "codepoint": "U+2629",
             "name": "CROSS OF JERUSALEM"
@@ -119868,6 +120029,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -121236,6 +121402,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -122626,6 +122797,11 @@
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
           },
           {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
+          },
+          {
             "char": "☩",
             "codepoint": "U+2629",
             "name": "CROSS OF JERUSALEM"
@@ -124012,6 +124188,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -125460,6 +125641,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -126920,6 +127106,11 @@
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
           },
           {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
+          },
+          {
             "char": "☩",
             "codepoint": "U+2629",
             "name": "CROSS OF JERUSALEM"
@@ -128376,6 +128567,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -129836,6 +130032,11 @@
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
           },
           {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
+          },
+          {
             "char": "☩",
             "codepoint": "U+2629",
             "name": "CROSS OF JERUSALEM"
@@ -131294,6 +131495,11 @@
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
           },
           {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
+          },
+          {
             "char": "☩",
             "codepoint": "U+2629",
             "name": "CROSS OF JERUSALEM"
@@ -132667,6 +132873,11 @@
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
           },
           {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
+          },
+          {
             "char": "☩",
             "codepoint": "U+2629",
             "name": "CROSS OF JERUSALEM"
@@ -134028,6 +134239,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -135413,6 +135629,11 @@
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
           },
           {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
+          },
+          {
             "char": "☩",
             "codepoint": "U+2629",
             "name": "CROSS OF JERUSALEM"
@@ -136794,6 +137015,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -138184,6 +138410,11 @@
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
           },
           {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
+          },
+          {
             "char": "☩",
             "codepoint": "U+2629",
             "name": "CROSS OF JERUSALEM"
@@ -139565,6 +139796,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -140950,6 +141186,11 @@
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
           },
           {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
+          },
+          {
             "char": "☩",
             "codepoint": "U+2629",
             "name": "CROSS OF JERUSALEM"
@@ -142331,6 +142572,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -143716,6 +143962,11 @@
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
           },
           {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
+          },
+          {
             "char": "☩",
             "codepoint": "U+2629",
             "name": "CROSS OF JERUSALEM"
@@ -145097,6 +145348,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
@@ -146487,6 +146743,11 @@
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
           },
           {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
+          },
+          {
             "char": "☩",
             "codepoint": "U+2629",
             "name": "CROSS OF JERUSALEM"
@@ -147870,6 +148131,11 @@
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
           },
           {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
+          },
+          {
             "char": "☩",
             "codepoint": "U+2629",
             "name": "CROSS OF JERUSALEM"
@@ -149251,6 +149517,11 @@
             "char": "֎",
             "codepoint": "U+058E",
             "name": "LEFT-FACING ARMENIAN ETERNITY SIGN"
+          },
+          {
+            "char": "࿋",
+            "codepoint": "U+0FCB",
+            "name": "TIBETAN SYMBOL NOR BU GSUM -KHYIL"
           },
           {
             "char": "☩",
