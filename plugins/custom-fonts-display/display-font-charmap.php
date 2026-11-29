@@ -16,29 +16,43 @@ if ($fnt !== '' && (!preg_match('/^[A-Za-z0-9 _.+-]+$/', $fnt) || strpos($fnt, '
 }
 
 if (!empty($fnt)) {     // Safe to use $fnt
+
+// Version each font URL by its file's modification time (?v=...), so a replaced font file is
+// fetched fresh instead of served from the browser's or Cloudflare's cache under the same URL.
+$fontsDir = __DIR__ . '/../../uploads/fonts';
+$ver = function ($rel) use ($fontsDir) {
+    $t = @filemtime($fontsDir . '/' . $rel);
+    return $t ? '?v=' . $t : '';
+};
+$vFnt2  = $ver("$fnt/$fnt.woff2");
+$vFnt   = $ver("$fnt/$fnt.woff");
+$vRef2  = $ver('SimpleCLM/SimpleCLM.woff2');
+$vRef   = $ver('SimpleCLM/SimpleCLM.woff');
+$vBlank2 = $ver('FallbackFont/AdobeBlack2VF.woff2');
+$vBlank  = $ver('FallbackFont/AdobeBlack2VF.woff');
     
 echo "
 <head>
 <title>Unicode Hebrew Support & Diacritic Positioning in $fnt</title>
 <style type='text/css'>
 @font-face { font-family: '$fnt';
-src: url('/wp-content/uploads/fonts/$fnt/$fnt.woff2') format('woff2'),  
-    url('/wp-content/uploads/fonts/$fnt/$fnt.woff') format('woff');
+src: url('/wp-content/uploads/fonts/$fnt/$fnt.woff2$vFnt2') format('woff2'),  
+    url('/wp-content/uploads/fonts/$fnt/$fnt.woff$vFnt') format('woff');
 }
 
 @font-face { font-family: 'FallbackFont';
-src: url('/wp-content/uploads/fonts/FallbackFont/AdobeBlack2VF.woff2') format('woff2'),
-    url('/wp-content/uploads/fonts/FallbackFont/AdobeBlack2VF.woff') format('woff');
+src: url('/wp-content/uploads/fonts/FallbackFont/AdobeBlack2VF.woff2$vBlank2') format('woff2'),
+    url('/wp-content/uploads/fonts/FallbackFont/AdobeBlack2VF.woff$vBlank') format('woff');
 }
 
 @font-face { font-family: 'HebrewReference';
-src: url('/wp-content/uploads/fonts/SimpleCLM/SimpleCLM.woff2') format('woff2'), 
-    url('/wp-content/uploads/fonts/SimpleCLM/SimpleCLM.woff') format('woff');
+src: url('/wp-content/uploads/fonts/SimpleCLM/SimpleCLM.woff2$vRef2') format('woff2'), 
+    url('/wp-content/uploads/fonts/SimpleCLM/SimpleCLM.woff$vRef') format('woff');
 }
 
 @font-face { font-family: 'SimpleCLM';
-src: url('/wp-content/uploads/fonts/SimpleCLM/SimpleCLM.woff2') format('woff2'), 
-    url('/wp-content/uploads/fonts/SimpleCLM/SimpleCLM.woff') format('woff');
+src: url('/wp-content/uploads/fonts/SimpleCLM/SimpleCLM.woff2$vRef2') format('woff2'), 
+    url('/wp-content/uploads/fonts/SimpleCLM/SimpleCLM.woff$vRef') format('woff');
 }
 
 
