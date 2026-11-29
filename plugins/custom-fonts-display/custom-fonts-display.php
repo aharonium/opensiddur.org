@@ -5,7 +5,7 @@
  * Description:  Renders the Open Siddur Hebrew font catalogue via [custom_fonts_display].
  *               Data source of truth is data/fonts.json in this plugin's own directory —
  *               no custom post type, no ACF, no GitHub dependency at render time.
- * Version:      0.27.1
+ * Version:      0.28.0
  * Author:       Aharon Varady
  * Author URI:   https://aharon.varady.net/
  * License:      GNU Lesser General Public License v3.0 or later
@@ -831,6 +831,35 @@
  *          CFD_FONT_BASE_DIR), which 0.27.0 dropped because it was built
  *          on 0.26.1. Without them, a replaced font file such as Simple
  *          CLM 0.141 kept loading from the browser's or Cloudflare's cache.
+ *   0.28.0 Data split into three files in data/, so no script ever
+ *          rewrites the file edited by hand:
+ *            fonts.json             hand-edited details only
+ *            coverage-results.json  written by generate_coverage.py:
+ *                                   missingChars, scriptTags, the font
+ *                                   file's own version, and the size of
+ *                                   the file it read
+ *            positioning-results.json  written by charmap-batch.html,
+ *                                   plus each font's hand entries
+ *                                   ("manual") the check can't test
+ *          New cfd_get_coverage()/cfd_get_positioning() and
+ *          cfd_attach_results(), which fills each font's missingChars,
+ *          scriptTags and positioningErrors from those files before
+ *          rendering. Coverage is used only when its entry was computed
+ *          against this file's CFD_SAMPLE_STRINGS_VERSION AND the font
+ *          file still has the size it had then; otherwise that font shows
+ *          no gray-out until generate_coverage.py runs again, so a
+ *          replaced font file can't leave the page describing the old
+ *          one. cfd_positioning_errors() ports generate_coverage.py's old
+ *          merge rules: the checker's summary, plus the manual entries it
+ *          can't test (maqaf, t'amim; sheva na / dagesh hazaq when the
+ *          checking browser lacked Unicode 18.0); all manual entries for
+ *          a font never checked. Version falls back to the font file's
+ *          own when fonts.json leaves it empty. A missing character's
+ *          name falls back to CFD_CHAR_NAMES (the server's Python 3.9
+ *          has no name for newer characters such as U+2E5D, U+1FAAC).
+ *          Until strip_derived_fields.py is run, fonts.json's old
+ *          missingChars/scriptTags/positioningErrors are still used for
+ *          any font the new files don't cover.
  * -------------------------------------------------------------------
  *
  * Usage:
@@ -890,10 +919,12 @@
 
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'CFD_VERSION', '0.27.1' );
+define( 'CFD_VERSION', '0.28.0' );
 define( 'CFD_DIR', plugin_dir_path( __FILE__ ) );
 define( 'CFD_URL', plugin_dir_url( __FILE__ ) );
-define( 'CFD_DATA_FILE', CFD_DIR . 'data/fonts.json' );
+define( 'CFD_DATA_FILE', CFD_DIR . 'data/fonts.json' );                         // hand-edited
+define( 'CFD_COVERAGE_FILE', CFD_DIR . 'data/coverage-results.json' );           // generate_coverage.py
+define( 'CFD_POSITIONING_FILE', CFD_DIR . 'data/positioning-results.json' );     // charmap-batch.html
 
 /* Where per-font binaries live — unchanged from the current abgad.php convention. */
 define( 'CFD_FONT_BASE_URL', content_url( 'uploads/fonts' ) );
@@ -964,10 +995,10 @@ define( 'CFD_REFERENCE_FAMILIES', array( 'SimpleCLM', 'FreeSerif', 'NotoSansSymb
 /* Bump alongside SAMPLE_STRINGS_VERSION in generate_coverage.py whenever
    CFD_ABGAD or cfd_sample_lines() changes below, OR whenever the SHAPE of
    the derived data itself changes (e.g. the 0.13.0 missingChars restructure
-   from a flat list to a per-line dict) — a mismatch here means the
-   fonts.json on disk was computed against something this file no longer
-   expects, in content or in shape, and must not be trusted for glyph
-   coloring / missingChars. See cfd_missing_codepoint_set(). */
+   from a flat list to a per-line dict) — a mismatch here means a font's
+   entry in coverage-results.json was computed against something this file
+   no longer expects, in content or in shape, and must not be trusted for
+   glyph coloring / missingChars. See cfd_attach_results(). */
 define( 'CFD_SAMPLE_STRINGS_VERSION', 11 );
 
 /* Kill switch for the "Alternate Forms" row (0.11.0+). Off by default —
@@ -995,9 +1026,9 @@ define( 'CFD_WIDE_LETTER_CODEPOINTS', array( 0xFB21, 0xFB22, 0xFB23, 0xFB24, 0xF
    is exactly what happened with Farissol CLM's "italki" edit. Computed
    fresh for every displayed font in cfd_render_shortcode(), same
    function every time, so it can never go stale the way a persisted
-   copy could. Contrast with `scriptTags`, which DOES stay persisted —
-   that one comes from actually reading the font file's cmap, not
-   something PHP can cheaply redo on every page load. */
+   copy could. Contrast with `scriptTags`, which DOES stay persisted (in
+   coverage-results.json) — that one comes from actually reading the font
+   file's cmap, not something PHP can cheaply redo on every page load. */
 define( 'CFD_STYLE_TAG_MAP', array(
 	'serif'              => 'serif',
 	'sans-serif'         => 'sans-serif',
@@ -1436,6 +1467,116 @@ function cfd_get_data() {
 	return $data;
 }
 
+/**
+ * Decodes a JSON results file once per request. A missing or unreadable
+ * file is an empty result, never an error: the page then just shows no
+ * gray-out or positioning errors for the fonts it would have covered.
+ */
+function cfd_read_results_file( $path ) {
+	static $cache = array();
+	if ( ! array_key_exists( $path, $cache ) ) {
+		$decoded        = is_readable( $path ) ? json_decode( (string) file_get_contents( $path ), true ) : null;
+		$cache[ $path ] = is_array( $decoded ) ? $decoded : array();
+	}
+	return $cache[ $path ];
+}
+
+/** data/coverage-results.json, from generate_coverage.py. */
+function cfd_get_coverage() {
+	return cfd_read_results_file( CFD_COVERAGE_FILE );
+}
+
+/** data/positioning-results.json, from charmap-batch.html. */
+function cfd_get_positioning() {
+	return cfd_read_results_file( CFD_POSITIONING_FILE );
+}
+
+/* Positioning entries the automatic check doesn't test at all, kept from
+   a font's hand entries ("manual") whatever the check found; and entries
+   a browser without Unicode 18.0 couldn't check (sheva na and dagesh
+   hazaq don't attach to the letter there). Same rules generate_coverage.py
+   used for merging into fonts.json before 0.28.0. */
+define( 'CFD_POSITIONING_UNICODE18_TERMS', array( 'sheva na', 'dagesh ḥazaq' ) );
+define( 'CFD_POSITIONING_OUT_OF_SCOPE_TERMS', array( 'maqaf', 't’amim', "t'amim", "ta'amim", 'cantillation' ) );
+
+/**
+ * The positioning errors to show for a font: the checker's summary, plus
+ * the hand entries it can't test; or, for a font with no successful check
+ * yet, all its hand entries. Hand entries come from positioning-results.json
+ * ("manual"), or from fonts.json's legacy positioningErrors until
+ * strip_derived_fields.py has moved them.
+ */
+function cfd_positioning_errors( $font, $positioning ) {
+	$entry  = $positioning['fonts'][ $font['family'] ] ?? null;
+	$manual = ( is_array( $entry ) && array_key_exists( 'manual', $entry ) )
+		? (array) $entry['manual']
+		: (array) ( $font['positioningErrors'] ?? array() );
+
+	if ( ! is_array( $entry ) || ! isset( $entry['summary'] ) || ! empty( $entry['error'] ) ) {
+		return array_values( $manual );
+	}
+
+	$out = array_values( (array) $entry['summary'] );
+	if ( ! empty( $entry['counts']['uncheckedUnicode18'] ) ) {
+		foreach ( $manual as $e ) {
+			foreach ( CFD_POSITIONING_UNICODE18_TERMS as $t ) {
+				if ( false !== strpos( $e, $t ) && ! in_array( $e, $out, true ) ) {
+					$out[] = $e;
+					break;
+				}
+			}
+		}
+	}
+	foreach ( $manual as $e ) {
+		$lower = mb_strtolower( $e, 'UTF-8' );
+		foreach ( CFD_POSITIONING_OUT_OF_SCOPE_TERMS as $t ) {
+			if ( false !== strpos( $lower, $t ) && ! in_array( $e, $out, true ) ) {
+				$out[] = $e;
+				break;
+			}
+		}
+	}
+	return $out;
+}
+
+/**
+ * Fills each font's computed fields from the results files:
+ *   missingChars, scriptTags, coverageCurrent  <- coverage-results.json
+ *   positioningErrors                          <- positioning-results.json
+ *   version/versionDate when fonts.json leaves them empty <- the font file's own
+ * A font with no coverage entry keeps fonts.json's legacy missingChars and
+ * scriptTags (trusted only if fonts.json's old _meta.sampleStringsVersion
+ * matches), so the page works before and after strip_derived_fields.py.
+ */
+function cfd_attach_results( $fonts, $data ) {
+	$coverage       = cfd_get_coverage();
+	$positioning    = cfd_get_positioning();
+	$legacy_current = ( ( $data['_meta']['sampleStringsVersion'] ?? null ) === CFD_SAMPLE_STRINGS_VERSION );
+
+	foreach ( $fonts as &$font ) {
+		$cov = $coverage['fonts'][ $font['family'] ] ?? null;
+		if ( is_array( $cov ) ) {
+			$size_now = ! empty( $cov['file'] )
+				? @filesize( CFD_FONT_BASE_DIR . '/' . $font['family'] . '/' . $cov['file'] )
+				: false;
+			$font['coverageCurrent'] = ( ( $cov['sampleStringsVersion'] ?? null ) === CFD_SAMPLE_STRINGS_VERSION )
+				&& false !== $size_now
+				&& (int) $size_now === (int) ( $cov['fileSize'] ?? -1 );
+			$font['missingChars'] = $cov['missingChars'] ?? array();
+			$font['scriptTags']   = $cov['scriptTags'] ?? array();
+			if ( empty( $font['version'] ) && ! empty( $cov['fontVersion'] ) ) {
+				$font['version']     = $cov['fontVersion'];
+				$font['versionDate'] = $font['versionDate'] ?? ( $cov['fontVersionDate'] ?? '' );
+			}
+		} else {
+			$font['coverageCurrent'] = $legacy_current;
+		}
+		$font['positioningErrors'] = cfd_positioning_errors( $font, $positioning );
+	}
+	unset( $font );
+	return $fonts;
+}
+
 /* ------------------------------------------------------------------ *
  *  Shortcode
  * ------------------------------------------------------------------ */
@@ -1463,10 +1604,10 @@ function cfd_render_shortcode( $atts ) {
 	$fonts      = $data['fonts'] ?? array();
 	$categories = $data['categories'] ?? array();
 
-	// Coverage/missingChars are only trusted when fonts.json was generated
-	// against the same sample strings this file expects — see
-	// CFD_SAMPLE_STRINGS_VERSION and cfd_missing_codepoint_set() above.
-	$sample_strings_current = ( ( $data['_meta']['sampleStringsVersion'] ?? null ) === CFD_SAMPLE_STRINGS_VERSION );
+	// missingChars/scriptTags/positioningErrors come from the results files;
+	// each font's coverageCurrent says whether its missingChars can be
+	// trusted for gray-out — see cfd_attach_results().
+	$fonts = cfd_attach_results( $fonts, $data );
 
 	// styleTags computed fresh every request from `style` — see
 	// CFD_STYLE_TAG_MAP/cfd_derive_style_tags() above for why this isn't
@@ -1510,7 +1651,7 @@ function cfd_render_shortcode( $atts ) {
 
 	if ( $single ) {
 		foreach ( $fonts as $font ) {
-			echo cfd_render_font_row( $font, $sample_strings_current );
+			echo cfd_render_font_row( $font, ! empty( $font['coverageCurrent'] ) );
 		}
 	} else {
 		// group the filtered fonts by category, in the order categories are defined in the JSON
@@ -1526,7 +1667,7 @@ function cfd_render_shortcode( $atts ) {
 			}
 			echo '<div class="cfd-font-list">';
 			foreach ( $in_cat as $font ) {
-				echo cfd_render_font_row( $font, $sample_strings_current );
+				echo cfd_render_font_row( $font, ! empty( $font['coverageCurrent'] ) );
 			}
 			echo '</div></section>';
 		}
@@ -2013,7 +2154,7 @@ function cfd_render_font_row( $font, $sample_strings_current = false ) {
 	$out .= '<div><dt>Diacritic Support</dt><dd>' . esc_html( $font['diacriticSupport'] ) . ' — '
 		. '<a href="' . esc_url( cfd_charmap_url( $font ) ) . '" data-lightbox-type="iframe" target="_blank" rel="noopener">view niqqud diacritic support and positioning</a></dd></div>';
 
-	$positioning_errors = $font['positioningErrors'] ?? $font['flags'] ?? array();
+	$positioning_errors = $font['positioningErrors'] ?? array();
 	if ( ! empty( $positioning_errors ) ) {
 		$out .= '<div><dt>Positioning Errors</dt><dd>' . esc_html( implode( ', ', $positioning_errors ) ) . '</dd></div>';
 	}
@@ -2029,7 +2170,7 @@ function cfd_render_font_row( $font, $sample_strings_current = false ) {
 			. '<button type="button" class="cfd-filter-link" data-cfd-filter="typographer" data-cfd-filter-value="' . esc_attr( $font['typographer'] ) . '">Show only</button></dd></div>';
 	}
 
-	$out .= '<div><dt>Version</dt><dd>' . esc_html( $font['version'] ) . ( ! empty( $font['versionDate'] ) ? ' (' . esc_html( $font['versionDate'] ) . ')' : '' ) . '</dd></div>';
+	$out .= '<div><dt>Version</dt><dd>' . esc_html( $font['version'] ?? '' ) . ( ! empty( $font['versionDate'] ) ? ' (' . esc_html( $font['versionDate'] ) . ')' : '' ) . '</dd></div>';
 	$out .= '<div><dt>License</dt><dd><a href="' . esc_url( $font['licenseUrl'] ) . '" target="_blank" rel="noopener">' . esc_html( $font['license'] ) . '</a></dd></div>';
 	$out .= '<div><dt>Download ⇩</dt><dd><a href="' . esc_url( cfd_zip_url( $font ) ) . '">' . esc_html( $font['family'] ) . '.zip</a></dd></div>';
 
@@ -2059,7 +2200,8 @@ function cfd_render_font_row( $font, $sample_strings_current = false ) {
 
 		if ( $has_missing ) {
 			$missing_bits = array_map( function ( $m ) {
-				$label = $m['name'] ?? $m['codepoint'];
+				$cp_int = isset( $m['codepoint'] ) ? hexdec( substr( $m['codepoint'], 2 ) ) : null;
+				$label  = $m['name'] ?? ( CFD_CHAR_NAMES[ $cp_int ] ?? $m['codepoint'] );
 				return $m['char'] . ' (' . $label . ')';
 			}, $line_missing );
 			$out .= '<div class="cfd-sample-missing" hidden>Missing from this line: ' . esc_html( implode( ', ', $missing_bits ) ) . '</div>';
