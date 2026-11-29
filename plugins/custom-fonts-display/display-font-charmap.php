@@ -2,7 +2,7 @@
 <?php
 // Display Font Charmap version (date-based: YYYY.MM.DD). Bump it with every change to this page.
 // It is shown in the results note and the footer, and saved with each result as checkerVersion.
-$charmapVersion = '2026.11.29c';
+$charmapVersion = '2026.11.29d';
 
 // Initialize $fnt to a default value
 $fnt = '';
@@ -512,26 +512,32 @@ echo <<<'CHARMAPJS'
     return out;
   }
 
-  // How much of a letter's ink is missing from a rendering, and whether drawing the text a few
-  // pixels left or right lines the letter up (candidate shifts come from comparing ink edges)
+  // How much of a letter's ink is missing from a rendering
   function lostInk(g, comp) {
     var n = 0;
     for (var j = 0; j < W * H; j++) if (g.mask[j] && !comp.mask[j]) n++;
     return n;
   }
+  // Whether drawing the text shifted sideways lines the letter up again. Fonts move the letter by
+  // fractions of a pixel (Simple CLM moves gimel 12.25 px for a meteg), so whole-pixel candidates
+  // from the ink edges are refined in quarter pixels around the best one.
   function fitLetter(g, text, c) {
     var best = { dx: 0, c: c, lost: lostInk(g, c) };
     if (best.lost <= SHAPE_CHANGE * g.area || !g.box || !c.box) return best;
     var tried = { 0: 1 };
+    function attempt(dx) {
+      if (tried[dx] || Math.abs(dx) > MAX_SHIFT * SIZE) return;
+      tried[dx] = 1;
+      var c2 = ink(text, null, dx), l = lostInk(g, c2);
+      if (l < best.lost) best = { dx: dx, c: c2, lost: l };
+    }
     [g.box.x1 - c.box.x1, g.box.x0 - c.box.x0].forEach(function (d) {
-      for (var k = -2; k <= 2; k++) {
-        var dx = d + k;
-        if (tried[dx] || Math.abs(dx) > MAX_SHIFT * SIZE) continue;
-        tried[dx] = 1;
-        var c2 = ink(text, null, dx), l = lostInk(g, c2);
-        if (l < best.lost) best = { dx: dx, c: c2, lost: l };
-      }
+      for (var k = -2; k <= 2; k++) attempt(d + k);
     });
+    if (best.dx && best.lost > 0) {
+      var whole = best.dx;
+      for (var q = -0.75; q <= 0.75; q += 0.25) attempt(whole + q);
+    }
     return best;
   }
 
@@ -556,8 +562,8 @@ echo <<<'CHARMAPJS'
       }
     }
     if (fit.lost > SHAPE_CHANGE * b.area) return { letter: letter, mark: mark, swapped: true };
-    if (fit.dx) {
-      c = fit.c;
+    if (fit.dx) c = fit.c;
+    if (Math.abs(fit.dx) >= 1) {
       adjusted = (adjusted ? adjusted + '; ' : '') + 'the letter moved ' + em(Math.abs(fit.dx)) + ' sideways with the mark, so it was lined up again';
     }
 
@@ -571,6 +577,9 @@ echo <<<'CHARMAPJS'
     // qatan in some fonts) isn't split differently from one rendering to the next.
     var minPiece = Math.max(4, MIN_PIECE * m.area);
     var markPieces = groups(pieces(m.mask, null, 1), minPiece).length;
+    // Drawn on its own the mark leaves (almost) no ink, so there is nothing to compare against
+    if (!markPieces) return { letter: letter, mark: mark, swapped: true,
+                              why: 'the mark can’t be isolated: drawn on its own (without the letter) it leaves almost no ink' };
     var seen = new Uint8Array(W * H), freeComps = [], moAll = [];
     for (var i = 0; i < W * H; i++) {
       if (!c.mask[i] || b.mask[i]) continue;
@@ -870,8 +879,9 @@ echo <<<'CHARMAPJS'
         var r = measure(base, rest[0].codePointAt(0), text);
         if (!r) return;
         if (r.swapped) {
-          td.title = 'Not checked yet: ' + FNT + ' draws the letter differently once this mark is added, and the checker ' +
-                     'can’t yet measure the mark against that shape.';
+          td.title = 'Not checked yet: ' + (r.why ? r.why + ' in ' + FNT :
+                     FNT + ' draws the letter differently once this mark is added, and the checker ' +
+                     'can’t yet measure the mark against that shape') + '.';
           td.classList.add('issue-unchecked');
           skippedShape++;
           return;
