@@ -57,7 +57,6 @@
   <thead><tr>
     <th class="pick"><input type="checkbox" id="all" title="Select all" aria-label="Select all"></th>
     <th>Font</th>
-    <th>Hand entries (manual)</th>
     <th>Last saved check</th>
     <th>This check found</th>
     <th>Not supported</th>
@@ -123,7 +122,6 @@
       tr.innerHTML =
         '<td class="pick"><input type="checkbox" class="pick" value="' + esc(f.family) + '" aria-label="Check ' + esc(f.name || f.family) + '"></td>' +
         '<td>' + esc(f.name || f.family) + (f.name && f.name !== f.family ? '<br><span class="muted small">' + esc(f.family) + '</span>' : '') + '</td>' +
-        '<td>' + (esc(((saved.fonts[f.family] || {}).manual || []).join(', ')) || none()) + '</td>' +
         '<td>' + describe(saved.fonts[f.family]) + stamp(saved.fonts[f.family]) + '</td>' +
         '<td class="now"></td><td class="ns"></td>';
       rows[f.family] = tr;
@@ -232,13 +230,7 @@
     // Start from the saved file, replace the fonts checked this session, keep everything else
     var merged = {};
     Object.keys(saved.fonts || {}).forEach(function (k) { merged[k] = saved.fonts[k]; });
-    // A new result replaces the saved one, but keeps the font's hand entries ("manual": things the
-    // check doesn't test, like maqaf or t'amim), which only strip_derived_fields.py or a hand edit sets
-    Object.keys(results).forEach(function (k) {
-      var r = Object.assign({}, results[k]), manual = (saved.fonts[k] || {}).manual;
-      if (manual) r.manual = manual;
-      merged[k] = r;
-    });
+    Object.keys(results).forEach(function (k) { merged[k] = results[k]; });
     // Keep fonts.json order, then anything saved that's no longer in fonts.json
     var ordered = {};
     fontsJson.fonts.forEach(function (f) { if (merged[f.family]) ordered[f.family] = merged[f.family]; });

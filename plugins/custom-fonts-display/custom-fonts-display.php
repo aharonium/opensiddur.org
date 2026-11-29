@@ -838,9 +838,7 @@
  *                                   missingChars, scriptTags, the font
  *                                   file's own version, and the size of
  *                                   the file it read
- *            positioning-results.json  written by charmap-batch.html,
- *                                   plus each font's hand entries
- *                                   ("manual") the check can't test
+ *            positioning-results.json  written by charmap-batch.html
  *          New cfd_get_coverage()/cfd_get_positioning() and
  *          cfd_attach_results(), which fills each font's missingChars,
  *          scriptTags and positioningErrors from those files before
@@ -849,17 +847,17 @@
  *          file still has the size it had then; otherwise that font shows
  *          no gray-out until generate_coverage.py runs again, so a
  *          replaced font file can't leave the page describing the old
- *          one. cfd_positioning_errors() ports generate_coverage.py's old
- *          merge rules: the checker's summary, plus the manual entries it
- *          can't test (maqaf, t'amim; sheva na / dagesh hazaq when the
- *          checking browser lacked Unicode 18.0); all manual entries for
- *          a font never checked. Version falls back to the font file's
+ *          one. Positioning errors are now only what the automatic check
+ *          found (cfd_positioning_errors()): fonts.json's hand-sighted
+ *          positioningErrors, from before there was a checker, are
+ *          retired, so a font shows none until charmap-batch.html has
+ *          checked it. Version falls back to the font file's
  *          own when fonts.json leaves it empty. A missing character's
  *          name falls back to CFD_CHAR_NAMES (the server's Python 3.9
  *          has no name for newer characters such as U+2E5D, U+1FAAC).
  *          Until strip_derived_fields.py is run, fonts.json's old
- *          missingChars/scriptTags/positioningErrors are still used for
- *          any font the new files don't cover.
+ *          missingChars/scriptTags are still used for any font
+ *          coverage-results.json doesn't cover.
  * -------------------------------------------------------------------
  *
  * Usage:
@@ -1491,52 +1489,17 @@ function cfd_get_positioning() {
 	return cfd_read_results_file( CFD_POSITIONING_FILE );
 }
 
-/* Positioning entries the automatic check doesn't test at all, kept from
-   a font's hand entries ("manual") whatever the check found; and entries
-   a browser without Unicode 18.0 couldn't check (sheva na and dagesh
-   hazaq don't attach to the letter there). Same rules generate_coverage.py
-   used for merging into fonts.json before 0.28.0. */
-define( 'CFD_POSITIONING_UNICODE18_TERMS', array( 'sheva na', 'dagesh ḥazaq' ) );
-define( 'CFD_POSITIONING_OUT_OF_SCOPE_TERMS', array( 'maqaf', 't’amim', "t'amim", "ta'amim", 'cantillation' ) );
-
 /**
- * The positioning errors to show for a font: the checker's summary, plus
- * the hand entries it can't test; or, for a font with no successful check
- * yet, all its hand entries. Hand entries come from positioning-results.json
- * ("manual"), or from fonts.json's legacy positioningErrors until
- * strip_derived_fields.py has moved them.
+ * The positioning errors to show for a font: the summary of its last
+ * successful automatic check in positioning-results.json, or none if it
+ * hasn't been checked (or its check failed).
  */
 function cfd_positioning_errors( $font, $positioning ) {
-	$entry  = $positioning['fonts'][ $font['family'] ] ?? null;
-	$manual = ( is_array( $entry ) && array_key_exists( 'manual', $entry ) )
-		? (array) $entry['manual']
-		: (array) ( $font['positioningErrors'] ?? array() );
-
+	$entry = $positioning['fonts'][ $font['family'] ] ?? null;
 	if ( ! is_array( $entry ) || ! isset( $entry['summary'] ) || ! empty( $entry['error'] ) ) {
-		return array_values( $manual );
+		return array();
 	}
-
-	$out = array_values( (array) $entry['summary'] );
-	if ( ! empty( $entry['counts']['uncheckedUnicode18'] ) ) {
-		foreach ( $manual as $e ) {
-			foreach ( CFD_POSITIONING_UNICODE18_TERMS as $t ) {
-				if ( false !== strpos( $e, $t ) && ! in_array( $e, $out, true ) ) {
-					$out[] = $e;
-					break;
-				}
-			}
-		}
-	}
-	foreach ( $manual as $e ) {
-		$lower = mb_strtolower( $e, 'UTF-8' );
-		foreach ( CFD_POSITIONING_OUT_OF_SCOPE_TERMS as $t ) {
-			if ( false !== strpos( $lower, $t ) && ! in_array( $e, $out, true ) ) {
-				$out[] = $e;
-				break;
-			}
-		}
-	}
-	return $out;
+	return array_values( (array) $entry['summary'] );
 }
 
 /**
