@@ -5,7 +5,7 @@
  * Description:  Renders the Open Siddur Hebrew font catalogue via [custom_fonts_display].
  *               Data source of truth is data/fonts.json in this plugin's own directory —
  *               no custom post type, no ACF, no GitHub dependency at render time.
- * Version:      0.26.0
+ * Version:      0.26.1
  * Author:       Aharon Varady
  * Author URI:   https://aharon.varady.net/
  * License:      GNU Lesser General Public License v3.0 or later
@@ -806,6 +806,12 @@
  *          tag), and combined with another active filter simultaneously
  *          — all passing, plus re-ran the original 7 to confirm nothing
  *          regressed.
+ *   0.26.1 Religious Signifiers sample line: added ࿋︎ (U+0FCB TIBETAN
+ *          SYMBOL NOR BU GSUM -KHYIL) right after ֎︎, with its tooltip
+ *          name in CFD_CHAR_NAMES. Bumped CFD_SAMPLE_STRINGS_VERSION
+ *          (10->11) alongside generate_coverage.py's SAMPLE_STRINGS_VERSION;
+ *          fonts.json's missingChars must be regenerated with
+ *          generate_coverage.py before rows color glyphs again.
  * -------------------------------------------------------------------
  *
  * Usage:
@@ -865,7 +871,7 @@
 
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'CFD_VERSION', '0.26.0' );
+define( 'CFD_VERSION', '0.26.1' );
 define( 'CFD_DIR', plugin_dir_path( __FILE__ ) );
 define( 'CFD_URL', plugin_dir_url( __FILE__ ) );
 define( 'CFD_DATA_FILE', CFD_DIR . 'data/fonts.json' );
@@ -921,7 +927,7 @@ define( 'CFD_REFERENCE_FAMILIES', array( 'SimpleCLM', 'FreeSerif', 'NotoSansSymb
    fonts.json on disk was computed against something this file no longer
    expects, in content or in shape, and must not be trusted for glyph
    coloring / missingChars. See cfd_missing_codepoint_set(). */
-define( 'CFD_SAMPLE_STRINGS_VERSION', 10 );
+define( 'CFD_SAMPLE_STRINGS_VERSION', 11 );
 
 /* Kill switch for the "Alternate Forms" row (0.11.0+). Off by default —
    a real run across 19 Culmus fonts turned out to be mostly standard
@@ -1196,6 +1202,7 @@ define( 'CFD_CHAR_NAMES', array(
 	0x05F3 => 'HEBREW PUNCTUATION GERESH',
 	0x05F4 => 'HEBREW PUNCTUATION GERSHAYIM',
 	0x06DE => 'ARABIC START OF RUB EL HIZB',
+	0x0FCB => 'TIBETAN SYMBOL NOR BU GSUM -KHYIL',
 	0x1E06 => 'LATIN CAPITAL LETTER B WITH LINE BELOW',
 	0x1E07 => 'LATIN SMALL LETTER B WITH LINE BELOW',
 	0x1E24 => 'LATIN CAPITAL LETTER H WITH DOT BELOW',
@@ -1499,7 +1506,7 @@ function cfd_sample_lines() {
 		array( 'label' => 'Punctuation', 'dir' => 'ltr', 'text' => '« » “ ⹂ „ ” ‽ ; : ⸿ § ¶ ☜ ☞ ☝ ☟ ◦ · ▪ ⹝ ⸗ — – ‒ ⁂ ◌ ❦ ❧' ),
 		array( 'label' => 'Miscellaneous Symbols', 'dir' => 'ltr', 'text' => '✍︎ 👂︎ 💬︎ 🧏︎ 🗣︎ 🤦︎ 🧎︎ 🧘︎ ☠︎' ),
 		array( 'label' => 'File Symbols', 'dir' => 'ltr', 'text' => '🗀︎ 🕮︎ 📖︎ 📜︎ 📃︎ 🗍︎ 📚︎ 🗎︎ 🗐︎' ),
-		array( 'label' => 'Religious Signifiers', 'dir' => 'ltr', 'text' => '🖖︎ 🪬︎ ✡︎ 🔯︎ 🟌︎ ꙳︎ 🕍︎ 🕎︎ 🧿︎ ⌘︎ ☥︎ ⚕︎ ☤︎ ⚚︎ ☬︎ ☸︎ ֍︎ ֎︎ ☩︎ ۞︎ ﷻ︎ ☯︎ 🔥︎ ♛︎ ⚡︎' ),
+		array( 'label' => 'Religious Signifiers', 'dir' => 'ltr', 'text' => '🖖︎ 🪬︎ ✡︎ 🔯︎ 🟌︎ ꙳︎ 🕍︎ 🕎︎ 🧿︎ ⌘︎ ☥︎ ⚕︎ ☤︎ ⚚︎ ☬︎ ☸︎ ֍︎ ֎︎ ࿋︎ ☩︎ ۞︎ ﷻ︎ ☯︎ 🔥︎ ♛︎ ⚡︎' ),
 		array( 'label' => 'Meteorology, Astronomy, and Angelology', 'dir' => 'ltr', 'text' => '☁︎ ⛈︎ ☔︎ 🌈︎ 🌀︎ ☄︎ 🪐︎ 🌌︎ 🎡︎ 🌐︎ 🗺︎ ☀︎ 🌑︎ 🌒︎ 🌓︎ 🌔︎ 🌕︎ 🌖︎ 🌗︎ 🌘︎ ☽︎ ☾︎ ☿︎ 🌟︎ ♁︎ ⚔︎ ♃︎ ♄︎ ♅︎ ♆︎ ♇︎ ♈︎ ♉︎ ♊︎ ♋︎ ♌︎ ♍︎ ♎︎ ♏︎ ♐︎ ♑︎ ♒︎ ♓︎ ⛎︎' ),
 		array( 'label' => 'Gender Symbols', 'dir' => 'ltr', 'text' => '⚲︎ ♀︎ ♂︎ ⚥︎ ⚧︎' ),
 		array( 'label' => 'Latin (simple)', 'dir' => 'ltr', 'text' => 'Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm Nn Oo Pp Qq Rr Ss Tt Uu Vv Ww Xx Yy Zz' ),

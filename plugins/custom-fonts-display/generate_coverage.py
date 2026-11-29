@@ -74,7 +74,7 @@ import font_io
 
 # Bump alongside CFD_SAMPLE_STRINGS_VERSION in custom-fonts-display.php
 # whenever ABGAD or SAMPLE_LINES changes — see module docstring.
-SAMPLE_STRINGS_VERSION = 10
+SAMPLE_STRINGS_VERSION = 11
 
 # Must match CFD_ABGAD and cfd_sample_lines() in custom-fonts-display.php
 # exactly — coverage arrays are positional, so any drift here silently
@@ -89,7 +89,7 @@ SAMPLE_LINES = {
     'Punctuation': '« » “ ⹂ „ ” ‽ ; : ⸿ § ¶ ☜ ☞ ☝ ☟ ◦ · ▪ ⹝ ⸗ — – ‒ ⁂ ◌ ❦ ❧',
     'Miscellaneous Symbols': '✍︎ 👂︎ 💬︎ 🧏︎ 🗣︎ 🤦︎ 🧎︎ 🧘︎ ☠︎',
     'File Symbols': '🗀︎ 🕮︎ 📖︎ 📜︎ 📃︎ 🗍︎ 📚︎ 🗎︎ 🗐︎',
-    'Religious Signifiers': '🖖︎ 🪬︎ ✡︎ 🔯︎ 🟌︎ ꙳︎ 🕍︎ 🕎︎ 🧿︎ ⌘︎ ☥︎ ⚕︎ ☤︎ ⚚︎ ☬︎ ☸︎ ֍︎ ֎︎ ☩︎ ۞︎ ﷻ︎ ☯︎ 🔥︎ ♛︎ ⚡︎',
+    'Religious Signifiers': '🖖︎ 🪬︎ ✡︎ 🔯︎ 🟌︎ ꙳︎ 🕍︎ 🕎︎ 🧿︎ ⌘︎ ☥︎ ⚕︎ ☤︎ ⚚︎ ☬︎ ☸︎ ֍︎ ֎︎ ࿋︎ ☩︎ ۞︎ ﷻ︎ ☯︎ 🔥︎ ♛︎ ⚡︎',
     'Meteorology, Astronomy, and Angelology': '☁︎ ⛈︎ ☔︎ 🌈︎ 🌀︎ ☄︎ 🪐︎ 🌌︎ 🎡︎ 🌐︎ 🗺︎ ☀︎ 🌑︎ 🌒︎ 🌓︎ 🌔︎ 🌕︎ 🌖︎ 🌗︎ 🌘︎ ☽︎ ☾︎ ☿︎ 🌟︎ ♁︎ ⚔︎ ♃︎ ♄︎ ♅︎ ♆︎ ♇︎ ♈︎ ♉︎ ♊︎ ♋︎ ♌︎ ♍︎ ♎︎ ♏︎ ♐︎ ♑︎ ♒︎ ♓︎ ⛎︎',
     'Gender Symbols': '⚲︎ ♀︎ ♂︎ ⚥︎ ⚧︎',
     'Latin (simple)': 'Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm Nn Oo Pp Qq Rr Ss Tt Uu Vv Ww Xx Yy Zz',
