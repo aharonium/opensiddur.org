@@ -2,7 +2,7 @@
 <?php
 // Display Font Charmap version (date-based: YYYY.MM.DD). Bump it with every change to this page.
 // It is shown in the results note and the footer, and saved with each result as checkerVersion.
-$charmapVersion = '2026.11.29';
+$charmapVersion = '2026.11.29c';
 
 // Initialize $fnt to a default value
 $fnt = '';
@@ -109,9 +109,17 @@ h1, h2, h3 { font-family: sans-serif;
 
 .issue-missing { background-color: #d9d9d9; }
 .issue-position { background-color: #f6d98b; }
+/* Cells not checked. Yellow: the checker can't measure this cell yet (ours to fix).
+   Light blue: this browser's Unicode data is too old to attach the mark (nothing to fix here). */
+.issue-unchecked { box-shadow: inset 0 0 0 3px #e0b400; }
+.issue-unchecked-browser { box-shadow: inset 0 0 0 3px #8ec5f0; }
 table:not(.hide-issues) td.issue-missing a.ex4 { color: #9e9e9e;
  font-family: 'HebrewReference', 'Ezra SIL', 'SBL Hebrew', 'Noto Serif Hebrew', serif; }
 table.hide-issues td.issue-missing, table.hide-issues td.issue-position { background-color: #eeeeee; }
+table.hide-issues td.issue-unchecked { box-shadow: none; }
+table.hide-issues td.issue-unchecked-browser { box-shadow: none; }
+.swatch.issue-unchecked, .swatch.issue-unchecked-browser { background-color: #eeeeee; }
+.legend-item { white-space: nowrap; display: inline-block; margin: 0 0.6em; }
 .swatch { display: inline-block; width: 1.2em; border: 1px solid #000000; }
 
 .colhead { font-family: 'SimpleCLM'; direction: rtl; font-size: 2em; }
@@ -154,9 +162,11 @@ Note: Unsupported characters and diacritics in $fnt are represented by a <a href
 <div class='vanilla' style='text-align: center; font-size: 0.5em; margin-bottom: 0.8em;'>Mouseover for reference implementation in Simple CLM.</div>
 <div class='vanilla' style='text-align: center; font-size: 0.5em; margin-bottom: 1em;'>
 <strong>LEGEND:</strong> &nbsp;
-<label><input type='checkbox' id='charmap-toggle' checked> highlight</label> &nbsp;&nbsp;
-<span class='swatch issue-missing'>&nbsp;</span> not yet supported in $fnt (shown in gray from the reference font) &nbsp;&nbsp;
-<span class='swatch issue-position'>&nbsp;</span> mark may be misplaced (automatic check, worth a look)
+<span class='legend-item'><label><input type='checkbox' id='charmap-toggle' checked> highlight</label></span>
+<span class='legend-item'><span class='swatch issue-missing'>&nbsp;</span> not yet supported in $fnt (shown in gray from the reference font)</span>
+<span class='legend-item'><span class='swatch issue-position'>&nbsp;</span> mark may be misplaced (automatic check, worth a look)</span>
+<span class='legend-item'><span class='swatch issue-unchecked-browser'>&nbsp;</span> not checked (Unicode requirements exceed this browser’s support)</span>
+<span class='legend-item'><span class='swatch issue-unchecked'>&nbsp;</span> not checked (currently unmeasurable, we’re working on it)</span>
 </div>
 <table id='charmap' data-fnt='$fnt' data-version='$charmapVersion'>
 <thead><tr><th></th><th class='colhead' title='HEBREW POINT SHEVA (U+05B0)'><div>◌ְ</div></th><th class='colhead' title='HEBREW POINT SHEVA NA MUDGASH (U+05C8)'><div>◌׈</div></th><th class='colhead' title='HEBREW POINT HATAF SEGOL (U+05B1)'><div>◌ֱ</div></th><th class='colhead' title='HEBREW POINT HATAF PATAH (U+05B2)'><div>◌ֲ</div></th><th class='colhead' title='HEBREW POINT HATAF QAMATS (U+05B3)'><div>◌ֳ</div></th><th class='colhead' title='HEBREW POINT HIRIQ (U+05B4)'><div>◌ִ</div></th><th class='colhead' title='HEBREW POINT TSERE (U+05B5)'><div>◌ֵ</div></th><th class='colhead' title='HEBREW POINT SEGOL (U+05B6)'><div>◌ֶ</div></th><th class='colhead' title='HEBREW POINT PATAH (U+05B7)'><div>◌ַ</div></th><th class='colhead' title='HEBREW POINT QAMATS (U+05B8)'><div>◌ָ</div></th><th class='colhead' title='HEBREW POINT QAMATS QATAN (U+05C7)'><div>◌ׇ</div></th><th class='colhead' title='HEBREW POINT HOLAM (U+05B9)'><div>◌ֹ</div></th><th class='colhead' title='HEBREW POINT HOLAM HASER FOR VAV (U+05BA)'><div>◌ֺ</div></th><th class='colhead' title='HEBREW POINT QUBUTS (U+05BB)'><div>◌ֻ</div></th><th class='colhead' title='HEBREW POINT DAGESH OR MAPIQ (U+05BC)'><div>◌ּ</div></th><th class='colhead' title='HEBREW POINT DAGESH HAZAQ MUDGASH (U+05C9)'><div>◌׉</div></th><th class='colhead' title='HEBREW POINT METEG (U+05BD)'><div>◌ֽ</div></th><th class='colhead' title='HEBREW POINT RAFE (U+05BF)'><div>◌ֿ</div></th><th class='colhead' title='HEBREW POINT JUDEO-SPANISH VARIKA (U+FB1E)'><div>◌ﬞ</div></th><th class='colhead' title='HEBREW LETTER ALEF WITH PATAH (U+FB2E)&#10;HEBREW LIGATURE YIDDISH DOUBLE VAV (U+05F0)&#10;HEBREW LETTER YOD WITH HIRIQ (U+FB1D)'><div>◌</div></th><th class='colhead' title='HEBREW LETTER ALEF WITH QAMATS (U+FB2F)&#10;HEBREW LIGATURE YIDDISH VAV YOD (U+05F1)&#10;HEBREW LIGATURE YIDDISH YOD YOD PATAH (U+FB1F)'><div>◌</div></th><th class='colhead' title='HEBREW LIGATURE YIDDISH DOUBLE YOD (U+05F2)'><div>◌</div></th><th class='colhead' title='HEBREW PUNCTUATION GERESH (U+05F3)&#10;HEBREW PUNCTUATION GERSHAYIM (U+05F4)'><div>׳״</div></th><th class='colhead' title='HEBREW LIGATURE ALEF LAMED (U+FB4F)&#10;HEBREW YOD TRIANGLE (U+05EF)&#10;HEBREW PUNCTUATION NUN HAFUKHA (U+05C6)&#10;HEBREW LETTER ALTERNATIVE AYIN (U+FB20)'><div>◌</div></th><th class='colhead' title='HEBREW LETTER WIDE ALEF (U+FB21)&#10;HEBREW LETTER WIDE DALET (U+FB22)&#10;HEBREW LETTER WIDE HE (U+FB23)&#10;HEBREW LETTER WIDE KAF (U+FB24)&#10;HEBREW LETTER WIDE LAMED (U+FB25)&#10;HEBREW LETTER WIDE FINAL MEM (U+FB26)&#10;HEBREW LETTER WIDE RESH (U+FB27)&#10;HEBREW LETTER WIDE TAV (U+FB28)'><div>◌</div></th><th class='colhead' title='HEBREW MARK MASORA CIRCLE (U+05AF)'><div>◌֯</div></th><th class='colhead' title='HEBREW MARK UPPER DOT (U+05C4)'><div>◌ׄ</div></th><th class='colhead' title='HEBREW MARK LOWER DOT (U+05C5)'><div>◌ׅ</div></th></tr></thead>
@@ -242,8 +252,12 @@ echo <<<'CHARMAPJS'
    letter and shows them misplaced whatever the font does, so those two marks are not checked.
    The version is found by testing one character first added in each Unicode version against
    the JavaScript engine's data, which in practice matches the browser's text layout.
-   If the font swaps in a different letter shape when the mark is added (VilnaSofer does
-   this for ayin), the mark can't be isolated, so the cell is left unchecked and says so.
+   If the font moves the letter sideways when the mark is added (Simple CLM makes room for a
+   meteg this way), the cell is redrawn shifted so the letter lines up, then measured. If it swaps
+   ayin for the alternative ayin (U+FB20) under a vowel, the mark is measured against U+FB20. Any
+   other change of letter shape means the mark can't be isolated: the cell is left unchecked,
+   outlined in yellow. Cells skipped because the browser's Unicode data is too old get a light
+   blue outline instead.
    These are geometric heuristics, so amber means "worth a look", not "certainly wrong".
    All distances are in em (fractions of the font size). */
 (function () {
@@ -277,6 +291,7 @@ echo <<<'CHARMAPJS'
                                  // (good fonts: 0.075 to 0.32; Noto Sans 0.005, i.e. centered like a holam)
   var OVERSHOOT = 0.02;       // ink this far below the baseline is a letter's normal overshoot
   var SHAPE_CHANGE = 0.05;    // share of the letter's ink that may vanish before we call it a swapped shape
+  var MAX_SHIFT = 0.3;        // furthest a font may move the letter sideways for a mark and still be lined up again
 
   var FNT = table.getAttribute('data-fnt');
   var CHECKER_VERSION = table.getAttribute('data-version');   // $charmapVersion at the top of this file
@@ -297,7 +312,7 @@ echo <<<'CHARMAPJS'
   var STEM_RANGE = set([0x05D2, 0x05D3]);      // gimel, dalet: from the center to the stem
   var LOWER_DOT = 0x05C5, METEG = 0x05BD, YIDDISH_YOD_HIRIQ = 0xFB1D, YIDDISH_YOD_YOD_PATAH = 0xFB1F;
   var QOF = 0x05E7, DALET = 0x05D3, QAMATS = 0x05B8, QAMATS_QATAN = 0x05C7;
-  var AYIN = 0x05E2, FINAL_MEM = 0x05DD, HIRIQ = 0x05B4;
+  var AYIN = 0x05E2, FINAL_MEM = 0x05DD, HIRIQ = 0x05B4, ALT_AYIN = 0xFB20;
   var UNICODE18 = set([0x05C8, 0x05C9]);
   // Newest Unicode version the browser's character data includes, from one sample per version
   var UNICODE_SAMPLES = [['18.0', 0x05C8], ['17.0', 0x10940], ['16.0', 0x10D40], ['15.1', 0x2EBF0],
@@ -354,10 +369,10 @@ echo <<<'CHARMAPJS'
   var ctx = canvas.getContext('2d', { willReadFrequently: true });
   ctx.direction = 'rtl'; ctx.textAlign = 'right'; ctx.textBaseline = 'alphabetic';
 
-  function ink(text, font) {
+  function ink(text, font, dx) {
     ctx.clearRect(0, 0, W, H);
     ctx.font = font || STACK;
-    ctx.fillText(text, X, Y);
+    ctx.fillText(text, X + (dx || 0), Y);
     var d = ctx.getImageData(0, 0, W, H).data, mask = new Uint8Array(W * H), area = 0;
     var x0 = W, y0 = H, x1 = -1, y1 = -1;
     for (var i = 0, p = 3; i < W * H; i++, p += 4) {
@@ -497,6 +512,29 @@ echo <<<'CHARMAPJS'
     return out;
   }
 
+  // How much of a letter's ink is missing from a rendering, and whether drawing the text a few
+  // pixels left or right lines the letter up (candidate shifts come from comparing ink edges)
+  function lostInk(g, comp) {
+    var n = 0;
+    for (var j = 0; j < W * H; j++) if (g.mask[j] && !comp.mask[j]) n++;
+    return n;
+  }
+  function fitLetter(g, text, c) {
+    var best = { dx: 0, c: c, lost: lostInk(g, c) };
+    if (best.lost <= SHAPE_CHANGE * g.area || !g.box || !c.box) return best;
+    var tried = { 0: 1 };
+    [g.box.x1 - c.box.x1, g.box.x0 - c.box.x0].forEach(function (d) {
+      for (var k = -2; k <= 2; k++) {
+        var dx = d + k;
+        if (tried[dx] || Math.abs(dx) > MAX_SHIFT * SIZE) continue;
+        tried[dx] = 1;
+        var c2 = ink(text, null, dx), l = lostInk(g, c2);
+        if (l < best.lost) best = { dx: dx, c: c2, lost: l };
+      }
+    });
+    return best;
+  }
+
   // Measure one letter + single mark cell
   var letterInk = {};
   function measure(base, mark, text) {
@@ -506,9 +544,22 @@ echo <<<'CHARMAPJS'
     var m = ink(NBSP + String.fromCodePoint(mark)), c = ink(text);
     if (!b.area || !m.area || !bare.area) return null;
 
-    var lost = 0;
-    for (var j = 0; j < W * H; j++) if (b.mask[j] && !c.mask[j]) lost++;
-    if (lost > SHAPE_CHANGE * b.area) return { letter: letter, mark: mark, swapped: true };
+    // The letter must still be there, unchanged, in the letter+mark rendering. Two exceptions are
+    // measured rather than skipped: (1) the font moved the letter sideways (Simple CLM makes room
+    // for a meteg this way): redraw shifted so the letter lines up again; (2) the font swapped in
+    // the alternative ayin (U+FB20) under a vowel: measure the mark against that form instead.
+    var adjusted = null, fit = fitLetter(b, text, c);
+    if (fit.lost > SHAPE_CHANGE * b.area && letter === AYIN) {
+      var alt = ink(String.fromCodePoint(ALT_AYIN)), altFit = fitLetter(alt, text, c);
+      if (alt.area && altFit.lost <= SHAPE_CHANGE * alt.area) {
+        b = bare = alt; fit = altFit; adjusted = 'measured against the alternative ayin (U+FB20), which ' + FNT + ' uses here';
+      }
+    }
+    if (fit.lost > SHAPE_CHANGE * b.area) return { letter: letter, mark: mark, swapped: true };
+    if (fit.dx) {
+      c = fit.c;
+      adjusted = (adjusted ? adjusted + '; ' : '') + 'the letter moved ' + em(Math.abs(fit.dx)) + ' sideways with the mark, so it was lined up again';
+    }
 
     // Touching is judged by separate shapes, the way the eye does: draw the mark alone and
     // count its pieces (dots, bars), then count how many of them still stand free of the
@@ -550,7 +601,7 @@ echo <<<'CHARMAPJS'
       if (last && x - last[1] <= 1) last[1] = x; else parts.push([x, x]);
     });
     var r = { parts: parts, letter: letter, mark: mark, freePieces: free.length, markPieces: markPieces,
-              touches: touches || hidden, hidden: hidden, mo: mo, b: b, bare: bare };
+              touches: touches || hidden, hidden: hidden, mo: mo, b: b, bare: bare, adjusted: adjusted };
     if (!mo.area) return r;
     r.cx = (mo.x0 + mo.x1) / 2; r.cy = (mo.y0 + mo.y1) / 2;
 
@@ -763,7 +814,7 @@ echo <<<'CHARMAPJS'
       fail('Automatic check unavailable: the blank fallback font did not load.');
       return;
     }
-    var nMissing = 0, nPosition = 0, skippedU18 = 0, pending = [], gaps = [], findings = [],
+    var nMissing = 0, nPosition = 0, skippedU18 = 0, skippedShape = 0, pending = [], gaps = [], findings = [],
         lowerDotTops = [], deepestVowel = null;
     var rows = table.querySelectorAll('tbody tr');
     Array.prototype.forEach.call(rows, function (tr) {
@@ -809,6 +860,7 @@ echo <<<'CHARMAPJS'
           td.title = 'Not checked: ' + browserName() + '’s Unicode character data ' + UNICODE_DATA +
                      ' and doesn’t yet include this Unicode 18.0 mark, so the browser can’t attach it to the letter. ' +
                      'Check this column in a browser whose Unicode data includes 18.0.';
+          td.classList.add('issue-unchecked-browser');
           skippedU18++;
           return;
         }
@@ -818,7 +870,10 @@ echo <<<'CHARMAPJS'
         var r = measure(base, rest[0].codePointAt(0), text);
         if (!r) return;
         if (r.swapped) {
-          td.title = 'Not checked automatically: ' + FNT + ' uses a different letter shape with this mark.';
+          td.title = 'Not checked yet: ' + FNT + ' draws the letter differently once this mark is added, and the checker ' +
+                     'can’t yet measure the mark against that shape.';
+          td.classList.add('issue-unchecked');
+          skippedShape++;
           return;
         }
         pending.push({ td: td, r: r, text: text, sin: base.indexOf('\u05C2') >= 0 });
@@ -847,14 +902,20 @@ echo <<<'CHARMAPJS'
         findings.push({ kind: 'position', text: p.text, letter: p.r.letter, mark: p.r.mark, sin: p.sin, why: list });
         nPosition++;
       }
+      if (p.r.adjusted) p.td.title = (p.td.title ? p.td.title + '\n' : 'Checked: ') + p.r.adjusted + '.';
       if (DEBUG) p.td.title = (p.td.title ? p.td.title + '\n' : '') + 'Measured: ' + p.r.metrics.join('; ');
       measurements.push({ text: p.td.textContent.trim(), mark: p.r.mark, letter: p.r.letter,
                           flagged: list, metrics: p.r.metrics });
     });
     status.textContent = '';
     status.appendChild(resultsHeading());
-    status.appendChild(document.createTextNode(nMissing + ' cells use characters not yet supported in ' + FNT + '; ' +
-      nPosition + ' cells have marks that may be misplaced. Hover a highlighted cell for details.' +
+    var cells = function (n) { return n + (n === 1 ? ' cell' : ' cells'); };
+    status.appendChild(document.createTextNode(cells(nMissing) + (nMissing === 1 ? ' uses' : ' use') +
+      ' characters not yet supported in ' + FNT + '; ' +
+      cells(nPosition) + (nPosition === 1 ? ' has' : ' have') + ' marks that may be misplaced' +
+      (skippedShape ? '; ' + cells(skippedShape) + ' the checker can’t measure yet (yellow outline)' : '') +
+      (skippedU18 ? '; ' + cells(skippedU18) + ' not checked because this browser lacks Unicode 18.0 (light blue outline)' : '') +
+      '. Hover a highlighted or outlined cell for details.' +
       (qatan.length ? ' Qamats qatan (column header): ' + qatan.join('; ') + '.' : '')));
     // Which browser ran this check and how far its Unicode data goes (measured above, not assumed)
     var who = browserName(), family = who === 'this browser' ? 'your browser' : who.replace(/ \d+$/, '');
@@ -874,7 +935,7 @@ echo <<<'CHARMAPJS'
     caveat.appendChild(document.createTextNode('.)'));
     status.appendChild(caveat);
     table.setAttribute('data-check', 'done');
-    report({ counts: { missing: nMissing, position: nPosition, uncheckedUnicode18: skippedU18 },
+    report({ counts: { missing: nMissing, position: nPosition, uncheckedUnicode18: skippedU18, uncheckedShape: skippedShape },
              summary: summarize(findings), findings: findings });
   }
 
