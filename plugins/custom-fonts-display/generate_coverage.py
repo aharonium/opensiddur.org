@@ -41,7 +41,8 @@ Also, optionally, merges diacritic-positioning results into each font's
 `positioningErrors` field (--positioning-json). Those results can't be
 computed here: they come from measuring what a browser actually draws,
 so they're produced by display-font-charmap.php's automatic check, run
-over every font by charmap-batch.html, which saves positioning-results.json.
+over selected fonts by charmap-batch.html, which saves
+data/positioning-results.json.
 Only fonts present in that file are touched; a font whose check failed
 keeps its current entry. If the browser that produced the results didn't
 yet support Unicode 18.0, any existing sheva na / dagesh ḥazaq entries
@@ -55,7 +56,7 @@ Usage:
 
     # positioning only (no font files needed); --dry-run shows the changes first
     python3 generate_coverage.py --fonts-json data/fonts.json \
-        --positioning-json positioning-results.json --dry-run
+        --positioning-json data/positioning-results.json --dry-run
 
 `--fonts-dir` should mirror the {family}/{family}.woff layout already
 used on your server — copy /uploads/fonts/ down locally, point
@@ -74,7 +75,7 @@ import font_io
 
 # Bump alongside CFD_SAMPLE_STRINGS_VERSION in custom-fonts-display.php
 # whenever ABGAD or SAMPLE_LINES changes — see module docstring.
-SAMPLE_STRINGS_VERSION = 10
+SAMPLE_STRINGS_VERSION = 11
 
 # Must match CFD_ABGAD and cfd_sample_lines() in custom-fonts-display.php
 # exactly — coverage arrays are positional, so any drift here silently
@@ -89,7 +90,7 @@ SAMPLE_LINES = {
     'Punctuation': '« » “ ⹂ „ ” ‽ ; : ⸿ § ¶ ☜ ☞ ☝ ☟ ◦ · ▪ ⹝ ⸗ — – ‒ ⁂ ◌ ❦ ❧',
     'Miscellaneous Symbols': '✍︎ 👂︎ 💬︎ 🧏︎ 🗣︎ 🤦︎ 🧎︎ 🧘︎ ☠︎',
     'File Symbols': '🗀︎ 🕮︎ 📖︎ 📜︎ 📃︎ 🗍︎ 📚︎ 🗎︎ 🗐︎',
-    'Religious Signifiers': '🖖︎ 🪬︎ ✡︎ 🔯︎ 🟌︎ ꙳︎ 🕍︎ 🕎︎ 🧿︎ ⌘︎ ☥︎ ⚕︎ ☤︎ ⚚︎ ☬︎ ☸︎ ֍︎ ֎︎ ☩︎ ۞︎ ﷻ︎ ☯︎ 🔥︎ ♛︎ ⚡︎',
+    'Religious Signifiers': '🖖︎ 🪬︎ ✡︎ 🔯︎ 🟌︎ ꙳︎ 🕍︎ 🕎︎ 🧿︎ ⌘︎ ☥︎ ⚕︎ ☤︎ ⚚︎ ☬︎ ☸︎ ֍︎ ֎︎ ࿋︎ ☩︎ ۞︎ ﷻ︎ ☯︎ 🔥︎ ♛︎ ⚡︎',
     'Meteorology, Astronomy, and Angelology': '☁︎ ⛈︎ ☔︎ 🌈︎ 🌀︎ ☄︎ 🪐︎ 🌌︎ 🎡︎ 🌐︎ 🗺︎ ☀︎ 🌑︎ 🌒︎ 🌓︎ 🌔︎ 🌕︎ 🌖︎ 🌗︎ 🌘︎ ☽︎ ☾︎ ☿︎ 🌟︎ ♁︎ ⚔︎ ♃︎ ♄︎ ♅︎ ♆︎ ♇︎ ♈︎ ♉︎ ♊︎ ♋︎ ♌︎ ♍︎ ♎︎ ♏︎ ♐︎ ♑︎ ♒︎ ♓︎ ⛎︎',
     'Gender Symbols': '⚲︎ ♀︎ ♂︎ ⚥︎ ⚧︎',
     'Latin (simple)': 'Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm Nn Oo Pp Qq Rr Ss Tt Uu Vv Ww Xx Yy Zz',
