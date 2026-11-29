@@ -39414,7 +39414,7 @@
       "style": "Sans-Serif",
       "foundry": "Culmus Project",
       "foundryUrl": "http://culmus.sourceforge.net/",
-      "typographer": "Yoram Gnat (modified by MAxim Iorsh, Aharon Varady, and Mordechai Shaliehsaboo)",
+      "typographer": "Yoram Gnat (modified by Maxim Iorsh, Aharon Varady, and Mordechai Shaliehsaboo)",
       "version": "0.141",
       "versionDate": "2026.11.27",
       "license": "GPL+FE",
@@ -72198,7 +72198,7 @@
       }
     },
     {
-      "slug": "osp-le-patin-helvète",
+      "slug": "osp-le-patin-helvete",
       "name": "OSP Le Patin Helvète",
       "family": "OSP_Le-patin-helvete",
       "categories": [
