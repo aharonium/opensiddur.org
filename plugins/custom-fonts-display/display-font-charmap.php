@@ -118,6 +118,7 @@ table.hide-issues td.issue-missing, table.hide-issues td.issue-position { backgr
 .charmap-results { font-family: 'SimpleCLM',sans-serif; direction: ltr; text-align: left;
  font-size: 0.5em; line-height: 1.45; max-width: 60em; margin: 0.5em auto 1.2em; padding: 0.7em 1em;
  background-color: #f4f4f4; border: 1px solid #999999; border-left: 5px solid #F8991D; border-radius: 4px; }
+.charmap-results p { margin: 0.5em 0 0; }
 .charmap-results::before { content: 'Results of the automatic check'; display: block; font-weight: bold;
  font-size: 0.8em; text-transform: uppercase; letter-spacing: 0.05em; color: #555555; margin-bottom: 0.3em; }
  </style>
@@ -144,11 +145,12 @@ Note: Unsupported characters and diacritics in $fnt are represented by a <a href
 </div>
 
 <div class='font'>
-<div class='vanilla' style='text-align: center; font-size: 0.5em;'>Mouseover for reference implementation in Dyslexia Hebrew.</div>
+<div class='vanilla' style='text-align: center; font-size: 0.5em;'>Mouseover for reference implementation in Simple CLM.</div>
 <div class='vanilla' style='text-align: center; font-size: 0.5em;'>
+<strong>LEGEND:</strong> &nbsp;
+<label><input type='checkbox' id='charmap-toggle' checked> highlight</label> &nbsp;&nbsp;
 <span class='swatch issue-missing'>&nbsp;</span> not yet supported in $fnt (shown in gray from the reference font) &nbsp;&nbsp;
-<span class='swatch issue-position'>&nbsp;</span> mark may be misplaced (automatic check, worth a look) &nbsp;&nbsp;
-<label><input type='checkbox' id='charmap-toggle' checked> highlight</label>
+<span class='swatch issue-position'>&nbsp;</span> mark may be misplaced (automatic check, worth a look)
 </div>
 <div class='charmap-results' id='charmap-status'>Checking {$fnt}…</div>
 <table id='charmap' data-fnt='$fnt'>
@@ -831,14 +833,20 @@ echo <<<'CHARMAPJS'
     });
     status.textContent = nMissing + ' cells use characters not yet supported in ' + FNT + '; ' +
       nPosition + ' cells have marks that may be misplaced. Hover a highlighted cell for details.' +
-      (qatan.length ? ' Qamats qatan (column header): ' + qatan.join('; ') + '.' : '') +
-      ' Checked in ' + browserName() + ', whose Unicode character data ' + UNICODE_DATA +
+      (qatan.length ? ' Qamats qatan (column header): ' + qatan.join('; ') + '.' : '');
+    // Which browser ran this check and how far its Unicode data goes (measured above, not assumed)
+    var who = browserName(), family = who === 'this browser' ? 'your browser' : who.replace(/ \d+$/, '');
+    var whose = who === 'this browser' ? 'Your browser’s' : who + '’s';
+    var caveat = document.createElement('p');
+    caveat.textContent = 'These results are specific to your browser. ' + whose + ' Unicode character data ' +
       (BROWSER_HAS_U18
-        ? ', so sheva na and dagesh ḥazaq were checked too.'
-        : '. That doesn’t yet include the Unicode 18.0 additions, so it can’t attach sheva na and dagesh ḥazaq ' +
-          'to their letters; they may look misplaced here whatever the font does, and those ' + skippedU18 +
-          ' cells were not checked.') +
+        ? 'includes Unicode 18.0, so every cell was checked, sheva na and dagesh ḥazaq included.'
+        : UNICODE_DATA + ', which doesn’t include the Unicode 18.0 marks sheva na (U+05C8) and dagesh ḥazaq (U+05C9). ' +
+          family.charAt(0).toUpperCase() + family.slice(1) + ' can’t attach them to their letters, so how they look depends on ' +
+          'whether the font compensates' + (skippedU18 ? ', and the ' + skippedU18 + ' cells using them weren’t checked' : '') +
+          '. When ' + family + ' updates to Unicode 18.0, reload this page to check them too.') +
       ' (Checker ' + CHECKER_VERSION + '.)';
+    status.appendChild(caveat);
     table.setAttribute('data-check', 'done');
     report({ counts: { missing: nMissing, position: nPosition, uncheckedUnicode18: skippedU18 },
              summary: summarize(findings), findings: findings });
@@ -913,8 +921,9 @@ echo <<<'CHARMAPJS'
       link.download = FNT + '-positioning.json';
       link.textContent = 'Download these results (JSON)';
       link.style.textDecoration = 'underline';
-      status.appendChild(document.createElement('br'));
-      status.appendChild(link);
+      var linkPara = document.createElement('p');
+      linkPara.appendChild(link);
+      status.appendChild(linkPara);
     }
   }
   function fail(message) {
