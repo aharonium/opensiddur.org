@@ -2,7 +2,7 @@
 <?php
 // Display Font Charmap version (date-based: YYYY.MM.DD). Bump it with every change to this page.
 // It is shown in the results note and the footer, and saved with each result as checkerVersion.
-$charmapVersion = '2026.11.29g';
+$charmapVersion = '2026.11.29h';
 
 // Initialize $fnt to a default value
 $fnt = '';
@@ -60,6 +60,8 @@ src: url('/wp-content/uploads/fonts/SimpleCLM/SimpleCLM.woff2$vRef2') format('wo
 }
 
 
+.ctx { color: transparent; }   /* an unseen letter after he/het + patah, so fonts draw the mid-word
+                                  form, not the furtive patah of a word's last letter */
 .font { font-family: '$fnt', 'FallbackFont';
  direction: rtl;
  text-align: right;
@@ -174,10 +176,10 @@ Note: Unsupported characters and diacritics in $fnt are represented by a <a href
  <tr><td><div class='font'><a class= 'ex4'>ב</a></div></td><td><div class='font'><a class= 'ex4'>בְ</a></div></td><td><div class='font'><a class= 'ex4'>ב׈</a></div></td><td><div class='font'><a class= 'ex4'>בֱ</a></div></td><td><div class='font'><a class= 'ex4'>בֲ</a></div></td><td><div class='font'><a class= 'ex4'>בֳ</a></div></td><td><div class='font'><a class= 'ex4'>בִ</a></div></td><td><div class='font'><a class= 'ex4'>בֵ</a></div></td><td><div class='font'><a class= 'ex4'>בֶ</a></div></td><td><div class='font'><a class= 'ex4'>בַ</a></div></td><td><div class='font'><a class= 'ex4'>בָ</a></div></td><td><div class='font'><a class= 'ex4'>בׇ</a></div></td><td><div class='font'><a class= 'ex4'>בֹ</a></div></td><td></td><td><div class='font'><a class= 'ex4'>בֻ</a></div></td><td><div class='font'><a class= 'ex4'>בּ</a></div></td><td><div class='font'><a class= 'ex4'>ב׉</a></div></td><td><div class='font'><a class= 'ex4'>בֽ</a></div></td><td><div class='font'><a class= 'ex4'>בֿ</a></div></td><td><div class='font'><a class= 'ex4'>בﬞ</a></div></td><td></td><td></td><td></td><td></td><td></td><td></td><td><div class='font'><a class= 'ex4'>ב֯</a></div></td><td><div class='font'><a class= 'ex4'>בׄ</a></div></td><td><div class='font'><a class= 'ex4'>בׅ </a></div></td></tr>
  <tr><td><div class='font'><a class= 'ex4'>ג</a></div></td><td><div class='font'><a class= 'ex4'>גְ</a></div></td><td><div class='font'><a class= 'ex4'>ג׈</a></div></td><td><div class='font'><a class= 'ex4'>גֱ</a></div></td><td><div class='font'><a class= 'ex4'>גֲ</a></div></td><td><div class='font'><a class= 'ex4'>גֳ</a></div></td><td><div class='font'><a class= 'ex4'>גִ</a></div></td><td><div class='font'><a class= 'ex4'>גֵ</a></div></td><td><div class='font'><a class= 'ex4'>גֶ</a></div></td><td><div class='font'><a class= 'ex4'>גַ</a></div></td><td><div class='font'><a class= 'ex4'>גָ</a></div></td><td><div class='font'><a class= 'ex4'>גׇ</a></div></td><td><div class='font'><a class= 'ex4'>גֹ</a></div></td><td></td><td><div class='font'><a class= 'ex4'>גֻ</a></div></td><td><div class='font'><a class= 'ex4'>גּ</a></div></td><td><div class='font'><a class= 'ex4'>ג׉</a></div></td><td><div class='font'><a class= 'ex4'>גֽ</a></div></td><td><div class='font'><a class= 'ex4'>גֿ</a></div></td><td><div class='font'><a class= 'ex4'>גﬞ</a></div></td><td></td><td></td><td></td><td></td><td></td><td></td><td><div class='font'><a class= 'ex4'>ג֯</a></div></td><td><div class='font'><a class= 'ex4'>גׄ</a></div></td><td><div class='font'><a class= 'ex4'>גׅ </a></div></td></tr>
  <tr><td><div class='font'><a class= 'ex4'>ד</a></div></td><td><div class='font'><a class= 'ex4'>דְ</a></div></td><td><div class='font'><a class= 'ex4'>ד׈</a></div></td><td><div class='font'><a class= 'ex4'>דֱ</a></div></td><td><div class='font'><a class= 'ex4'>דֲ</a></div></td><td><div class='font'><a class= 'ex4'>דֳ</a></div></td><td><div class='font'><a class= 'ex4'>דִ</a></div></td><td><div class='font'><a class= 'ex4'>דֵ</a></div></td><td><div class='font'><a class= 'ex4'>דֶ</a></div></td><td><div class='font'><a class= 'ex4'>דַ</a></div></td><td><div class='font'><a class= 'ex4'>דָ</a></div></td><td><div class='font'><a class= 'ex4'>דׇ</a></div></td><td><div class='font'><a class= 'ex4'>דֹ</a></div></td><td></td><td><div class='font'><a class= 'ex4'>דֻ</a></div></td><td><div class='font'><a class= 'ex4'>דּ</a></div></td><td><div class='font'><a class= 'ex4'>ד׉</a></div></td><td><div class='font'><a class= 'ex4'>דֽ</a></div></td><td><div class='font'><a class= 'ex4'>דֿ</a></div></td><td><div class='font'><a class= 'ex4'>דﬞ</a></div></td><td></td><td></td><td></td><td></td><td></td><td><div class='font'><a class= 'ex4'>ﬢ</a></div></td><td><div class='font'><a class= 'ex4'>ד֯</a></div></td><td><div class='font'><a class= 'ex4'>דׄ</a></div></td><td><div class='font'><a class= 'ex4'>דׅ </a></div></td></tr>
- <tr><td><div class='font'><a class= 'ex4'>ה</a></div></td><td><div class='font'><a class= 'ex4'>הְ</a></div></td><td><div class='font'><a class= 'ex4'>ה׈</a></div></td><td><div class='font'><a class= 'ex4'>הֱ</a></div></td><td><div class='font'><a class= 'ex4'>הֲ</a></div></td><td><div class='font'><a class= 'ex4'>הֳ</a></div></td><td><div class='font'><a class= 'ex4'>הִ</a></div></td><td><div class='font'><a class= 'ex4'>הֵ</a></div></td><td><div class='font'><a class= 'ex4'>הֶ</a></div></td><td><div class='font'><a class= 'ex4'>הַ</a></div></td><td><div class='font'><a class= 'ex4'>הָ</a></div></td><td><div class='font'><a class= 'ex4'>הׇ</a></div></td><td><div class='font'><a class= 'ex4'>הֹ</a></div></td><td></td><td><div class='font'><a class= 'ex4'>הֻ</a></div></td><td><div class='font'><a class= 'ex4'>הּ</a></div></td><td><div class='font'><a class= 'ex4'>ה׉</a></div></td><td><div class='font'><a class= 'ex4'>הֽ</a></div></td><td><div class='font'><a class= 'ex4'>הֿ</a></div></td><td><div class='font'><a class= 'ex4'>הﬞ</a></div></td><td></td><td></td><td></td><td><div class='font'><a class= 'ex4'>ה׳</a></div></td><td></td><td><div class='font'><a class= 'ex4'>ﬣ</a></div></td><td><div class='font'><a class= 'ex4'>ה֯</a></div></td><td><div class='font'><a class= 'ex4'>הׄ</a></div></td><td><div class='font'><a class= 'ex4'>הׅ </a></div></td></tr>
+ <tr><td><div class='font'><a class= 'ex4'>ה</a></div></td><td><div class='font'><a class= 'ex4'>הְ</a></div></td><td><div class='font'><a class= 'ex4'>ה׈</a></div></td><td><div class='font'><a class= 'ex4'>הֱ</a></div></td><td><div class='font'><a class= 'ex4'>הֲ</a></div></td><td><div class='font'><a class= 'ex4'>הֳ</a></div></td><td><div class='font'><a class= 'ex4'>הִ</a></div></td><td><div class='font'><a class= 'ex4'>הֵ</a></div></td><td><div class='font'><a class= 'ex4'>הֶ</a></div></td><td><div class='font'><a class= 'ex4'>הַ<span class='ctx' aria-hidden='true'>ו</span></a></div></td><td><div class='font'><a class= 'ex4'>הָ</a></div></td><td><div class='font'><a class= 'ex4'>הׇ</a></div></td><td><div class='font'><a class= 'ex4'>הֹ</a></div></td><td></td><td><div class='font'><a class= 'ex4'>הֻ</a></div></td><td><div class='font'><a class= 'ex4'>הּ</a></div></td><td><div class='font'><a class= 'ex4'>ה׉</a></div></td><td><div class='font'><a class= 'ex4'>הֽ</a></div></td><td><div class='font'><a class= 'ex4'>הֿ</a></div></td><td><div class='font'><a class= 'ex4'>הﬞ</a></div></td><td></td><td></td><td></td><td><div class='font'><a class= 'ex4'>ה׳</a></div></td><td></td><td><div class='font'><a class= 'ex4'>ﬣ</a></div></td><td><div class='font'><a class= 'ex4'>ה֯</a></div></td><td><div class='font'><a class= 'ex4'>הׄ</a></div></td><td><div class='font'><a class= 'ex4'>הׅ </a></div></td></tr>
  <tr><td><div class='font'><a class= 'ex4'>ו</a></div></td><td><div class='font'><a class= 'ex4'>וְ</a></div></td><td><div class='font'><a class= 'ex4'>ו׈</a></div></td><td><div class='font'><a class= 'ex4'>וֱ</a></div></td><td><div class='font'><a class= 'ex4'>וֲ</a></div></td><td><div class='font'><a class= 'ex4'>וֳ</a></div></td><td><div class='font'><a class= 'ex4'>וִ</a></div></td><td><div class='font'><a class= 'ex4'>וֵ</a></div></td><td><div class='font'><a class= 'ex4'>וֶ</a></div></td><td><div class='font'><a class= 'ex4'>וַ</a></div></td><td><div class='font'><a class= 'ex4'>וָ</a></div></td><td><div class='font'><a class= 'ex4'>וׇ</a></div></td><td><div class='font'><a class= 'ex4'>וֹ</a></div></td><td><div class='font'><a class= 'ex4'>וֺ</a></div></td><td><div class='font'><a class= 'ex4'>וֻ</a></div></td><td><div class='font'><a class= 'ex4'>וּ</a></div></td><td><div class='font'><a class= 'ex4'>ו׉</a></div></td><td><div class='font'><a class= 'ex4'>וֽ</a></div></td><td><div class='font'><a class= 'ex4'>וֿ</a></div></td><td><div class='font'><a class= 'ex4'>וﬞ</a></div></td><td><div class='font'><a class= 'ex4'>װ</a></div></td><td><div class='font'><a class= 'ex4'>ױ</a></div></td><td></td><td></td><td></td><td></td><td><div class='font'><a class= 'ex4'>ו֯</a></div></td><td><div class='font'><a class= 'ex4'>וׄ</a></div></td><td><div class='font'><a class= 'ex4'>וׅ </a></div></td></tr>
  <tr><td><div class='font'><a class= 'ex4'>ז</a></div></td><td><div class='font'><a class= 'ex4'>זְ</a></div></td><td><div class='font'><a class= 'ex4'>ז׈</a></div></td><td><div class='font'><a class= 'ex4'>זֱ</a></div></td><td><div class='font'><a class= 'ex4'>זֲ</a></div></td><td><div class='font'><a class= 'ex4'>זֳ</a></div></td><td><div class='font'><a class= 'ex4'>זִ</a></div></td><td><div class='font'><a class= 'ex4'>זֵ</a></div></td><td><div class='font'><a class= 'ex4'>זֶ</a></div></td><td><div class='font'><a class= 'ex4'>זַ</a></div></td><td><div class='font'><a class= 'ex4'>זָ</a></div></td><td><div class='font'><a class= 'ex4'>זׇ</a></div></td><td><div class='font'><a class= 'ex4'>זֹ</a></div></td><td></td><td><div class='font'><a class= 'ex4'>זֻ</a></div></td><td><div class='font'><a class= 'ex4'>זּ</a></div></td><td><div class='font'><a class= 'ex4'>ז׉</a></div></td><td><div class='font'><a class= 'ex4'>זֽ</a></div></td><td><div class='font'><a class= 'ex4'>זֿ</a></div></td><td><div class='font'><a class= 'ex4'>זﬞ</a></div></td><td></td><td></td><td></td><td></td><td></td><td></td><td><div class='font'><a class= 'ex4'>ז֯</a></div></td><td><div class='font'><a class= 'ex4'>זׄ</a></div></td><td><div class='font'><a class= 'ex4'>זׅ </a></div></td></tr>
- <tr><td><div class='font'><a class= 'ex4'>ח</a></div></td><td><div class='font'><a class= 'ex4'>חְ</a></div></td><td><div class='font'><a class= 'ex4'>ח׈</a></div></td><td><div class='font'><a class= 'ex4'>חֱ</a></div></td><td><div class='font'><a class= 'ex4'>חֲ</a></div></td><td><div class='font'><a class= 'ex4'>חֳ</a></div></td><td><div class='font'><a class= 'ex4'>חִ</a></div></td><td><div class='font'><a class= 'ex4'>חֵ</a></div></td><td><div class='font'><a class= 'ex4'>חֶ</a></div></td><td><div class='font'><a class= 'ex4'>חַ</a></div></td><td><div class='font'><a class= 'ex4'>חָ</a></div></td><td><div class='font'><a class= 'ex4'>חׇ</a></div></td><td><div class='font'><a class= 'ex4'>חֹ</a></div></td><td></td><td><div class='font'><a class= 'ex4'>חֻ</a></div></td><td><div class='font'><a class= 'ex4'>חּ</a></div></td><td><div class='font'><a class= 'ex4'>ח׉</a></div></td><td><div class='font'><a class= 'ex4'>חֽ</a></div></td><td><div class='font'><a class= 'ex4'>חֿ</a></div></td><td><div class='font'><a class= 'ex4'>חﬞ</a></div></td><td></td><td></td><td></td><td></td><td></td><td></td><td><div class='font'><a class= 'ex4'>ח֯</a></div></td><td><div class='font'><a class= 'ex4'>חׄ</a></div></td><td><div class='font'><a class= 'ex4'>חׅ </a></div></td></tr>
+ <tr><td><div class='font'><a class= 'ex4'>ח</a></div></td><td><div class='font'><a class= 'ex4'>חְ</a></div></td><td><div class='font'><a class= 'ex4'>ח׈</a></div></td><td><div class='font'><a class= 'ex4'>חֱ</a></div></td><td><div class='font'><a class= 'ex4'>חֲ</a></div></td><td><div class='font'><a class= 'ex4'>חֳ</a></div></td><td><div class='font'><a class= 'ex4'>חִ</a></div></td><td><div class='font'><a class= 'ex4'>חֵ</a></div></td><td><div class='font'><a class= 'ex4'>חֶ</a></div></td><td><div class='font'><a class= 'ex4'>חַ<span class='ctx' aria-hidden='true'>ו</span></a></div></td><td><div class='font'><a class= 'ex4'>חָ</a></div></td><td><div class='font'><a class= 'ex4'>חׇ</a></div></td><td><div class='font'><a class= 'ex4'>חֹ</a></div></td><td></td><td><div class='font'><a class= 'ex4'>חֻ</a></div></td><td><div class='font'><a class= 'ex4'>חּ</a></div></td><td><div class='font'><a class= 'ex4'>ח׉</a></div></td><td><div class='font'><a class= 'ex4'>חֽ</a></div></td><td><div class='font'><a class= 'ex4'>חֿ</a></div></td><td><div class='font'><a class= 'ex4'>חﬞ</a></div></td><td></td><td></td><td></td><td></td><td></td><td></td><td><div class='font'><a class= 'ex4'>ח֯</a></div></td><td><div class='font'><a class= 'ex4'>חׄ</a></div></td><td><div class='font'><a class= 'ex4'>חׅ </a></div></td></tr>
  <tr><td><div class='font'><a class= 'ex4'>ט</a></div></td><td><div class='font'><a class= 'ex4'>טְ</a></div></td><td><div class='font'><a class= 'ex4'>ט׈</a></div></td><td><div class='font'><a class= 'ex4'>טֱ</a></div></td><td><div class='font'><a class= 'ex4'>טֲ</a></div></td><td><div class='font'><a class= 'ex4'>טֳ</a></div></td><td><div class='font'><a class= 'ex4'>טִ</a></div></td><td><div class='font'><a class= 'ex4'>טֵ</a></div></td><td><div class='font'><a class= 'ex4'>טֶ</a></div></td><td><div class='font'><a class= 'ex4'>טַ</a></div></td><td><div class='font'><a class= 'ex4'>טָ</a></div></td><td><div class='font'><a class= 'ex4'>טׇ</a></div></td><td><div class='font'><a class= 'ex4'>טֹ</a></div></td><td></td><td><div class='font'><a class= 'ex4'>טֻ</a></div></td><td><div class='font'><a class= 'ex4'>טּ</a></div></td><td><div class='font'><a class= 'ex4'>ט׉</a></div></td><td><div class='font'><a class= 'ex4'>טֽ</a></div></td><td><div class='font'><a class= 'ex4'>טֿ</a></div></td><td><div class='font'><a class= 'ex4'>טﬞ</a></div></td><td></td><td></td><td></td><td><div class='font'><a class= 'ex4'>ט״ו</a></div></td><td></td><td></td><td><div class='font'><a class= 'ex4'>ט֯</a></div></td><td><div class='font'><a class= 'ex4'>טׄ</a></div></td><td><div class='font'><a class= 'ex4'>טׅ </a></div></td></tr>
  <tr><td><div class='font'><a class= 'ex4'>י</a></div></td><td><div class='font'><a class= 'ex4'>יְ</a></div></td><td><div class='font'><a class= 'ex4'>י׈</a></div></td><td><div class='font'><a class= 'ex4'>יֱ</a></div></td><td><div class='font'><a class= 'ex4'>יֲ</a></div></td><td><div class='font'><a class= 'ex4'>יֳ</a></div></td><td><div class='font'><a class= 'ex4'>יִ</a></div></td><td><div class='font'><a class= 'ex4'>יֵ</a></div></td><td><div class='font'><a class= 'ex4'>יֶ</a></div></td><td><div class='font'><a class= 'ex4'>יַ</a></div></td><td><div class='font'><a class= 'ex4'>יָ</a></div></td><td><div class='font'><a class= 'ex4'>יׇ</a></div></td><td><div class='font'><a class= 'ex4'>יֹ</a></div></td><td></td><td><div class='font'><a class= 'ex4'>יֻ</a></div></td><td><div class='font'><a class= 'ex4'>יּ</a></div></td><td><div class='font'><a class= 'ex4'>י׉</a></div></td><td><div class='font'><a class= 'ex4'>יֽ</a></div></td><td><div class='font'><a class= 'ex4'>יֿ</a></div></td><td><div class='font'><a class= 'ex4'>יﬞ</a></div></td><td><div class='font'><a class= 'ex4'>יִ</a></div></td><td><div class='font'><a class= 'ex4'>ײַ</a></div></td><td><div class='font'><a class= 'ex4'>ײ</a></div></td><td></td><td><div class='font'><a class= 'ex4'>ׯ</a></div></td><td></td><td><div class='font'><a class= 'ex4'>י֯</a></div></td><td><div class='font'><a class= 'ex4'>יׄ</a></div></td><td><div class='font'><a class= 'ex4'>יׅ </a></div></td></tr>
  <tr><td><div class='font'><a class= 'ex4'>כ</a></div></td><td><div class='font'><a class= 'ex4'>כְ</a></div></td><td><div class='font'><a class= 'ex4'>כ׈</a></div></td><td><div class='font'><a class= 'ex4'>כֱ</a></div></td><td><div class='font'><a class= 'ex4'>כֲ</a></div></td><td><div class='font'><a class= 'ex4'>כֳ</a></div></td><td><div class='font'><a class= 'ex4'>כִ</a></div></td><td><div class='font'><a class= 'ex4'>כֵ</a></div></td><td><div class='font'><a class= 'ex4'>כֶ</a></div></td><td><div class='font'><a class= 'ex4'>כַ</a></div></td><td><div class='font'><a class= 'ex4'>כָ</a></div></td><td><div class='font'><a class= 'ex4'>כׇּ</a></div></td><td><div class='font'><a class= 'ex4'>כֹ</a></div></td><td></td><td><div class='font'><a class= 'ex4'>כֻ</a></div></td><td><div class='font'><a class= 'ex4'>כּ</a></div></td><td><div class='font'><a class= 'ex4'>כ׉</a></div></td><td><div class='font'><a class= 'ex4'>כֽ</a></div></td><td><div class='font'><a class= 'ex4'>כֿ</a></div></td><td><div class='font'><a class= 'ex4'>כﬞ</a></div></td><td></td><td></td><td></td><td></td><td></td><td><div class='font'><a class= 'ex4'>ﬤ</a></div></td><td><div class='font'><a class= 'ex4'>כ֯</a></div></td><td><div class='font'><a class= 'ex4'>כׄ</a></div></td><td><div class='font'><a class= 'ex4'>כׅ </a></div></td></tr>
@@ -231,14 +233,17 @@ echo <<<'CHARMAPJS'
      4. Rafe, varika, masora circle and upper dot sit centered over the letter: anywhere from
         the middle of its top edge to the middle of the whole letter (scribal fonts' tagin crowd
         the top edge to one side). (Lamed is skipped: its top is its ascender.)
-     4c. The upper dot sits at one height over every letter, raised only to keep about the usual
-        space above taller ink beneath it (tagin, a sin dot) or, over lamed, no higher than the
-        ascender's top. The masora circle sits at the upper dot's height.
+     4c. The upper dot sits above the vowels over letters (the highest of holam, rafe and
+        varika), at one height over every letter, raised only to keep about the usual space
+        above taller ink beneath it (tagin, a sin dot) or, over lamed, no higher than the
+        ascender's top. The masora circle sits about 0.15 em below the upper dot.
      4a. Holam on vav (U+05B9) sits centered over the vav or to the right, never to the left.
      4b. Holam haser for vav (U+05BA) sits to the left of the vav's stem, so the vav is read as
         a consonant (mitsvot, not mitsot).
      5. Dagesh / mapiq and dagesh hazaq sit inside the letter (or beside a narrow one).
    Hataf marks may center either the whole mark or just the vowel part.
+   He and het with patah are followed by an unseen vav, so the font draws them as inside a word
+   rather than as a word's last letter (where fonts set the furtive patah to the right).
    Letters with descenders (final kaf, final nun, final pe, final tsadi, qof) are checked
    only by rule 1, since their marks are placed beside or inside the descender.
    Meteg, standing alone under a letter, is centered like the vowels, with its own limit.
@@ -297,7 +302,9 @@ echo <<<'CHARMAPJS'
   var LOWER_DOT_VARIATION = 0.02; // how far the lower dot's height may differ from letter to letter
   var LOWER_DOT_CLEAR = 0.03;     // smallest space between the lower dot and the lowest vowel below a letter
   var UPPER_DOT_VARIATION = 0.02; // how far the upper dot's height may differ from letter to letter
-  var CIRCLE_HEIGHT = 0.03;       // how far the masora circle's height may differ from the upper dot's
+  var CIRCLE_DROP = 0.15;         // the masora circle sits this far below the upper dot (the fonts that set
+                                  // the upper dot above holam and rafe: 0.08 to 0.22, most 0.14 to 0.18)
+  var CIRCLE_HEIGHT = 0.07;       // how far the masora circle's height may differ from that
   var RAISE_SLACK = 0.06;         // an upper dot raised over taller ink (tagin, a sin dot) may stand this
                                   // much further above it than the font's usual space
   var QUBUTZ_LIMIT = 0.15;        // qubutz's slanting dots read as centered a little further off
@@ -382,6 +389,7 @@ echo <<<'CHARMAPJS'
   var HATAF = set([0x05B1, 0x05B2, 0x05B3]);
   var VAV = 0x05D5, HOLAM = 0x05B9, HOLAM_HASER = 0x05BA, LAMED = 0x05DC;
   var HE = 0x05D4, HET = 0x05D7, PATAH = 0x05B7, QUBUTZ = 0x05BB, UPPER_DOT = 0x05C4, MASORA_CIRCLE = 0x05AF;
+  var RAFE = 0x05BF, VARIKA = 0xFB1E;
 
   function isMark(cp) {
     return (cp >= 0x0591 && cp <= 0x05BD) || cp === 0x05BF || cp === 0x05C1 || cp === 0x05C2 ||
@@ -621,11 +629,34 @@ echo <<<'CHARMAPJS'
 
   // Measure one letter + single mark cell
   var letterInk = {};
-  function measure(base, mark, text) {
+  // Ink of `text` followed by an unseen `suffix` letter (which can change how the font draws
+  // it), with the suffix letter's own ink taken out: its ink just left of `text`'s advance, and
+  // anything left over (kerning moves it a little): ink standing above the baseline that isn't
+  // part of the letter
+  function inkBefore(text, suffix, base) {
+    var all = ink(text + suffix), letter = ink(base).mask;
+    ctx.font = STACK;
+    var sfx = ink(suffix, null, -ctx.measureText(text).width);
+    var keep = new Uint8Array(W * H), seen = new Uint8Array(W * H);
+    for (var i = 0; i < W * H; i++) {
+      if (!all.mask[i] || sfx.mask[i] || seen[i]) continue;
+      var f = flood(all.mask, seen, i, letter), comp = f.px, y1 = -1;
+      comp.forEach(function (k) { y1 = Math.max(y1, (k / W) | 0); });
+      if (!f.joined && y1 <= Y + Math.round(OVERSHOOT * SIZE)) continue;
+      comp.forEach(function (k) { if (!sfx.mask[k]) keep[k] = 1; });
+    }
+    var area = 0, x0 = W, y0 = H, xx1 = -1, yy1 = -1;
+    for (var j = 0; j < W * H; j++) if (keep[j]) {
+      area++; var x = j % W, y = (j / W) | 0;
+      if (x < x0) x0 = x; if (x > xx1) xx1 = x; if (y < y0) y0 = y; if (y > yy1) yy1 = y;
+    }
+    return { mask: keep, area: area, box: area ? { x0: x0, y0: y0, x1: xx1, y1: yy1 } : null };
+  }
+  function measure(base, mark, text, suffix) {
     var letter = base.codePointAt(0);
     if (!letterInk[base]) letterInk[base] = { full: ink(base), bare: ink(String.fromCodePoint(letter)) };
     var b = letterInk[base].full, bare = letterInk[base].bare;
-    var m = ink(NBSP + String.fromCodePoint(mark)), c = ink(text);
+    var m = ink(NBSP + String.fromCodePoint(mark)), c = suffix ? inkBefore(text, suffix, base) : ink(text);
     if (!b.area || !m.area || !bare.area) return null;
 
     // The letter must still be there, unchanged, in the letter+mark rendering. Two exceptions are
@@ -838,23 +869,32 @@ echo <<<'CHARMAPJS'
     // The upper dot sits at one height over every letter, raised only as far as the letter itself
     // reaches higher (lamed's ascender, tagin); the masora circle sits at the upper dot's height
     if ((M === UPPER_DOT || M === MASORA_CIRCLE) && upperDot && upperDot.usual != null && !r.touches) {
-      var bottom = r.mo.y1, usual = upperDot.usual;
-      var lim = (M === UPPER_DOT ? UPPER_DOT_VARIATION : CIRCLE_HEIGHT) * SIZE;
+      var bottom = r.mo.y1, isDot = M === UPPER_DOT;
+      // Where it belongs: the upper dot at its usual height, the circle about CIRCLE_DROP lower
+      var usual = upperDot.usual + (isDot ? 0 : Math.round(CIRCLE_DROP * SIZE));
+      var lim = (isDot ? UPPER_DOT_VARIATION : CIRCLE_HEIGHT) * SIZE;
       // Raised only to keep about the usual space above taller ink beneath it (tagin, a sin dot),
       // or, over lamed, beside the ascender and no higher than its top
       var under = inkTopNear(r);
-      var raisedToClear = bottom < usual &&
-        ((upperDot.clear != null && under - bottom <= upperDot.clear + RAISE_SLACK * SIZE) ||
+      var raisedToClear = bottom < usual - lim &&
+        ((upperDot.clear != null && under - bottom <= upperDot.clear - (isDot ? 0 : CIRCLE_DROP * SIZE) + RAISE_SLACK * SIZE) ||
          (L === LAMED && bottom >= r.b.box.y0));
       r.metrics.push('clear of the letter by ' + em(under - bottom - 1) +
-                     (upperDot.clear != null ? ' (usual ' + em(upperDot.clear - 1) + ')' : ''));
-      r.metrics.push('bottom ' + em(Y - 1 - bottom) + ' above the baseline (upper dot usually ' + em(Y - 1 - usual) + ')');
+                     (upperDot.clear != null ? ' (upper dot usually ' + em(upperDot.clear - 1) + ')' : ''));
+      r.metrics.push('bottom ' + em(Y - 1 - bottom) + ' above the baseline (upper dot usually ' + em(Y - 1 - upperDot.usual) + ')');
       if (Math.abs(bottom - usual) > lim && !raisedToClear) {
-        var dir = bottom > usual ? 'lower' : 'higher';
-        out.push(M === UPPER_DOT
-          ? dir + ' than the upper dot over the other letters (' + em(Math.abs(bottom - usual)) + ' ' + dir + ')'
-          : dir + ' than the upper dot in ' + FNT + ' (' + em(Math.abs(bottom - usual)) + ' ' + dir +
-            '); the masora circle belongs at the upper dot’s height');
+        var dir = bottom > usual ? 'lower' : 'higher', by = em(Math.abs(bottom - usual));
+        out.push(isDot
+          ? dir + ' than the upper dot over the other letters (' + by + ' ' + dir + ')'
+          : 'the masora circle belongs about ' + CIRCLE_DROP.toFixed(2) + ' em below the upper dot (its bottom ' +
+            em(Y - 1 - upperDot.usual - CIRCLE_DROP * SIZE) + ' above the baseline in ' + FNT + '); this one is ' + by + ' ' + dir);
+      }
+      // The upper dot stands above the vowels over letters (holam, rafe, varika), not among them
+      if (isDot && upperDot.niqqudTop != null) {
+        r.metrics.push('clear of the vowels above letters by ' + em(upperDot.niqqudTop - bottom - 1));
+        if (bottom >= upperDot.niqqudTop)
+          out.push('among the vowels above letters, not above them (its bottom is ' + em(bottom - upperDot.niqqudTop + 1) +
+                   ' below the top of the highest of holam, rafe and varika in ' + FNT + ')');
       }
     }
     return out;
@@ -969,14 +1009,16 @@ echo <<<'CHARMAPJS'
       return;
     }
     var nMissing = 0, nPosition = 0, skippedU18 = 0, skippedShape = 0, ownForms = 0, pending = [], gaps = [], findings = [],
-        lowerDotTops = [], upperDotBottoms = [], upperDotClear = [], deepestVowel = null;
+        lowerDotTops = [], upperDotBottoms = [], upperDotClear = [], aboveTops = {}, deepestVowel = null;
     var rows = table.querySelectorAll('tbody tr');
     Array.prototype.forEach.call(rows, function (tr) {
       var base = tr.cells[0].textContent.replace(/\s+/g, '');
       Array.prototype.forEach.call(tr.cells, function (td) {
         var a = td.querySelector('a');
         if (!a) return;
+        var ctxEl = a.querySelector('.ctx'), suffix = ctxEl ? ctxEl.textContent : '';
         var text = a.textContent.replace(/\s+/g, '');
+        if (suffix) text = text.slice(0, text.length - suffix.length);
         var cps = Array.from(text).map(function (ch) { return ch.codePointAt(0); });
         var missing = cps.filter(function (cp, i) { return cps.indexOf(cp) === i && !inFont(cp) && !awaitsU18(cp); });
         var why = missing.length ? missing.map(label).join(', ') : null;
@@ -1023,7 +1065,7 @@ echo <<<'CHARMAPJS'
         if (text === base || text.indexOf(base) !== 0) return;
         var rest = Array.from(text.slice(base.length));
         if (rest.length !== 1 || !isMark(rest[0].codePointAt(0))) return;
-        var r = measure(base, rest[0].codePointAt(0), text);
+        var r = measure(base, rest[0].codePointAt(0), text, suffix);
         if (!r) return;
         if (r.vanished) {
           var why2 = 'nothing (or almost nothing) is drawn for this letter with this mark';
@@ -1057,6 +1099,8 @@ echo <<<'CHARMAPJS'
           else if (r.mark === UPPER_DOT && r.letter !== LAMED) {
             upperDotBottoms.push(r.mo.y1); upperDotClear.push(inkTopNear(r) - r.mo.y1);
           }
+          else if ((r.mark === HOLAM || r.mark === RAFE || r.mark === VARIKA) && r.letter !== LAMED && r.letter !== VAV)
+            (aboveTops[r.mark] = aboveTops[r.mark] || []).push(r.mo.y0);
           else if (BELOW[r.mark]) deepestVowel = Math.max(deepestVowel == null ? -Infinity : deepestVowel, r.mo.y1);
         }
       });
@@ -1071,7 +1115,10 @@ echo <<<'CHARMAPJS'
     var lowerDot = { usual: median(lowerDotTops), deepestVowel: deepestVowel };
     // The usual height is the one over the plainer letters (three quarters of the dots sit at it or
     // higher): letters with tagin or an ascender may lift theirs, plain letters set the height
-    var upperDot = { usual: quantile(upperDotBottoms, 0.75), clear: median(upperDotClear) };
+    // Top of the highest of the vowels above letters: holam, rafe, varika (each at its usual height)
+    var niqqudTops = Object.keys(aboveTops).map(function (k) { return median(aboveTops[k]); });
+    var upperDot = { usual: quantile(upperDotBottoms, 0.75), clear: median(upperDotClear),
+                     niqqudTop: niqqudTops.length ? Math.min.apply(null, niqqudTops) : null };
     window.charmapMeasurements = measurements;
     pending.forEach(function (p) {
       var list = problems(p.r, usualGap, lowerDot, upperDot);
