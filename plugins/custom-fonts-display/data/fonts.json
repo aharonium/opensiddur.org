@@ -692,7 +692,7 @@
         "partial-diacritic-support"
       ],
       "diacriticSupport": "niqqud only",
-      "style": "Serif",
+      "style": "Scribal / Serif",
       "foundry": "Culmus Project",
       "foundryUrl": "http://culmus.sourceforge.net/",
       "typographer": "Yoram Gnat",
@@ -1241,6 +1241,27 @@
       ]
     },
     {
+      "slug": "amatica-sc",
+      "name": "Amatica SC",
+      "family": "AmaticaSC",
+      "categories": [
+        "partial-diacritic-support"
+      ],
+      "diacriticSupport": "niqqud only",
+      "style": "ktav-yad / Fancy",
+      "foundry": "The Amatic Project",
+      "foundryUrl": "https://github.com/hafontia/Amatica-sc",
+      "typographer": "Ben Nathan, Vernon Adams, Thomas Jockin",
+      "version": "2.000",
+      "versionDate": null,
+      "license": "SIL OFL 1.1",
+      "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
+      "notes": "",
+      "scriptTags": [
+        "hebrew-latin"
+      ]
+    },    
+    {
       "slug": "shuneet-classic",
       "name": "Shuneet Classic",
       "family": "Shuneet_Classic_v2",
@@ -1443,7 +1464,7 @@
         "partial-diacritic-support"
       ],
       "diacriticSupport": "niqqud only",
-      "style": "ktav-yad / antiquity",
+      "style": "Scribal / ktav-yad / antiquity",
       "foundry": "Culmus Project",
       "foundryUrl": "http://culmus.sourceforge.net/",
       "typographer": "Yoram Gnat",
@@ -1567,6 +1588,74 @@
         "hebrew-only"
       ]
     },
+    {
+      "slug": "meldo-rashi",
+      "name": "Meldo Rashi",
+      "family": "MeldoRashi",
+      "categories": [
+        "partial-diacritic-support"
+      ],
+      "diacriticSupport": "t’amim and niqqud",
+      "style": "Cursive / Sepharadi",
+      "foundry": "Documenting Judeo-Spanish Project",
+      "foundryUrl": "https://documentingjudeospanish.com",
+      "typographer": "Nathan Gross",
+      "version": "1.000",
+      "versionDate": null,
+      "license": "SIL OFL 1.1",
+      "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
+      "notes": "",
+      "scriptTags": [
+        "hebrew-latin",
+        "yiddish",
+        "ladino"
+      ]
+    },
+    {
+      "slug": "solitreo",
+      "name": "Solitreo",
+      "family": "Solitreo",
+      "categories": [
+        "partial-diacritic-support"
+      ],
+      "diacriticSupport": "niqqud only",
+      "style": "Cursive / Sepharadi / ktav-yad",
+      "foundry": "Documenting Judeo-Spanish Project",
+      "foundryUrl": "https://documentingjudeospanish.com",
+      "typographer": "Nathan Gross, Bryan Kirschen",
+      "version": "1.100",
+      "versionDate": null,
+      "license": "SIL OFL 1.1",
+      "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
+      "notes": "missing meteg",
+      "scriptTags": [
+        "hebrew-latin",
+        "ladino"
+      ]
+    },
+    {
+      "slug": "meldo-solitreo",
+      "name": "Meldo Solitreo",
+      "family": "MeldoSolitreo",
+      "categories": [
+        "partial-diacritic-support"
+      ],
+      "diacriticSupport": "t’amim and niqqud",
+      "style": "Cursive / Sepharadi",
+      "foundry": "Documenting Judeo-Spanish Project",
+      "foundryUrl": "https://documentingjudeospanish.com",
+      "typographer": "Nathan Gross",
+      "version": "1.000",
+      "versionDate": null,
+      "license": "SIL OFL 1.1",
+      "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
+      "notes": "",
+      "scriptTags": [
+        "hebrew-latin",
+        "yiddish",
+        "ladino"
+      ]
+    },    
     {
       "slug": "linux-biolinum",
       "name": "Linux Biolinum",
@@ -1785,95 +1874,6 @@
       "notes": "",
       "scriptTags": [
         "hebrew-only"
-      ]
-    },
-    {
-      "slug": "amatica-sc",
-      "name": "Amatica SC",
-      "family": "AmaticaSC",
-      "categories": [
-        "failing-diacritic-support"
-      ],
-      "diacriticSupport": "niqqud only",
-      "style": "ktav-yad / Fancy",
-      "foundry": "The Amatic Project",
-      "foundryUrl": "https://github.com/hafontia/Amatica-sc",
-      "typographer": "Ben Nathan, Vernon Adams, Thomas Jockin",
-      "version": "2.000",
-      "versionDate": null,
-      "license": "SIL OFL 1.1",
-      "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
-      "notes": "",
-      "scriptTags": [
-        "hebrew-latin"
-      ]
-    },
-    {
-      "slug": "meldo-rashi",
-      "name": "Meldo Rashi",
-      "family": "MeldoRashi",
-      "categories": [
-        "failing-diacritic-support"
-      ],
-      "diacriticSupport": "t’amim and niqqud",
-      "style": "Cursive / Sepharadi / ktav-yad",
-      "foundry": "Documenting Judeo-Spanish Project",
-      "foundryUrl": "https://documentingjudeospanish.com",
-      "typographer": "Nathan Gross",
-      "version": "1.000",
-      "versionDate": null,
-      "license": "SIL OFL 1.1",
-      "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
-      "notes": "",
-      "scriptTags": [
-        "hebrew-latin",
-        "yiddish",
-        "ladino"
-      ]
-    },
-    {
-      "slug": "solitreo",
-      "name": "Solitreo",
-      "family": "Solitreo",
-      "categories": [
-        "failing-diacritic-support"
-      ],
-      "diacriticSupport": "niqqud only",
-      "style": "Cursive / Sepharadi / ktav-yad",
-      "foundry": "Documenting Judeo-Spanish Project",
-      "foundryUrl": "https://documentingjudeospanish.com",
-      "typographer": "Nathan Gross, Bryan Kirschen",
-      "version": "1.100",
-      "versionDate": null,
-      "license": "SIL OFL 1.1",
-      "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
-      "notes": "",
-      "scriptTags": [
-        "hebrew-latin",
-        "ladino"
-      ]
-    },
-    {
-      "slug": "meldo-solitreo",
-      "name": "Meldo Solitreo",
-      "family": "MeldoSolitreo",
-      "categories": [
-        "failing-diacritic-support"
-      ],
-      "diacriticSupport": "t’amim and niqqud",
-      "style": "Cursive / Sepharadi / ktav-yad",
-      "foundry": "Documenting Judeo-Spanish Project",
-      "foundryUrl": "https://documentingjudeospanish.com",
-      "typographer": "Nathan Gross",
-      "version": "1.000",
-      "versionDate": null,
-      "license": "SIL OFL 1.1",
-      "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
-      "notes": "",
-      "scriptTags": [
-        "hebrew-latin",
-        "yiddish",
-        "ladino"
       ]
     },
     {
@@ -2516,7 +2516,7 @@
         "sans-diacritics"
       ],
       "diacriticSupport": "does not support diacritics",
-      "style": "ancient",
+      "style": "Scribal / ancient",
       "foundry": "",
       "foundryUrl": "",
       "typographer": "Isaac Gantwerk Mayer",
@@ -2537,7 +2537,7 @@
         "sans-diacritics"
       ],
       "diacriticSupport": "does not support diacritics",
-      "style": "ancient",
+      "style": "Scribal / ancient",
       "foundry": "",
       "foundryUrl": "",
       "typographer": "Isaac Gantwerk Mayer",
@@ -2579,7 +2579,7 @@
         "sans-diacritics"
       ],
       "diacriticSupport": "does not support diacritics",
-      "style": "ktav-yad / antiquity",
+      "style": "Scribal / ktav-yad / antiquity",
       "foundry": "Culmus Project",
       "foundryUrl": "http://culmus.sourceforge.net/",
       "typographer": "Yoram Gnat",
@@ -2600,7 +2600,7 @@
         "sans-diacritics"
       ],
       "diacriticSupport": "does not support diacritics",
-      "style": "ktav-yad / antiquity",
+      "style": "Scribal / ktav-yad / antiquity",
       "foundry": "Culmus Project",
       "foundryUrl": "http://culmus.sourceforge.net/",
       "typographer": "Yoram Gnat",
@@ -2621,7 +2621,7 @@
         "sans-diacritics"
       ],
       "diacriticSupport": "does not support diacritics",
-      "style": "ktav-yad / antiquity",
+      "style": "Scribal / ktav-yad / antiquity",
       "foundry": "Culmus Project",
       "foundryUrl": "http://culmus.sourceforge.net/",
       "typographer": "Yoram Gnat",
@@ -2642,7 +2642,7 @@
         "sans-diacritics"
       ],
       "diacriticSupport": "does not support diacritics",
-      "style": "sans-sofit / ancient",
+      "style": "ktav-yad / antiquity",
       "foundry": "Haifa University Dead Sea Scroll Project",
       "foundryUrl": "http://megillot.haifa.ac.il/index.php/en/cryptic-font",
       "typographer": "Nir Yenni",
@@ -2663,7 +2663,7 @@
         "sans-diacritics"
       ],
       "diacriticSupport": "does not support diacritics",
-      "style": "sans-sofit / ancient",
+      "style": "Scribal / ktav-yad / ancient",
       "foundry": "Haifa University Dead Sea Scroll Project",
       "foundryUrl": "http://megillot.haifa.ac.il/index.php/en/cryptic-font",
       "typographer": "Eshbal Ratson and Einat Tamir",
@@ -2684,7 +2684,7 @@
         "sans-diacritics"
       ],
       "diacriticSupport": "does not support diacritics",
-      "style": "sans-sofit / ancient",
+      "style": "Scribal / ktav-yad / ancient",
       "foundry": "Haifa University Dead Sea Scroll Project",
       "foundryUrl": "http://megillot.haifa.ac.il/index.php/en/cryptic-font",
       "typographer": "Einat Tamir",
@@ -2705,7 +2705,7 @@
         "sans-diacritics"
       ],
       "diacriticSupport": "does not support diacritics",
-      "style": "sans-sofit / ancient",
+      "style": "Scribal / ktav-yad / ancient",
       "foundry": "Haifa University Dead Sea Scroll Project",
       "foundryUrl": "http://megillot.haifa.ac.il/index.php/en/cryptic-font",
       "typographer": "Einat Tamir",
@@ -2726,7 +2726,7 @@
         "sans-diacritics"
       ],
       "diacriticSupport": "does not support diacritics",
-      "style": "ancient",
+      "style": "Scribal / ktav-yad / ancient",
       "foundry": "Haifa University Dead Sea Scroll Project",
       "foundryUrl": "http://megillot.haifa.ac.il/index.php/en/cryptic-font",
       "typographer": "Antony Perrot",
@@ -2747,7 +2747,7 @@
         "sans-diacritics"
       ],
       "diacriticSupport": "Samaritan-Hebrew niqqud only",
-      "style": "scribal / antiquity / sans-sofit",
+      "style": "Scribal / antiquity",
       "foundry": "Culmus Project",
       "foundryUrl": "http://culmus.sourceforge.net/",
       "typographer": "Yoram Gnat (edited by Uri DeYoung)",
@@ -2768,7 +2768,7 @@
         "sans-diacritics"
       ],
       "diacriticSupport": "does not support diacritics",
-      "style": "sans-sofit / ancient",
+      "style": "Scribal / ktav-yad / ancient",
       "foundry": "Culmus Project",
       "foundryUrl": "http://culmus.sourceforge.net/",
       "typographer": "Yoram Gnat",
@@ -2789,7 +2789,7 @@
         "sans-diacritics"
       ],
       "diacriticSupport": "does not support diacritics",
-      "style": "sans-sofit / ancient",
+      "style": "Scribal / ktav-yad / ancient",
       "foundry": "Culmus Project",
       "foundryUrl": "http://culmus.sourceforge.net/",
       "typographer": "Yoram Gnat",
@@ -2810,7 +2810,7 @@
         "sans-diacritics"
       ],
       "diacriticSupport": "does not support diacritics",
-      "style": "sans-sofit / ancient",
+      "style": "Scribal / ktav-yad / ancient",
       "foundry": "Culmus Project",
       "foundryUrl": "http://culmus.sourceforge.net/",
       "typographer": "Yoram Gnat",
@@ -2831,7 +2831,7 @@
         "sans-diacritics"
       ],
       "diacriticSupport": "does not support diacritics",
-      "style": "sans-sofit / inscription / ancient",
+      "style": "inscription / ancient",
       "foundry": "Culmus Project",
       "foundryUrl": "http://culmus.sourceforge.net/",
       "typographer": "Yoram Gnat",
@@ -2852,7 +2852,7 @@
         "sans-diacritics"
       ],
       "diacriticSupport": "does not support diacritics",
-      "style": "sans-sofit / inscription / ancient",
+      "style": "inscription / ancient",
       "foundry": "Culmus Project",
       "foundryUrl": "http://culmus.sourceforge.net/",
       "typographer": "Yoram Gnat",
@@ -2873,7 +2873,7 @@
         "sans-diacritics"
       ],
       "diacriticSupport": "does not support diacritics",
-      "style": "sans-sofit / inscription / ancient",
+      "style": "inscription / ancient",
       "foundry": "Culmus Project",
       "foundryUrl": "http://culmus.sourceforge.net/",
       "typographer": "Yoram Gnat",
@@ -2894,7 +2894,7 @@
         "sans-diacritics"
       ],
       "diacriticSupport": "does not support diacritics",
-      "style": "sans-sofit / inscription / ancient",
+      "style": "inscription / ancient",
       "foundry": "Culmus Project",
       "foundryUrl": "http://culmus.sourceforge.net/",
       "typographer": "Yoram Gnat",
@@ -2915,7 +2915,7 @@
         "sans-diacritics"
       ],
       "diacriticSupport": "does not support diacritics",
-      "style": "sans-sofit / inscription / ancient",
+      "style": "inscription / ancient",
       "foundry": "Culmus Project",
       "foundryUrl": "http://culmus.sourceforge.net/",
       "typographer": "Yoram Gnat",
@@ -2936,7 +2936,7 @@
         "sans-diacritics"
       ],
       "diacriticSupport": "does not support diacritics",
-      "style": "sans-sofit / inscription / ancient",
+      "style": "inscription / ancient",
       "foundry": "Culmus Project",
       "foundryUrl": "http://culmus.sourceforge.net/",
       "typographer": "Yoram Gnat",
@@ -2957,7 +2957,7 @@
         "sans-diacritics"
       ],
       "diacriticSupport": "does not support diacritics",
-      "style": "sans-sofit / inscription / ancient",
+      "style": "inscription / ancient",
       "foundry": "Culmus Project",
       "foundryUrl": "http://culmus.sourceforge.net/",
       "typographer": "Yoram Gnat",
