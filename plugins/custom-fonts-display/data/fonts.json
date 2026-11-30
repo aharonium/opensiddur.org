@@ -1,36 +1,7 @@
 {
   "_meta": {
     "schemaVersion": "0.7.0",
-    "note": "Full transcription of the four current-page tables. Cross-check against fonts.json's own schemaVersion vs. the plugin's CFD_VERSION.",
-    "styleTagTitles": {
-      "serif": "Serif",
-      "sans-serif": "Sans-Serif",
-      "cursive": "Cursive",
-      "semi-cursive": "Semi-Cursive",
-      "fancy": "Fancy",
-      "fixed-width": "Fixed-width",
-      "scribal": "Scribal",
-      "ktav-yad": "Ktav-Yad",
-      "ashkenaz": "Ashkenaz",
-      "sepharadi": "Sepharadi",
-      "ancient": "Ancient/Antiquity",
-      "inscription": "Inscription",
-      "sans-sofit": "Sans-Sofit"
-    },
-    "sampleStringsVersion": 11,
-    "scriptTagTitles": {
-      "hebrew-latin": "Latin (simple)",
-      "hebrew-only": "Hebrew only",
-      "latin-extended": "Latin (extended)",
-      "yiddish": "Yiddish",
-      "ladino": "Ladino"
-    },
-    "positioningChecked": {
-      "generatedAt": "2026-11-29T07:17:28.230Z",
-      "browser": "Firefox 163",
-      "browserUnicode": "17.0",
-      "checkerVersion": "2026-11-24c"
-    }
+    "note": "Full transcription of the four current-page tables. Cross-check against fonts.json's own schemaVersion vs. the plugin's CFD_VERSION."
   },
   "categories": {
     "full-diacritic-support": {
@@ -68,16 +39,6 @@
       "license": "SIL OFL 1.1",
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "",
-      "positioningErrors": [
-        "lamed w/ ḥolam",
-        "alef w/ rafé",
-        "ḥet w/ rafé",
-        "alef w/ varika",
-        "ḥet w/ varika",
-        "lower dot",
-        "niqqud w/ qof",
-        "qamats qatan shape"
-      ],
       "scriptTags": [
         "hebrew-latin",
         "yiddish",
@@ -101,19 +62,6 @@
       "license": "SIL OFL 1.1",
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "",
-      "positioningErrors": [
-        "ḥolam",
-        "yud w/ dagesh",
-        "shin/sin w/ dagesh",
-        "rafé",
-        "varika",
-        "masora circle",
-        "upper dot",
-        "lower dot",
-        "niqqud w/ pe",
-        "niqqud w/ qof",
-        "qamats qatan shape"
-      ],
       "scriptTags": [
         "hebrew-latin",
         "yiddish",
@@ -137,18 +85,6 @@
       "license": "GPL+FE",
       "licenseUrl": "http://en.wikipedia.org/wiki/GNU_GPL_font_exception",
       "notes": "Modified with improvements by Mordechai Shaliehsaboo",
-      "positioningErrors": [
-        "mem sofit w/ ḥiriq",
-        "alef w/ dagesh",
-        "yud w/ dagesh",
-        "rafé",
-        "varika",
-        "masora circle",
-        "upper dot",
-        "lower dot",
-        "Yiddish yud w/ ḥiriq",
-        "qamats qatan shape"
-      ],
       "scriptTags": [
         "hebrew-latin",
         "yiddish",
@@ -172,17 +108,6 @@
       "license": "GPL+FE",
       "licenseUrl": "http://en.wikipedia.org/wiki/GNU_GPL_font_exception",
       "notes": "Modified with improvements by Mordechai Shaliehsaboo",
-      "positioningErrors": [
-        "mem sofit w/ ḥiriq",
-        "ayin w/ dagesh",
-        "rafé",
-        "varika",
-        "masora circle",
-        "upper dot",
-        "lower dot",
-        "Yiddish yud w/ ḥiriq",
-        "qamats qatan shape"
-      ],
       "scriptTags": [
         "hebrew-latin",
         "yiddish",
@@ -206,17 +131,6 @@
       "license": "GPL+FE",
       "licenseUrl": "http://en.wikipedia.org/wiki/GNU_GPL_font_exception",
       "notes": "Modified with improvements by Mordechai Shaliehsaboo",
-      "positioningErrors": [
-        "qof w/ ḥolam",
-        "pe sofit w/ dagesh",
-        "qof w/ dagesh",
-        "rafé",
-        "nun w/ varika",
-        "lower dot",
-        "Yiddish yud w/ ḥiriq",
-        "Yiddish yud yud w/ pataḥ",
-        "qamats qatan shape"
-      ],
       "scriptTags": [
         "hebrew-latin",
         "yiddish",
@@ -240,13 +154,6 @@
       "license": "GPL+FE",
       "licenseUrl": "http://en.wikipedia.org/wiki/GNU_GPL_font_exception",
       "notes": "Modified with improvements by Mordechai Shaliehsaboo",
-      "positioningErrors": [
-        "qof w/ ḥataf segol",
-        "qof w/ qubutz",
-        "lower dot",
-        "Yiddish yud w/ ḥiriq",
-        "qamats qatan shape"
-      ],
       "scriptTags": [
         "hebrew-latin",
         "yiddish",
@@ -270,13 +177,6 @@
       "license": "GPL+FE",
       "licenseUrl": "http://en.wikipedia.org/wiki/GNU_GPL_font_exception",
       "notes": "Modified with improvements by Mordechai Shaliehsaboo",
-      "positioningErrors": [
-        "he w/ pataḥ",
-        "ḥet w/ pataḥ",
-        "rafé",
-        "varika",
-        "lower dot"
-      ],
       "scriptTags": [
         "hebrew-latin",
         "yiddish",
@@ -300,16 +200,6 @@
       "license": "GPL+FE",
       "licenseUrl": "http://en.wikipedia.org/wiki/GNU_GPL_font_exception",
       "notes": "Modified with improvements by Mordechai Shaliehsaboo",
-      "positioningErrors": [
-        "segol",
-        "he w/ pataḥ",
-        "ḥet w/ pataḥ",
-        "rafé",
-        "varika",
-        "lower dot",
-        "Yiddish yud w/ ḥiriq",
-        "Yiddish yud yud w/ pataḥ"
-      ],
       "scriptTags": [
         "hebrew-latin",
         "yiddish",
@@ -333,14 +223,6 @@
       "license": "GPL+FE",
       "licenseUrl": "http://en.wikipedia.org/wiki/GNU_GPL_font_exception",
       "notes": "TaameyFrank, modified with improvements by Mordechai Shaliehsaboo",
-      "positioningErrors": [
-        "mem sofit w/ ḥiriq",
-        "ayin w/ dagesh",
-        "masora circle",
-        "lower dot",
-        "Yiddish yud w/ ḥiriq",
-        "qamats qatan shape"
-      ],
       "scriptTags": [
         "hebrew-latin",
         "yiddish",
@@ -364,14 +246,6 @@
       "license": "GPL 2.0",
       "licenseUrl": "http://en.wikipedia.org/wiki/GNU_General_Public_License",
       "notes": "",
-      "positioningErrors": [
-        "mem sofit w/ ḥiriq",
-        "masora circle",
-        "upper dot",
-        "lower dot",
-        "Yiddish yud w/ ḥiriq",
-        "Yiddish yud yud w/ pataḥ"
-      ],
       "scriptTags": [
         "hebrew-latin",
         "yiddish",
@@ -395,12 +269,6 @@
       "license": "GPL+FE",
       "licenseUrl": "http://en.wikipedia.org/wiki/GNU_GPL_font_exception",
       "notes": "Mekorot Vilna, modified with improvements by Mordechai Shaliehsaboo",
-      "positioningErrors": [
-        "masora circle",
-        "lower dot",
-        "Yiddish yud w/ ḥiriq",
-        "qamats qatan shape"
-      ],
       "scriptTags": [
         "hebrew-latin",
         "yiddish",
@@ -424,12 +292,6 @@
       "license": "GPL 2.0",
       "licenseUrl": "http://en.wikipedia.org/wiki/GNU_General_Public_License",
       "notes": "derived from the Mekorot Vilna font/Drugulin CLM",
-      "positioningErrors": [
-        "masora circle",
-        "lower dot",
-        "Yiddish yud w/ ḥiriq",
-        "qamats qatan shape"
-      ],
       "scriptTags": [
         "hebrew-latin",
         "yiddish",
@@ -453,19 +315,6 @@
       "license": "SIL OFL 1.1",
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "",
-      "positioningErrors": [
-        "qof w/ ḥataf segol",
-        "qof w/ ḥataf pataḥ",
-        "qof w/ ḥataf qamats",
-        "nun sofit w/ qamats",
-        "sin w/ ḥolam",
-        "alef w/ dagesh",
-        "shin w/ rafé",
-        "varika",
-        "lower dot",
-        "Yiddish yud yud w/ pataḥ",
-        "qamats qatan shape"
-      ],
       "scriptTags": [
         "hebrew-latin",
         "yiddish",
@@ -489,19 +338,6 @@
       "license": "SIL OFL 1.1",
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "",
-      "positioningErrors": [
-        "nun sofit w/ qamats",
-        "vav w/ ḥolam",
-        "meteg",
-        "shin/sin w/ rafé",
-        "shin/sin w/ varika",
-        "shin/sin w/ masora circle",
-        "shin/sin w/ upper dot",
-        "lower dot",
-        "Yiddish yud w/ ḥiriq",
-        "Yiddish yud yud w/ pataḥ",
-        "qamats qatan shape"
-      ],
       "scriptTags": [
         "hebrew-only",
         "ladino"
@@ -524,10 +360,6 @@
       "license": "SIL OFL 1.1",
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "",
-      "positioningErrors": [
-        "lower dot",
-        "qamats qatan shape"
-      ],
       "scriptTags": [
         "hebrew-latin",
         "yiddish",
@@ -551,10 +383,6 @@
       "license": "SIL OFL 1.1",
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "",
-      "positioningErrors": [
-        "lower dot",
-        "qamats qatan shape"
-      ],
       "scriptTags": [
         "hebrew-latin",
         "yiddish",
@@ -578,13 +406,6 @@
       "license": "GPL+FE",
       "licenseUrl": "http://en.wikipedia.org/wiki/GNU_GPL_font_exception",
       "notes": "Hadassim, modified with improvements by Mordechai Shaliehsaboo",
-      "positioningErrors": [
-        "mem sofit w/ ḥiriq",
-        "masora circle",
-        "lower dot",
-        "Yiddish yud w/ ḥiriq",
-        "qamats qatan shape"
-      ],
       "scriptTags": [
         "hebrew-latin",
         "yiddish",
@@ -608,17 +429,6 @@
       "license": "SIL OFL 1.1",
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "",
-      "positioningErrors": [
-        "nun sofit w/ qamats",
-        "vav w/ ḥolam",
-        "meteg",
-        "sin w/ rafé",
-        "sin w/ masora circle",
-        "sin w/ upper dot",
-        "lower dot",
-        "niqqud w/ tsadi",
-        "qamats qatan shape"
-      ],
       "scriptTags": [
         "hebrew-only"
       ]
@@ -640,15 +450,6 @@
       "license": "GPL 2.0",
       "licenseUrl": "http://en.wikipedia.org/wiki/GNU_General_Public_License",
       "notes": "",
-      "positioningErrors": [
-        "nun sofit w/ qamats",
-        "masora circle",
-        "upper dot",
-        "lower dot",
-        "Yiddish yud w/ ḥiriq",
-        "Yiddish yud yud w/ pataḥ",
-        "qamats qatan shape"
-      ],
       "scriptTags": [
         "hebrew-latin",
         "yiddish",
@@ -672,14 +473,6 @@
       "license": "SIL OFL 1.1",
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "",
-      "positioningErrors": [
-        "yud w/ ḥiriq",
-        "qubutz",
-        "ayin w/ dagesh",
-        "lower dot",
-        "Yiddish yud yud w/ pataḥ",
-        "qamats qatan shape"
-      ],
       "scriptTags": [
         "hebrew-only",
         "ladino"
@@ -702,12 +495,6 @@
       "license": "GPL+FE",
       "licenseUrl": "http://en.wikipedia.org/wiki/GNU_GPL_font_exception",
       "notes": "Modified with improvements by Mordechai Shaliehsaboo",
-      "positioningErrors": [
-        "tsadi sofit w/ upper dot",
-        "lower dot",
-        "Yiddish yud w/ ḥiriq",
-        "qamats qatan shape"
-      ],
       "scriptTags": [
         "hebrew-latin",
         "yiddish",
@@ -731,10 +518,6 @@
       "license": "SIL OFL 1.1",
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "",
-      "positioningErrors": [
-        "vav w/ ḥolam ḥaser for vav",
-        "lower dot"
-      ],
       "scriptTags": [
         "hebrew-only",
         "ladino"
@@ -757,14 +540,6 @@
       "license": "GPL 2.0",
       "licenseUrl": "http://en.wikipedia.org/wiki/GNU_General_Public_License",
       "notes": "",
-      "positioningErrors": [
-        "nun sofit w/ qamats",
-        "masora circle",
-        "upper dot",
-        "lower dot",
-        "Yiddish yud w/ ḥiriq",
-        "Yiddish yud yud w/ pataḥ"
-      ],
       "scriptTags": [
         "hebrew-latin",
         "yiddish",
@@ -788,13 +563,6 @@
       "license": "GPL 2.0",
       "licenseUrl": "http://en.wikipedia.org/wiki/GNU_General_Public_License",
       "notes": "",
-      "positioningErrors": [
-        "he w/ pataḥ",
-        "ḥet w/ pataḥ",
-        "rafé",
-        "Yiddish yud w/ ḥiriq",
-        "qamats qatan shape"
-      ],
       "scriptTags": [
         "hebrew-latin",
         "yiddish",
@@ -818,21 +586,6 @@
       "license": "GPL+FE, SIL OFL 1.1",
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "",
-      "positioningErrors": [
-        "qof w/ ḥataf segol",
-        "qof w/ ḥataf pataḥ",
-        "qof w/ ḥataf qamats",
-        "tsere",
-        "segol",
-        "vav w/ pataḥ",
-        "nun sofit w/ qamats",
-        "vav w/ ḥolam",
-        "lamed w/ ḥolam",
-        "qof w/ qubutz",
-        "lamed w/ rafé",
-        "niqqud w/ ayin",
-        "niqqud w/ resh"
-      ],
       "scriptTags": [
         "hebrew-latin",
         "latin-extended"
@@ -855,15 +608,6 @@
       "license": "SIL OFL 1.1",
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "",
-      "positioningErrors": [
-        "mem sofit w/ ḥiriq",
-        "nun sofit w/ qamats",
-        "ḥet w/ dagesh",
-        "ayin w/ dagesh",
-        "meteg",
-        "rafé",
-        "qamats qatan shape"
-      ],
       "scriptTags": [
         "hebrew-latin"
       ]
@@ -885,15 +629,6 @@
       "license": "SIL OFL 1.1",
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "",
-      "positioningErrors": [
-        "yud w/ ḥiriq",
-        "lamed w/ varika",
-        "lower dot",
-        "Yiddish yud yud w/ pataḥ",
-        "qamats qatan shape",
-        "maqaf",
-        "t’amim"
-      ],
       "scriptTags": [
         "hebrew-latin",
         "latin-extended",
@@ -918,20 +653,6 @@
       "license": "GPL 3.0",
       "licenseUrl": "http://www.gnu.org/licenses/gpl-3.0.en.html",
       "notes": "",
-      "positioningErrors": [
-        "nun sofit w/ qamats",
-        "vav w/ ḥolam",
-        "sin w/ ḥolam",
-        "qubutz",
-        "alef w/ dagesh",
-        "shin/sin w/ dagesh",
-        "lamed w/ varika",
-        "nun sofit w/ masora circle",
-        "shin/sin w/ masora circle",
-        "lower dot",
-        "Yiddish yud yud w/ pataḥ",
-        "qamats qatan shape"
-      ],
       "scriptTags": [
         "hebrew-latin",
         "latin-extended",
@@ -956,14 +677,6 @@
       "license": "Apache 2.0",
       "licenseUrl": "http://www.apache.org/licenses/",
       "notes": "",
-      "positioningErrors": [
-        "yud w/ ḥiriq",
-        "lamed w/ varika",
-        "lower dot",
-        "Yiddish yud yud w/ pataḥ",
-        "qamats qatan shape",
-        "maqaf/t’amim"
-      ],
       "scriptTags": [
         "hebrew-latin",
         "latin-extended",
@@ -988,14 +701,6 @@
       "license": "GPL+FE",
       "licenseUrl": "http://en.wikipedia.org/wiki/GNU_GPL_font_exception",
       "notes": "",
-      "positioningErrors": [
-        "ayin w/ sheva",
-        "ayin w/ ḥiriq",
-        "samekh w/ meteg",
-        "ayin w/ meteg",
-        "rafé",
-        "qamats qatan shape"
-      ],
       "scriptTags": [
         "hebrew-only",
         "yiddish",
@@ -1019,18 +724,6 @@
       "license": "GPL+FE",
       "licenseUrl": "http://en.wikipedia.org/wiki/GNU_GPL_font_exception",
       "notes": "",
-      "positioningErrors": [
-        "qof w/ ḥataf segol",
-        "qof w/ ḥataf pataḥ",
-        "qof w/ ḥataf qamats",
-        "yud w/ ḥiriq",
-        "nun sofit w/ qamats",
-        "qof w/ qubutz",
-        "dagesh",
-        "varika",
-        "niqqud w/ resh",
-        "Yiddish yud yud w/ pataḥ"
-      ],
       "scriptTags": [
         "hebrew-latin",
         "latin-extended",
@@ -1055,17 +748,6 @@
       "license": "Apache 2.0",
       "licenseUrl": "http://www.apache.org/licenses/",
       "notes": "",
-      "positioningErrors": [
-        "tet w/ sheva",
-        "samekh w/ sheva",
-        "yud w/ ḥiriq",
-        "lamed w/ segol",
-        "vav w/ ḥolam ḥaser for vav",
-        "lamed w/ varika",
-        "lower dot",
-        "Yiddish yud yud w/ pataḥ",
-        "qamats qatan shape"
-      ],
       "scriptTags": [
         "hebrew-latin",
         "latin-extended",
@@ -1090,11 +772,6 @@
       "license": "Apache 2.0",
       "licenseUrl": "http://www.apache.org/licenses/",
       "notes": "t’amim show properly positioned in LibreOffice Writer but not on the web",
-      "positioningErrors": [
-        "sin w/ ḥolam",
-        "vav w/ ḥolam ḥaser for vav",
-        "qamats qatan shape"
-      ],
       "scriptTags": [
         "hebrew-latin"
       ]
@@ -1116,14 +793,6 @@
       "license": "GPL 2.0",
       "licenseUrl": "http://en.wikipedia.org/wiki/GNU_General_Public_License",
       "notes": "",
-      "positioningErrors": [
-        "yud w/ ḥiriq",
-        "resh w/ tsere",
-        "resh w/ segol",
-        "resh w/ pataḥ",
-        "resh w/ qamats",
-        "resh w/ meteg"
-      ],
       "scriptTags": [
         "hebrew-latin",
         "yiddish",
@@ -1147,13 +816,6 @@
       "license": "GPL 2.0",
       "licenseUrl": "http://en.wikipedia.org/wiki/GNU_General_Public_License",
       "notes": "",
-      "positioningErrors": [
-        "mem sofit w/ ḥiriq",
-        "upper dot",
-        "lower dot",
-        "Yiddish yud w/ ḥiriq",
-        "Yiddish yud yud w/ pataḥ"
-      ],
       "scriptTags": [
         "hebrew-latin",
         "yiddish",
@@ -1177,14 +839,6 @@
       "license": "SIL OFL 1.1",
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "",
-      "positioningErrors": [
-        "nun sofit w/ qamats",
-        "vav w/ ḥolam ḥaser for vav",
-        "lower dot",
-        "Yiddish yud w/ ḥiriq",
-        "Yiddish yud yud w/ pataḥ",
-        "qamats qatan shape"
-      ],
       "scriptTags": [
         "hebrew-latin",
         "yiddish",
@@ -1208,13 +862,6 @@
       "license": "Apache 2.0",
       "licenseUrl": "http://www.apache.org/licenses/",
       "notes": "",
-      "positioningErrors": [
-        "lamed w/ ḥataf segol",
-        "yud w/ ḥiriq",
-        "lower dot",
-        "Yiddish yud yud w/ pataḥ",
-        "qamats qatan shape"
-      ],
       "scriptTags": [
         "hebrew-latin",
         "latin-extended",
@@ -1239,12 +886,6 @@
       "license": "SIL OFL 1.1",
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "",
-      "positioningErrors": [
-        "vav w/ ḥolam",
-        "dagesh",
-        "niqqud w/ resh",
-        "Yiddish yud yud w/ pataḥ"
-      ],
       "scriptTags": [
         "hebrew-latin"
       ]
@@ -1266,10 +907,6 @@
       "license": "SIL OFL 1.1",
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "",
-      "positioningErrors": [
-        "nun sofit w/ qamats",
-        "shin/sin w/ ḥolam"
-      ],
       "scriptTags": [
         "hebrew-latin"
       ]
@@ -1291,13 +928,6 @@
       "license": "GPL 2.0",
       "licenseUrl": "http://en.wikipedia.org/wiki/GNU_General_Public_License",
       "notes": "",
-      "positioningErrors": [
-        "mem sofit w/ ḥiriq",
-        "upper dot",
-        "lower dot",
-        "Yiddish yud w/ ḥiriq",
-        "Yiddish yud yud w/ pataḥ"
-      ],
       "scriptTags": [
         "hebrew-only",
         "yiddish",
@@ -1321,17 +951,6 @@
       "license": "SIL OFL 1.1",
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "",
-      "positioningErrors": [
-        "qof w/ ḥataf segol",
-        "qof w/ ḥataf pataḥ",
-        "qof w/ ḥataf qamats",
-        "nun sofit w/ qamats",
-        "sin w/ ḥolam",
-        "vav w/ ḥolam ḥaser for vav",
-        "yud w/ qubutz",
-        "tav w/ qubutz",
-        "qamats qatan shape"
-      ],
       "scriptTags": [
         "hebrew-latin"
       ]
@@ -1353,12 +972,6 @@
       "license": "SIL OFL 1.1",
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "",
-      "positioningErrors": [
-        "nun sofit w/ qamats",
-        "sin w/ ḥolam",
-        "vav w/ ḥolam ḥaser for vav",
-        "qamats qatan shape"
-      ],
       "scriptTags": [
         "hebrew-latin"
       ]
@@ -1380,13 +993,6 @@
       "license": "SIL OFL 1.1",
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "",
-      "positioningErrors": [
-        "mem sofit w/ ḥiriq",
-        "nun sofit w/ qamats",
-        "ḥet w/ dagesh",
-        "ayin w/ dagesh",
-        "rafé"
-      ],
       "scriptTags": [
         "hebrew-latin"
       ]
@@ -1408,7 +1014,6 @@
       "license": "GPL+FE",
       "licenseUrl": "http://en.wikipedia.org/wiki/GNU_GPL_font_exception",
       "notes": "Open Siddur Project build (added glyphs by Aharon Varady).",
-      "positioningErrors": [],
       "scriptTags": [
         "hebrew-latin",
         "latin-extended",
@@ -1433,12 +1038,6 @@
       "license": "SIL OFL 1.1",
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "",
-      "positioningErrors": [
-        "nun sofit w/ qamats",
-        "sin w/ ḥolam",
-        "tav w/ qubutz",
-        "qamats qatan shape"
-      ],
       "scriptTags": [
         "hebrew-latin"
       ]
@@ -1460,17 +1059,6 @@
       "license": "SIL OFL 1.1",
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "",
-      "positioningErrors": [
-        "he w/ ḥataf segol",
-        "vav w/ ḥataf segol",
-        "tav w/ ḥataf segol",
-        "ḥataf pataḥ",
-        "ḥataf qamats",
-        "vav w/ ḥolam ḥaser for vav",
-        "qubutz",
-        "ayin w/ dagesh",
-        "qamats qatan shape"
-      ],
       "scriptTags": [
         "hebrew-latin"
       ]
@@ -1492,14 +1080,6 @@
       "license": "SIL OFL 1.1",
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "diacritics properly positioned on the web but not in LibreOffice Writer",
-      "positioningErrors": [
-        "nun sofit w/ qamats",
-        "vav w/ ḥolam ḥaser for vav",
-        "yud w/ qubutz",
-        "tav w/ qubutz",
-        "shin/sin w/ dagesh",
-        "qamats qatan shape"
-      ],
       "scriptTags": [
         "hebrew-only"
       ]
@@ -1521,22 +1101,6 @@
       "license": "DejaVu Fonts license",
       "licenseUrl": "https://github.com/dejavu-fonts/dejavu-fonts?tab=License-1-ov-file#",
       "notes": "",
-      "positioningErrors": [
-        "qof w/ ḥataf segol",
-        "qof w/ ḥataf pataḥ",
-        "qof w/ ḥataf qamats",
-        "yud w/ ḥiriq",
-        "khaf sofit w/ qamats",
-        "nun sofit w/ qamats",
-        "vav w/ ḥolam",
-        "lamed w/ ḥolam",
-        "qof w/ qubutz",
-        "shin/sin w/ dagesh",
-        "rafé",
-        "varika",
-        "niqqud w/ resh",
-        "qamats qatan shape"
-      ],
       "scriptTags": [
         "hebrew-latin",
         "latin-extended",
@@ -1561,10 +1125,6 @@
       "license": "SIL OFL 1.1",
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "May display diacritic positioning errors in text editor/layout software.",
-      "positioningErrors": [
-        "nun sofit w/ qamats",
-        "vav w/ ḥolam ḥaser for vav"
-      ],
       "scriptTags": [
         "hebrew-latin"
       ]
@@ -1586,20 +1146,6 @@
       "license": "GPL 3.0",
       "licenseUrl": "http://www.gnu.org/licenses/gpl-3.0.en.html",
       "notes": "",
-      "positioningErrors": [
-        "qof w/ ḥataf segol",
-        "qamats qatan",
-        "vav w/ ḥolam",
-        "yud w/ dagesh",
-        "shin/sin w/ dagesh",
-        "meteg",
-        "shin/sin w/ rafé",
-        "varika",
-        "upper dot",
-        "lower dot",
-        "Yiddish yud yud w/ pataḥ",
-        "qamats qatan shape"
-      ],
       "scriptTags": [
         "hebrew-latin",
         "latin-extended",
@@ -1624,13 +1170,6 @@
       "license": "SIL OFL 1.1",
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "",
-      "positioningErrors": [
-        "lamed w/ ḥataf segol",
-        "yud w/ ḥiriq",
-        "lower dot",
-        "Yiddish yud yud w/ pataḥ",
-        "qamats qatan shape"
-      ],
       "scriptTags": [
         "hebrew-latin",
         "latin-extended",
@@ -1655,27 +1194,6 @@
       "license": "SIL OFL 1.1",
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "",
-      "positioningErrors": [
-        "sheva",
-        "ḥataf segol",
-        "mem w/ ḥataf pataḥ",
-        "resh w/ ḥataf pataḥ",
-        "mem w/ ḥataf qamats",
-        "resh w/ ḥataf qamats",
-        "ḥiriq",
-        "tsere",
-        "segol",
-        "mem w/ pataḥ",
-        "resh w/ pataḥ",
-        "mem w/ qamats",
-        "resh w/ qamats",
-        "ḥolam",
-        "vav w/ ḥolam ḥaser for vav",
-        "qubutz",
-        "dagesh",
-        "nun w/ rafé",
-        "Yiddish yud w/ ḥiriq"
-      ],
       "scriptTags": [
         "hebrew-only"
       ]
@@ -1697,22 +1215,6 @@
       "license": "SIL OFL 1.1",
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "",
-      "positioningErrors": [
-        "sheva",
-        "ḥataf segol",
-        "ḥataf pataḥ",
-        "ḥataf qamats",
-        "ḥiriq",
-        "tsere",
-        "nun w/ segol",
-        "tsadi w/ segol",
-        "ḥolam",
-        "vav w/ ḥolam ḥaser for vav",
-        "qubutz",
-        "dagesh",
-        "bet w/ rafé",
-        "Yiddish yud w/ ḥiriq"
-      ],
       "scriptTags": [
         "hebrew-only"
       ]
@@ -1734,12 +1236,6 @@
       "license": "SIL OFL 1.1",
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "",
-      "positioningErrors": [
-        "nun sofit w/ qamats",
-        "vav w/ ḥolam",
-        "sin w/ ḥolam",
-        "qamats qatan shape"
-      ],
       "scriptTags": [
         "hebrew-latin"
       ]
@@ -1761,16 +1257,6 @@
       "license": "SIL OFL 1.1",
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "",
-      "positioningErrors": [
-        "nun w/ ḥataf segol",
-        "nun w/ ḥataf qamats",
-        "yud w/ ḥiriq",
-        "alef w/ qubutz",
-        "ayin w/ dagesh",
-        "meteg",
-        "varika",
-        "Yiddish yud yud w/ pataḥ"
-      ],
       "scriptTags": [
         "hebrew-latin",
         "yiddish",
@@ -1794,19 +1280,6 @@
       "license": "SIL OFL 1.1",
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "",
-      "positioningErrors": [
-        "yud w/ ḥiriq",
-        "qof w/ ḥiriq",
-        "resh w/ tsere",
-        "resh w/ segol",
-        "resh w/ pataḥ",
-        "alef w/ qubutz",
-        "ayin w/ dagesh",
-        "meteg",
-        "lamed w/ rafé",
-        "varika",
-        "Yiddish yud yud w/ pataḥ"
-      ],
       "scriptTags": [
         "hebrew-latin",
         "yiddish",
@@ -1830,17 +1303,6 @@
       "license": "SIL OFL 1.1",
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "",
-      "positioningErrors": [
-        "qof w/ ḥataf segol",
-        "qof w/ ḥataf pataḥ",
-        "qof w/ ḥataf qamats",
-        "nun sofit w/ qamats",
-        "sin w/ ḥolam",
-        "vav w/ ḥolam ḥaser for vav",
-        "yud w/ qubutz",
-        "tav w/ qubutz",
-        "qamats qatan shape"
-      ],
       "scriptTags": [
         "hebrew-latin"
       ]
@@ -1862,19 +1324,6 @@
       "license": "SIL OFL 1.1",
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "",
-      "positioningErrors": [
-        "pe sofit w/ sheva",
-        "qof w/ ḥataf segol",
-        "qof w/ ḥataf pataḥ",
-        "qof w/ ḥataf qamats",
-        "nun sofit w/ qamats",
-        "sin w/ ḥolam",
-        "vav w/ ḥolam ḥaser for vav",
-        "tav w/ qubutz",
-        "ayin w/ dagesh",
-        "pe sofit w/ dagesh",
-        "qamats qatan shape"
-      ],
       "scriptTags": [
         "hebrew-latin"
       ]
@@ -1896,14 +1345,6 @@
       "license": "SIL OFL 1.1",
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "",
-      "positioningErrors": [
-        "alef w/ dagesh",
-        "mem w/ dagesh",
-        "shin/sin w/ dagesh",
-        "meteg",
-        "rafé",
-        "qamats qatan shape"
-      ],
       "scriptTags": [
         "hebrew-only"
       ]
@@ -1925,16 +1366,6 @@
       "license": "SIL OFL 1.1",
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "",
-      "positioningErrors": [
-        "yud w/ ḥiriq",
-        "khaf sofit w/ qamats",
-        "vav w/ ḥolam",
-        "shin/sin w/ ḥolam",
-        "vav w/ ḥolam ḥaser for vav",
-        "ḥet w/ dagesh",
-        "ayin w/ dagesh",
-        "qamats qatan shape"
-      ],
       "scriptTags": [
         "hebrew-only"
       ]
@@ -1956,13 +1387,6 @@
       "license": "SIL OFL 1.1",
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "May display diacritic positioning errors in text editor/layout software.",
-      "positioningErrors": [
-        "yud w/ ḥiriq",
-        "dagesh",
-        "nun w/ rafé",
-        "niqqud w/ resh",
-        "Yiddish yud w/ ḥiriq"
-      ],
       "scriptTags": [
         "hebrew-latin"
       ]
@@ -1984,13 +1408,6 @@
       "license": "SIL OFL 1.1",
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "May display diacritic positioning errors in text editor/layout software.",
-      "positioningErrors": [
-        "qof w/ ḥataf segol",
-        "nun sofit w/ qamats",
-        "vav w/ ḥolam",
-        "sin w/ ḥolam",
-        "tav w/ qubutz"
-      ],
       "scriptTags": [
         "hebrew-latin"
       ]
@@ -2012,17 +1429,6 @@
       "license": "GPL 2.0",
       "licenseUrl": "http://en.wikipedia.org/wiki/GNU_General_Public_License",
       "notes": "",
-      "positioningErrors": [
-        "mem sofit w/ ḥiriq",
-        "nun sofit w/ qamats",
-        "vav w/ ḥolam",
-        "meteg",
-        "rafé",
-        "varika",
-        "upper dot",
-        "lower dot",
-        "Yiddish yud w/ ḥiriq"
-      ],
       "scriptTags": [
         "hebrew-only",
         "yiddish",
@@ -2046,11 +1452,6 @@
       "license": "GPL+FE",
       "licenseUrl": "http://en.wikipedia.org/wiki/GNU_GPL_font_exception",
       "notes": "",
-      "positioningErrors": [
-        "segol",
-        "rafé",
-        "qamats qatan shape"
-      ],
       "scriptTags": [
         "hebrew-latin"
       ]
@@ -2072,13 +1473,6 @@
       "license": "LPPL 1.3c",
       "licenseUrl": "http://en.wikipedia.org/wiki/LaTeX_Project_Public_License",
       "notes": "Modified with improvements by Mordechai Shaliehsaboo",
-      "positioningErrors": [
-        "alef w/ dagesh",
-        "masora circle",
-        "lower dot",
-        "Yiddish yud w/ ḥiriq",
-        "qamats qatan shape"
-      ],
       "scriptTags": [
         "hebrew-latin",
         "yiddish",
@@ -2102,17 +1496,6 @@
       "license": "UFL 1.0",
       "licenseUrl": "http://font.ubuntu.com/licence/",
       "notes": "",
-      "positioningErrors": [
-        "yud w/ ḥiriq",
-        "alef w/ rafé",
-        "lamed w/ rafé",
-        "tsadi w/ rafé",
-        "alef w/ varika",
-        "lamed w/ varika",
-        "tsadi w/ varika",
-        "lower dot",
-        "qamats qatan shape"
-      ],
       "scriptTags": [
         "hebrew-only",
         "yiddish",
@@ -2136,29 +1519,6 @@
       "license": "GPL 2.0",
       "licenseUrl": "http://en.wikipedia.org/wiki/GNU_General_Public_License",
       "notes": "",
-      "positioningErrors": [
-        "sheva",
-        "lamed w/ ḥataf segol",
-        "nun w/ ḥataf segol",
-        "ḥataf pataḥ",
-        "lamed w/ ḥataf qamats",
-        "nun w/ ḥataf qamats",
-        "ḥiriq",
-        "tsere",
-        "segol",
-        "pataḥ",
-        "qamats",
-        "qamats qatan",
-        "sin w/ ḥolam",
-        "qubutz",
-        "meteg",
-        "rafé",
-        "varika",
-        "upper dot",
-        "lower dot",
-        "Yiddish yud w/ ḥiriq",
-        "Yiddish yud yud w/ pataḥ"
-      ],
       "scriptTags": [
         "hebrew-only",
         "yiddish",
@@ -2182,31 +1542,6 @@
       "license": "SIL OFL 1.1",
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "",
-      "positioningErrors": [
-        "sheva",
-        "lamed w/ ḥataf segol",
-        "nun w/ ḥataf segol",
-        "tav w/ ḥataf segol",
-        "ḥataf pataḥ",
-        "lamed w/ ḥataf qamats",
-        "nun w/ ḥataf qamats",
-        "tav w/ ḥataf qamats",
-        "ḥiriq",
-        "tsere",
-        "segol",
-        "pataḥ",
-        "qamats",
-        "qamats qatan",
-        "vav w/ ḥolam ḥaser for vav",
-        "lamed w/ qubutz",
-        "nun w/ qubutz",
-        "tav w/ qubutz",
-        "yud w/ dagesh",
-        "ayin w/ dagesh",
-        "tav w/ dagesh",
-        "rafé",
-        "qamats qatan shape"
-      ],
       "scriptTags": [
         "hebrew-only"
       ]
@@ -2228,20 +1563,6 @@
       "license": "GPL+FE",
       "licenseUrl": "http://en.wikipedia.org/wiki/GNU_GPL_font_exception",
       "notes": "",
-      "positioningErrors": [
-        "resh w/ sheva",
-        "mem sofit w/ ḥiriq",
-        "resh w/ ḥiriq",
-        "resh w/ tsere",
-        "vav w/ ḥolam",
-        "qubutz",
-        "dagesh",
-        "dalet w/ meteg",
-        "resh w/ meteg",
-        "lamed w/ rafé",
-        "shin w/ rafé",
-        "qamats qatan shape"
-      ],
       "scriptTags": [
         "hebrew-only"
       ]
@@ -2263,21 +1584,6 @@
       "license": "GPL+FE, SIL OFL 1.1",
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "",
-      "positioningErrors": [
-        "shin/sin w/ sheva",
-        "shin/sin w/ tsere",
-        "shin/sin w/ segol",
-        "nun sofit w/ qamats",
-        "vav w/ ḥolam",
-        "lamed w/ ḥolam",
-        "dagesh",
-        "dalet w/ meteg",
-        "shin/sin w/ meteg",
-        "lamed w/ rafé",
-        "shin/sin w/ rafé",
-        "niqqud w/ qof",
-        "niqqud w/ resh"
-      ],
       "scriptTags": [
         "hebrew-latin",
         "latin-extended"
@@ -2300,20 +1606,6 @@
       "license": "GPL+FE, SIL OFL 1.1",
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "",
-      "positioningErrors": [
-        "shin/sin w/ sheva",
-        "shin/sin w/ tsere",
-        "qamats",
-        "vav w/ ḥolam",
-        "lamed w/ ḥolam",
-        "dagesh",
-        "dalet w/ meteg",
-        "shin/sin w/ meteg",
-        "lamed w/ rafé",
-        "shin/sin w/ rafé",
-        "niqqud w/ qof",
-        "niqqud w/ resh"
-      ],
       "scriptTags": [
         "hebrew-latin",
         "latin-extended"
@@ -2336,27 +1628,6 @@
       "license": "GPL & SIL OFL 1.1",
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "",
-      "positioningErrors": [
-        "sheva",
-        "ḥataf segol",
-        "ḥataf pataḥ",
-        "ḥataf qamats",
-        "mem sofit w/ ḥiriq",
-        "qof w/ ḥiriq",
-        "resh w/ ḥiriq",
-        "qof w/ tsere",
-        "resh w/ tsere",
-        "segol",
-        "qof w/ pataḥ",
-        "resh w/ pataḥ",
-        "qamats",
-        "ḥolam",
-        "vav w/ ḥolam ḥaser for vav",
-        "qubutz",
-        "dagesh",
-        "meteg",
-        "rafé"
-      ],
       "scriptTags": [
         "hebrew-latin",
         "latin-extended"
@@ -2379,7 +1650,6 @@
       "license": "GPL+FE, SIL OFL 1.1",
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "letter display only. not intended for use with niqqud",
-      "positioningErrors": [],
       "scriptTags": [
         "hebrew-latin"
       ]
@@ -2401,19 +1671,6 @@
       "license": "SIL OFL 1.1",
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "",
-      "positioningErrors": [
-        "ḥataf segol",
-        "segol",
-        "yud w/ dagesh",
-        "dalet w/ meteg",
-        "ayin w/ meteg",
-        "lamed w/ rafé",
-        "lower dot",
-        "niqqud w/ resh",
-        "Yiddish yud w/ ḥiriq",
-        "Yiddish yud yud w/ pataḥ",
-        "qamats qatan shape"
-      ],
       "scriptTags": [
         "hebrew-only",
         "yiddish",
@@ -2437,14 +1694,6 @@
       "license": "SIL OFL 1.1",
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "diacritics properly positioned in LibreOffice Writer but not on the web",
-      "positioningErrors": [
-        "vav w/ ḥolam ḥaser for vav",
-        "meteg",
-        "lower dot",
-        "niqqud w/ shin/sin",
-        "Yiddish yud yud w/ pataḥ",
-        "qamats qatan shape"
-      ],
       "scriptTags": [
         "hebrew-only",
         "ladino"
@@ -2467,11 +1716,6 @@
       "license": "SIL OFL 1.1",
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "",
-      "positioningErrors": [
-        "vav w/ ḥolam",
-        "dagesh",
-        "niqqud w/ resh"
-      ],
       "scriptTags": [
         "hebrew-latin",
         "latin-extended"
@@ -2494,13 +1738,6 @@
       "license": "SIL OFL 1.1",
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "",
-      "positioningErrors": [
-        "resh w/ sheva",
-        "resh w/ ḥiriq",
-        "resh w/ tsere",
-        "resh w/ pataḥ",
-        "ayin w/ dagesh"
-      ],
       "scriptTags": [
         "hebrew-latin",
         "yiddish",
@@ -2524,25 +1761,6 @@
       "license": "GPL+FE",
       "licenseUrl": "http://en.wikipedia.org/wiki/GNU_GPL_font_exception",
       "notes": "",
-      "positioningErrors": [
-        "sheva",
-        "ḥataf segol",
-        "ḥataf pataḥ",
-        "ḥataf qamats",
-        "ḥiriq",
-        "tsere",
-        "segol",
-        "pataḥ",
-        "qamats",
-        "qubutz",
-        "ḥet w/ dagesh",
-        "ayin w/ dagesh",
-        "meteg",
-        "rafé",
-        "varika",
-        "upper dot",
-        "Yiddish yud yud w/ pataḥ"
-      ],
       "scriptTags": [
         "hebrew-latin",
         "ladino"
@@ -2565,11 +1783,10 @@
       "license": "SIL OFL 1.1",
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "",
-      "positioningErrors": [],
       "scriptTags": [
         "hebrew-only"
       ]
-    },    
+    },
     {
       "slug": "amatica-sc",
       "name": "Amatica SC",
@@ -2587,11 +1804,10 @@
       "license": "SIL OFL 1.1",
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "",
-      "positioningErrors": [],
       "scriptTags": [
         "hebrew-latin"
       ]
-    },    
+    },
     {
       "slug": "meldo-rashi",
       "name": "Meldo Rashi",
@@ -2609,18 +1825,6 @@
       "license": "SIL OFL 1.1",
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "",
-      "positioningErrors": [
-        "alef w/ pataḥ",
-        "alef w/ qamats",
-        "vav w/ ḥolam",
-        "dagesh",
-        "rafé",
-        "lower dot",
-        "niqqud w/ resh",
-        "niqqud w/ shin/sin",
-        "Yiddish yud w/ ḥiriq",
-        "Yiddish yud yud w/ pataḥ"
-      ],
       "scriptTags": [
         "hebrew-latin",
         "yiddish",
@@ -2644,12 +1848,11 @@
       "license": "SIL OFL 1.1",
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "no niqqud/t’amim",
-      "positioningErrors": [],
       "scriptTags": [
         "hebrew-latin",
         "ladino"
       ]
-    },    
+    },
     {
       "slug": "meldo-solitreo",
       "name": "Meldo Solitreo",
@@ -2667,21 +1870,6 @@
       "license": "SIL OFL 1.1",
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "",
-      "positioningErrors": [
-        "vav w/ ḥolam",
-        "dagesh",
-        "meteg",
-        "rafé",
-        "varika",
-        "masora circle",
-        "upper dot",
-        "lower dot",
-        "niqqud w/ he",
-        "niqqud w/ shin/sin",
-        "niqqud w/ tav",
-        "Yiddish yud w/ ḥiriq",
-        "Yiddish yud yud w/ pataḥ"
-      ],
       "scriptTags": [
         "hebrew-latin",
         "yiddish",
@@ -2705,12 +1893,11 @@
       "license": "GPL+FE",
       "licenseUrl": "http://en.wikipedia.org/wiki/GNU_GPL_font_exception",
       "notes": "",
-      "positioningErrors": [],
       "scriptTags": [
         "hebrew-only",
         "yiddish"
       ]
-    },    
+    },
     {
       "slug": "refoyl",
       "name": "Refoyl",
@@ -2728,12 +1915,11 @@
       "license": "GPL+FE",
       "licenseUrl": "http://en.wikipedia.org/wiki/GNU_GPL_font_exception",
       "notes": "",
-      "positioningErrors": [],
       "scriptTags": [
         "hebrew-only",
         "yiddish"
       ]
-    },    
+    },
     {
       "slug": "evelyn-yehoash-s-esther",
       "name": "Evelyn Yehoash’s Esther",
@@ -2751,11 +1937,10 @@
       "license": "SIL OFL 1.1",
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "",
-      "positioningErrors": [],
       "scriptTags": [
         "hebrew-only"
       ]
-    },    
+    },
     {
       "slug": "lulav-clm",
       "name": "Lulav CLM",
@@ -2773,7 +1958,6 @@
       "license": "GPL 2.0",
       "licenseUrl": "http://en.wikipedia.org/wiki/GNU_General_Public_License",
       "notes": "no niqqud/t’amim",
-      "positioningErrors": [],
       "scriptTags": [
         "hebrew-only"
       ]
@@ -2795,7 +1979,6 @@
       "license": "GPL 2.0",
       "licenseUrl": "http://en.wikipedia.org/wiki/GNU_General_Public_License",
       "notes": "no niqqud/t’amim",
-      "positioningErrors": [],
       "scriptTags": [
         "hebrew-latin"
       ]
@@ -2817,7 +2000,6 @@
       "license": "SIL OFL 1.1",
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "no niqqud/t’amim",
-      "positioningErrors": [],
       "scriptTags": [
         "hebrew-latin"
       ]
@@ -2839,7 +2021,6 @@
       "license": "GPL 2.0",
       "licenseUrl": "http://en.wikipedia.org/wiki/GNU_General_Public_License",
       "notes": "no niqqud/t’amim",
-      "positioningErrors": [],
       "scriptTags": [
         "hebrew-only"
       ]
@@ -2861,7 +2042,6 @@
       "license": "GPL 2.0",
       "licenseUrl": "http://en.wikipedia.org/wiki/GNU_General_Public_License",
       "notes": "no niqqud/t’amim",
-      "positioningErrors": [],
       "scriptTags": [
         "hebrew-only"
       ]
@@ -2883,7 +2063,6 @@
       "license": "GPL 2.0",
       "licenseUrl": "http://en.wikipedia.org/wiki/GNU_General_Public_License",
       "notes": "no niqqud/t’amim",
-      "positioningErrors": [],
       "scriptTags": [
         "hebrew-only"
       ]
@@ -2905,7 +2084,6 @@
       "license": "SIL OFL 1.1",
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "no niqqud/t’amim",
-      "positioningErrors": [],
       "scriptTags": [
         "hebrew-only"
       ]
@@ -2927,7 +2105,6 @@
       "license": "GPL 2.0",
       "licenseUrl": "http://en.wikipedia.org/wiki/GNU_General_Public_License",
       "notes": "no niqqud/t’amim",
-      "positioningErrors": [],
       "scriptTags": [
         "hebrew-only"
       ]
@@ -2949,7 +2126,6 @@
       "license": "SIL OFL 1.1",
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "no niqqud/t’amim",
-      "positioningErrors": [],
       "scriptTags": [
         "hebrew-latin"
       ]
@@ -2971,7 +2147,6 @@
       "license": "GPL 3.0",
       "licenseUrl": "http://www.gnu.org/licenses/gpl-3.0.en.html",
       "notes": "no niqqud/t’amim",
-      "positioningErrors": [],
       "scriptTags": [
         "hebrew-only"
       ]
@@ -2993,7 +2168,6 @@
       "license": "GPL 2.0",
       "licenseUrl": "http://en.wikipedia.org/wiki/GNU_General_Public_License",
       "notes": "no niqqud/t’amim",
-      "positioningErrors": [],
       "scriptTags": [
         "hebrew-only"
       ]
@@ -3015,7 +2189,6 @@
       "license": "GPL 2.0",
       "licenseUrl": "http://en.wikipedia.org/wiki/GNU_General_Public_License",
       "notes": "no niqqud/t’amim",
-      "positioningErrors": [],
       "scriptTags": [
         "hebrew-only"
       ]
@@ -3037,7 +2210,6 @@
       "license": "GPL 2.0",
       "licenseUrl": "http://en.wikipedia.org/wiki/GNU_General_Public_License",
       "notes": "no niqqud/t’amim",
-      "positioningErrors": [],
       "scriptTags": [
         "hebrew-only"
       ]
@@ -3059,7 +2231,6 @@
       "license": "GPL 2.0",
       "licenseUrl": "http://en.wikipedia.org/wiki/GNU_General_Public_License",
       "notes": "no niqqud/t’amim",
-      "positioningErrors": [],
       "scriptTags": [
         "hebrew-only"
       ]
@@ -3081,7 +2252,6 @@
       "license": "GPL 2.0",
       "licenseUrl": "http://en.wikipedia.org/wiki/GNU_General_Public_License",
       "notes": "no niqqud/t’amim",
-      "positioningErrors": [],
       "scriptTags": [
         "hebrew-only"
       ]
@@ -3103,7 +2273,6 @@
       "license": "SIL OFL 1.1",
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "no niqqud/t’amim",
-      "positioningErrors": [],
       "scriptTags": [
         "hebrew-only"
       ]
@@ -3125,7 +2294,6 @@
       "license": "SIL OFL 1.1",
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "no niqqud/t’amim",
-      "positioningErrors": [],
       "scriptTags": [
         "hebrew-only"
       ]
@@ -3147,7 +2315,6 @@
       "license": "SIL OFL 1.1",
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "no niqqud/t’amim",
-      "positioningErrors": [],
       "scriptTags": [
         "hebrew-only"
       ]
@@ -3169,7 +2336,6 @@
       "license": "SIL OFL 1.1",
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "no niqqud/t’amim",
-      "positioningErrors": [],
       "scriptTags": [
         "hebrew-only"
       ]
@@ -3191,7 +2357,6 @@
       "license": "SIL OFL 1.1",
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "no niqqud/t’amim",
-      "positioningErrors": [],
       "scriptTags": [
         "hebrew-latin"
       ]
@@ -3213,7 +2378,6 @@
       "license": "SIL OFL 1.1",
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "no niqqud/t’amim",
-      "positioningErrors": [],
       "scriptTags": [
         "hebrew-latin"
       ]
@@ -3235,7 +2399,6 @@
       "license": "SIL OFL 1.1",
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "no niqqud/t’amim",
-      "positioningErrors": [],
       "scriptTags": [
         "hebrew-only"
       ]
@@ -3257,7 +2420,6 @@
       "license": "SIL OFL 1.1",
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "no niqqud/t’amim",
-      "positioningErrors": [],
       "scriptTags": [
         "hebrew-only"
       ]
@@ -3279,7 +2441,6 @@
       "license": "GPL 2.0",
       "licenseUrl": "http://en.wikipedia.org/wiki/GNU_General_Public_License",
       "notes": "no niqqud/t’amim",
-      "positioningErrors": [],
       "scriptTags": [
         "hebrew-only"
       ]
@@ -3301,7 +2462,6 @@
       "license": "GPL 2.0",
       "licenseUrl": "http://en.wikipedia.org/wiki/GNU_General_Public_License",
       "notes": "no niqqud/t’amim",
-      "positioningErrors": [],
       "scriptTags": [
         "hebrew-only"
       ]
@@ -3323,7 +2483,6 @@
       "license": "GPL 2.0",
       "licenseUrl": "http://en.wikipedia.org/wiki/GNU_General_Public_License",
       "notes": "no niqqud/t’amim",
-      "positioningErrors": [],
       "scriptTags": [
         "hebrew-only"
       ]
@@ -3345,7 +2504,6 @@
       "license": "GPL 2.0",
       "licenseUrl": "http://en.wikipedia.org/wiki/GNU_General_Public_License",
       "notes": "no niqqud/t’amim",
-      "positioningErrors": [],
       "scriptTags": [
         "hebrew-only"
       ]
@@ -3367,7 +2525,6 @@
       "license": "SIL OFL 1.1",
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "no niqqud/t’amim",
-      "positioningErrors": [],
       "scriptTags": [
         "hebrew-only"
       ]
@@ -3389,7 +2546,6 @@
       "license": "SIL OFL 1.1",
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "no niqqud/t’amim",
-      "positioningErrors": [],
       "scriptTags": [
         "hebrew-only"
       ]
@@ -3411,7 +2567,6 @@
       "license": "GPL+FE",
       "licenseUrl": "http://en.wikipedia.org/wiki/GNU_GPL_font_exception",
       "notes": "no niqqud/t’amim",
-      "positioningErrors": [],
       "scriptTags": [
         "hebrew-only"
       ]
@@ -3433,7 +2588,6 @@
       "license": "GPL+FE",
       "licenseUrl": "http://en.wikipedia.org/wiki/GNU_GPL_font_exception",
       "notes": "no niqqud/t’amim",
-      "positioningErrors": [],
       "scriptTags": [
         "hebrew-only"
       ]
@@ -3455,7 +2609,6 @@
       "license": "GPL+FE",
       "licenseUrl": "http://en.wikipedia.org/wiki/GNU_GPL_font_exception",
       "notes": "no niqqud/t’amim",
-      "positioningErrors": [],
       "scriptTags": [
         "hebrew-only"
       ]
@@ -3477,7 +2630,6 @@
       "license": "GPL+FE",
       "licenseUrl": "http://en.wikipedia.org/wiki/GNU_GPL_font_exception",
       "notes": "no niqqud/t’amim",
-      "positioningErrors": [],
       "scriptTags": [
         "hebrew-only"
       ]
@@ -3499,7 +2651,6 @@
       "license": "SIL OFL 1.1",
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "no niqqud/t’amim",
-      "positioningErrors": [],
       "scriptTags": [
         "hebrew-only"
       ]
@@ -3521,7 +2672,6 @@
       "license": "SIL OFL 1.1",
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "no niqqud/t’amim",
-      "positioningErrors": [],
       "scriptTags": [
         "hebrew-only"
       ]
@@ -3543,7 +2693,6 @@
       "license": "SIL OFL 1.1",
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "no niqqud/t’amim",
-      "positioningErrors": [],
       "scriptTags": [
         "hebrew-only"
       ]
@@ -3565,7 +2714,6 @@
       "license": "SIL OFL 1.1",
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "no niqqud/t’amim",
-      "positioningErrors": [],
       "scriptTags": [
         "hebrew-only"
       ]
@@ -3587,7 +2735,6 @@
       "license": "SIL OFL 1.1",
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
       "notes": "no niqqud/t’amim",
-      "positioningErrors": [],
       "scriptTags": [
         "hebrew-only"
       ]
@@ -3609,7 +2756,6 @@
       "license": "GPL+FE",
       "licenseUrl": "http://en.wikipedia.org/wiki/GNU_GPL_font_exception",
       "notes": "",
-      "positioningErrors": [],
       "scriptTags": [
         "hebrew-only"
       ]
@@ -3631,7 +2777,6 @@
       "license": "GPL+FE",
       "licenseUrl": "http://en.wikipedia.org/wiki/GNU_GPL_font_exception",
       "notes": "no niqqud/t’amim",
-      "positioningErrors": [],
       "scriptTags": [
         "hebrew-only"
       ]
@@ -3653,7 +2798,6 @@
       "license": "GPL+FE",
       "licenseUrl": "http://en.wikipedia.org/wiki/GNU_GPL_font_exception",
       "notes": "no niqqud/t’amim",
-      "positioningErrors": [],
       "scriptTags": [
         "hebrew-only"
       ]
@@ -3675,7 +2819,6 @@
       "license": "GPL+FE",
       "licenseUrl": "http://en.wikipedia.org/wiki/GNU_GPL_font_exception",
       "notes": "no niqqud/t’amim",
-      "positioningErrors": [],
       "scriptTags": [
         "hebrew-only"
       ]
@@ -3697,7 +2840,6 @@
       "license": "GPL+FE",
       "licenseUrl": "http://en.wikipedia.org/wiki/GNU_GPL_font_exception",
       "notes": "no niqqud/t’amim",
-      "positioningErrors": [],
       "scriptTags": [
         "hebrew-only"
       ]
@@ -3719,7 +2861,6 @@
       "license": "GPL+FE",
       "licenseUrl": "http://en.wikipedia.org/wiki/GNU_GPL_font_exception",
       "notes": "no niqqud/t’amim",
-      "positioningErrors": [],
       "scriptTags": [
         "hebrew-only"
       ]
@@ -3741,7 +2882,6 @@
       "license": "GPL+FE",
       "licenseUrl": "http://en.wikipedia.org/wiki/GNU_GPL_font_exception",
       "notes": "no niqqud/t’amim",
-      "positioningErrors": [],
       "scriptTags": [
         "hebrew-only"
       ]
@@ -3763,7 +2903,6 @@
       "license": "GPL+FE",
       "licenseUrl": "http://en.wikipedia.org/wiki/GNU_GPL_font_exception",
       "notes": "no niqqud/t’amim",
-      "positioningErrors": [],
       "scriptTags": [
         "hebrew-only"
       ]
@@ -3785,7 +2924,6 @@
       "license": "GPL+FE",
       "licenseUrl": "http://en.wikipedia.org/wiki/GNU_GPL_font_exception",
       "notes": "no niqqud/t’amim",
-      "positioningErrors": [],
       "scriptTags": [
         "hebrew-only"
       ]
@@ -3807,7 +2945,6 @@
       "license": "GPL+FE",
       "licenseUrl": "http://en.wikipedia.org/wiki/GNU_GPL_font_exception",
       "notes": "no niqqud/t’amim",
-      "positioningErrors": [],
       "scriptTags": [
         "hebrew-only"
       ]
@@ -3829,7 +2966,6 @@
       "license": "GPL+FE",
       "licenseUrl": "http://en.wikipedia.org/wiki/GNU_GPL_font_exception",
       "notes": "find proto-canaanite alt2 and alt3 for additional letter forms",
-      "positioningErrors": [],
       "scriptTags": [
         "hebrew-only"
       ]
@@ -3851,7 +2987,6 @@
       "license": "GPL+FE",
       "licenseUrl": "http://en.wikipedia.org/wiki/GNU_GPL_font_exception",
       "notes": "Extracted from Yoram Gnat’s Proto Canaanite font: every letter’s dagesh-triggered alternate pictograph form, made directly typeable instead of requiring the base+dagesh sequence. The sans-sofit style not applied in order to show the alternative letter forms found there.",
-      "positioningErrors": [],
       "scriptTags": [
         "hebrew-only"
       ]
@@ -3873,7 +3008,6 @@
       "license": "GPL+FE",
       "licenseUrl": "http://en.wikipedia.org/wiki/GNU_GPL_font_exception",
       "notes": "Extracted from Yoram Gnat’s Proto Canaanite font: the 9 letters (dalet, vav, het, kaf, lamed, pe, tsadi, qof, shin) with a rafe-triggered third alternate pictograph form; the other 13 letters show their regular form. The sans-sofit style not applied in order to show the alternative letter forms found there.",
-      "positioningErrors": [],
       "scriptTags": [
         "hebrew-only"
       ]
