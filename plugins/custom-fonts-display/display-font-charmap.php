@@ -2,7 +2,7 @@
 <?php
 // Display Font Charmap version (date-based: YYYY.MM.DD). Bump it with every change to this page.
 // It is shown in the results note and the footer, and saved with each result as checkerVersion.
-$charmapVersion = '2026.11.29f';
+$charmapVersion = '2026.11.29g';
 
 // Initialize $fnt to a default value
 $fnt = '';
@@ -215,16 +215,25 @@ echo <<<'CHARMAPJS'
    look empty.) The gray character is the intended text, shown in the reference font.
 
    Amber cell: everything is in the font, but a mark breaks one of these rules:
-     1. No mark may touch the letter.
-     2. Marks below a letter sit centered under its lower half (yod and lamed: the whole
-        letter); under resh, centered under its stem or spanning it; under gimel and dalet,
-        anywhere from the letter's center to its stem. The lower dot, a Masoretic mark rather
-        than a vowel, sits centered under the whole letter, resh included.
+     1. No mark may touch the letter. (A mark whose own dots nearly meet, like some segols and
+        qubutzes, may count as fewer pieces in one rendering than another; it touches only if a
+        piece's worth of its ink is joined to the letter.)
+     2. Marks below a letter sit centered under its lower half (yod: the whole letter); under
+        resh, centered under its stem or spanning it; under gimel, dalet and lamed, anywhere
+        from the letter's center to its stem. Qubutz has a slightly wider limit. Patah under he
+        and het may sit from the center to the right stem: a letter on its own is a whole word
+        to the font, and fonts that set the furtive patah (patah genuvah) move it right. The
+        lower dot, a Masoretic mark rather than a vowel, sits centered under the whole letter,
+        resh included.
      3. Vowels below a letter all keep the same distance from the baseline (the font's usual
         gap), and never crowd it. The lower dot is exempt: it sits lower, at one height under
         every letter (final forms included), clear of the lowest vowel.
-     4. Rafe, varika, masora circle and upper dot sit centered over the top of the letter.
-        (Lamed is skipped: its top is its ascender.)
+     4. Rafe, varika, masora circle and upper dot sit centered over the letter: anywhere from
+        the middle of its top edge to the middle of the whole letter (scribal fonts' tagin crowd
+        the top edge to one side). (Lamed is skipped: its top is its ascender.)
+     4c. The upper dot sits at one height over every letter, raised only to keep about the usual
+        space above taller ink beneath it (tagin, a sin dot) or, over lamed, no higher than the
+        ascender's top. The masora circle sits at the upper dot's height.
      4a. Holam on vav (U+05B9) sits centered over the vav or to the right, never to the left.
      4b. Holam haser for vav (U+05BA) sits to the left of the vav's stem, so the vav is read as
         a consonant (mitsvot, not mitsot).
@@ -250,6 +259,8 @@ echo <<<'CHARMAPJS'
    recently built, ships its own copy of Unicode's character data, which can lag behind the
    standard. If that data doesn't include them yet, the browser doesn't attach them to the
    letter and shows them misplaced whatever the font does, so those two marks are not checked.
+   A font that has a glyph for one but draws nothing with it on its own (it draws it by
+   substitution, which the browser won't apply yet) is not counted as lacking it.
    The version is found by testing one character first added in each Unicode version against
    the JavaScript engine's data, which in practice matches the browser's text layout.
    If the font moves the letter when the mark is added (sideways: Simple CLM for meteg, Ben Or
@@ -257,8 +268,10 @@ echo <<<'CHARMAPJS'
    and Shuneet), the cell is redrawn shifted so the letter lines up, then measured. A precomposed
    glyph whose letter differs from the plain letter only along its edges is measured too. A cell
    that draws (almost) nothing counts as not yet supported (gray). If it swaps
-   ayin for the alternative ayin (U+FB20) under a vowel, the mark is measured against U+FB20. Any
-   other change of letter shape means the mark can't be isolated: the cell is left unchecked,
+   ayin for the alternative ayin (U+FB20) under a vowel, the mark is measured against U+FB20. If it
+   draws exactly the font's own precomposed character for the letter and mark (U+FB1D..U+FB4E,
+   such as vav with holam in Dorian CLM Italic), that is the designer's form and the cell passes.
+   Any other change of letter shape means the mark can't be isolated: the cell is left unchecked,
    outlined in yellow. Cells skipped because the browser's Unicode data is too old get a light
    blue outline instead.
    These are geometric heuristics, so amber means "worth a look", not "certainly wrong".
@@ -283,6 +296,12 @@ echo <<<'CHARMAPJS'
   var GAP_VARIATION = 0.1;    // how far a vowel's gap may differ from the font's usual gap
   var LOWER_DOT_VARIATION = 0.02; // how far the lower dot's height may differ from letter to letter
   var LOWER_DOT_CLEAR = 0.03;     // smallest space between the lower dot and the lowest vowel below a letter
+  var UPPER_DOT_VARIATION = 0.02; // how far the upper dot's height may differ from letter to letter
+  var CIRCLE_HEIGHT = 0.03;       // how far the masora circle's height may differ from the upper dot's
+  var RAISE_SLACK = 0.06;         // an upper dot raised over taller ink (tagin, a sin dot) may stand this
+                                  // much further above it than the font's usual space
+  var QUBUTZ_LIMIT = 0.15;        // qubutz's slanting dots read as centered a little further off
+                                  // (Taamey Ashkenaz under tav: 0.13)
   var METEG_LIMIT = 0.12;     // how far a meteg may sit from center (good fonts: within 0.12 except
                               // under ayin and samekh in a few; Noto Sans/Serif/Rashi, Dorian: 0.12-0.6)
   var HOLAM_LEFT_LIMIT = 0.03;   // holam on vav: how far left of the vav's top it may sit
@@ -316,7 +335,7 @@ echo <<<'CHARMAPJS'
   var NARROW = set([0x05D5, 0x05D6, 0x05D9, 0x05DF]);
   var DESCENDER = set([0x05DA, 0x05DF, 0x05E3, 0x05E5, 0x05E7]);
   var RESH = 0x05E8;
-  var STEM_RANGE = set([0x05D2, 0x05D3]);      // gimel, dalet: from the center to the stem
+  var STEM_RANGE = set([0x05D2, 0x05D3, 0x05DC]); // gimel, dalet, lamed: from the center to the stem
   var LOWER_DOT = 0x05C5, METEG = 0x05BD, YIDDISH_YOD_HIRIQ = 0xFB1D, YIDDISH_YOD_YOD_PATAH = 0xFB1F;
   var QOF = 0x05E7, DALET = 0x05D3, QAMATS = 0x05B8, QAMATS_QATAN = 0x05C7;
   var AYIN = 0x05E2, FINAL_MEM = 0x05DD, HIRIQ = 0x05B4, ALT_AYIN = 0xFB20;
@@ -359,9 +378,10 @@ echo <<<'CHARMAPJS'
                0xFB25: 0x05DC, 0xFB26: 0x05DD, 0xFB27: 0x05E8, 0xFB28: 0x05EA };
   // Forms that must look different from the plain letter(s) they're built on
   var DIFFERS_FROM = { 0xFB20: 0x05E2, 0xFB2E: 0x05D0, 0xFB2F: 0x05D0, 0xFB1D: 0x05D9, 0xFB1F: 0x05F2 };
-  var WHOLE = set([0x05D9, 0x05DC]);             // yod, lamed: center on the whole letter
+  var WHOLE = set([0x05D9]);                     // yod: center on the whole letter
   var HATAF = set([0x05B1, 0x05B2, 0x05B3]);
   var VAV = 0x05D5, HOLAM = 0x05B9, HOLAM_HASER = 0x05BA, LAMED = 0x05DC;
+  var HE = 0x05D4, HET = 0x05D7, PATAH = 0x05B7, QUBUTZ = 0x05BB, UPPER_DOT = 0x05C4, MASORA_CIRCLE = 0x05AF;
 
   function isMark(cp) {
     return (cp >= 0x0591 && cp <= 0x05BD) || cp === 0x05BF || cp === 0x05C1 || cp === 0x05C2 ||
@@ -451,6 +471,12 @@ echo <<<'CHARMAPJS'
       var fm = aboveBaseline(g);
       return [(fm[0] + fm[1]) / 2, fm[1]];
     }
+    if ((letter === HE || letter === HET) && mark === PATAH) {
+      // A letter on its own is a whole word to the font, so fonts that set the furtive patah
+      // (patah genuvah, as in ruaḥ) move it under the right stem: from the center to that stem
+      var lp = bandCenter(g, 'bottom', 0.5);
+      return [lp, Math.max(lp, stemCenter(g))];
+    }
     if (letter === RESH) { var s = stemCenter(g); return [s, s]; }
     if (STEM_RANGE[letter]) { var t = stemCenter(g); return [Math.min(whole, t), Math.max(whole, t)]; }
     if (WHOLE[letter]) return [whole, whole];
@@ -472,11 +498,24 @@ echo <<<'CHARMAPJS'
     return (xa + xb) / 2;
   }
 
+  // A Unicode 18.0 mark the font has a glyph for but draws nothing with on its own: fonts that
+  // draw it by substitution (Taamey David, Keter YG: dagesh hazaq -> dagesh) can't do so until the
+  // browser knows the character is Hebrew. Not the font's fault, so the browser outline instead.
+  // Has a glyph: drawn with the reference font behind it, nothing shows (a font without the
+  // character would let the reference font draw it).
+  var PROBE = SIZE + 'px "' + FNT + '", "HebrewReference"';
+  function awaitsU18(cp) {
+    return !BROWSER_HAS_U18 && !!UNICODE18[cp] && ink(NBSP + String.fromCodePoint(cp), PROBE).area === 0;
+  }
+
   var covered = {};
   function inFont(cp) {
     if (!(cp in covered)) {
       var ch = String.fromCodePoint(cp);
       covered[cp] = ink(isMark(cp) ? NBSP + ch : ch).area > 0;
+      // A mark the font draws only by substitution on a Hebrew letter (dagesh hazaq -> dagesh in
+      // Taamey David, Keter YG) shows nothing after a no-break space: try it on bet
+      if (!covered[cp] && isMark(cp)) covered[cp] = ink('\u05D1' + ch).area > ink('\u05D1').area + 4;
     }
     return covered[cp];
   }
@@ -637,7 +676,8 @@ echo <<<'CHARMAPJS'
     // Pieces closer than 2 px count as one, so a mark whose own strokes nearly meet (qamats
     // qatan in some fonts) isn't split differently from one rendering to the next.
     var minPiece = Math.max(4, MIN_PIECE * m.area);
-    var markPieces = groups(pieces(m.mask, null, 1), minPiece).length;
+    var markGroups = groups(pieces(m.mask, null, 1), minPiece), markPieces = markGroups.length;
+    var smallestPiece = Math.min.apply(null, markGroups.map(function (g2) { return g2.length; }));
     // Drawn on its own the mark leaves (almost) no ink, so there is nothing to compare against
     if (!markPieces) return { letter: letter, mark: mark, swapped: true,
                               why: 'the mark can’t be isolated: drawn on its own (without the letter) it leaves almost no ink' };
@@ -651,9 +691,14 @@ echo <<<'CHARMAPJS'
     }
     var free = groups(freeComps, minPiece);
     var freePx = [].concat.apply([], free);
-    // Touching: a piece of the mark has joined the letter, or most of its ink has
-    // (the second catches a mark only partly joined to the letter)
-    var touches = free.length < markPieces || freePx.length < 0.6 * m.area;
+    // Ink the mark adds that is joined to the letter
+    var joinedPx = moAll.length - freeComps.reduce(function (n, px) { return n + px.length; }, 0);
+    // Touching: a piece of the mark has joined the letter, or most of its ink has (the second
+    // catches a mark only partly joined to the letter). Fewer free pieces than the mark has
+    // count only when a piece's worth of ink really joined the letter: dots that nearly meet
+    // (a segol's or qubutz's) can merge into one piece in one rendering and not in another.
+    var touches = (free.length < markPieces && joinedPx >= Math.max(4, 0.3 * smallestPiece)) ||
+                  freePx.length < 0.6 * m.area;
     var hidden = !free.length && moAll.length < 0.5 * m.area;
     // Measure the mark from its free pieces when they are all there; otherwise from every
     // pixel the mark adds to the letter
@@ -694,14 +739,22 @@ echo <<<'CHARMAPJS'
     return r;
   }
 
-  function problems(r, medianGap, lowerDot) {
+  // Top of the letter's ink under a mark above it, or beside it within the mark's width
+  function inkTopNear(r) {
+    var under = H, reach = r.mo.x1 - r.mo.x0 + 1;   // the letter with its shin or sin dot
+    for (var ux = Math.max(0, r.mo.x0 - reach); ux <= Math.min(W - 1, r.mo.x1 + reach); ux++)
+      for (var uy = 0; uy < under; uy++) if (r.b.mask[uy * W + ux]) { under = uy; break; }
+    return under;
+  }
+  function problems(r, medianGap, lowerDot, upperDot) {
     var out = [], L = r.letter, M = r.mark;
     r.metrics = ['pieces of the mark standing free of the letter: ' + r.freePieces + ' of ' + r.markPieces];
     if (r.hidden)
       out.push('the mark is drawn over the letter and can’t be seen');
     else if (r.touches)
-      out.push('the mark touches the letter (' + (r.markPieces - r.freePieces) + ' of its ' + r.markPieces +
-               (r.markPieces === 1 ? ' piece joins' : ' pieces join') + ' the letter’s ink)');
+      out.push('the mark touches the letter (' + (r.freePieces < r.markPieces
+        ? (r.markPieces - r.freePieces) + ' of its ' + r.markPieces + (r.markPieces === 1 ? ' piece joins' : ' pieces join')
+        : 'most of its ink joins') + ' the letter’s ink)');
     if (!r.mo.area) return out;
     // The lower dot sits at one height under every letter (final forms included), low enough to
     // clear the lowest vowel the font draws below a letter
@@ -737,9 +790,9 @@ echo <<<'CHARMAPJS'
       }
       // Under resh, a wide mark (patah, qamats) may be shifted so that it spans the stem
       if (L === RESH && M !== LOWER_DOT && r.mo.x0 <= target[0] && target[0] <= r.mo.x1) off = 0;
-      r.metrics.push('off-center ' + em(off) + ' (limit ' + (M === METEG ? METEG_LIMIT : CENTER_LIMIT).toFixed(2) + ')', 'gap ' + em(r.gap) +
+      var limit = M === METEG ? METEG_LIMIT : M === QUBUTZ ? QUBUTZ_LIMIT : CENTER_LIMIT;
+      r.metrics.push('off-center ' + em(off) + ' (limit ' + limit.toFixed(2) + ')', 'gap ' + em(r.gap) +
                      (medianGap != null ? ' (usual ' + em(medianGap) + ')' : ''));
-      var limit = M === METEG ? METEG_LIMIT : CENTER_LIMIT;
       if (off > limit * SIZE) {
         if (L === FINAL_MEM && M === HIRIQ && r.cx < target[0])
           out.push('the hiriq sits ' + em(off) + ' to the left of the final mem; it stands for a missing yod ' +
@@ -773,10 +826,36 @@ echo <<<'CHARMAPJS'
                  ' the vav’s stem; it belongs to the left of the stem, at least ' + HASER_MIN_LEFT.toFixed(2) +
                  ' em, so it isn’t read as a holam male (mitsvot, not mitsot)');
     } else if (ABOVE_CENTER[M] && L !== LAMED) {
-      var t = bandCenter(r.bare, 'top');
-      r.metrics.push('off-center ' + em(Math.abs(r.cx - t)) + ' (limit ' + CENTER_LIMIT.toFixed(2) + ')');
-      if (Math.abs(r.cx - t) > tol)
-        out.push('not centered over the top of the letter (off by ' + em(Math.abs(r.cx - t)) + ')');
+      // Centered over the letter: anywhere from the middle of its top edge to the middle of the
+      // whole letter (scribal fonts' tagin crowd the top edge to one side, and a mark set over the
+      // letter's body, clear of them, still reads as centered)
+      var t = bandCenter(r.bare, 'top'), mid = (r.bare.box.x0 + r.bare.box.x1) / 2;
+      var offTop = distance(r.cx, [Math.min(t, mid), Math.max(t, mid)]);
+      r.metrics.push('off-center ' + em(offTop) + ' (limit ' + CENTER_LIMIT.toFixed(2) + ')');
+      if (offTop > tol)
+        out.push('not centered over the top of the letter (off by ' + em(offTop) + ')');
+    }
+    // The upper dot sits at one height over every letter, raised only as far as the letter itself
+    // reaches higher (lamed's ascender, tagin); the masora circle sits at the upper dot's height
+    if ((M === UPPER_DOT || M === MASORA_CIRCLE) && upperDot && upperDot.usual != null && !r.touches) {
+      var bottom = r.mo.y1, usual = upperDot.usual;
+      var lim = (M === UPPER_DOT ? UPPER_DOT_VARIATION : CIRCLE_HEIGHT) * SIZE;
+      // Raised only to keep about the usual space above taller ink beneath it (tagin, a sin dot),
+      // or, over lamed, beside the ascender and no higher than its top
+      var under = inkTopNear(r);
+      var raisedToClear = bottom < usual &&
+        ((upperDot.clear != null && under - bottom <= upperDot.clear + RAISE_SLACK * SIZE) ||
+         (L === LAMED && bottom >= r.b.box.y0));
+      r.metrics.push('clear of the letter by ' + em(under - bottom - 1) +
+                     (upperDot.clear != null ? ' (usual ' + em(upperDot.clear - 1) + ')' : ''));
+      r.metrics.push('bottom ' + em(Y - 1 - bottom) + ' above the baseline (upper dot usually ' + em(Y - 1 - usual) + ')');
+      if (Math.abs(bottom - usual) > lim && !raisedToClear) {
+        var dir = bottom > usual ? 'lower' : 'higher';
+        out.push(M === UPPER_DOT
+          ? dir + ' than the upper dot over the other letters (' + em(Math.abs(bottom - usual)) + ' ' + dir + ')'
+          : dir + ' than the upper dot in ' + FNT + ' (' + em(Math.abs(bottom - usual)) + ' ' + dir +
+            '); the masora circle belongs at the upper dot’s height');
+      }
     }
     return out;
   }
@@ -872,6 +951,11 @@ echo <<<'CHARMAPJS'
     return h;
   }
 
+  function quantile(a, q) {
+    if (!a.length) return null;
+    a = a.slice().sort(function (x, y) { return x - y; });
+    return a[Math.min(a.length - 1, Math.round(q * (a.length - 1)))];
+  }
   function median(a) {
     if (!a.length) return null;
     a = a.slice().sort(function (x, y) { return x - y; });
@@ -885,7 +969,7 @@ echo <<<'CHARMAPJS'
       return;
     }
     var nMissing = 0, nPosition = 0, skippedU18 = 0, skippedShape = 0, ownForms = 0, pending = [], gaps = [], findings = [],
-        lowerDotTops = [], deepestVowel = null;
+        lowerDotTops = [], upperDotBottoms = [], upperDotClear = [], deepestVowel = null;
     var rows = table.querySelectorAll('tbody tr');
     Array.prototype.forEach.call(rows, function (tr) {
       var base = tr.cells[0].textContent.replace(/\s+/g, '');
@@ -894,7 +978,7 @@ echo <<<'CHARMAPJS'
         if (!a) return;
         var text = a.textContent.replace(/\s+/g, '');
         var cps = Array.from(text).map(function (ch) { return ch.codePointAt(0); });
-        var missing = cps.filter(function (cp, i) { return cps.indexOf(cp) === i && !inFont(cp); });
+        var missing = cps.filter(function (cp, i) { return cps.indexOf(cp) === i && !inFont(cp) && !awaitsU18(cp); });
         var why = missing.length ? missing.map(label).join(', ') : null;
         if (!why && cps.length === 1) why = formProblem(cps[0]);
         if (why) {
@@ -929,6 +1013,8 @@ echo <<<'CHARMAPJS'
         if (!BROWSER_HAS_U18 && cps.some(function (cp) { return UNICODE18[cp]; })) {
           td.title = 'Not checked: ' + browserName() + '’s Unicode character data ' + UNICODE_DATA +
                      ' and doesn’t yet include this Unicode 18.0 mark, so the browser can’t attach it to the letter. ' +
+                     (cps.some(awaitsU18) ? FNT + ' has the mark but draws nothing for it on its own: it draws it by ' +
+                       'substitution (as a dagesh, say), which the browser applies only to characters it knows are Hebrew. ' : '') +
                      'Check this column in a browser whose Unicode data includes 18.0.';
           td.classList.add('issue-unchecked-browser');
           skippedU18++;
@@ -968,6 +1054,9 @@ echo <<<'CHARMAPJS'
           gaps.push(r.gap);
         if (r.mo && r.mo.area && !r.touches) {
           if (r.mark === LOWER_DOT) lowerDotTops.push(r.mo.y0);
+          else if (r.mark === UPPER_DOT && r.letter !== LAMED) {
+            upperDotBottoms.push(r.mo.y1); upperDotClear.push(inkTopNear(r) - r.mo.y1);
+          }
           else if (BELOW[r.mark]) deepestVowel = Math.max(deepestVowel == null ? -Infinity : deepestVowel, r.mo.y1);
         }
       });
@@ -980,9 +1069,12 @@ echo <<<'CHARMAPJS'
     }
     var usualGap = median(gaps), measurements = [];
     var lowerDot = { usual: median(lowerDotTops), deepestVowel: deepestVowel };
+    // The usual height is the one over the plainer letters (three quarters of the dots sit at it or
+    // higher): letters with tagin or an ascender may lift theirs, plain letters set the height
+    var upperDot = { usual: quantile(upperDotBottoms, 0.75), clear: median(upperDotClear) };
     window.charmapMeasurements = measurements;
     pending.forEach(function (p) {
-      var list = problems(p.r, usualGap, lowerDot);
+      var list = problems(p.r, usualGap, lowerDot, upperDot);
       if (list.length) {
         p.td.classList.add('issue-position');
         p.td.title = 'Possible positioning problem: ' + list.join('; ') + '.';
@@ -1110,7 +1202,8 @@ echo <<<'CHARMAPJS'
   var sample = table.textContent;
   Promise.all([
     document.fonts.load(STACK, sample),
-    document.fonts.load(BLANK, 'A')
+    document.fonts.load(BLANK, 'A'),
+    document.fonts.load(SIZE + 'px "HebrewReference"', '\u05C8\u05C9')
   ]).then(function (loaded) {
     if (!loaded[0].length) {
       fail('Automatic check unavailable: ' + FNT + ' did not load.');
