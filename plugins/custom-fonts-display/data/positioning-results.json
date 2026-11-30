@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-11-29T02:36:32.951Z",
+  "generatedAt": "2026-11-29T21:10:50.398Z",
   "browser": "Firefox 163",
   "browserUnicode": "17.0",
   "checkerVersion": "2026-11-24c",
-  "fontsJson": "/wp-content/plugins/custom-fonts-display/data/fonts.json",
+  "fontsJson": "data/fonts.json",
   "fonts": {
     "ShlomoSemiStam": {
       "counts": {
@@ -837,7 +837,7 @@
         }
       ],
       "font": "ShlomoSemiStam",
-      "checkedAt": "2026-11-29T02:26:25.679Z",
+      "checkedAt": "2026-11-29T20:48:34.862Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -2433,7 +2433,7 @@
         }
       ],
       "font": "ShlomoStam",
-      "checkedAt": "2026-11-29T02:26:28.554Z",
+      "checkedAt": "2026-11-29T20:48:38.132Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -3446,7 +3446,7 @@
         }
       ],
       "font": "SoferStamAshkenaz",
-      "checkedAt": "2026-11-29T02:26:31.581Z",
+      "checkedAt": "2026-11-29T20:48:41.131Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -4541,7 +4541,7 @@
         }
       ],
       "font": "SoferStamSefarad",
-      "checkedAt": "2026-11-29T02:26:34.460Z",
+      "checkedAt": "2026-11-29T20:48:44.163Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -5279,7 +5279,7 @@
         }
       ],
       "font": "KeterAramTsova",
-      "checkedAt": "2026-11-29T02:26:37.339Z",
+      "checkedAt": "2026-11-29T20:48:47.034Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -5932,7 +5932,7 @@
         }
       ],
       "font": "KeterYG",
-      "checkedAt": "2026-11-29T02:26:40.231Z",
+      "checkedAt": "2026-11-29T20:48:50.558Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -6928,7 +6928,7 @@
         }
       ],
       "font": "Shofar",
-      "checkedAt": "2026-11-29T02:26:43.087Z",
+      "checkedAt": "2026-11-29T20:48:53.794Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -8019,7 +8019,7 @@
         }
       ],
       "font": "TaameyAshkenaz",
-      "checkedAt": "2026-11-29T02:26:45.975Z",
+      "checkedAt": "2026-11-29T20:48:57.158Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -8744,7 +8744,7 @@
         }
       ],
       "font": "FrankSofer",
-      "checkedAt": "2026-11-29T02:26:48.766Z",
+      "checkedAt": "2026-11-29T20:49:00.942Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -10066,7 +10066,7 @@
         }
       ],
       "font": "FrankRuehlCLM",
-      "checkedAt": "2026-11-29T02:26:51.556Z",
+      "checkedAt": "2026-11-29T20:49:05.847Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -10786,7 +10786,7 @@
         }
       ],
       "font": "VilnaSofer",
-      "checkedAt": "2026-11-29T02:26:54.538Z",
+      "checkedAt": "2026-11-29T20:49:10.057Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -11506,7 +11506,7 @@
         }
       ],
       "font": "VilnaClassic",
-      "checkedAt": "2026-11-29T02:26:57.489Z",
+      "checkedAt": "2026-11-29T20:49:17.768Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -12491,7 +12491,7 @@
         }
       ],
       "font": "Cardo",
-      "checkedAt": "2026-11-29T02:27:01.077Z",
+      "checkedAt": "2026-11-29T20:49:33.750Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -13528,7 +13528,7 @@
         }
       ],
       "font": "NotoSerifHebrew",
-      "checkedAt": "2026-11-29T02:27:04.660Z",
+      "checkedAt": "2026-11-29T20:50:05.482Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -14191,7 +14191,7 @@
         }
       ],
       "font": "EzraSIL-SR",
-      "checkedAt": "2026-11-29T02:27:07.505Z",
+      "checkedAt": "2026-11-29T20:51:09.437Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -14854,7 +14854,7 @@
         }
       ],
       "font": "Shlomo",
-      "checkedAt": "2026-11-29T02:27:10.423Z",
+      "checkedAt": "2026-11-29T21:09:31.891Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -15630,7 +15630,7 @@
         }
       ],
       "font": "Hadassah",
-      "checkedAt": "2026-11-29T02:27:13.438Z",
+      "checkedAt": "2026-11-29T20:53:17.584Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -16875,7 +16875,7 @@
         }
       ],
       "font": "NotoRashiHebrew",
-      "checkedAt": "2026-11-29T02:27:16.371Z",
+      "checkedAt": "2026-11-29T21:09:34.770Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -18238,7 +18238,7 @@
         }
       ],
       "font": "MiriamMonoCLM",
-      "checkedAt": "2026-11-29T02:27:19.358Z",
+      "checkedAt": "2026-11-29T21:09:37.710Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -19035,7 +19035,7 @@
         }
       ],
       "font": "DyslexiaHebrew",
-      "checkedAt": "2026-11-29T02:27:22.271Z",
+      "checkedAt": "2026-11-29T20:57:34.389Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -19675,12 +19675,12 @@
         }
       ],
       "font": "TaameyDavidCLM",
-      "checkedAt": "2026-11-29T02:27:25.736Z",
+      "checkedAt": "2026-11-29T21:09:40.622Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
     },
-    "FiraGO": {
+    "FiraGOHebrew": {
       "counts": {
         "missing": 51,
         "position": 29,
@@ -20296,8 +20296,8 @@
           "letterKey": "tav"
         }
       ],
-      "font": "FiraGO",
-      "checkedAt": "2026-11-29T02:27:29.097Z",
+      "font": "FiraGOHebrew",
+      "checkedAt": "2026-11-29T21:09:43.430Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -21558,7 +21558,7 @@
         }
       ],
       "font": "NachlieliCLM",
-      "checkedAt": "2026-11-29T02:27:32.357Z",
+      "checkedAt": "2026-11-29T21:09:46.252Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -22674,7 +22674,7 @@
         }
       ],
       "font": "FrankCurledLamed",
-      "checkedAt": "2026-11-29T02:27:35.184Z",
+      "checkedAt": "2026-11-29T21:09:48.695Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -24062,7 +24062,7 @@
         }
       ],
       "font": "LinuxLibertine",
-      "checkedAt": "2026-11-29T02:27:37.635Z",
+      "checkedAt": "2026-11-29T21:09:51.049Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -25365,7 +25365,7 @@
         }
       ],
       "font": "FrankRuhlLibre",
-      "checkedAt": "2026-11-29T02:27:40.298Z",
+      "checkedAt": "2026-11-29T21:06:05.179Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -26061,7 +26061,7 @@
         }
       ],
       "font": "LiberationSerif",
-      "checkedAt": "2026-11-29T02:27:43.326Z",
+      "checkedAt": "2026-11-29T21:06:48.151Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -26902,7 +26902,7 @@
         }
       ],
       "font": "FreeSerif",
-      "checkedAt": "2026-11-29T02:27:46.193Z",
+      "checkedAt": "2026-11-29T21:06:51.008Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -27598,7 +27598,7 @@
         }
       ],
       "font": "Tinos",
-      "checkedAt": "2026-11-29T02:27:49.216Z",
+      "checkedAt": "2026-11-29T21:06:54.077Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -28651,7 +28651,7 @@
         }
       ],
       "font": "ShmulikCLM",
-      "checkedAt": "2026-11-29T02:27:51.731Z",
+      "checkedAt": "2026-11-29T21:06:56.826Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -29894,7 +29894,7 @@
         }
       ],
       "font": "FreeMono",
-      "checkedAt": "2026-11-29T02:27:54.314Z",
+      "checkedAt": "2026-11-29T21:06:59.547Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -30638,7 +30638,7 @@
         }
       ],
       "font": "Cousine",
-      "checkedAt": "2026-11-29T02:27:57.277Z",
+      "checkedAt": "2026-11-29T21:07:02.547Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -31673,7 +31673,7 @@
         }
       ],
       "font": "OpenSansHebrew",
-      "checkedAt": "2026-11-29T02:27:59.715Z",
+      "checkedAt": "2026-11-29T21:07:05.044Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -32472,7 +32472,7 @@
         }
       ],
       "font": "AharoniCLM",
-      "checkedAt": "2026-11-29T02:28:02.621Z",
+      "checkedAt": "2026-11-29T21:07:08.151Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -33647,7 +33647,7 @@
         }
       ],
       "font": "DavidCLM",
-      "checkedAt": "2026-11-29T02:28:05.419Z",
+      "checkedAt": "2026-11-29T21:07:11.605Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -34726,7 +34726,7 @@
         }
       ],
       "font": "DavidLibre",
-      "checkedAt": "2026-11-29T02:28:08.091Z",
+      "checkedAt": "2026-11-29T21:07:14.368Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -35423,7 +35423,7 @@
         }
       ],
       "font": "Arimo",
-      "checkedAt": "2026-11-29T02:28:11.240Z",
+      "checkedAt": "2026-11-29T21:07:17.328Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -36608,7 +36608,7 @@
         }
       ],
       "font": "Heebo",
-      "checkedAt": "2026-11-29T02:28:13.877Z",
+      "checkedAt": "2026-11-29T21:07:19.923Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -37892,7 +37892,7 @@
         }
       ],
       "font": "VarelaRound",
-      "checkedAt": "2026-11-29T02:28:16.122Z",
+      "checkedAt": "2026-11-29T21:07:22.376Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -39072,7 +39072,7 @@
         }
       ],
       "font": "MiriamCLM",
-      "checkedAt": "2026-11-29T02:28:18.865Z",
+      "checkedAt": "2026-11-29T21:07:25.151Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -40300,7 +40300,7 @@
         }
       ],
       "font": "MiriamLibre",
-      "checkedAt": "2026-11-29T02:28:21.193Z",
+      "checkedAt": "2026-11-29T21:07:27.606Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -41348,7 +41348,7 @@
         }
       ],
       "font": "Assistant",
-      "checkedAt": "2026-11-29T02:28:23.658Z",
+      "checkedAt": "2026-11-29T21:07:30.016Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -42716,7 +42716,7 @@
         }
       ],
       "font": "IBMPlexSansHebrew",
-      "checkedAt": "2026-11-29T02:28:26.235Z",
+      "checkedAt": "2026-11-29T21:07:32.366Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -42730,7 +42730,7 @@
       "summary": [],
       "findings": [],
       "font": "SimpleCLM",
-      "checkedAt": "2026-11-29T02:28:29.093Z",
+      "checkedAt": "2026-11-29T21:07:35.345Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -43893,7 +43893,7 @@
         }
       ],
       "font": "Alef",
-      "checkedAt": "2026-11-29T02:28:31.505Z",
+      "checkedAt": "2026-11-29T21:07:37.985Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -45318,7 +45318,7 @@
         }
       ],
       "font": "Bellefair",
-      "checkedAt": "2026-11-29T02:28:33.924Z",
+      "checkedAt": "2026-11-29T21:07:40.507Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -46519,7 +46519,7 @@
         }
       ],
       "font": "Carmela",
-      "checkedAt": "2026-11-29T02:28:36.329Z",
+      "checkedAt": "2026-11-29T21:07:43.288Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -47603,7 +47603,7 @@
         }
       ],
       "font": "DejaVuSans",
-      "checkedAt": "2026-11-29T02:28:39.151Z",
+      "checkedAt": "2026-11-29T21:07:46.407Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -48855,7 +48855,7 @@
         }
       ],
       "font": "Rubik",
-      "checkedAt": "2026-11-29T02:28:41.548Z",
+      "checkedAt": "2026-11-29T21:07:48.771Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -50377,7 +50377,7 @@
         }
       ],
       "font": "FreeSans",
-      "checkedAt": "2026-11-29T02:28:44.416Z",
+      "checkedAt": "2026-11-29T21:07:51.887Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -51074,7 +51074,7 @@
         }
       ],
       "font": "LiberationSans",
-      "checkedAt": "2026-11-29T02:28:47.290Z",
+      "checkedAt": "2026-11-29T21:07:54.924Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -53700,7 +53700,7 @@
         }
       ],
       "font": "PtilWide",
-      "checkedAt": "2026-11-29T02:28:49.594Z",
+      "checkedAt": "2026-11-29T21:07:57.138Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -56207,7 +56207,7 @@
         }
       ],
       "font": "PtilNarrow",
-      "checkedAt": "2026-11-29T02:28:51.929Z",
+      "checkedAt": "2026-11-29T21:07:59.443Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -57255,7 +57255,7 @@
         }
       ],
       "font": "AmaticSC",
-      "checkedAt": "2026-11-29T02:28:54.461Z",
+      "checkedAt": "2026-11-29T21:08:02.038Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -58615,7 +58615,7 @@
         }
       ],
       "font": "Shuneet_Classic_v2",
-      "checkedAt": "2026-11-29T02:28:57.052Z",
+      "checkedAt": "2026-11-29T21:08:04.672Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -59974,7 +59974,7 @@
         }
       ],
       "font": "Shuneet_Square_v2",
-      "checkedAt": "2026-11-29T02:28:59.558Z",
+      "checkedAt": "2026-11-29T21:08:07.317Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -61202,7 +61202,7 @@
         }
       ],
       "font": "SecularOne",
-      "checkedAt": "2026-11-29T02:29:02.302Z",
+      "checkedAt": "2026-11-29T21:08:09.879Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -62456,7 +62456,7 @@
         }
       ],
       "font": "SuezOne",
-      "checkedAt": "2026-11-29T02:29:04.763Z",
+      "checkedAt": "2026-11-29T21:08:12.574Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -63958,7 +63958,7 @@
         }
       ],
       "font": "Reuben",
-      "checkedAt": "2026-11-29T02:29:07.296Z",
+      "checkedAt": "2026-11-29T21:08:15.601Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -65045,7 +65045,7 @@
         }
       ],
       "font": "Hatkafa",
-      "checkedAt": "2026-11-29T02:29:09.921Z",
+      "checkedAt": "2026-11-29T21:08:18.894Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -66462,7 +66462,7 @@
         }
       ],
       "font": "Noot",
-      "checkedAt": "2026-11-29T02:29:12.643Z",
+      "checkedAt": "2026-11-29T21:08:21.311Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -67528,7 +67528,7 @@
         }
       ],
       "font": "FredokaOne",
-      "checkedAt": "2026-11-29T02:29:15.621Z",
+      "checkedAt": "2026-11-29T21:08:23.685Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -69535,7 +69535,7 @@
         }
       ],
       "font": "DorianCLM",
-      "checkedAt": "2026-11-29T02:29:18.765Z",
+      "checkedAt": "2026-11-29T21:08:26.721Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -70712,7 +70712,7 @@
         }
       ],
       "font": "MakabiYG",
-      "checkedAt": "2026-11-29T02:29:21.488Z",
+      "checkedAt": "2026-11-29T21:08:29.515Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -71441,7 +71441,7 @@
         }
       ],
       "font": "MekorotRashi",
-      "checkedAt": "2026-11-29T02:29:24.536Z",
+      "checkedAt": "2026-11-29T21:08:32.546Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -72338,7 +72338,7 @@
         }
       ],
       "font": "BenOrRashi",
-      "checkedAt": "2026-11-29T02:29:27.433Z",
+      "checkedAt": "2026-11-29T21:08:35.490Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -75236,7 +75236,7 @@
         }
       ],
       "font": "DorianCLM-Italic",
-      "checkedAt": "2026-11-29T02:29:30.527Z",
+      "checkedAt": "2026-11-29T21:08:38.623Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -77228,7 +77228,7 @@
         }
       ],
       "font": "GveretLevinAlefAlefAlef",
-      "checkedAt": "2026-11-29T02:29:33.053Z",
+      "checkedAt": "2026-11-29T21:08:41.110Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -78411,7 +78411,7 @@
         }
       ],
       "font": "Mashkit",
-      "checkedAt": "2026-11-29T02:29:35.768Z",
+      "checkedAt": "2026-11-29T21:08:43.763Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -79919,7 +79919,7 @@
         }
       ],
       "font": "Linux-Biolinum",
-      "checkedAt": "2026-11-29T02:29:38.246Z",
+      "checkedAt": "2026-11-29T21:09:53.861Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -81558,7 +81558,7 @@
         }
       ],
       "font": "Linux-Biolinum-Outline",
-      "checkedAt": "2026-11-29T02:29:40.864Z",
+      "checkedAt": "2026-11-29T21:09:57.230Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -84590,7 +84590,7 @@
         }
       ],
       "font": "Linux-Biolinum-Shadow",
-      "checkedAt": "2026-11-29T02:29:43.449Z",
+      "checkedAt": "2026-11-29T21:10:00.279Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -85680,7 +85680,7 @@
         }
       ],
       "font": "RommVilna",
-      "checkedAt": "2026-11-29T02:29:46.344Z",
+      "checkedAt": "2026-11-29T21:10:03.677Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -86960,7 +86960,7 @@
         }
       ],
       "font": "NotoSansHebrew",
-      "checkedAt": "2026-11-29T02:29:49.410Z",
+      "checkedAt": "2026-11-29T21:10:06.783Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -87900,7 +87900,7 @@
         }
       ],
       "font": "MPlus1p",
-      "checkedAt": "2026-11-29T02:29:52.025Z",
+      "checkedAt": "2026-11-29T21:10:09.572Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -89126,7 +89126,7 @@
         }
       ],
       "font": "Felix007",
-      "checkedAt": "2026-11-29T02:29:54.358Z",
+      "checkedAt": "2026-11-29T21:10:11.886Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -93716,7 +93716,7 @@
         }
       ],
       "font": "OSP_Le-patin-helvete",
-      "checkedAt": "2026-11-29T02:29:57.078Z",
+      "checkedAt": "2026-11-29T21:10:14.538Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -95005,7 +95005,7 @@
         }
       ],
       "font": "MeldoRashi",
-      "checkedAt": "2026-11-29T02:30:00.092Z",
+      "checkedAt": "2026-11-29T21:10:17.486Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
@@ -96635,7 +96635,629 @@
         }
       ],
       "font": "MeldoSolitreo",
-      "checkedAt": "2026-11-29T02:30:03.310Z",
+      "checkedAt": "2026-11-29T21:10:20.463Z",
+      "browser": "Firefox 163",
+      "browserUnicode": "17.0",
+      "checkerVersion": "2026-11-24c"
+    },
+    "FiraGO": {
+      "counts": {
+        "missing": 51,
+        "position": 29,
+        "uncheckedUnicode18": 0
+      },
+      "summary": [
+        "vav w/ ḥolam ḥaser for vav",
+        "lower dot"
+      ],
+      "findings": [
+        {
+          "kind": "missing",
+          "text": "א׈",
+          "why": "HEBREW POINT SHEVA NA MUDGASH (U+05C8)"
+        },
+        {
+          "kind": "missing",
+          "text": "א׉",
+          "why": "HEBREW POINT DAGESH HAZAQ MUDGASH (U+05C9)"
+        },
+        {
+          "kind": "missing",
+          "text": "ב׈",
+          "why": "HEBREW POINT SHEVA NA MUDGASH (U+05C8)"
+        },
+        {
+          "kind": "missing",
+          "text": "ב׉",
+          "why": "HEBREW POINT DAGESH HAZAQ MUDGASH (U+05C9)"
+        },
+        {
+          "kind": "missing",
+          "text": "ג׈",
+          "why": "HEBREW POINT SHEVA NA MUDGASH (U+05C8)"
+        },
+        {
+          "kind": "missing",
+          "text": "ג׉",
+          "why": "HEBREW POINT DAGESH HAZAQ MUDGASH (U+05C9)"
+        },
+        {
+          "kind": "missing",
+          "text": "ד׈",
+          "why": "HEBREW POINT SHEVA NA MUDGASH (U+05C8)"
+        },
+        {
+          "kind": "missing",
+          "text": "ד׉",
+          "why": "HEBREW POINT DAGESH HAZAQ MUDGASH (U+05C9)"
+        },
+        {
+          "kind": "missing",
+          "text": "ה׈",
+          "why": "HEBREW POINT SHEVA NA MUDGASH (U+05C8)"
+        },
+        {
+          "kind": "missing",
+          "text": "ה׉",
+          "why": "HEBREW POINT DAGESH HAZAQ MUDGASH (U+05C9)"
+        },
+        {
+          "kind": "missing",
+          "text": "ו׈",
+          "why": "HEBREW POINT SHEVA NA MUDGASH (U+05C8)"
+        },
+        {
+          "kind": "missing",
+          "text": "ו׉",
+          "why": "HEBREW POINT DAGESH HAZAQ MUDGASH (U+05C9)"
+        },
+        {
+          "kind": "missing",
+          "text": "ז׈",
+          "why": "HEBREW POINT SHEVA NA MUDGASH (U+05C8)"
+        },
+        {
+          "kind": "missing",
+          "text": "ז׉",
+          "why": "HEBREW POINT DAGESH HAZAQ MUDGASH (U+05C9)"
+        },
+        {
+          "kind": "missing",
+          "text": "ח׈",
+          "why": "HEBREW POINT SHEVA NA MUDGASH (U+05C8)"
+        },
+        {
+          "kind": "missing",
+          "text": "ח׉",
+          "why": "HEBREW POINT DAGESH HAZAQ MUDGASH (U+05C9)"
+        },
+        {
+          "kind": "missing",
+          "text": "ט׈",
+          "why": "HEBREW POINT SHEVA NA MUDGASH (U+05C8)"
+        },
+        {
+          "kind": "missing",
+          "text": "ט׉",
+          "why": "HEBREW POINT DAGESH HAZAQ MUDGASH (U+05C9)"
+        },
+        {
+          "kind": "missing",
+          "text": "י׈",
+          "why": "HEBREW POINT SHEVA NA MUDGASH (U+05C8)"
+        },
+        {
+          "kind": "missing",
+          "text": "י׉",
+          "why": "HEBREW POINT DAGESH HAZAQ MUDGASH (U+05C9)"
+        },
+        {
+          "kind": "missing",
+          "text": "ׯ",
+          "why": "HEBREW YOD TRIANGLE (U+05EF)"
+        },
+        {
+          "kind": "missing",
+          "text": "כ׈",
+          "why": "HEBREW POINT SHEVA NA MUDGASH (U+05C8)"
+        },
+        {
+          "kind": "missing",
+          "text": "כ׉",
+          "why": "HEBREW POINT DAGESH HAZAQ MUDGASH (U+05C9)"
+        },
+        {
+          "kind": "missing",
+          "text": "ך׈",
+          "why": "HEBREW POINT SHEVA NA MUDGASH (U+05C8)"
+        },
+        {
+          "kind": "missing",
+          "text": "ך׉",
+          "why": "HEBREW POINT DAGESH HAZAQ MUDGASH (U+05C9)"
+        },
+        {
+          "kind": "missing",
+          "text": "ל׈",
+          "why": "HEBREW POINT SHEVA NA MUDGASH (U+05C8)"
+        },
+        {
+          "kind": "missing",
+          "text": "ל׉",
+          "why": "HEBREW POINT DAGESH HAZAQ MUDGASH (U+05C9)"
+        },
+        {
+          "kind": "missing",
+          "text": "מ׈",
+          "why": "HEBREW POINT SHEVA NA MUDGASH (U+05C8)"
+        },
+        {
+          "kind": "missing",
+          "text": "מ׉",
+          "why": "HEBREW POINT DAGESH HAZAQ MUDGASH (U+05C9)"
+        },
+        {
+          "kind": "missing",
+          "text": "נ׈",
+          "why": "HEBREW POINT SHEVA NA MUDGASH (U+05C8)"
+        },
+        {
+          "kind": "missing",
+          "text": "נ׉",
+          "why": "HEBREW POINT DAGESH HAZAQ MUDGASH (U+05C9)"
+        },
+        {
+          "kind": "missing",
+          "text": "ס׈",
+          "why": "HEBREW POINT SHEVA NA MUDGASH (U+05C8)"
+        },
+        {
+          "kind": "missing",
+          "text": "ס׉",
+          "why": "HEBREW POINT DAGESH HAZAQ MUDGASH (U+05C9)"
+        },
+        {
+          "kind": "missing",
+          "text": "ע׈",
+          "why": "HEBREW POINT SHEVA NA MUDGASH (U+05C8)"
+        },
+        {
+          "kind": "missing",
+          "text": "ע׉",
+          "why": "HEBREW POINT DAGESH HAZAQ MUDGASH (U+05C9)"
+        },
+        {
+          "kind": "missing",
+          "text": "פ׈",
+          "why": "HEBREW POINT SHEVA NA MUDGASH (U+05C8)"
+        },
+        {
+          "kind": "missing",
+          "text": "פ׉",
+          "why": "HEBREW POINT DAGESH HAZAQ MUDGASH (U+05C9)"
+        },
+        {
+          "kind": "missing",
+          "text": "ף׈",
+          "why": "HEBREW POINT SHEVA NA MUDGASH (U+05C8)"
+        },
+        {
+          "kind": "missing",
+          "text": "ף׉",
+          "why": "HEBREW POINT DAGESH HAZAQ MUDGASH (U+05C9)"
+        },
+        {
+          "kind": "missing",
+          "text": "צ׈",
+          "why": "HEBREW POINT SHEVA NA MUDGASH (U+05C8)"
+        },
+        {
+          "kind": "missing",
+          "text": "צ׉",
+          "why": "HEBREW POINT DAGESH HAZAQ MUDGASH (U+05C9)"
+        },
+        {
+          "kind": "missing",
+          "text": "ק׈",
+          "why": "HEBREW POINT SHEVA NA MUDGASH (U+05C8)"
+        },
+        {
+          "kind": "missing",
+          "text": "ק׉",
+          "why": "HEBREW POINT DAGESH HAZAQ MUDGASH (U+05C9)"
+        },
+        {
+          "kind": "missing",
+          "text": "ר׈",
+          "why": "HEBREW POINT SHEVA NA MUDGASH (U+05C8)"
+        },
+        {
+          "kind": "missing",
+          "text": "ר׉",
+          "why": "HEBREW POINT DAGESH HAZAQ MUDGASH (U+05C9)"
+        },
+        {
+          "kind": "missing",
+          "text": "שׁ׈",
+          "why": "HEBREW POINT SHEVA NA MUDGASH (U+05C8)"
+        },
+        {
+          "kind": "missing",
+          "text": "שׁ׉",
+          "why": "HEBREW POINT DAGESH HAZAQ MUDGASH (U+05C9)"
+        },
+        {
+          "kind": "missing",
+          "text": "שׂ׈",
+          "why": "HEBREW POINT SHEVA NA MUDGASH (U+05C8)"
+        },
+        {
+          "kind": "missing",
+          "text": "שׂ׉",
+          "why": "HEBREW POINT DAGESH HAZAQ MUDGASH (U+05C9)"
+        },
+        {
+          "kind": "missing",
+          "text": "ת׈",
+          "why": "HEBREW POINT SHEVA NA MUDGASH (U+05C8)"
+        },
+        {
+          "kind": "missing",
+          "text": "ת׉",
+          "why": "HEBREW POINT DAGESH HAZAQ MUDGASH (U+05C9)"
+        },
+        {
+          "kind": "position",
+          "text": "אׅ",
+          "letter": 1488,
+          "mark": 1477,
+          "sin": false,
+          "why": [
+            "not low enough to clear the vowels below letters (-0.18 em below the lowest vowel; minimum 0.03 em)"
+          ],
+          "letterName": "alef",
+          "letterKey": "alef"
+        },
+        {
+          "kind": "position",
+          "text": "בׅ",
+          "letter": 1489,
+          "mark": 1477,
+          "sin": false,
+          "why": [
+            "not low enough to clear the vowels below letters (-0.18 em below the lowest vowel; minimum 0.03 em)"
+          ],
+          "letterName": "bet",
+          "letterKey": "bet"
+        },
+        {
+          "kind": "position",
+          "text": "גׅ",
+          "letter": 1490,
+          "mark": 1477,
+          "sin": false,
+          "why": [
+            "not low enough to clear the vowels below letters (-0.18 em below the lowest vowel; minimum 0.03 em)"
+          ],
+          "letterName": "gimel",
+          "letterKey": "gimel"
+        },
+        {
+          "kind": "position",
+          "text": "דׅ",
+          "letter": 1491,
+          "mark": 1477,
+          "sin": false,
+          "why": [
+            "not low enough to clear the vowels below letters (-0.18 em below the lowest vowel; minimum 0.03 em)"
+          ],
+          "letterName": "dalet",
+          "letterKey": "dalet"
+        },
+        {
+          "kind": "position",
+          "text": "הׅ",
+          "letter": 1492,
+          "mark": 1477,
+          "sin": false,
+          "why": [
+            "not low enough to clear the vowels below letters (-0.18 em below the lowest vowel; minimum 0.03 em)"
+          ],
+          "letterName": "he",
+          "letterKey": "he"
+        },
+        {
+          "kind": "position",
+          "text": "וֺ",
+          "letter": 1493,
+          "mark": 1466,
+          "sin": false,
+          "why": [
+            "the holam haser sits 0.04 em left of the vav’s stem; it belongs to the left of the stem, at least 0.05 em, so it isn’t read as a holam male (mitsvot, not mitsot)"
+          ],
+          "letterName": "vav",
+          "letterKey": "vav"
+        },
+        {
+          "kind": "position",
+          "text": "וׅ",
+          "letter": 1493,
+          "mark": 1477,
+          "sin": false,
+          "why": [
+            "not low enough to clear the vowels below letters (-0.18 em below the lowest vowel; minimum 0.03 em)"
+          ],
+          "letterName": "vav",
+          "letterKey": "vav"
+        },
+        {
+          "kind": "position",
+          "text": "זׅ",
+          "letter": 1494,
+          "mark": 1477,
+          "sin": false,
+          "why": [
+            "not low enough to clear the vowels below letters (-0.18 em below the lowest vowel; minimum 0.03 em)"
+          ],
+          "letterName": "zayin",
+          "letterKey": "zayin"
+        },
+        {
+          "kind": "position",
+          "text": "חׅ",
+          "letter": 1495,
+          "mark": 1477,
+          "sin": false,
+          "why": [
+            "not low enough to clear the vowels below letters (-0.18 em below the lowest vowel; minimum 0.03 em)"
+          ],
+          "letterName": "ḥet",
+          "letterKey": "ḥet"
+        },
+        {
+          "kind": "position",
+          "text": "טׅ",
+          "letter": 1496,
+          "mark": 1477,
+          "sin": false,
+          "why": [
+            "not low enough to clear the vowels below letters (-0.18 em below the lowest vowel; minimum 0.03 em)"
+          ],
+          "letterName": "tet",
+          "letterKey": "tet"
+        },
+        {
+          "kind": "position",
+          "text": "יׅ",
+          "letter": 1497,
+          "mark": 1477,
+          "sin": false,
+          "why": [
+            "not low enough to clear the vowels below letters (-0.18 em below the lowest vowel; minimum 0.03 em)"
+          ],
+          "letterName": "yud",
+          "letterKey": "yud"
+        },
+        {
+          "kind": "position",
+          "text": "כׅ",
+          "letter": 1499,
+          "mark": 1477,
+          "sin": false,
+          "why": [
+            "not low enough to clear the vowels below letters (-0.18 em below the lowest vowel; minimum 0.03 em)"
+          ],
+          "letterName": "kaf",
+          "letterKey": "kaf"
+        },
+        {
+          "kind": "position",
+          "text": "ךׅ",
+          "letter": 1498,
+          "mark": 1477,
+          "sin": false,
+          "why": [
+            "not low enough to clear the vowels below letters (-0.18 em below the lowest vowel; minimum 0.03 em)"
+          ],
+          "letterName": "khaf sofit",
+          "letterKey": "khaf sofit"
+        },
+        {
+          "kind": "position",
+          "text": "לׅ",
+          "letter": 1500,
+          "mark": 1477,
+          "sin": false,
+          "why": [
+            "not low enough to clear the vowels below letters (-0.18 em below the lowest vowel; minimum 0.03 em)"
+          ],
+          "letterName": "lamed",
+          "letterKey": "lamed"
+        },
+        {
+          "kind": "position",
+          "text": "מׅ",
+          "letter": 1502,
+          "mark": 1477,
+          "sin": false,
+          "why": [
+            "not low enough to clear the vowels below letters (-0.18 em below the lowest vowel; minimum 0.03 em)"
+          ],
+          "letterName": "mem",
+          "letterKey": "mem"
+        },
+        {
+          "kind": "position",
+          "text": "םׅ",
+          "letter": 1501,
+          "mark": 1477,
+          "sin": false,
+          "why": [
+            "not low enough to clear the vowels below letters (-0.18 em below the lowest vowel; minimum 0.03 em)"
+          ],
+          "letterName": "mem sofit",
+          "letterKey": "mem sofit"
+        },
+        {
+          "kind": "position",
+          "text": "נׅ",
+          "letter": 1504,
+          "mark": 1477,
+          "sin": false,
+          "why": [
+            "not low enough to clear the vowels below letters (-0.18 em below the lowest vowel; minimum 0.03 em)"
+          ],
+          "letterName": "nun",
+          "letterKey": "nun"
+        },
+        {
+          "kind": "position",
+          "text": "ןׅ",
+          "letter": 1503,
+          "mark": 1477,
+          "sin": false,
+          "why": [
+            "not low enough to clear the vowels below letters (-0.18 em below the lowest vowel; minimum 0.03 em)"
+          ],
+          "letterName": "nun sofit",
+          "letterKey": "nun sofit"
+        },
+        {
+          "kind": "position",
+          "text": "סׅ",
+          "letter": 1505,
+          "mark": 1477,
+          "sin": false,
+          "why": [
+            "not low enough to clear the vowels below letters (-0.18 em below the lowest vowel; minimum 0.03 em)"
+          ],
+          "letterName": "samekh",
+          "letterKey": "samekh"
+        },
+        {
+          "kind": "position",
+          "text": "עׅ",
+          "letter": 1506,
+          "mark": 1477,
+          "sin": false,
+          "why": [
+            "not low enough to clear the vowels below letters (-0.18 em below the lowest vowel; minimum 0.03 em)"
+          ],
+          "letterName": "ayin",
+          "letterKey": "ayin"
+        },
+        {
+          "kind": "position",
+          "text": "פׅ",
+          "letter": 1508,
+          "mark": 1477,
+          "sin": false,
+          "why": [
+            "not low enough to clear the vowels below letters (-0.18 em below the lowest vowel; minimum 0.03 em)"
+          ],
+          "letterName": "pe",
+          "letterKey": "pe"
+        },
+        {
+          "kind": "position",
+          "text": "ףׅ",
+          "letter": 1507,
+          "mark": 1477,
+          "sin": false,
+          "why": [
+            "not low enough to clear the vowels below letters (-0.18 em below the lowest vowel; minimum 0.03 em)"
+          ],
+          "letterName": "pe sofit",
+          "letterKey": "pe sofit"
+        },
+        {
+          "kind": "position",
+          "text": "צׅ",
+          "letter": 1510,
+          "mark": 1477,
+          "sin": false,
+          "why": [
+            "not low enough to clear the vowels below letters (-0.18 em below the lowest vowel; minimum 0.03 em)"
+          ],
+          "letterName": "tsadi",
+          "letterKey": "tsadi"
+        },
+        {
+          "kind": "position",
+          "text": "ץׅ",
+          "letter": 1509,
+          "mark": 1477,
+          "sin": false,
+          "why": [
+            "not low enough to clear the vowels below letters (-0.18 em below the lowest vowel; minimum 0.03 em)"
+          ],
+          "letterName": "tsadi sofit",
+          "letterKey": "tsadi sofit"
+        },
+        {
+          "kind": "position",
+          "text": "קׅ",
+          "letter": 1511,
+          "mark": 1477,
+          "sin": false,
+          "why": [
+            "not low enough to clear the vowels below letters (-0.18 em below the lowest vowel; minimum 0.03 em)"
+          ],
+          "letterName": "qof",
+          "letterKey": "qof"
+        },
+        {
+          "kind": "position",
+          "text": "רׅ",
+          "letter": 1512,
+          "mark": 1477,
+          "sin": false,
+          "why": [
+            "not low enough to clear the vowels below letters (-0.18 em below the lowest vowel; minimum 0.03 em)",
+            "not centered under the letter (off by 0.15 em, limit 0.12 em)"
+          ],
+          "letterName": "resh",
+          "letterKey": "resh"
+        },
+        {
+          "kind": "position",
+          "text": "שׁׅ",
+          "letter": 1513,
+          "mark": 1477,
+          "sin": false,
+          "why": [
+            "not low enough to clear the vowels below letters (-0.18 em below the lowest vowel; minimum 0.03 em)"
+          ],
+          "letterName": "shin",
+          "letterKey": "shin/sin"
+        },
+        {
+          "kind": "position",
+          "text": "שׂׅ",
+          "letter": 1513,
+          "mark": 1477,
+          "sin": true,
+          "why": [
+            "not low enough to clear the vowels below letters (-0.18 em below the lowest vowel; minimum 0.03 em)"
+          ],
+          "letterName": "sin",
+          "letterKey": "shin/sin"
+        },
+        {
+          "kind": "position",
+          "text": "תׅ",
+          "letter": 1514,
+          "mark": 1477,
+          "sin": false,
+          "why": [
+            "not low enough to clear the vowels below letters (-0.18 em below the lowest vowel; minimum 0.03 em)"
+          ],
+          "letterName": "tav",
+          "letterKey": "tav"
+        }
+      ],
+      "font": "FiraGO",
+      "checkedAt": "2026-11-29T02:27:29.097Z",
       "browser": "Firefox 163",
       "browserUnicode": "17.0",
       "checkerVersion": "2026-11-24c"
