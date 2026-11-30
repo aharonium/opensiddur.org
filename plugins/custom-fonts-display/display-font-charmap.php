@@ -2,7 +2,7 @@
 <?php
 // Display Font Charmap version (date-based: YYYY.MM.DD). Bump it with every change to this page.
 // It is shown in the results note and the footer, and saved with each result as checkerVersion.
-$charmapVersion = '2026.11.29d';
+$charmapVersion = '2026.11.29f';
 
 // Initialize $fnt to a default value
 $fnt = '';
@@ -252,8 +252,11 @@ echo <<<'CHARMAPJS'
    letter and shows them misplaced whatever the font does, so those two marks are not checked.
    The version is found by testing one character first added in each Unicode version against
    the JavaScript engine's data, which in practice matches the browser's text layout.
-   If the font moves the letter sideways when the mark is added (Simple CLM makes room for a
-   meteg this way), the cell is redrawn shifted so the letter lines up, then measured. If it swaps
+   If the font moves the letter when the mark is added (sideways: Simple CLM for meteg, Ben Or
+   Rashi for a hataf under narrow letters; up or down: precomposed letter+dagesh glyphs in Noot
+   and Shuneet), the cell is redrawn shifted so the letter lines up, then measured. A precomposed
+   glyph whose letter differs from the plain letter only along its edges is measured too. A cell
+   that draws (almost) nothing counts as not yet supported (gray). If it swaps
    ayin for the alternative ayin (U+FB20) under a vowel, the mark is measured against U+FB20. Any
    other change of letter shape means the mark can't be isolated: the cell is left unchecked,
    outlined in yellow. Cells skipped because the browser's Unicode data is too old get a light
@@ -291,7 +294,11 @@ echo <<<'CHARMAPJS'
                                  // (good fonts: 0.075 to 0.32; Noto Sans 0.005, i.e. centered like a holam)
   var OVERSHOOT = 0.02;       // ink this far below the baseline is a letter's normal overshoot
   var SHAPE_CHANGE = 0.05;    // share of the letter's ink that may vanish before we call it a swapped shape
+  var VANISHED = 0.2;         // a cell with less ink than this share of its letter draws (almost) nothing
   var MAX_SHIFT = 0.3;        // furthest a font may move the letter sideways for a mark and still be lined up again
+  var MAX_SHIFT_Y = 0.12;     // ... and up or down
+  var EDGE_ONLY = 0.01;       // a precomposed letter+mark glyph that differs from the plain letter only along its
+                              // edges (no letter pixel more than 1 px from the cell's ink) may differ this much
 
   var FNT = table.getAttribute('data-fnt');
   var CHECKER_VERSION = table.getAttribute('data-version');   // $charmapVersion at the top of this file
@@ -314,6 +321,16 @@ echo <<<'CHARMAPJS'
   var QOF = 0x05E7, DALET = 0x05D3, QAMATS = 0x05B8, QAMATS_QATAN = 0x05C7;
   var AYIN = 0x05E2, FINAL_MEM = 0x05DD, HIRIQ = 0x05B4, ALT_AYIN = 0xFB20;
   var UNICODE18 = set([0x05C8, 0x05C9]);
+  // Unicode's precomposed letter+mark characters (U+FB1D to U+FB4E), keyed by their decomposition
+  // (vav + holam -> U+FB4B, bet + dagesh -> U+FB31, shin + dagesh + sin dot -> U+FB2D ...)
+  var PRECOMPOSED = (function () {
+    var o = {};
+    for (var cp = 0xFB1D; cp <= 0xFB4E; cp++) {
+      var d = String.fromCodePoint(cp).normalize('NFD');
+      if (d !== String.fromCodePoint(cp)) o[d] = cp;
+    }
+    return o;
+  })();
   // Newest Unicode version the browser's character data includes, from one sample per version
   var UNICODE_SAMPLES = [['18.0', 0x05C8], ['17.0', 0x10940], ['16.0', 0x10D40], ['15.1', 0x2EBF0],
                          ['15.0', 0x11F00], ['14.0', 0x1E290], ['13.0', 0x10FB0]];
@@ -369,10 +386,10 @@ echo <<<'CHARMAPJS'
   var ctx = canvas.getContext('2d', { willReadFrequently: true });
   ctx.direction = 'rtl'; ctx.textAlign = 'right'; ctx.textBaseline = 'alphabetic';
 
-  function ink(text, font, dx) {
+  function ink(text, font, dx, dy) {
     ctx.clearRect(0, 0, W, H);
     ctx.font = font || STACK;
-    ctx.fillText(text, X + (dx || 0), Y);
+    ctx.fillText(text, X + (dx || 0), Y + (dy || 0));
     var d = ctx.getImageData(0, 0, W, H).data, mask = new Uint8Array(W * H), area = 0;
     var x0 = W, y0 = H, x1 = -1, y1 = -1;
     for (var i = 0, p = 3; i < W * H; i++, p += 4) {
@@ -518,25 +535,47 @@ echo <<<'CHARMAPJS'
     for (var j = 0; j < W * H; j++) if (g.mask[j] && !comp.mask[j]) n++;
     return n;
   }
-  // Whether drawing the text shifted sideways lines the letter up again. Fonts move the letter by
-  // fractions of a pixel (Simple CLM moves gimel 12.25 px for a meteg), so whole-pixel candidates
-  // from the ink edges are refined in quarter pixels around the best one.
+  // Letter pixels missing from a rendering, counting only those with no rendering ink within
+  // `tol` px (used only as a last, strict test for edge-only differences; see measure())
+  function lostNear(g, comp, tol) {
+    var n = 0;
+    for (var j = 0; j < W * H; j++) {
+      if (!g.mask[j] || comp.mask[j]) continue;
+      var x = j % W, y = (j / W) | 0, near = false;
+      for (var yy = y - tol; yy <= y + tol && !near; yy++) for (var xx = x - tol; xx <= x + tol; xx++)
+        if (xx >= 0 && yy >= 0 && xx < W && yy < H && comp.mask[yy * W + xx]) { near = true; break; }
+      if (!near) n++;
+    }
+    return n;
+  }
+  // Whether drawing the text shifted lines the letter up again. Fonts move the letter to make room
+  // for a mark: sideways (Simple CLM for meteg; Ben Or Rashi for a hataf under vav, zayin, yod), or
+  // up or down in a precomposed letter+dagesh glyph (Noot, Shuneet). Candidates come from the ink
+  // edges, then a full sideways scan, then small vertical shifts; the best is refined in quarter pixels.
   function fitLetter(g, text, c) {
-    var best = { dx: 0, c: c, lost: lostInk(g, c) };
-    if (best.lost <= SHAPE_CHANGE * g.area || !g.box || !c.box) return best;
-    var tried = { 0: 1 };
-    function attempt(dx) {
-      if (tried[dx] || Math.abs(dx) > MAX_SHIFT * SIZE) return;
-      tried[dx] = 1;
-      var c2 = ink(text, null, dx), l = lostInk(g, c2);
-      if (l < best.lost) best = { dx: dx, c: c2, lost: l };
+    var best = { dx: 0, dy: 0, c: c, lost: lostInk(g, c) };
+    var ok = function () { return best.lost <= SHAPE_CHANGE * g.area; };
+    if (ok() || !g.box || !c.box) return best;
+    var tried = {}, max = MAX_SHIFT * SIZE, maxY = MAX_SHIFT_Y * SIZE;
+    tried['0,0'] = 1;
+    function attempt(dx, dy) {
+      var key = dx + ',' + dy;
+      if (tried[key] || Math.abs(dx) > max || Math.abs(dy) > maxY) return;
+      tried[key] = 1;
+      var c2 = ink(text, null, dx, dy), l = lostInk(g, c2);
+      if (l < best.lost) best = { dx: dx, dy: dy, c: c2, lost: l };
     }
     [g.box.x1 - c.box.x1, g.box.x0 - c.box.x0].forEach(function (d) {
-      for (var k = -2; k <= 2; k++) attempt(d + k);
+      for (var k = -2; k <= 2; k++) attempt(d + k, 0);
     });
-    if (best.dx && best.lost > 0) {
-      var whole = best.dx;
-      for (var q = -0.75; q <= 0.75; q += 0.25) attempt(whole + q);
+    if (!ok()) for (var dx = -Math.floor(max); dx <= max; dx++) attempt(dx, 0);
+    if (!ok()) {
+      var bx = best.dx;
+      for (var dy = -Math.floor(maxY); dy <= maxY; dy++) for (var k2 = -2; k2 <= 2; k2++) attempt(bx + k2, dy);
+    }
+    if ((best.dx || best.dy) && best.lost > 0) {
+      var wx = best.dx, wy = best.dy;
+      for (var q = -0.75; q <= 0.75; q += 0.25) attempt(wx + q, wy);
     }
     return best;
   }
@@ -554,6 +593,8 @@ echo <<<'CHARMAPJS'
     // measured rather than skipped: (1) the font moved the letter sideways (Simple CLM makes room
     // for a meteg this way): redraw shifted so the letter lines up again; (2) the font swapped in
     // the alternative ayin (U+FB20) under a vowel: measure the mark against that form instead.
+    // The font draws (almost) nothing for this letter with this mark: not supported, not measurable
+    if (c.area < VANISHED * b.area) return { letter: letter, mark: mark, vanished: true };
     var adjusted = null, fit = fitLetter(b, text, c);
     if (fit.lost > SHAPE_CHANGE * b.area && letter === AYIN) {
       var alt = ink(String.fromCodePoint(ALT_AYIN)), altFit = fitLetter(alt, text, c);
@@ -561,11 +602,31 @@ echo <<<'CHARMAPJS'
         b = bare = alt; fit = altFit; adjusted = 'measured against the alternative ayin (U+FB20), which ' + FNT + ' uses here';
       }
     }
-    if (fit.lost > SHAPE_CHANGE * b.area) return { letter: letter, mark: mark, swapped: true };
-    if (fit.dx) c = fit.c;
-    if (Math.abs(fit.dx) >= 1) {
-      adjusted = (adjusted ? adjusted + '; ' : '') + 'the letter moved ' + em(Math.abs(fit.dx)) + ' sideways with the mark, so it was lined up again';
+    // Last: a precomposed glyph whose letter differs from the plain letter only by edge pixels
+    // (anti-aliasing), never for ayin, whose alternative form is handled above
+    if (fit.lost > SHAPE_CHANGE * b.area && letter !== AYIN && lostNear(b, fit.c, 1) <= EDGE_ONLY * b.area) {
+      fit.lost = 0;
+      adjusted = (adjusted ? adjusted + '; ' : '') + FNT + ' draws the letter a little differently with this mark ' +
+                 '(only along its edges), so it was measured against the plain letter';
     }
+    if (fit.lost > SHAPE_CHANGE * b.area) {
+      // The font may reshape the letter for this mark on purpose (Dorian CLM Italic shortens the
+      // vav's stem so the holam continues it). If the rendering is exactly the font's own
+      // precomposed character for this letter and mark, that is the designer's form: accept it.
+      var pc = PRECOMPOSED[text.normalize('NFD')];
+      if (pc) {
+        var own = ink(String.fromCodePoint(pc));
+        if (own.area && lostNear(own, c, 1) <= EDGE_ONLY * own.area && lostNear(c, own, 1) <= EDGE_ONLY * c.area)
+          return { letter: letter, mark: mark, precomposed: pc };
+      }
+      return { letter: letter, mark: mark, swapped: true };
+    }
+    if (fit.dx || fit.dy) c = fit.c;
+    var moved = [];
+    if (Math.abs(fit.dx) >= 1) moved.push(em(Math.abs(fit.dx)) + ' sideways');
+    if (Math.abs(fit.dy) >= 1) moved.push(em(Math.abs(fit.dy)) + (fit.dy < 0 ? ' down' : ' up'));
+    if (moved.length)
+      adjusted = (adjusted ? adjusted + '; ' : '') + 'the letter moved ' + moved.join(' and ') + ' with the mark, so it was lined up again';
 
     // Touching is judged by separate shapes, the way the eye does: draw the mark alone and
     // count its pieces (dots, bars), then count how many of them still stand free of the
@@ -823,7 +884,7 @@ echo <<<'CHARMAPJS'
       fail('Automatic check unavailable: the blank fallback font did not load.');
       return;
     }
-    var nMissing = 0, nPosition = 0, skippedU18 = 0, skippedShape = 0, pending = [], gaps = [], findings = [],
+    var nMissing = 0, nPosition = 0, skippedU18 = 0, skippedShape = 0, ownForms = 0, pending = [], gaps = [], findings = [],
         lowerDotTops = [], deepestVowel = null;
     var rows = table.querySelectorAll('tbody tr');
     Array.prototype.forEach.call(rows, function (tr) {
@@ -878,6 +939,22 @@ echo <<<'CHARMAPJS'
         if (rest.length !== 1 || !isMark(rest[0].codePointAt(0))) return;
         var r = measure(base, rest[0].codePointAt(0), text);
         if (!r) return;
+        if (r.vanished) {
+          var why2 = 'nothing (or almost nothing) is drawn for this letter with this mark';
+          td.classList.add('issue-missing');
+          td.title = 'Not yet supported in ' + FNT + ': ' + why2 + '. Shown in gray in the reference font.';
+          findings.push({ kind: 'vanished', text: text, why: why2 });
+          nMissing++;
+          return;
+        }
+        if (r.precomposed) {
+          var hex = r.precomposed.toString(16).toUpperCase();
+          td.title = 'Checked: ' + FNT + ' draws this exactly as its own precomposed character U+' + hex +
+                     ', reshaping the letter to make room for the mark. That is the designer’s form, ' +
+                     'so the mark wasn’t measured against the plain letter.';
+          ownForms++;
+          return;
+        }
         if (r.swapped) {
           td.title = 'Not checked yet: ' + (r.why ? r.why + ' in ' + FNT :
                      FNT + ' draws the letter differently once this mark is added, and the checker ' +
@@ -945,7 +1022,7 @@ echo <<<'CHARMAPJS'
     caveat.appendChild(document.createTextNode('.)'));
     status.appendChild(caveat);
     table.setAttribute('data-check', 'done');
-    report({ counts: { missing: nMissing, position: nPosition, uncheckedUnicode18: skippedU18, uncheckedShape: skippedShape },
+    report({ counts: { missing: nMissing, position: nPosition, uncheckedUnicode18: skippedU18, uncheckedShape: skippedShape, ownPrecomposed: ownForms },
              summary: summarize(findings), findings: findings });
   }
 
