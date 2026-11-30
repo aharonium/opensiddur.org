@@ -2,7 +2,7 @@
 <?php
 // Display Font Charmap version (date-based: YYYY.MM.DD). Bump it with every change to this page.
 // It is shown in the results note and the footer, and saved with each result as checkerVersion.
-$charmapVersion = '2026.11.29e';
+$charmapVersion = '2026.11.29f';
 
 // Initialize $fnt to a default value
 $fnt = '';
@@ -321,6 +321,16 @@ echo <<<'CHARMAPJS'
   var QOF = 0x05E7, DALET = 0x05D3, QAMATS = 0x05B8, QAMATS_QATAN = 0x05C7;
   var AYIN = 0x05E2, FINAL_MEM = 0x05DD, HIRIQ = 0x05B4, ALT_AYIN = 0xFB20;
   var UNICODE18 = set([0x05C8, 0x05C9]);
+  // Unicode's precomposed letter+mark characters (U+FB1D to U+FB4E), keyed by their decomposition
+  // (vav + holam -> U+FB4B, bet + dagesh -> U+FB31, shin + dagesh + sin dot -> U+FB2D ...)
+  var PRECOMPOSED = (function () {
+    var o = {};
+    for (var cp = 0xFB1D; cp <= 0xFB4E; cp++) {
+      var d = String.fromCodePoint(cp).normalize('NFD');
+      if (d !== String.fromCodePoint(cp)) o[d] = cp;
+    }
+    return o;
+  })();
   // Newest Unicode version the browser's character data includes, from one sample per version
   var UNICODE_SAMPLES = [['18.0', 0x05C8], ['17.0', 0x10940], ['16.0', 0x10D40], ['15.1', 0x2EBF0],
                          ['15.0', 0x11F00], ['14.0', 0x1E290], ['13.0', 0x10FB0]];
@@ -599,7 +609,18 @@ echo <<<'CHARMAPJS'
       adjusted = (adjusted ? adjusted + '; ' : '') + FNT + ' draws the letter a little differently with this mark ' +
                  '(only along its edges), so it was measured against the plain letter';
     }
-    if (fit.lost > SHAPE_CHANGE * b.area) return { letter: letter, mark: mark, swapped: true };
+    if (fit.lost > SHAPE_CHANGE * b.area) {
+      // The font may reshape the letter for this mark on purpose (Dorian CLM Italic shortens the
+      // vav's stem so the holam continues it). If the rendering is exactly the font's own
+      // precomposed character for this letter and mark, that is the designer's form: accept it.
+      var pc = PRECOMPOSED[text.normalize('NFD')];
+      if (pc) {
+        var own = ink(String.fromCodePoint(pc));
+        if (own.area && lostNear(own, c, 1) <= EDGE_ONLY * own.area && lostNear(c, own, 1) <= EDGE_ONLY * c.area)
+          return { letter: letter, mark: mark, precomposed: pc };
+      }
+      return { letter: letter, mark: mark, swapped: true };
+    }
     if (fit.dx || fit.dy) c = fit.c;
     var moved = [];
     if (Math.abs(fit.dx) >= 1) moved.push(em(Math.abs(fit.dx)) + ' sideways');
@@ -863,7 +884,7 @@ echo <<<'CHARMAPJS'
       fail('Automatic check unavailable: the blank fallback font did not load.');
       return;
     }
-    var nMissing = 0, nPosition = 0, skippedU18 = 0, skippedShape = 0, pending = [], gaps = [], findings = [],
+    var nMissing = 0, nPosition = 0, skippedU18 = 0, skippedShape = 0, ownForms = 0, pending = [], gaps = [], findings = [],
         lowerDotTops = [], deepestVowel = null;
     var rows = table.querySelectorAll('tbody tr');
     Array.prototype.forEach.call(rows, function (tr) {
@@ -924,6 +945,14 @@ echo <<<'CHARMAPJS'
           td.title = 'Not yet supported in ' + FNT + ': ' + why2 + '. Shown in gray in the reference font.';
           findings.push({ kind: 'vanished', text: text, why: why2 });
           nMissing++;
+          return;
+        }
+        if (r.precomposed) {
+          var hex = r.precomposed.toString(16).toUpperCase();
+          td.title = 'Checked: ' + FNT + ' draws this exactly as its own precomposed character U+' + hex +
+                     ', reshaping the letter to make room for the mark. That is the designer’s form, ' +
+                     'so the mark wasn’t measured against the plain letter.';
+          ownForms++;
           return;
         }
         if (r.swapped) {
@@ -993,7 +1022,7 @@ echo <<<'CHARMAPJS'
     caveat.appendChild(document.createTextNode('.)'));
     status.appendChild(caveat);
     table.setAttribute('data-check', 'done');
-    report({ counts: { missing: nMissing, position: nPosition, uncheckedUnicode18: skippedU18, uncheckedShape: skippedShape },
+    report({ counts: { missing: nMissing, position: nPosition, uncheckedUnicode18: skippedU18, uncheckedShape: skippedShape, ownPrecomposed: ownForms },
              summary: summarize(findings), findings: findings });
   }
 
