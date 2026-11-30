@@ -1627,7 +1627,7 @@
       "versionDate": null,
       "license": "SIL OFL 1.1",
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
-      "notes": "missing meteg",
+      "notes": "",
       "scriptTags": [
         "hebrew-latin",
         "ladino"
@@ -2642,7 +2642,7 @@
         "sans-diacritics"
       ],
       "diacriticSupport": "does not support diacritics",
-      "style": "ktav-yad / antiquity",
+      "style": "sans-sofit / ktav-yad / antiquity",
       "foundry": "Haifa University Dead Sea Scroll Project",
       "foundryUrl": "http://megillot.haifa.ac.il/index.php/en/cryptic-font",
       "typographer": "Nir Yenni",
@@ -2663,7 +2663,7 @@
         "sans-diacritics"
       ],
       "diacriticSupport": "does not support diacritics",
-      "style": "Scribal / ktav-yad / ancient",
+      "style": "sans-sofit / Scribal / ktav-yad / ancient",
       "foundry": "Haifa University Dead Sea Scroll Project",
       "foundryUrl": "http://megillot.haifa.ac.il/index.php/en/cryptic-font",
       "typographer": "Eshbal Ratson and Einat Tamir",
@@ -2684,7 +2684,7 @@
         "sans-diacritics"
       ],
       "diacriticSupport": "does not support diacritics",
-      "style": "Scribal / ktav-yad / ancient",
+      "style": "sans-sofit / Scribal / ktav-yad / ancient",
       "foundry": "Haifa University Dead Sea Scroll Project",
       "foundryUrl": "http://megillot.haifa.ac.il/index.php/en/cryptic-font",
       "typographer": "Einat Tamir",
@@ -2705,7 +2705,7 @@
         "sans-diacritics"
       ],
       "diacriticSupport": "does not support diacritics",
-      "style": "Scribal / ktav-yad / ancient",
+      "style": "sans-sofit / Scribal / ktav-yad / ancient",
       "foundry": "Haifa University Dead Sea Scroll Project",
       "foundryUrl": "http://megillot.haifa.ac.il/index.php/en/cryptic-font",
       "typographer": "Einat Tamir",
@@ -2747,7 +2747,7 @@
         "sans-diacritics"
       ],
       "diacriticSupport": "Samaritan-Hebrew niqqud only",
-      "style": "Scribal / antiquity",
+      "style": "Scribal / antiquity / sans-sofit",
       "foundry": "Culmus Project",
       "foundryUrl": "http://culmus.sourceforge.net/",
       "typographer": "Yoram Gnat (edited by Uri DeYoung)",
@@ -2768,7 +2768,7 @@
         "sans-diacritics"
       ],
       "diacriticSupport": "does not support diacritics",
-      "style": "Scribal / ktav-yad / ancient",
+      "style": "sans-sofit / Scribal / ktav-yad / ancient",
       "foundry": "Culmus Project",
       "foundryUrl": "http://culmus.sourceforge.net/",
       "typographer": "Yoram Gnat",
@@ -2789,7 +2789,7 @@
         "sans-diacritics"
       ],
       "diacriticSupport": "does not support diacritics",
-      "style": "Scribal / ktav-yad / ancient",
+      "style": "sans-sofit / Scribal / ktav-yad / ancient",
       "foundry": "Culmus Project",
       "foundryUrl": "http://culmus.sourceforge.net/",
       "typographer": "Yoram Gnat",
@@ -2810,7 +2810,7 @@
         "sans-diacritics"
       ],
       "diacriticSupport": "does not support diacritics",
-      "style": "Scribal / ktav-yad / ancient",
+      "style": "sans-sofit / Scribal / ktav-yad / ancient",
       "foundry": "Culmus Project",
       "foundryUrl": "http://culmus.sourceforge.net/",
       "typographer": "Yoram Gnat",
@@ -2831,7 +2831,7 @@
         "sans-diacritics"
       ],
       "diacriticSupport": "does not support diacritics",
-      "style": "inscription / ancient",
+      "style": "sans-sofit / inscription / ancient",
       "foundry": "Culmus Project",
       "foundryUrl": "http://culmus.sourceforge.net/",
       "typographer": "Yoram Gnat",
@@ -2852,7 +2852,7 @@
         "sans-diacritics"
       ],
       "diacriticSupport": "does not support diacritics",
-      "style": "inscription / ancient",
+      "style": "sans-sofit / inscription / ancient",
       "foundry": "Culmus Project",
       "foundryUrl": "http://culmus.sourceforge.net/",
       "typographer": "Yoram Gnat",
@@ -2873,7 +2873,7 @@
         "sans-diacritics"
       ],
       "diacriticSupport": "does not support diacritics",
-      "style": "inscription / ancient",
+      "style": "sans-sofit / inscription / ancient",
       "foundry": "Culmus Project",
       "foundryUrl": "http://culmus.sourceforge.net/",
       "typographer": "Yoram Gnat",
@@ -2894,7 +2894,7 @@
         "sans-diacritics"
       ],
       "diacriticSupport": "does not support diacritics",
-      "style": "inscription / ancient",
+      "style": "sans-sofit / inscription / ancient",
       "foundry": "Culmus Project",
       "foundryUrl": "http://culmus.sourceforge.net/",
       "typographer": "Yoram Gnat",
@@ -2915,7 +2915,7 @@
         "sans-diacritics"
       ],
       "diacriticSupport": "does not support diacritics",
-      "style": "inscription / ancient",
+      "style": "sans-sofit / inscription / ancient",
       "foundry": "Culmus Project",
       "foundryUrl": "http://culmus.sourceforge.net/",
       "typographer": "Yoram Gnat",
@@ -2936,7 +2936,7 @@
         "sans-diacritics"
       ],
       "diacriticSupport": "does not support diacritics",
-      "style": "inscription / ancient",
+      "style": "sans-sofit / inscription / ancient",
       "foundry": "Culmus Project",
       "foundryUrl": "http://culmus.sourceforge.net/",
       "typographer": "Yoram Gnat",
@@ -2957,7 +2957,7 @@
         "sans-diacritics"
       ],
       "diacriticSupport": "does not support diacritics",
-      "style": "inscription / ancient",
+      "style": "sans-sofit / inscription / ancient",
       "foundry": "Culmus Project",
       "foundryUrl": "http://culmus.sourceforge.net/",
       "typographer": "Yoram Gnat",
