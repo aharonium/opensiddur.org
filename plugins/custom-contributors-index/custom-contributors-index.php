@@ -4,6 +4,7 @@ Plugin Name: Custom Contributors Index
 Description: Display an alphabetical index of contributors and authors using data from contributors.json.
 Version: 1.1
 Author: Aharon Varady 
+Requires Plugins: opensiddur-site
 */
 
 

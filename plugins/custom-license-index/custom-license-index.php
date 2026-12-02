@@ -4,6 +4,7 @@ Plugin Name: Custom License Index
 Description: Generates a two-tier index of posts by license/copyright-exception category (CC BY-SA, CC BY, CC0, Public Domain, Fair Use, Reproduction Right), then by the site's four root categories. Shortcode: [custom_license_index]. Links out to the separate /license/ results page (theme template).
 Version: 2.0.0
 Author: Aharon Varady (for the Open Siddur Project)
+Requires Plugins: opensiddur-site
 */
 
 /**

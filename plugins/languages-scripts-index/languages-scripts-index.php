@@ -4,6 +4,7 @@ Plugin Name: Languages & Scripts Index
 Description: Generates an index of all languages and scripts used on the site with filter links.
 Version: 1.0
 Author: Aharon Varady
+Requires Plugins: opensiddur-site
 */
 
 // Add shortcode to display the Languages & Scripts index
