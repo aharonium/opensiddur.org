@@ -4,6 +4,7 @@ Plugin Name: Languages & Scripts Manager
 Description: A custom admin page for managing language and script metadata.
 Version: 1.1
 Author: Aharon N. Varady
+Requires Plugins: opensiddur-site
 */
 
 /* function ls_add_admin_menu() {

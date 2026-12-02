@@ -8,6 +8,7 @@ Author:      Aharon Varady (for the Open Siddur Project)
 Author URI:  http://aharon.varady.net/omphalos
 License:     LGPL3
 License URI: https://www.gnu.org/licenses/lgpl-3.0.html
+Requires Plugins: opensiddur-site
 */
 
 /**

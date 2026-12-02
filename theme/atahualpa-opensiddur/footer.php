@@ -1,4 +1,4 @@
-﻿<?php /* if index.php or another page template (copied from index.php) was not used */
+<?php /* if index.php or another page template (copied from index.php) was not used */
 global $bfa_ata, $cols, $left_col, $left_col2, $right_col, $right_col2;
 if (!isset($bfa_ata))  
 list($bfa_ata, $cols, $left_col, $left_col2, $right_col, $right_col2, $bfa_ata['h_blogtitle'], $bfa_ata['h_posttitle']) = bfa_get_options();

@@ -10,11 +10,12 @@
  * License URI: https://www.gnu.org/licenses/lgpl-3.0.html
  * Requires PHP: 7.4
  * Requires at least: 5.2
+ * Requires Plugins: opensiddur-site
  * Tested up to: 6.4
  * Tags: front page, contributors, authors, user avatars, shortcode, WordPress plugin
  * Text Domain: featured-contributors
  *
- * Note: This plugin relies on helper functions located in our theme's functions.php, as well as JSON files generated from functions there.
+ * Note: This plugin relies on helper functions and JSON files from the Open Siddur Site Functions plugin (opensiddur-site).
  * Acknowledgment: Special thanks to ChatGPT by OpenAI for considerable assistance and technical guidance during this plugin's development process.
 */
 
