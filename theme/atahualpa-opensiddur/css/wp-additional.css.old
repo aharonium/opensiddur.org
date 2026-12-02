@@ -1,0 +1,171 @@
+/* This is an archive of styles which used to be located in the WP Appearances Customize Additional CSS admin backend. */
+/* These styles have since been reorganized within atahualpa/css/custom-styles.css */
+
+/* FRONT PAGE AND SITE STYLING */
+
+.wrap {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 20px;
+  align-items: center;
+}
+
+.wrap > a:first-child {
+  grid-row: 1 / span 1; /* Don't force spanning both rows anymore */
+  align-self: center;
+}
+
+/* Optional outline for debugging 
+.wrap > a:first-child,
+.text-block,
+.site-name,
+.tagline {
+  outline: 1px solid red;
+} */
+
+.text-block {
+  display: grid;
+  grid-template-rows: auto auto;
+  row-gap: 0.25em;
+  grid-column: 2;
+  grid-row: 1;
+  max-width: 100%;
+}
+
+.site-name {
+  align-self: center;
+  max-width: fit-content;
+}
+
+.tagline {
+  align-self: start;
+  max-width: fit-content;
+}
+
+.site-name a,
+.tagline span {
+  display: inline-block;
+}
+
+/* Responsive: stack everything vertically */
+@media (max-width: 600px) {
+  .wrap {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    row-gap: 0.5em;
+    justify-items: left;
+    text-align: left;
+  }
+
+  .wrap > a:first-child {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .text-block {
+    grid-column: 1;
+    grid-row: 2;
+    max-width: 90%;
+  }
+
+  .tagline {
+    max-width: 100%;
+  }
+}
+
+.shortcode-grid {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  align-items: start;
+}
+
+@media (max-width: 600px) {
+  .shortcode-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.shortcode-item {
+  /* border: 1px solid #ccc; For debugging layout */
+  padding: 10px; /* space inside the border */
+  box-sizing: border-box;
+  width: 100%;
+	max-width: 100%;
+  align-self: start;
+}
+
+.featured-contributors-wrapper, 
+.plain-text-wrapper, 
+.subscribe-form-wrappa {
+	max-width: fit-content;
+	min-height: auto; /* default for medium screens */
+	letter-spacing: 1px;
+}
+
+@media (max-width: 1024px) {
+  .featured-contributors-wrapper {
+    min-height: 500px;
+  }
+}
+
+@media (max-width: 600px) {
+  .featured-contributors-wrapper {
+    min-height: 700px;
+  }
+}
+
+.bracket {
+    border-style:solid;
+    border-width:1px 0 1px 20px;
+    border-image:url(http://opbokken.nu/meuk/curly.png) 1 20 stretch;
+    padding-left:0.5em;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between; /* Align content to the left and right */
+    align-items: center; /* Vertically align content */
+    padding: 10px 0;
+    width: 100%; /* Ensure full width of the footer */
+}
+
+.footer-left a, 
+.footer-right a {
+    text-decoration: none !important; /* Remove link decoration */
+    color: unset !important; /* Unset text color */
+    font-weight: normal;
+}
+
+.footer-right span {
+    white-space: nowrap; /* Prevent text from breaking onto multiple lines */
+}
+
+
+/* JS STYLING */
+
+.accordion {
+	  background-color: #eee;
+    color: #444;
+    transition: background-color 0.4s;	
+    cursor: pointer;
+    padding: 10px;
+    width: 100%;	
+    font-weight: bold;
+    border: none;
+	  text-align: left;
+    outline: none;
+    margin: 5px 0;
+}
+
+.accordion.active, .accordion:hover {
+    background-color: #ccc;
+}
+
+.panel {
+    display: none; /* Hidden by default */
+    padding: 10px;
+    margin-top: -1px; /* Slight overlap w/ accordion border */
+    overflow: hidden;	
+    background-color: white;
+    border: 1px solid #ddd;	
+}
