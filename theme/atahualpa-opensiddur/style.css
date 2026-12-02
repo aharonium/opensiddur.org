@@ -1,0 +1,19 @@
+/*
+Theme Name: Atahualpa – Open Siddur
+Theme URI: https://github.com/aharonium/opensiddur.org/tree/master/theme/atahualpa-opensiddur
+Description: Open Siddur Project child theme of Atahualpa for opensiddur.org: templates, post title and postinfo customisations, footer, and stylesheets. Site features (exports, JSON data, taxonomies, SEO) live in the Open Siddur Site Functions plugin.
+Author: Aharon Varady
+Author URI: https://github.com/aharonium/
+Template: atahualpa-core
+Version: 1.0.0
+Requires PHP: 7.4
+License: GNU General Public License v2.0
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: atahualpa-opensiddur
+*/
+
+/*
+ * Atahualpa builds its styles from its theme options (css.php), so this file
+ * is not loaded. Open Siddur's own styles are in css/custom-styles.css and
+ * css/custom-fonts.css.
+ */
