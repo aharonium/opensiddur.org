@@ -257,7 +257,7 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
                         // Compare like with like: leave out the ID fields older files don't have yet
                         $report = $data;
                         if ( ! array_key_exists( 'author_id', $old ) ) {
-                            unset( $report['author_id'], $report['category_terms'], $report['tag_terms'] );
+                            unset( $report['author_id'], $report['category_terms'], $report['tag_terms'], $report['content_raw'] );
                             foreach ( $report['coauthors'] as $k => $c ) {
                                 unset( $report['coauthors'][ $k ]['id'] );
                             }

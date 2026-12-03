@@ -90,9 +90,11 @@ add_action( 'admin_init', 'opensiddur_guard_export_endpoints', 1 );
  * (admin-post.php?action=export2json) and by the "wp opensiddur export-json"
  * command (cli.php), so both always produce the same file.
  *
- * The fields after 'slug' (author_id, category_terms, tag_terms, and 'id' in
- * each coauthor) were added in Dec 2026 so readers can match names to the IDs
- * used in posts.json, tags.json, categories.json and contributors_by_id.json.
+ * The fields after 'slug' were added in Dec 2026: author_id, category_terms,
+ * tag_terms and an 'id' in each coauthor, so readers can match names to the IDs
+ * used in posts.json, tags.json, categories.json and contributors_by_id.json;
+ * and content_raw, the post's content as stored in the database (shortcodes
+ * and footnote markers as typed), beside 'content', the rendered HTML.
  */
 function opensiddur_post_export_data($post_id) {
     $post = get_post($post_id);
@@ -181,7 +183,8 @@ function opensiddur_post_export_data($post_id) {
         'slug' => $post->post_name,
         'author_id' => (int) $post->post_author,
         'category_terms' => $term_list('category'),
-        'tag_terms' => $term_list('post_tag')
+        'tag_terms' => $term_list('post_tag'),
+        'content_raw' => $post->post_content
     );
 }
 

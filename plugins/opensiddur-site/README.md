@@ -51,6 +51,8 @@ Each published post and page has a file at
 version 1.1.0 each file also has `author_id`, `category_terms` and `tag_terms`
 (each `{"id", "name"}`), and an `id` for every coauthor, matching the IDs in
 `posts.json`, `tags.json`, `categories.json` and `contributors_by_id.json`.
+`content` is the post as rendered on the site (shortcodes and footnotes
+processed); `content_raw` is the post as stored in the database.
 
 A file is rewritten only when something besides `last_updated` changes, so
 `last_updated` is the date of the last change that reached the file.
