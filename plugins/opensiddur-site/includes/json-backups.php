@@ -201,6 +201,7 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
             // container number) are put back as they were before the first post.
             $statics = $this->snapshot_statics();
             $content_diffs = array();
+            $failed_ids = array();
 
             $count = array( 'written' => 0, 'new' => 0, 'moved' => 0, 'unchanged' => 0, 'removed' => 0, 'failed' => 0 );
             $field_changes = array();
@@ -209,10 +210,25 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
             foreach ( $todo as $i => $id ) {
                 $this->restore_statics( $statics );
                 $rel  = opensiddur_json_backup_relpath( $id );
-                $data = $rel ? opensiddur_post_export_data( $id ) : null;
+                $data = null;
+                $why  = 'no data or no file path';
+                if ( $rel ) {
+                    // A plugin that breaks while rendering one post (e.g. a shortcode
+                    // that expects a web request) skips that post, not the whole run.
+                    // Its file is left as it was.
+                    ob_start();
+                    try {
+                        $data = opensiddur_post_export_data( $id );
+                    } catch ( Throwable $e ) {
+                        $data = null;
+                        $why  = get_class( $e ) . ': ' . $e->getMessage() . ' (' . basename( $e->getFile() ) . ':' . $e->getLine() . ')';
+                    }
+                    ob_end_clean();
+                }
                 if ( ! $data ) {
                     $count['failed']++;
-                    WP_CLI::warning( "Post $id: no data or no file path." );
+                    $failed_ids[] = $id;
+                    WP_CLI::warning( "Post $id skipped, file left as it was: $why" );
                     $progress->tick();
                     continue;
                 }
@@ -307,7 +323,8 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
                 }
             }
 
-            if ( ! $dry && empty( $assoc['ids'] ) && 0 === $count['failed'] ) {
+            // Skipped posts are tried again on the next full (--all) run.
+            if ( ! $dry && empty( $assoc['ids'] ) ) {
                 update_option( self::LAST_RUN_OPTION, $started_gmt, false );
             }
 
@@ -327,8 +344,12 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
                     WP_CLI::log( '  ' . $p );
                 }
             }
-            if ( $count['failed'] ) {
-                WP_CLI::error( $count['failed'] . ' posts failed.' );
+            if ( $failed_ids ) {
+                WP_CLI::warning( 'Skipped (file left as it was): ' . implode( ', ', $failed_ids ) );
+            }
+            // Stop the nightly script from committing if something is badly wrong
+            if ( $todo && $count['failed'] > max( 10, 0.05 * count( $todo ) ) ) {
+                WP_CLI::error( $count['failed'] . ' of ' . count( $todo ) . ' posts failed.' );
             }
             WP_CLI::success( $dry ? 'Dry run: nothing changed.' : 'Done.' );
         }

@@ -23,6 +23,7 @@ SITE="/home/.../your_site_root" #your site root
 REPO="/home/.../opensiddur.org-repo" #the server's copy of the GitHub repository (outside your site root)
 LOG="/home/.../logs/json-sync.log" #where this script reports what it did
 LOCK="/home/.../tmp/json-sync.lock" #lock file, so two runs never overlap
+SITE_URL="https://opensiddur.org" #the site's address, so plugins that expect a web request know their host
 BRANCH="master"
 FULL_DAY="7" #day of the week for checking every post (1 = Monday ... 7 = Sunday)
 ADMIN_CONTEXT="1" #1 = render posts as the export2json web export does (from wp-admin)
@@ -52,7 +53,7 @@ UPLOADS="$SITE/wp-content/uploads"
     fi
 
     # 2. Per-post JSON files
-    ARGS=(opensiddur export-json --dir="$REPO")
+    ARGS=(opensiddur export-json --dir="$REPO" --url="$SITE_URL")
     if [ "$(date +%u)" = "$FULL_DAY" ]; then
         ARGS+=(--all)
     fi
