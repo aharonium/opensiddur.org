@@ -133,9 +133,9 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
          * : Print where the content of the first <n> changed posts starts to differ.
          *
          * [--pause=<ms>]
-         * : Milliseconds to wait after each post, to go easy on the server.
+         * : Milliseconds to wait after each request, to go easy on the server.
          * ---
-         * default: 100
+         * default: 1000
          * ---
          *
          * ## EXAMPLES
@@ -199,42 +199,39 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
                 $todo = array_values( array_unique( $todo ) );
             }
 
-            // Each post is rendered as if it were the only one on the page, as the
-            // web export does: plugins' page counters (e.g. the footnotes plugin's
-            // container number) are put back as they were before the first post.
-            $statics = $this->snapshot_statics();
+            // Each post's data comes from the site's own export address
+            // (admin-post.php?action=export2json), exactly as scripts/export_json.py
+            // always fetched it: rendered in a normal web request, so every plugin
+            // behaves as it does on the site. WP-CLI only compares and writes files.
             $content_diffs = array();
             $failed_ids = array();
+            $failures_in_a_row = 0;
 
             $count = array( 'written' => 0, 'new' => 0, 'moved' => 0, 'unchanged' => 0, 'removed' => 0, 'failed' => 0 );
             $field_changes = array();
 
             $progress = WP_CLI\Utils\make_progress_bar( 'Checking ' . count( $todo ) . ' posts and pages', count( $todo ) );
             foreach ( $todo as $i => $id ) {
-                $this->restore_statics( $statics );
                 $rel  = opensiddur_json_backup_relpath( $id );
                 $data = null;
-                $why  = 'no data or no file path';
+                $why  = 'no file path';
                 if ( $rel ) {
-                    // A plugin that breaks while rendering one post (e.g. a shortcode
-                    // that expects a web request) skips that post, not the whole run.
-                    // Its file is left as it was.
-                    ob_start();
-                    try {
-                        $data = opensiddur_post_export_data( $id );
-                    } catch ( Throwable $e ) {
-                        $data = null;
-                        $why  = get_class( $e ) . ': ' . $e->getMessage() . ' (' . basename( $e->getFile() ) . ':' . $e->getLine() . ')';
-                    }
-                    ob_end_clean();
+                    list( $data, $why ) = $this->fetch_export( $id );
+                }
+                if ( $pause ) {
+                    usleep( $pause );
                 }
                 if ( ! $data ) {
                     $count['failed']++;
                     $failed_ids[] = $id;
                     WP_CLI::warning( "Post $id skipped, file left as it was: $why" );
                     $progress->tick();
+                    if ( ++$failures_in_a_row >= 10 ) {
+                        WP_CLI::error( '10 posts in a row failed; stopping. Last reason: ' . $why );
+                    }
                     continue;
                 }
+                $failures_in_a_row = 0;
 
                 $old_paths = isset( $existing[ $id ] ) ? $existing[ $id ] : array();
                 $old_raw   = null;
@@ -302,12 +299,6 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
                 }
 
                 $progress->tick();
-                if ( $pause ) {
-                    usleep( $pause );
-                }
-                if ( 0 === ( $i + 1 ) % 100 && function_exists( 'wp_cache_flush_runtime' ) ) {
-                    wp_cache_flush_runtime();
-                }
             }
             $progress->finish();
 
@@ -373,39 +364,51 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
             WP_CLI::log( '+++ new: ' . mb_strcut( $new, $start, 450 ) );
         }
 
-        /** Current values of plugins' static properties (numbers, strings, arrays only). */
-        private function snapshot_statics() {
-            $saved = array();
-            foreach ( get_declared_classes() as $class ) {
-                $rc = new ReflectionClass( $class );
-                if ( $rc->isInternal() ) {
-                    continue;
-                }
-                foreach ( $rc->getProperties( ReflectionProperty::IS_STATIC ) as $prop ) {
-                    if ( $prop->getDeclaringClass()->getName() !== $class ) {
-                        continue;
-                    }
-                    $prop->setAccessible( true );
-                    if ( ! $prop->isInitialized() ) {
-                        continue;
-                    }
-                    $value = $prop->getValue();
-                    if ( is_scalar( $value ) || is_array( $value ) || null === $value ) {
-                        $saved[] = array( $prop, $value );
-                    }
-                }
+        /**
+         * One post's export from admin-post.php?action=export2json, decoded.
+         * Returns array( data or null, reason ). Stops the run if access is refused.
+         */
+        private function fetch_export( $id ) {
+            $headers = array();
+            if ( defined( 'OPENSIDDUR_EXPORT_KEY' ) ) {
+                $headers['X-OpenSiddur-Export-Key'] = OPENSIDDUR_EXPORT_KEY;
+            } else {
+                WP_CLI::error( 'OPENSIDDUR_EXPORT_KEY is not defined in wp-config.php.' );
             }
-            return $saved;
-        }
+            // The values that let the request past Cloudflare (as in export_json.secrets)
+            if ( defined( 'OPENSIDDUR_BACKUP_SECRET' ) ) {
+                $headers['X-OpenSiddur-Backup'] = OPENSIDDUR_BACKUP_SECRET;
+            }
+            $args = array(
+                'timeout'     => 60,
+                'redirection' => 0,
+                'headers'     => $headers,
+                'user-agent'  => defined( 'OPENSIDDUR_BACKUP_CLIENT' ) ? OPENSIDDUR_BACKUP_CLIENT : 'opensiddur-export-json',
+            );
+            $url = add_query_arg( array( 'action' => 'export2json', 'post_id' => $id, 'extension' => '.json' ), admin_url( 'admin-post.php' ) );
 
-        private function restore_statics( $saved ) {
-            foreach ( $saved as $item ) {
-                try {
-                    $item[0]->setValue( null, $item[1] );
-                } catch ( Throwable $e ) {
-                    // a read-only or typed property that can't take the old value: leave it
+            $why = '';
+            for ( $attempt = 1; $attempt <= 3; $attempt++ ) {
+                $response = wp_remote_get( $url, $args );
+                if ( is_wp_error( $response ) ) {
+                    $why = $response->get_error_message();
+                } else {
+                    $code = (int) wp_remote_retrieve_response_code( $response );
+                    if ( 401 === $code || 403 === $code ) {
+                        WP_CLI::error( "Access refused (HTTP $code). A Cloudflare block page means OPENSIDDUR_BACKUP_CLIENT or OPENSIDDUR_BACKUP_SECRET in wp-config.php is wrong; a WordPress 'Forbidden' page means OPENSIDDUR_EXPORT_KEY is." );
+                    }
+                    if ( 404 === $code ) {
+                        return array( null, 'not found or not published (HTTP 404)' );
+                    }
+                    $data = json_decode( wp_remote_retrieve_body( $response ), true );
+                    if ( 200 === $code && is_array( $data ) && isset( $data['post_id'], $data['content'] ) ) {
+                        return array( $data, '' );
+                    }
+                    $why = "HTTP $code, " . ( is_array( $data ) ? 'unexpected JSON' : 'not JSON (a plugin error or block page?)' );
                 }
+                sleep( 5 * $attempt );
             }
+            return array( null, $why );
         }
 
         /** Map post ID => backup file paths (relative), from posts/ and pages/. */

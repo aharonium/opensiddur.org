@@ -36,6 +36,15 @@ define( 'OPENSIDDUR_EXPORT_KEY', '...at least 32 random characters...' );
 
 Without it, exports work only for logged-in users who can edit posts.
 
+`wp opensiddur export-json` fetches each post from that same export address,
+through Cloudflare, so it also needs the two values `scripts/export_json.py`
+keeps in `export_json.secrets`:
+
+```php
+define( 'OPENSIDDUR_BACKUP_CLIENT', '...' ); // the User-Agent the Cloudflare rule expects
+define( 'OPENSIDDUR_BACKUP_SECRET', '...' ); // sent as X-OpenSiddur-Backup
+```
+
 ```php
 define( 'OPENSIDDUR_JSON_REPO_DIR', '/home/USER/opensiddur.org-repo' );
 ```

@@ -6,8 +6,10 @@
 #   1. updates the server's copy of the aharonium/opensiddur.org repository
 #      (git pull), so changes made on GitHub are never overwritten;
 #   2. writes the per-post JSON backup files into it with
-#      "wp opensiddur export-json" (opensiddur-site plugin): only posts
-#      modified since the last run on weekdays, every post on FULL_DAY;
+#      "wp opensiddur export-json" (opensiddur-site plugin), which fetches each
+#      post from the site's export2json address like scripts/export_json.py:
+#      only posts modified since the last run on weekdays, every post on
+#      FULL_DAY (about 4,200 requests, one a second);
 #   3. copies in posts.json, categories.json, tags.json and
 #      contributors_by_id.json, which WP-Cron already rebuilds every night;
 #   4. commits whatever changed and pushes it to GitHub.
@@ -26,7 +28,6 @@ LOCK="/home/.../tmp/json-sync.lock" #lock file, so two runs never overlap
 SITE_URL="https://opensiddur.org" #the site's address, so plugins that expect a web request know their host
 BRANCH="master"
 FULL_DAY="7" #day of the week for checking every post (1 = Monday ... 7 = Sunday)
-ADMIN_CONTEXT="1" #1 = render posts as the export2json web export does (from wp-admin)
 
 UPLOADS="$SITE/wp-content/uploads"
 
@@ -57,16 +58,12 @@ UPLOADS="$SITE/wp-content/uploads"
     if [ "$(date +%u)" = "$FULL_DAY" ]; then
         ARGS+=(--all)
     fi
-    REQUIRE=()
-    if [ "$ADMIN_CONTEXT" = "1" ]; then
-        REQUIRE=(--require="$REPO/scripts/wp-admin-context.php")
-    fi
     NICE=(nice -n 19)
     if command -v ionice > /dev/null; then
         NICE+=(ionice -c 3)
     fi
 
-    if ! "${NICE[@]}" "$PHP" -d memory_limit=1024M "$WP" --path="$SITE" "${REQUIRE[@]}" "${ARGS[@]}" >> "$LOG" 2>&1; then
+    if ! "${NICE[@]}" "$PHP" -d memory_limit=1024M "$WP" --path="$SITE" "${ARGS[@]}" >> "$LOG" 2>&1; then
         echo "Result: FAILURE (wp opensiddur export-json; nothing committed)" >> "$LOG"
         echo >> "$LOG"
         git checkout --quiet -- posts pages 2>/dev/null
