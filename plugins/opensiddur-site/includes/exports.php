@@ -83,16 +83,21 @@ add_action( 'admin_init', 'opensiddur_guard_export_endpoints', 1 );
 
 
 
-// Export Post Data in JSON format 
-function export2json() {
-    if (!isset($_GET['post_id'])) {
-        wp_die('No post ID provided');
-    }
+// Export Post Data in JSON format
 
-    $post_id = intval($_GET['post_id']);
+/**
+ * The data saved in a post's JSON backup file. Used by export2json() below
+ * (admin-post.php?action=export2json) and by the "wp opensiddur export-json"
+ * command (cli.php), so both always produce the same file.
+ *
+ * The fields after 'slug' (author_id, category_terms, tag_terms, and 'id' in
+ * each coauthor) were added in Dec 2026 so readers can match names to the IDs
+ * used in posts.json, tags.json, categories.json and contributors_by_id.json.
+ */
+function opensiddur_post_export_data($post_id) {
     $post = get_post($post_id);
     if (!$post) {
-        wp_die('Post not found');
+        return null;
     }
 
     if (function_exists('get_coauthors')) {
@@ -103,7 +108,8 @@ function export2json() {
                 'bio' => get_the_author_meta('description', $coauthor->ID),
                 'website' => get_the_author_meta('user_url', $coauthor->ID),
                 'avatar' => get_avatar_url($coauthor->ID),
-                'profile_link' => home_url('/profile/' . $coauthor->user_nicename)
+                'profile_link' => home_url('/profile/' . $coauthor->user_nicename),
+                'id' => (int) $coauthor->ID
             );
         }, $coauthors);
     } else {
@@ -114,7 +120,8 @@ function export2json() {
                 'bio' => get_the_author_meta('description', $author->ID),
                 'website' => get_the_author_meta('user_url', $author->ID),
                 'avatar' => get_avatar_url($author->ID),
-                'profile_link' => home_url('/profile/' . $author->user_nicename)
+                'profile_link' => home_url('/profile/' . $author->user_nicename),
+                'id' => (int) $author->ID
             )
         );
     }
@@ -123,22 +130,16 @@ function export2json() {
     $custom_fields_filtered = array();
     $allowed_custom_fields = array('open_content_license', '_yoast_wpseo_primary_category', '_thumbnail_id', 'date_src_start', 'date_src_end', 'languages_meta', 'scripts_meta');
 
-    /* foreach ($allowed_custom_fields as $field) {
+    foreach ($allowed_custom_fields as $field) {
         if (isset($custom_fields[$field])) {
-            $custom_fields_filtered[$field] = $custom_fields[$field];
-        }
-    } */
-    
-foreach ($allowed_custom_fields as $field) {
-    if (isset($custom_fields[$field])) {
-        $values = array_values(array_unique(array_filter($custom_fields[$field], function ($v) {
-            return trim((string) $v) !== '';
-        })));
-        if (!empty($values)) {
-            $custom_fields_filtered[$field] = $values;
+            $values = array_values(array_unique(array_filter($custom_fields[$field], function ($v) {
+                return trim((string) $v) !== '';
+            })));
+            if (!empty($values)) {
+                $custom_fields_filtered[$field] = $values;
+            }
         }
     }
-}
 
     $featured_image_id = get_post_thumbnail_id($post_id);
     $featured_image = array();
@@ -151,7 +152,18 @@ foreach ($allowed_custom_fields as $field) {
         );
     }
 
-    $data = array(
+    // Each category and tag with its ID, in the same order as 'categories' and 'tags'
+    $term_list = function($taxonomy) use ($post_id) {
+        $terms = wp_get_post_terms($post_id, $taxonomy);
+        if (is_wp_error($terms)) {
+            return array();
+        }
+        return array_map(function($term) {
+            return array('id' => (int) $term->term_id, 'name' => $term->name);
+        }, $terms);
+    };
+
+    return array(
         'post_id' => $post_id,
         'title' => $post->post_title,
         'author' => get_the_author_meta('display_name', $post->post_author),
@@ -166,11 +178,33 @@ foreach ($allowed_custom_fields as $field) {
         'featured_image' => $featured_image,
         'source_link' => home_url('/?p=' . $post_id),
         'permalink' => get_permalink($post_id),
-        'slug' => $post->post_name // Add this line to include the slug
+        'slug' => $post->post_name,
+        'author_id' => (int) $post->post_author,
+        'category_terms' => $term_list('category'),
+        'tag_terms' => $term_list('post_tag')
     );
+}
 
-    $post_slug = $post->post_name;
-    $filename = $post_slug . '.json';
+/**
+ * Encode export data exactly as the backup files on GitHub are written
+ * (the same bytes scripts/export_json.py wrote).
+ */
+function opensiddur_post_export_encode($data) {
+    return json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_LINE_TERMINATORS);
+}
+
+function export2json() {
+    if (!isset($_GET['post_id'])) {
+        wp_die('No post ID provided');
+    }
+
+    $post_id = intval($_GET['post_id']);
+    $data = opensiddur_post_export_data($post_id);
+    if (!$data) {
+        wp_die('Post not found');
+    }
+
+    $filename = $data['slug'] . '.json';
 
     header('Content-Type: application/json; charset=UTF-8');
     header('Content-Disposition: attachment; filename="' . $filename . '"');

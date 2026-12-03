@@ -11,6 +11,7 @@ Other plugins can test for `defined( 'OPENSIDDUR_SITE_VERSION' )`.
 |---|---|---|
 | `includes/helpers.php` | `extract_license_url()`, `custom_get_category_image()`, `get_category_image()`, `os_load_json()` | creative-commons-generator, custom-category-grid, the theme's postinfo |
 | `includes/exports.php` | Per-post JSON / XML / HTML / ODT exports and the all-IDs list via `admin-post.php`, restricted to logged-in editors or requests carrying `OPENSIDDUR_EXPORT_KEY` | `scripts/export_json.py` |
+| `includes/json-backups.php` | `wp opensiddur export-json` (writes the per-post backup files into the server's copy of this repository; run nightly by `scripts/sync-json-to-github.sh`), and links from each post to its file on GitHub: a `<link rel="alternate">` in the head and the `%json-backup-link%` post-footer placeholder | `scripts/sync-json-to-github.sh`, the child theme's postinfo |
 | `includes/json-data.php` | Builds `categories.json`, `contributors_by_id.json`, `posts.json`, `tags.json` in `wp-content/uploads/` (daily cron + admin download pages) | author-contributions, contributor-activity-heatmap, creative-commons-generator, custom-contributors-index, custom-license-index, featured-contributors |
 | `includes/user-taxonomies.php` | User categories and user tags | |
 | `includes/post-metadata.php` | Year range admin column; saves `date_src_*_year` / `date_trans_*_year` post meta | creative-commons-generator |
@@ -34,3 +35,22 @@ define( 'OPENSIDDUR_EXPORT_KEY', '...at least 32 random characters...' );
 ```
 
 Without it, exports work only for logged-in users who can edit posts.
+
+```php
+define( 'OPENSIDDUR_JSON_REPO_DIR', '/home/USER/opensiddur.org-repo' );
+```
+
+The server's copy of this repository, kept up to date by
+`scripts/sync-json-to-github.sh`. Posts link to their JSON backup on GitHub
+only when this is set and the post's file is in that copy.
+
+## JSON backup files
+
+Each published post and page has a file at
+`posts/<category path>/<slug>_(<post ID>).json` (or under `pages/`). Since
+version 1.1.0 each file also has `author_id`, `category_terms` and `tag_terms`
+(each `{"id", "name"}`), and an `id` for every coauthor, matching the IDs in
+`posts.json`, `tags.json`, `categories.json` and `contributors_by_id.json`.
+
+A file is rewritten only when something besides `last_updated` changes, so
+`last_updated` is the date of the last change that reached the file.
