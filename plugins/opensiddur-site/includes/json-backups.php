@@ -129,6 +129,9 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
          * [--dry-run]
          * : Change nothing; report which files would change and which fields differ.
          *
+         * [--show-diffs=<n>]
+         * : Print where the content of the first <n> changed posts starts to differ.
+         *
          * [--pause=<ms>]
          * : Milliseconds to wait after each post, to go easy on the server.
          * ---
@@ -267,6 +270,9 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
                                 $field_changes[ $f ] = ( isset( $field_changes[ $f ] ) ? $field_changes[ $f ] : 0 ) + 1;
                                 if ( 'content' === $f ) {
                                     $content_diffs[] = $rel;
+                                    if ( count( $content_diffs ) <= (int) ( isset( $assoc['show-diffs'] ) ? $assoc['show-diffs'] : 0 ) ) {
+                                        $this->print_diff( $rel, (string) $old['content'], (string) $report['content'] );
+                                    }
                                 }
                             }
                         }
@@ -352,6 +358,19 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
                 WP_CLI::error( $count['failed'] . ' of ' . count( $todo ) . ' posts failed.' );
             }
             WP_CLI::success( $dry ? 'Dry run: nothing changed.' : 'Done.' );
+        }
+
+        /** Show the first place two versions of a post's content differ. */
+        private function print_diff( $rel, $old, $new ) {
+            $n = min( strlen( $old ), strlen( $new ) );
+            $i = 0;
+            while ( $i < $n && $old[ $i ] === $new[ $i ] ) {
+                $i++;
+            }
+            $start = max( 0, $i - 150 );
+            WP_CLI::log( "\n=== $rel (first difference at character $i; old " . strlen( $old ) . ', new ' . strlen( $new ) . ' characters)' );
+            WP_CLI::log( '--- old: ' . mb_strcut( $old, $start, 450 ) );
+            WP_CLI::log( '+++ new: ' . mb_strcut( $new, $start, 450 ) );
         }
 
         /** Current values of plugins' static properties (numbers, strings, arrays only). */
