@@ -409,28 +409,32 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
                 if ( ! isset( $old[ $f ], $new[ $f ] ) || ! is_string( $old[ $f ] ) || ! is_string( $new[ $f ] ) ) {
                     continue;
                 }
+                // Count "&#x1F4D6;" as the character it stands for, so turning a
+                // title's 📖 into its entity isn't mistaken for a loss
+                $before = html_entity_decode( $old[ $f ], ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+                $after  = html_entity_decode( $new[ $f ], ENT_QUOTES | ENT_HTML5, 'UTF-8' );
                 $kinds = array(
                     'outside the BMP' => '/[\x{10000}-\x{10FFFF}]/u',
                     'Private Use Area' => '/[\x{E000}-\x{F8FF}]/u',
                 );
                 foreach ( $kinds as $kind => $re ) {
-                    $a = (int) preg_match_all( $re, $old[ $f ] );
-                    $b = (int) preg_match_all( $re, $new[ $f ] );
+                    $a = (int) preg_match_all( $re, $before );
+                    $b = (int) preg_match_all( $re, $after );
                     if ( $b < $a ) {
                         $lost[] = "$f: " . ( $a - $b ) . " of $a characters $kind";
                     }
                 }
                 // Hebrew lost in bulk (more than 20 letters and 10%), as when a
                 // character-set mix-up turns it into "×©×œ×•×" or "????"
-                $a = (int) preg_match_all( '/[\x{0590}-\x{05FF}\x{FB1D}-\x{FB4F}]/u', $old[ $f ] );
-                $b = (int) preg_match_all( '/[\x{0590}-\x{05FF}\x{FB1D}-\x{FB4F}]/u', $new[ $f ] );
+                $a = (int) preg_match_all( '/[\x{0590}-\x{05FF}\x{FB1D}-\x{FB4F}]/u', $before );
+                $b = (int) preg_match_all( '/[\x{0590}-\x{05FF}\x{FB1D}-\x{FB4F}]/u', $after );
                 if ( $a - $b > 20 && $b < 0.9 * $a ) {
                     $lost[] = "$f: " . ( $a - $b ) . " of $a Hebrew characters";
                 }
                 // New mojibake: UTF-8 read as Latin-1 ("Ã©", "â€™", "×©")
                 $re = '/[\x{00C2}\x{00C3}\x{00D7}\x{00E2}][\x{0080}-\x{00BF}\x{0152}-\x{0178}\x{2013}-\x{203A}]/u';
-                $a = (int) preg_match_all( $re, $old[ $f ] );
-                $b = (int) preg_match_all( $re, $new[ $f ] );
+                $a = (int) preg_match_all( $re, $before );
+                $b = (int) preg_match_all( $re, $after );
                 if ( $b - $a > 5 ) {
                     $lost[] = "$f: " . ( $b - $a ) . ' new garbled sequences like "Ã©" or "×©"';
                 }
