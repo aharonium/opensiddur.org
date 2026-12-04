@@ -2,7 +2,7 @@
 
 This is the repository of my work on the Open Siddur Project's website containing modified theme files, custom plugins, and every post and page, category in, and contributor to -- the Open Siddur Project.
 
-The JSON files are manually generated once a month at the start of the month. Plugins, javascript files, and modified theme files are updated here ever so often.
+The JSON files are generated and updated nightly, as needed. Plugins, javascript files, and modified theme files are updated ever so often.
 
 Inspect the "open_content_license" to determine the specific license for the content of any specific post. Content in all other files (pages, authors, category) is shared under a <a href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International</a> license.
 
