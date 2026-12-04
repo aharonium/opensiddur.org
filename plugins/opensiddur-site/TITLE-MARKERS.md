@@ -71,6 +71,6 @@ The kind of resource is recorded in the post's **Resource type** field (meta key
 - **Not yet classified** (empty) leaves the title alone. If the title starts with a marker, saving fills the field from it, so a marker typed into a title is recorded.
 - Once the field is set, it wins: a different marker typed into the title is replaced on save.
 
-`wp opensiddur backfill-resource-types` fills the field for existing posts from the markers already in their titles (run `wp opensiddur normalize-title-markers` first). The Posts and Pages lists have a **Type** column and a filter, including **Not yet classified**.
+`wp opensiddur backfill-resource-types` fills the field for existing posts from the markers already in their titles (run `wp opensiddur normalize-title-markers` first). `wp opensiddur set-resource-type <type> <ids>...` sets the type, and the title's marker, for a list of posts at once. The Posts and Pages lists have a **Type** column and a filter, including **Not yet classified**.
 
 `posts.json` and each post's JSON file have `resource_type`: `null` when not yet classified, otherwise `{"slug", "meaning", "marker"}` (`marker` is `null` for `none`).

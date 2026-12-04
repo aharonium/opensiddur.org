@@ -16,7 +16,8 @@
  *   or no marker for "None". When the field is empty (not yet classified) the
  *   title is left as it is, and a marker typed into the title fills the field.
  * - `wp opensiddur backfill-resource-types` fills the field from the markers
- *   already in titles.
+ *   already in titles; `wp opensiddur set-resource-type <type> <ids>...` sets
+ *   it (and the titles) for a list of posts.
  * - posts.json and the per-post JSON files carry `resource_type`.
  *
  * Works without ACF too: everything but the editor field reads and writes
@@ -434,4 +435,71 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
         WP_CLI::success( $dry ? 'Dry run: nothing changed.' : 'Done.' );
     }
     WP_CLI::add_command( 'opensiddur backfill-resource-types', 'opensiddur_cli_backfill_resource_types' );
+
+    /**
+     * Set the resource type of the given posts, and the marker in their titles.
+     *
+     * Replaces whatever type the field had. Titles are written straight to the
+     * database (no revisions, no change to modified dates), as with
+     * normalize-title-markers.
+     *
+     * ## OPTIONS
+     *
+     * <type>
+     * : A type's slug (see TITLE-MARKERS.md), or "none" for no marker.
+     *
+     * <ids>...
+     * : Post IDs, separated by spaces or commas.
+     *
+     * [--dry-run]
+     * : Change nothing; list what would change.
+     *
+     * ## EXAMPLES
+     *
+     *     wp opensiddur set-resource-type noncanonical-reading 14162 64919 --dry-run
+     *
+     * @when after_wp_load
+     */
+    function opensiddur_cli_set_resource_type( $args, $assoc ) {
+        global $wpdb;
+        $dry  = ! empty( $assoc['dry-run'] );
+        $slug = array_shift( $args );
+        if ( OPENSIDDUR_RESOURCE_TYPE_NONE !== $slug && ! isset( opensiddur_resource_types()[ $slug ] ) ) {
+            WP_CLI::error( "Unknown type '{$slug}'. Types: " . implode( ', ', array_keys( opensiddur_resource_types() ) ) . ', none' );
+        }
+        $ids = array_filter( array_map( 'intval', preg_split( '/[\s,]+/', implode( ',', $args ) ) ) );
+
+        $changed = array();
+        foreach ( $ids as $id ) {
+            $post = get_post( $id );
+            if ( ! $post || ! in_array( $post->post_type, array( 'post', 'page' ), true ) ) {
+                WP_CLI::warning( "{$id}: no such post or page" );
+                continue;
+            }
+            $old_type  = opensiddur_get_resource_type( $id );
+            $new_title = opensiddur_apply_resource_type_to_title( $post->post_title, $slug );
+            if ( $old_type === $slug && $new_title === $post->post_title ) {
+                WP_CLI::log( "{$id}: already {$slug}" );
+                continue;
+            }
+            $changed[] = $id;
+            WP_CLI::log( "{$id}: " . ( '' === $old_type ? '(not set)' : $old_type ) . " -> {$slug}\n  - {$post->post_title}\n  + {$new_title}" );
+            if ( ! $dry ) {
+                opensiddur_set_resource_type( $id, $slug );
+                if ( $new_title !== $post->post_title ) {
+                    $wpdb->update( $wpdb->posts, array( 'post_title' => $new_title ), array( 'ID' => $id ) );
+                }
+                clean_post_cache( $id );
+            }
+        }
+
+        WP_CLI::log( '' );
+        WP_CLI::log( count( $ids ) . ' posts given, ' . count( $changed ) . ( $dry ? ' would change.' : ' changed.' ) );
+        if ( $changed && ! $dry ) {
+            WP_CLI::log( 'To update their JSON backups now:' );
+            WP_CLI::log( '  wp opensiddur export-json --dir=<repository copy> --ids=' . implode( ',', $changed ) );
+        }
+        WP_CLI::success( $dry ? 'Dry run: nothing changed.' : 'Done.' );
+    }
+    WP_CLI::add_command( 'opensiddur set-resource-type', 'opensiddur_cli_set_resource_type' );
 }
