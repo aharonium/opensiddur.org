@@ -15,7 +15,7 @@ The list below is also in code, as `opensiddur_resource_types()` in `includes/re
 | Marker | Entity | `resource_type` | Meaning |
 |---|---|---|---|
 | 💬 | `&#x1F4AC;` | `canonical-haftarah-megillah` | Canonical haftarot and megillot |
-| 📃 | `&#x1F4C3;` | `noncanonical-reading` | Non-canonical haftarot, megillot and other public readings |
+| 📃 | `&#x1F4C3;` | `noncanonical-reading` | A non-canonical work: extracanonical megillot and haftarot, and other texts outside the Tanakh that are read, studied or used rather than prayed (apocrypha, midrash, mussar, esoteric and magical texts, modern readings) |
 | 📄 | `&#x1F4C4;` | `single-source` | A single source, or a dvar tefilah |
 | 📕 | `&#x1F4D5;` | `scholarly-work` | A scholarly work about the Open Siddur Project |
 | 📖 | `&#x1F4D6;` | `scanned-print-book` | A book we have from scans of a printed edition |

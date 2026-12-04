@@ -56,7 +56,7 @@ function opensiddur_resource_types() {
         'sourcesheet'                 => array( 'cp' => 0x1F5D0, 'name' => 'pages', 'meaning' => 'A sourcesheet: multiple sources' ),
         'torah-reading'               => array( 'cp' => 0x1F4DC, 'name' => 'scroll', 'meaning' => 'Torah readings (not haftarot)' ),
         'canonical-haftarah-megillah' => array( 'cp' => 0x1F4AC, 'name' => 'speech balloon', 'meaning' => 'Canonical haftarot and megillot' ),
-        'noncanonical-reading'        => array( 'cp' => 0x1F4C3, 'name' => 'page with curl', 'meaning' => 'Non-canonical haftarot, megillot and other public readings' ),
+        'noncanonical-reading'        => array( 'cp' => 0x1F4C3, 'name' => 'page with curl', 'meaning' => 'A non-canonical work: extracanonical megillot and haftarot, and other texts outside the Tanakh that are read, studied or used rather than prayed (apocrypha, midrash, mussar, esoteric and magical texts, modern readings)' ),
         'periodical-article'          => array( 'cp' => 0x1F4F0, 'name' => 'newspaper', 'meaning' => 'A newspaper or periodical article' ),
         'scholarly-work'              => array( 'cp' => 0x1F4D5, 'name' => 'closed book', 'meaning' => 'A scholarly work about the Open Siddur Project', 'vs' => 0xFE0E ),
         'index-page'                  => array( 'cp' => 0x261E,  'name' => 'white right pointing index', 'meaning' => 'A site index page (for now)' ),
