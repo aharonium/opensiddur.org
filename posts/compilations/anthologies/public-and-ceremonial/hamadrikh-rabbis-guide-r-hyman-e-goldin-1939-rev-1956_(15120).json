@@ -8,25 +8,28 @@
             "bio": "Rabbi Hyman Elias Goldin, LL.B. (March 15, 1881, near Vilna – 1972) was a Lithanian-American Orthodox Rabbi, attorney and Judaic scholar. A prolific author of English Jewish literature, he wrote over fifty works.",
             "website": "https://en.wikipedia.org/wiki/Hyman_Goldin",
             "avatar": "https://opensiddur.org/wp-content/uploads/2017/02/gen97jev_medium-96x96.jpg",
-            "profile_link": "https://opensiddur.org/profile/hyman-elias-goldin"
+            "profile_link": "https://opensiddur.org/profile/hyman-elias-goldin",
+            "id": 332
         },
         {
             "name": "Hebrew Publishing Company",
             "bio": "The Hebrew Publishing Company was founded in 1900 by Joseph Werbelowsky (1884-1919). Occupying a former bank building on Delancey Street in Manhattan’s Lower East Side until the mid 1970s, the company remained owned by the Werbelowsky family (later shortened to Werbel) until 1980 when it was sold to Charles Lieber (1921-2016). During its first eighty years, the publishing house grew to become one of the most prominent publishing houses for Jewish books and sheet music.",
             "website": "",
             "avatar": "https://opensiddur.org/wp-content/uploads/2019/08/hebrew-publishing-logo-1928-96x96.png",
-            "profile_link": "https://opensiddur.org/profile/hebrew-publishing-company"
+            "profile_link": "https://opensiddur.org/profile/hebrew-publishing-company",
+            "id": 696
         },
         {
             "name": "Aharon N. Varady (transcription)",
             "bio": "Aharon Varady (M.A.J.Ed./JTSA Davidson) is a volunteer transcriber for the Open Siddur Project. If you find any mistakes in his transcriptions, please <a href=\"/contact/\">let him know</a>. <em>Shgiyot mi yavin; Ministarot naqeni</em> <span lang=\"he\" class=\"scribe\">שְׁגִיאוֹת מִי־יָבִין; מִנִּסְתָּרוֹת נַקֵּנִי</span> \"Who can know all one's flaws? From hidden errors, correct me\" (Psalms 19:13). If you'd like to directly support his work, please consider donating via his <a href=\"https://www.patreon.com/aharonium\">Patreon account</a>. (Varady also <a href=\"/profile/aharon-varady-translation/\">translates prayers</a> and <a href=\"/profile/aharon-varady/\">contributes his own original work</a> besides serving as the primary <em>shammes</em> of the Open Siddur Project and its website, opensiddur.org.)",
             "website": "https://aharon.varady.net",
             "avatar": "https://opensiddur.org/wp-content/uploads/2013/12/Aharon-Varady-2002.jpg",
-            "profile_link": "https://opensiddur.org/profile/aharon-varady-transcription"
+            "profile_link": "https://opensiddur.org/profile/aharon-varady-transcription",
+            "id": 131
         }
     ],
     "date": "2017-02-05",
-    "last_updated": "2026-11-20",
+    "last_updated": "2026-12-03",
     "excerpt": "This manual has been devised for the express purpose of giving the Rabbi, or anyone officiating at a Jewish ceremonial or ritual, a concise and practical aid that will facilitate the task of officiating , and will obviate the necessity of resorting to the voluminous literature pertaining thereto. \r\n",
     "content": "<style>\n       .errordiv { padding:10px; margin:10px; border: 1px solid #555555;color: #000000;background-color: #f8f8f8; width:500px; }#advanced_iframe {visibility:visible;opacity:1;vertical-align:top;}.ai-info-bottom-iframe { position: fixed; z-index: 10000; bottom:0; left: 0; margin: 0px; text-align: center; width: 100%; background-color: #ff9999; padding-left: 5px;padding-bottom: 5px; border-top: 1px solid #aaa } a.ai-bold {font-weight: bold;}#ai-layer-div-advanced_iframe p {height:100%;margin:0;padding:0}#ai-div-container-advanced_iframe\n       {\n           position: relative;\n           width: 100%; max-width: 100%;}\n       #ai-div-loader-advanced_iframe\n       {\n          position: absolute;\n          z-index:1000;\n          margin-left:-33px;\n          left: 50%;   top: 150px;\n         }}\n       #ai-div-loader-advanced_iframe img\n       {\n          border: none;\n       }\n\t.ai-fullscreen {\n\t  position:fixed;\n\t  z-index:99999 !important;\n\t  top:0px !important;\n\t  left:0px !important;\n\t  margin:0px !important;\n\t  width:100% !important;\n\t  height:100% !important;\n\t}\n\t.ai-fullscreen-wrapper {\n\t  height: 100vh;\n\t}\n\t.ai-fullscreen-display-none {\n\t    display: none !important;\n\t}\n\t</style><script type=\"text/javascript\">var ai_iframe_width_advanced_iframe = 0;var ai_iframe_height_advanced_iframe = 0;function aiReceiveMessageadvanced_iframe(event) {if (event.origin !== 'https://www.archive.org') {return;}  aiProcessMessage(event,\"advanced_iframe\", \"true\",\"\",\"false\",\"false\");}if (window.addEventListener) {  window.addEventListener(\"message\", aiReceiveMessageadvanced_iframe);} else if (el.attachEvent)  {  el.attachEvent(\"message\", aiReceiveMessageadvanced_iframe);}var aiOnloadScrollTop=\"true\";var aiShowDebug=false;\n\t\tif (typeof aiReadyCallbacks === 'undefined') {\n\t\t\tvar aiReadyCallbacks = [];\n\t\t} else if (!(aiReadyCallbacks instanceof Array)) {\n\t\t\tvar aiReadyCallbacks = [];\n\t\t}    function aiShowIframeId(id_iframe) { jQuery(\"#\"+id_iframe).css(\"visibility\", \"visible\");        jQuery(\"#wrapper-div-\"+id_iframe).css(\"visibility\", \"visible\");    }    function aiResizeIframeHeight(height) { aiResizeIframeHeight(height,advanced_iframe); }    function aiResizeIframeHeightId(height,width,id) {aiResizeIframeHeightById(id,height);}</script><div id=\"ai-div-container-advanced_iframe\"><div id=\"ai-div-loader-advanced_iframe\"><img decoding=\"async\" class=\"img-loader-icon\" src=\"https://opensiddur.org/wp-content/plugins/advanced-iframe-pro/img/loader.gif\" title=\"Loading\" alt=\"Loading\" /></div><div id=\"wrapper-div-advanced_iframe\" class=\"ai-wrapper-div\" style=\"position:relative;width:100%\"><style>#wrapper-div-element-advanced_iframe-0 {position:absolute;z-index:auto;right:30px;top:10px;width:32px;height:32px;background-color:transparent;}</style><div id=\"wrapper-div-element-advanced_iframe-0\"><style>\r\nimg.ai-fullscreen-open {\r\n  width:32px;\r\n  height:32px;\r\n  cursor: pointer;\r\n  outline:3px solid gray;\r\n}\r\n\r\nimg.ai-fullscreen-open:hover { \r\n  transform: scale(1.2); \r\n}\r\n\r\nimg.ai-fullscreen-close { \r\n  /* z-index:100005; */\r\n  position:fixed;\r\n  cursor:pointer;\r\n  display:none; \r\n  outline:3px solid gray; \r\n    top: 16px !important;\r\n    right: 16px !important;\r\n    left: auto !important;\r\n    bottom: auto !important;\r\n    z-index: 2147483647 !important;  \r\n}\r\n\r\nbody.admin-bar img.ai-fullscreen-close {\r\n    top: 42px !important;\r\n}\r\n\r\n/*\r\nimg.ai-fullscreen-close-advanced_iframe { \r\n {location}:10px;\r\n  right:{right}px;\r\n}\r\n*/\r\n\r\nimg.ai-fullscreen-close:hover { \r\n  transform: scale(1.2); \r\n}\r\n</style>\r\n<img decoding=\"async\" src=\"https://opensiddur.org/wp-content/plugins/advanced-iframe-custom/img/fullscreen_open-orange.png\" data-id=\"advanced_iframe\" class=\"ai-fullscreen-open ai-fullscreen-open\" title=\"Enter fullscreen\" alt=\"Enter fullscreen\"></img>\r\n<img decoding=\"async\" src=\"https://opensiddur.org/wp-content/plugins/advanced-iframe-custom/img/fullscreen_close-orange.png\" class=\"ai-fullscreen-close ai-fullscreen-close-advanced_iframe\" title=\"Exit fullscreen\" alt=\"Exit fullscreen\"></img></div><iframe id=\"advanced_iframe\"  name=\"advanced_iframe\"  src=\"https://www.archive.org/stream/HaMadrikhHymanGoldin1939Rev1956#page/n0/mode/2up\"  width=\"100%\"  height=\"900\"  frameborder=\"0\"  border=\"0\"  allowtransparency=\"true\"  loading=\"lazy\"  style=\";border-width: 0px;;border: none;;width:100%;;height:900px;;width:1px;min-width:100%;max-width:100%;\"  allowfullscreen  onload='jQuery(&quot;#ai-div-loader-advanced_iframe&quot;).hide();;jQuery(&quot;#ai-div-loader-global&quot;).hide()' ></iframe></div></div><script type=\"text/javascript\">var ifrm_advanced_iframe = document.getElementById(\"advanced_iframe\");var hiddenTabsDoneadvanced_iframe = false;\nfunction resizeCallbackadvanced_iframe() {}var recalculateIframeResizeadvanced_iframe = 0;\n        var recalculateIframeOrientationchangeadvanced_iframe = 0;\n        var aiWindowWidth = 0;\n\t\tfunction recalculateIframeadvanced_iframe() {\n          clearTimeout(recalculateIframeResizeadvanced_iframe);\n          clearTimeout(recalculateIframeOrientationchangeadvanced_iframe);}\n        function initResponsiveIframeadvanced_iframe() {\n          jQuery(window).resize(function() {\n\t\t\t recalculateIframeResizeadvanced_iframe = window.setTimeout(\"recalculateIframeadvanced_iframe()\",100);\n          });\n          if (window.addEventListener) {\n            window.addEventListener(\"orientationchange\", function() {\n               recalculateIframeOrientationchangeadvanced_iframe = window.setTimeout(\"recalculateIframeadvanced_iframe()\",100);\n            }, false);\n          }\n        }\n        aiReadyCallbacks.push(initResponsiveIframeadvanced_iframe);</script><style>#advanced_iframe {width: 1px !important;min-width:100% !important;max-width:100% !important;}</style><script type=\"text/javascript\"></script>\n<p>Our research of the <a href=\"http://collections.stanford.edu/copyrightrenewals/\">copyright renewals database</a> held at Stanford Universtiy indicates that this work is in the Public Domain due to a lapse of copyright due to the lack of a copyright renewal. <em>Ha-Madrikh</em>, having been published in the United States between 1923 and 1963, was required to have its copyright renewed within 28 years of its publication by the copyright holder indicated in the copyright notice: the Hebrew Publishing Company. This is a common condition for many works published during this period. We have digitally scanned this work so as to make it more widely accessible and to make it available for digital transcription.</p>\n<hr />\n<div class=\"english\" lang=\"eng-Latn\" style=\"font-size: 1.2em;\">\n<blockquote>\n<h3>Introduction</h3>\n<p>This manual has been devised for the express purpose of giving the Rabbi, or anyone officiating at a Jewish ceremonial or ritual, a concise and practical aid that will facilitate the task of officiating , and will obviate the necessity of resorting to the voluminous literature pertaining thereto. </p>\n<p>The prayers and texts used for recitations on various occasions are given in their entirety so that there is no need during a ritual to scan the book in order to complete a particular service: the instructions are given in chronological sequence, and the prayers and texts for recitation follow the instructions. The Midrashic and Talmudic excerpts given at the end of the volume bear upon the subjects covered in the book and are intended to serve as source material, for sermons and speeches for special occasions. </p>\n<p>The references indicating the sources will be of interest to those wishing further elucidation or information. </p>\n<p>The need for a practical manual of this sort has been long felt, and we are confident that this volume will accomplish the purpose for which it is intended. </p>\n<p>Hyman E. Goldin<br />\nNew York, April 1939\n</p></blockquote>\n</div>\n",
     "categories": [
@@ -71,5 +74,55 @@
     },
     "source_link": "https://opensiddur.org/?p=15120",
     "permalink": "https://opensiddur.org/compilations/anthologies/public-and-ceremonial/hamadrikh-rabbis-guide-r-hyman-e-goldin-1939-rev-1956/",
-    "slug": "hamadrikh-rabbis-guide-r-hyman-e-goldin-1939-rev-1956"
+    "slug": "hamadrikh-rabbis-guide-r-hyman-e-goldin-1939-rev-1956",
+    "author_id": 332,
+    "category_terms": [
+        {
+            "id": 5866,
+            "name": "Memorial, Funeral, and Cemetery Prayer Guides"
+        },
+        {
+            "id": 640,
+            "name": "Pulpit &amp; Ceremonial collections of prayers"
+        }
+    ],
+    "tag_terms": [
+        {
+            "id": 153,
+            "name": "20th century C.E."
+        },
+        {
+            "id": 1687,
+            "name": "57th century A.M."
+        },
+        {
+            "id": 1688,
+            "name": "58th century A.M."
+        },
+        {
+            "id": 493,
+            "name": "North America"
+        },
+        {
+            "id": 1802,
+            "name": "North American Jewry"
+        },
+        {
+            "id": 2461,
+            "name": "Nusaḥ Ashkenaz"
+        },
+        {
+            "id": 1594,
+            "name": "rabbis manual"
+        },
+        {
+            "id": 754,
+            "name": "Needing Transcription"
+        },
+        {
+            "id": 1478,
+            "name": "Needing Decompilation"
+        }
+    ],
+    "content_raw": "[advanced_iframe securitykey=\"be1d939e6a1b36109171c7d5503b34cf9147aa7b\" enable_external_height_workaround=\"true\" src=\"https://www.archive.org/stream/HaMadrikhHymanGoldin1939Rev1956#page/n0/mode/2up\"]\r\n\r\nOur research of the <a href=\"http://collections.stanford.edu/copyrightrenewals/\">copyright renewals database</a> held at Stanford Universtiy indicates that this work is in the Public Domain due to a lapse of copyright due to the lack of a copyright renewal. <em>Ha-Madrikh</em>, having been published in the United States between 1923 and 1963, was required to have its copyright renewed within 28 years of its publication by the copyright holder indicated in the copyright notice: the Hebrew Publishing Company. This is a common condition for many works published during this period. We have digitally scanned this work so as to make it more widely accessible and to make it available for digital transcription.\r\n\r\n<hr />\r\n\r\n<div class=\"english\" lang=\"eng-Latn\" style=\"font-size: 1.2em;\">\r\n<blockquote>\r\n<h3>Introduction</h3>\r\n\r\nThis manual has been devised for the express purpose of giving the Rabbi, or anyone officiating at a Jewish ceremonial or ritual, a concise and practical aid that will facilitate the task of officiating , and will obviate the necessity of resorting to the voluminous literature pertaining thereto. \r\n\r\nThe prayers and texts used for recitations on various occasions are given in their entirety so that there is no need during a ritual to scan the book in order to complete a particular service: the instructions are given in chronological sequence, and the prayers and texts for recitation follow the instructions. The Midrashic and Talmudic excerpts given at the end of the volume bear upon the subjects covered in the book and are intended to serve as source material, for sermons and speeches for special occasions. \r\n\r\nThe references indicating the sources will be of interest to those wishing further elucidation or information. \r\n\r\nThe need for a practical manual of this sort has been long felt, and we are confident that this volume will accomplish the purpose for which it is intended. \r\n\r\nHyman E. Goldin \r\nNew York, April 1939 \r\n</blockquote>\r\n</div>"
 }

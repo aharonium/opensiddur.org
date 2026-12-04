@@ -8,25 +8,28 @@
             "bio": "Born in Virbalis, Lithuania (then considered part of Russian-ruled Poland), Yehoyesh (also, Yehoash) was the pen name for Shloyme (Solomon) Blumgarten (also Bloomgarden, 1872-1927), a Yiddish-language poet, scholar and Bible translator.  He emigrated to the United States in 1890 and settled in New York. For a decade he was a businessman, but wrote full-time starting in 1900 when he entered a sanitarium for tuberculosis. Yehoash \"is generally recognized by those familiar with this literature [Yiddish], as its greatest living poet and one of its most skillful raconteurs\", according to a New York Times book review in 1923. His output included verse, translations, poetry, short stories, essays and fables in Yiddish and some articles in English. His poetry was translated into Russian, Dutch, Polish, Finnish, German, Spanish, English and Hebrew. He was responsible for translating many works of world literature into Yiddish, including Longfellow's \"Hiawatha\" and a very popular translation of the Bible. His version was hailed as a contribution of national significance and perhaps the greatest masterpiece in the Yiddish language. His two volume edition became a standard work for Yiddish speaking homes throughout the world.",
             "website": "https://en.wikipedia.org/wiki/Yehoash_(Blumgarten)",
             "avatar": "https://opensiddur.org/wp-content/uploads/2013/07/Yehoyesh-Blumgarten-96x96.jpg",
-            "profile_link": "https://opensiddur.org/profile/yehoyesh-blumgarten"
+            "profile_link": "https://opensiddur.org/profile/yehoyesh-blumgarten",
+            "id": 89
         },
         {
             "name": "David ben Yishai (traditional attribution)",
             "bio": "David ben Yishai was the second king of the United Kingdom of Israel and Judah, reigning ca. 1010–970 BCE. While almost half of the Psalms are headed \"l'David\" and tradition identifies several with specific events in David’s life (e.g., Psalms № 3, 7, 18, 34, 51, 52, 54, 56, 57, 59, 60, 63 and 142), most scholars consider these headings to be late additions and that no psalm can be attributed to David with certainty. 1 Samuel 16:15-18 describes David as a skillful harp (lyre) player and \"the sweet psalmist of Israel.\"",
             "website": "https://en.wikipedia.org/wiki/David",
             "avatar": "https://opensiddur.org/wp-content/uploads/2014/11/Keith-Evans-Green-Tree-Yellow-Field-CC-BY-SA-250x250.jpg",
-            "profile_link": "https://opensiddur.org/profile/david-ben-yishai"
+            "profile_link": "https://opensiddur.org/profile/david-ben-yishai",
+            "id": 344
         },
         {
             "name": "The Yehoyesh Project (transcription)",
             "bio": "The Yehoyesh Project was an effort to transcribe the entirety of <em>Torah, Neviʼim, u-Khetuvim</em> (New York: Yehoʼash Farlag Gezelshaft, 1941), the Yiddish translation of the TaNaKh by Yehoyesh Shloyme Blumgarten (1870-1927). <a href=\"http://yiddish.haifa.ac.il/tmr/tmr12/tmr12022.htm\">Leonard Prager z\"l</a> (1925-2008), founded the <a href=\"http://yiddish.haifa.ac.il/texts/yehoyesh/welcome.htm\">Yehoyesh Project</a> (1998-2006). <a href=\"http://yiddish.haifa.ac.il/Visuals/Itsik.htm\">Robert \"Itsik\" Goldenberg</a>, Craig Abernethy, Robert Berkovitz, <a href=\"http://yiddish.haifa.ac.il/tmr/tmr09/tmr09012.htm\">Martin Doering</a>, Matthew Fisher, Jack P. Freer, David Herskovic, Allen Mayberry, Elisheva Schonfeld, Marjorie Schonhaut-Hirshan, and Meyer Wolf all contributed to the success of the project.",
             "website": "http://yiddish.haifa.ac.il/texts/yehoyesh/welcome.htm",
             "avatar": "https://opensiddur.org/wp-content/uploads/2017/07/seal-of-yehoyesh-96x96.png",
-            "profile_link": "https://opensiddur.org/profile/yehoyesh-transcription-project"
+            "profile_link": "https://opensiddur.org/profile/yehoyesh-transcription-project",
+            "id": 353
         }
     ],
     "date": "2017-07-13",
-    "last_updated": "2026-11-20",
+    "last_updated": "2026-12-03",
     "excerpt": "Source (Hebrew) Translation (Yiddish) א&nbsp;לָמָּה רָגְשׁוּ גוֹיִם וּלְאֻמִּים יֶהְגּוּ־רִיק׃ ב&nbsp;יִתְיַצְּבוּ מַלְכֵי־אֶרֶץ וְרוֹזְנִים נוֹסְדוּ־יָחַד עַל־יְהוָה וְעַל־מְשִׁיחוֹ׃ ג&nbsp;נְנַתְּקָה אֶת־מוֹסְרוֹתֵימוֹ וְנַשְׁלִיכָה מִמֶּנּוּ עֲבֹתֵימוֹ׃ ד&nbsp;יוֹשֵׁב בַּשָּׁמַיִם יִשְׂחָק אֲדֹנָי יִלְעַג־לָמוֹ׃ ה&nbsp;אָז יְדַבֵּר אֵלֵימוֹ בְאַפּוֹ וּבַחֲרוֹנוֹ יְבַהֲלֵמוֹ׃ ו&nbsp;וַאֲנִי נָסַכְתִּי מַלְכִּי עַל־צִיּוֹן הַר־קָדְשִׁי׃ ז&nbsp;אֲסַפְּרָה אֶל חֹק יְהוָה אָמַר אֵלַי בְּנִי אַתָּה אֲנִי הַיּוֹם יְלִדְתִּיךָ׃ ח&nbsp;שְׁאַל מִמֶּנִּי וְאֶתְּנָה גוֹיִם נַחֲלָתֶךָ וַאֲחֻזָּתְךָ אַפְסֵי־אָרֶץ׃ ט&nbsp;תְּרֹעֵם בְּשֵׁבֶט בַּרְזֶל כִּכְלִי יוֹצֵר תְּנַפְּצֵם׃ י&nbsp;וְעַתָּה מְלָכִים הַשְׂכִּילוּ הִוָּסְרוּ שֹׁפְטֵי אָרֶץ׃ יא&nbsp;עִבְדוּ אֶת־יְהוָה בְּיִרְאָה וְגִילוּ בִּרְעָדָה׃ יב&nbsp;נַשְּׁקוּ־בַר פֶּן־יֶאֱנַף וְתֹאבְדוּ דֶרֶךְ כִּי־יִבְעַר כִּמְעַט אַפּוֹ אַשְׁרֵי כָּל־חוֹסֵי בוֹ׃ 1&nbsp;אַ מזמור פֿון דָוִדן, װען ער איז אַנטלאָפֿן פֿון זײַןזון אַבֿשָלומען. 2&nbsp;גאָט, װי פֿיל זײַנען מײַנע פֿײַנט! פֿיל די װאָס [&hellip;]",
     "content": "<table style=\"margin-left: auto; margin-right: auto;\" class=\"draggable toggleable-table\">\n<thead>\n<tr>\n<th id=\"x\" style=\"text-align: right;\">Source (Hebrew)</th>\n<th style=\"text-align: right;\">Translation (Yiddish)</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\n<sup>א</sup>&nbsp;לָמָּה רָגְשׁוּ גוֹיִם וּלְאֻמִּים יֶהְגּוּ־רִיק׃ <sup>ב</sup>&nbsp;יִתְיַצְּבוּ מַלְכֵי־אֶרֶץ וְרוֹזְנִים נוֹסְדוּ־יָחַד עַל־יְהוָה וְעַל־מְשִׁיחוֹ׃ <sup>ג</sup>&nbsp;נְנַתְּקָה אֶת־מוֹסְרוֹתֵימוֹ וְנַשְׁלִיכָה מִמֶּנּוּ עֲבֹתֵימוֹ׃ <sup>ד</sup>&nbsp;יוֹשֵׁב בַּשָּׁמַיִם יִשְׂחָק אֲדֹנָי יִלְעַג־לָמוֹ׃ <sup>ה</sup>&nbsp;אָז יְדַבֵּר אֵלֵימוֹ בְאַפּוֹ וּבַחֲרוֹנוֹ יְבַהֲלֵמוֹ׃ <sup>ו</sup>&nbsp;וַאֲנִי נָסַכְתִּי מַלְכִּי עַל־צִיּוֹן הַר־קָדְשִׁי׃ <sup>ז</sup>&nbsp;אֲסַפְּרָה אֶל חֹק יְהוָה אָמַר אֵלַי בְּנִי אַתָּה אֲנִי הַיּוֹם יְלִדְתִּיךָ׃ <sup>ח</sup>&nbsp;שְׁאַל מִמֶּנִּי וְאֶתְּנָה גוֹיִם נַחֲלָתֶךָ וַאֲחֻזָּתְךָ אַפְסֵי־אָרֶץ׃ <sup>ט</sup>&nbsp;תְּרֹעֵם בְּשֵׁבֶט בַּרְזֶל כִּכְלִי יוֹצֵר תְּנַפְּצֵם׃ <sup>י</sup>&nbsp;וְעַתָּה מְלָכִים הַשְׂכִּילוּ הִוָּסְרוּ שֹׁפְטֵי אָרֶץ׃ <sup>יא</sup>&nbsp;עִבְדוּ אֶת־יְהוָה בְּיִרְאָה וְגִילוּ בִּרְעָדָה׃ <sup>יב</sup>&nbsp;נַשְּׁקוּ־בַר פֶּן־יֶאֱנַף וְתֹאבְדוּ דֶרֶךְ כִּי־יִבְעַר כִּמְעַט אַפּוֹ אַשְׁרֵי כָּל־חוֹסֵי בוֹ׃\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"yiddish\" lang=\"yid-Hebr\">\n<p><sup>1</sup>&nbsp;אַ מזמור פֿון דָוִדן, װען ער איז אַנטלאָפֿן פֿון זײַןזון אַבֿשָלומען.<br />\n<sup>2</sup>&nbsp;גאָט, װי פֿיל זײַנען מײַנע פֿײַנט!<br />\nפֿיל די װאָס שטײען אָן אױף מיר!<br />\n<sup>3</sup>&nbsp;פֿיל זאָגן אױף מײַן זעל:<br />\nניטאָ פֿאַר אים קײן הילף בײַ גאָט. סֶלָה.<br />\n<sup>4</sup>&nbsp;אָבער דו גאָט ביסט אַ שילד פֿאַר מיר,<br />\nמײַן כּבֿוד און דער דערהײבער פֿון מײַן קאָפּ.<br />\n<sup>5</sup>&nbsp;מיט מײַן קָול טו איך רופֿן צו גאָט,<br />\nאון ער ענטפֿערט מיר פֿון זײַן הײליקן באַרג. סֶלָה.<br />\n<sup>6</sup>&nbsp;איך לײג זיך און שלאָף אײַן,<br />\nאיך װאַך אױף, װײַל גאָט לענט מיך אונטער.<br />\n<sup>7</sup>&nbsp;איך האָב ניט מורא פֿאַר צענטױזנטן פֿאָלק,<br />\nװאָס האָבן רונד אַרום זיך אָנגעזעצט אױף מיר.</p>\n<p><sup>8</sup>&nbsp;שטײ אױף, יהוה, העלף מיך מײַן גאָט,<br />\nװאָרום האָסט געשלאָגן אַלע מײַנע פֿײַנט אױף דער באַק,<br />\nדי צײן פֿון די רשָעים האָסטו צעבראָכן.</p>\n<p><sup>9</sup>&nbsp;בײַ גאָט איז די הילף;<br />\nזאָל קומען דײַן ברכה אױף דײַן פֿאָלק! סֶלָה.\n</div>\n</td>\n</tr>\n</tbody>\n</table>\n<hr/ >\n<p>This is a faithful transcription by the Yehoyesh Project of the Yiddish translation of Psalms 3 made by <a href=\"http://en.wikipedia.org/wiki/Yehoash_%28Blumgarten%29\">Yehoyesh Shloyme (Yehoash Solomon) Blumgarten</a> (1870-1927) published in <em><a href=\"https://archive.org/details/nybc210565\">Torah, Neviʼim, u-Khetuvim</em> vol. 2</a> (New York: Yehoʼash Farlag Gezelshaft, 1941). The complete transcription of <em>Torah, Neviʼim, u-Khetuvim</em> by the Yehoyesh Project in copy/pasteable and searchable plaintext may be found <a href=\"https://opensiddur.org/keriyat-hatorah/tanakh/yehoyeshs-yiddish-translation-of-the-tanakh/\">here</a>.</p>\n<p>Verses 2-9 of Psalms 3 are part of the prayers for the Bedtime Shema. Verse 9 is the eighth verse of V&#8217;hu raḥum in Pesukei Dezimra and is also found in the Havdalah.</p>\n<h3>Source</h3>\n<p><a href=\"https://archive.org/stream/torahneviimukhet02yeho#page/992/mode/2up\"><img loading=\"lazy\" decoding=\"async\" src=\"https://opensiddur.org/wp-content/uploads/2017/07/Psalms-34-Yehoyesh-714x1024.png\" alt=\"\" width=\"640\" height=\"918\" class=\"alignnone size-large wp-image-15880\" srcset=\"https://opensiddur.org/wp-content/uploads/2017/07/Psalms-34-Yehoyesh-714x1024.png 714w, https://opensiddur.org/wp-content/uploads/2017/07/Psalms-34-Yehoyesh-209x300.png 209w\" sizes=\"auto, (max-width: 640px) 100vw, 640px\" /></a></p>\n",
     "categories": [
@@ -70,5 +73,39 @@
     },
     "source_link": "https://opensiddur.org/?p=15879",
     "permalink": "https://opensiddur.org/readings-and-sourcetexts/mekorot/tanakh/ketuvim/sifrei-emet/tehilim/book-one/psalms-003-yiddish-translated-by-yehoyesh/",
-    "slug": "psalms-003-yiddish-translated-by-yehoyesh"
+    "slug": "psalms-003-yiddish-translated-by-yehoyesh",
+    "author_id": 89,
+    "category_terms": [
+        {
+            "id": 3011,
+            "name": "Tehilim Book 1 (Psalms 1–41)"
+        }
+    ],
+    "tag_terms": [
+        {
+            "id": 153,
+            "name": "20th century C.E."
+        },
+        {
+            "id": 1687,
+            "name": "57th century A.M."
+        },
+        {
+            "id": 1703,
+            "name": "New York"
+        },
+        {
+            "id": 1704,
+            "name": "Psalms 3"
+        },
+        {
+            "id": 1701,
+            "name": "Yiddish translation"
+        },
+        {
+            "id": 314,
+            "name": "תהלים Psalms"
+        }
+    ],
+    "content_raw": "<table style=\"margin-left: auto; margin-right: auto;\" class=\"draggable toggleable-table\">\r\n<thead><tr><th id=\"x\" style=\"text-align: right;\">Source (Hebrew)</th><th style=\"text-align: right;\">Translation (Yiddish)</th></tr></thead>\r\n<tbody>\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\n<sup>א</sup>&nbsp;לָמָּה רָגְשׁוּ גוֹיִם וּלְאֻמִּים יֶהְגּוּ־רִיק׃ <sup>ב</sup>&nbsp;יִתְיַצְּבוּ מַלְכֵי־אֶרֶץ וְרוֹזְנִים נוֹסְדוּ־יָחַד עַל־יְהוָה וְעַל־מְשִׁיחוֹ׃ <sup>ג</sup>&nbsp;נְנַתְּקָה אֶת־מוֹסְרוֹתֵימוֹ וְנַשְׁלִיכָה מִמֶּנּוּ עֲבֹתֵימוֹ׃ <sup>ד</sup>&nbsp;יוֹשֵׁב בַּשָּׁמַיִם יִשְׂחָק אֲדֹנָי יִלְעַג־לָמוֹ׃ <sup>ה</sup>&nbsp;אָז יְדַבֵּר אֵלֵימוֹ בְאַפּוֹ וּבַחֲרוֹנוֹ יְבַהֲלֵמוֹ׃ <sup>ו</sup>&nbsp;וַאֲנִי נָסַכְתִּי מַלְכִּי עַל־צִיּוֹן הַר־קָדְשִׁי׃ <sup>ז</sup>&nbsp;אֲסַפְּרָה אֶל חֹק יְהוָה אָמַר אֵלַי בְּנִי אַתָּה אֲנִי הַיּוֹם יְלִדְתִּיךָ׃ <sup>ח</sup>&nbsp;שְׁאַל מִמֶּנִּי וְאֶתְּנָה גוֹיִם נַחֲלָתֶךָ וַאֲחֻזָּתְךָ אַפְסֵי־אָרֶץ׃ <sup>ט</sup>&nbsp;תְּרֹעֵם בְּשֵׁבֶט בַּרְזֶל כִּכְלִי יוֹצֵר תְּנַפְּצֵם׃ <sup>י</sup>&nbsp;וְעַתָּה מְלָכִים הַשְׂכִּילוּ הִוָּסְרוּ שֹׁפְטֵי אָרֶץ׃ <sup>יא</sup>&nbsp;עִבְדוּ אֶת־יְהוָה בְּיִרְאָה וְגִילוּ בִּרְעָדָה׃ <sup>יב</sup>&nbsp;נַשְּׁקוּ־בַר פֶּן־יֶאֱנַף וְתֹאבְדוּ דֶרֶךְ כִּי־יִבְעַר כִּמְעַט אַפּוֹ אַשְׁרֵי כָּל־חוֹסֵי בוֹ׃\r\n</div></td>\r\n\r\n<td style=\"vertical-align:top;\">\r\n<div class=\"yiddish\" lang=\"yid-Hebr\">\r\n\r\n<sup>1</sup>&nbsp;אַ מזמור פֿון דָוִדן, װען ער איז אַנטלאָפֿן פֿון זײַןזון אַבֿשָלומען. \r\n<sup>2</sup>&nbsp;גאָט, װי פֿיל זײַנען מײַנע פֿײַנט!\r\nפֿיל די װאָס שטײען אָן אױף מיר!\r\n<sup>3</sup>&nbsp;פֿיל זאָגן אױף מײַן זעל:\r\nניטאָ פֿאַר אים קײן הילף בײַ גאָט. סֶלָה. \r\n<sup>4</sup>&nbsp;אָבער דו גאָט ביסט אַ שילד פֿאַר מיר, \r\nמײַן כּבֿוד און דער דערהײבער פֿון מײַן קאָפּ. \r\n<sup>5</sup>&nbsp;מיט מײַן קָול טו איך רופֿן צו גאָט, \r\nאון ער ענטפֿערט מיר פֿון זײַן הײליקן באַרג. סֶלָה. \r\n<sup>6</sup>&nbsp;איך לײג זיך און שלאָף אײַן, \r\nאיך װאַך אױף, װײַל גאָט לענט מיך אונטער. \r\n<sup>7</sup>&nbsp;איך האָב ניט מורא פֿאַר צענטױזנטן פֿאָלק, \r\nװאָס האָבן רונד אַרום זיך אָנגעזעצט אױף מיר.\r\n\r\n<sup>8</sup>&nbsp;שטײ אױף, יהוה, העלף מיך מײַן גאָט, \r\nװאָרום האָסט געשלאָגן אַלע מײַנע פֿײַנט אױף דער באַק, \r\nדי צײן פֿון די רשָעים האָסטו צעבראָכן.\r\n\r\n<sup>9</sup>&nbsp;בײַ גאָט איז די הילף;\r\nזאָל קומען דײַן ברכה אױף דײַן פֿאָלק! סֶלָה.\r\n</div></td>\r\n</tr>\r\n</tbody></table>\r\n\r\n<hr/ >\r\n\r\nThis is a faithful transcription by the Yehoyesh Project of the Yiddish translation of Psalms 3 made by <a href=\"http://en.wikipedia.org/wiki/Yehoash_%28Blumgarten%29\">Yehoyesh Shloyme (Yehoash Solomon) Blumgarten</a> (1870-1927) published in <em><a href=\"https://archive.org/details/nybc210565\">Torah, Neviʼim, u-Khetuvim</em> vol. 2</a> (New York: Yehoʼash Farlag Gezelshaft, 1941). The complete transcription of <em>Torah, Neviʼim, u-Khetuvim</em> by the Yehoyesh Project in copy/pasteable and searchable plaintext may be found <a href=\"https://opensiddur.org/keriyat-hatorah/tanakh/yehoyeshs-yiddish-translation-of-the-tanakh/\">here</a>.\r\n\r\nVerses 2-9 of Psalms 3 are part of the prayers for the Bedtime Shema. Verse 9 is the eighth verse of V'hu raḥum in Pesukei Dezimra and is also found in the Havdalah.\r\n\r\n<h3>Source</h3>\r\n\r\n<a href=\"https://archive.org/stream/torahneviimukhet02yeho#page/992/mode/2up\"><img src=\"https://opensiddur.org/wp-content/uploads/2017/07/Psalms-34-Yehoyesh-714x1024.png\" alt=\"\" width=\"640\" height=\"918\" class=\"alignnone size-large wp-image-15880\" /></a>"
 }

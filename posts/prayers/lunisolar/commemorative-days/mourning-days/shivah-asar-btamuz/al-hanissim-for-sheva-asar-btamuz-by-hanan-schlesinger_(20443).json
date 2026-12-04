@@ -8,18 +8,20 @@
             "bio": "Rabbi Hanan Schlesinger lives in Alon Shvut, Israel, and is one of the founders of Roots/Shorashim שורשים/Judur جذور, The Palestinian Israeli Grassroots Initiative for Understanding, Nonviolence and Transformation. Currently he serves as its Director of International Relations. He also is the founder of the <a href=\"http://friendsofroots.net\">American Friends of Roots</a>, a multi-faith organization dedicated to supporting the work of Roots/Shorashim/Judur. Rav Hanan frequently speaks in the United States together with one of his Palestinian partner about the amazing work that Roots/Shorashim/Judur is doing in Judea/Palestine. Prior to the founding of Roots, Rav Hanan spent his whole career teaching Jewish studies in various seminaries, colleges and frameworks in the Jerusalem area, among them the Pardes Institute, Beit Midrash Elul, Nishmat and Yeshivat Bat Ayin. He also spent two years as part of the Judaic Fellows Program in Boca Raton Florida and over ten years in Dallas Texas, first as Rosh Kollel of the Community Kollel and later as founder and Executive Director and Community Rabbinic Scholar for the Jewish Studies Initiative of North Texas. He and his Israeli–born wife Ayala have four grown children and ten grandchildren.",
             "website": "http://www.ravhanan.org",
             "avatar": "https://opensiddur.org/wp-content/uploads/2017/06/hanan-schlesinger-96x96.jpg",
-            "profile_link": "https://opensiddur.org/profile/hanan-schlesinger"
+            "profile_link": "https://opensiddur.org/profile/hanan-schlesinger",
+            "id": 346
         },
         {
             "name": "Shoshana Michael Zucker (translation)",
             "bio": "Shoshana Michael Zucker was first fascinated by the boundaries and history of Jewish liturgy as a teenager in NFTY in the early 1970s, the waning days of the Union Prayer Book. Since then, she has moved to Israel, raised a family and launched them into adulthood, while praying from varied siddurim with countless notes in the margin and extra notes stuck between the pages. A translator and editor by profession, she would rather study and teach Torah.",
             "website": "http://kevakavanna.blogspot.com",
             "avatar": "https://opensiddur.org/wp-content/uploads/2021/02/shoshana-michael-zucker-96x96.jpg",
-            "profile_link": "https://opensiddur.org/profile/shoshana-michael-zucker-translation"
+            "profile_link": "https://opensiddur.org/profile/shoshana-michael-zucker-translation",
+            "id": 219
         }
     ],
     "date": "2018-06-27",
-    "last_updated": "2026-11-20",
+    "last_updated": "2026-12-03",
     "excerpt": "An Al Hanissim supplement for Sheva Asar b'Tamuz that acknowledges the fast day in light of the apparent achievements of the State of Israel, post-1948.",
     "content": "<table style=\"margin-left: auto; margin-right: auto;\" class=\"draggable toggleable-table\">\n<thead>\n<tr>\n<th id=\"x\" style=\"text-align: right;\">Source (Hebrew)</th>\n<th style=\"text-align: left;\">Translation (English)</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\nעַל הַנִּסִּים<br />\nוְעַל הַפֻּרְקָן<br />\nוְעַל הַגְּבוּרוֹת<br />\nוְעַל הַתְּשׁוּעוֹת<br />\nוְעַל הַנִּפְלָאוֹת<br />\nשֶׁעָשִׂיתָ לָנוּ וְלַאֲבוֹתֵינוּ<br />\nבַּיָּמִים הָהֵם<br />\nוּבַּזְּמַן הַזֶּה\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\nFor the miracles<br />\nand the relief<br />\nand the mighty acts<br />\nand the redemption<br />\nand the wonders<br />\nyou did for us and our ancestors<br />\nin those days<br />\nand in this time\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\nבימי אבותינו הקדמונים<br />\nגלינו מארצינו<br />\nוחרבה ארצינו<br />\nבראשונה ובשניה.<br />\nבימי בית המקדש השני<br />\nקרב הקץ באותו יום קשה<br />\nשבו נפרצו חומות עיר קודשינו,<br />\nויתר על אלפיים שנה<br />\nצמנו ובכינו בו ביום<br />\nבזכרינו מר גורלנו\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\nIn the days of our ancestors,<br />\nwe were exiled from our land<br />\nand our land was ruined,<br />\nonce and then again.<br />\nIn the days of the Second Temple,<br />\nas the end was approaching, on that difficult day<br />\nwhen the walls of our holy city were breached,<br />\nAnd for more than two thousand years,<br />\nwe fasted and cried on that day,<br />\nremembering our fate.\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\nוהנה בדורינו<br />\nלעמך ישראל פניך הארת<br />\nוזכינו אנו נדחי ישראל<br />\nלהתכנס מכל ארצות תבל<br />\nלארץ חמדה נחלתך<br />\nלעבוד את אדמתה,<br />\nלבנותה מחרבותיה<br />\nולהקימה משממתה.<br />\nאף לירושלים עיר קודשינו<br />\nשבנו ובנינו אותה לתפראתך\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\nAnd now, in our generation,<br />\nyou shined your light on your people, Yisra&#8217;el<br />\nAnd we have merited having the dispersed of Yisra&#8217;el<br />\ngathered from around the world<br />\nto the beloved land of your inheritance<br />\nto work its soil,<br />\nto rebuild it from its ruins<br />\nand to establish it from its desolation.<br />\nWe even returned to Yerushalayim our holy city<br />\nand rebuilt its glory.\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\nמצווארינו פירקנו את עול הגויים<br />\nוזכינו להקים את מדינת ישראל<br />\nראשית צמיחת גאולתינו<br />\nהיינו כחולמים,<br />\nפינו מלא שירה ורינה &#8211;<br />\nהנה אמת נכון הדבר הפכת יגון לשמחה,<br />\nוהתקיים בנו הנאמר על ידי זכריה נביאך<br />\n”כֹּה־אָמַר יְהוָה צְבָאוֹת<br />\nצוֹם הָרְבִיעִי<br />\nוְצוֹם הַחֲמִישִׁי<br />\nוְצוֹם הַשְּׁבִיעִי<br />\nוְצוֹם הָעֲשִׂירִי<br />\nיִהְיֶה לְבֵית־יְהוּדָה<br />\nלְשָׂשׂוֹן וּלְשִׂמְחָה<br />\nוּלְמֹעֲדִים טוֹבִים<br />\nוְהָאֱמֶת וְהַשָּׁלוֹם אֱהָבוּ׃“ <span class=\"citation\">(זכריה ח:יט)</span>\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\nWe threw the yoke of the Gentile nations off our necks<br />\nand we were privileged to establish the State of Israel,<br />\nthe beginning of our growing redemption.<br />\nWe were as dreamers,<br />\nwith mouths full of poetry and singing–<br />\nindeed, our grief has truly been turned into joy,<br />\nin fulfillment of the words spoken by Zekharyah your prophet:<br />\n“Thus said YHVH Tsevaöt:<br />\n‘The fast of the fourth month,<br />\nand the fast of fifth month,<br />\nand the fast of the seventh month,<br />\nand the fast of the tenth month,<br />\nwill become for the House of Yehudah,<br />\ngladness and joy &#8212;<br />\nfestive times!<br />\nand Truth and Peace you shall love.’”<span class=\"footnote_referrer\"><a role=\"button\" tabindex=\"0\" onclick=\"footnote_moveToReference__1('footnote_plugin_reference__1_1');\" onkeypress=\"footnote_moveToReference__1('footnote_plugin_reference__1_1');\" ><sup id=\"footnote_plugin_tooltip__1_1\" class=\"footnote_plugin_tooltip_text\">[1]</sup></a><span id=\"footnote_plugin_tooltip_text__1_1\" class=\"footnote_tooltip\"> Zechariah 8:19.&nbsp;</span></span><script type=\"text/javascript\"> jQuery('#footnote_plugin_tooltip__1_1').tooltip({ tip: '#footnote_plugin_tooltip_text__1_1', tipClass: 'footnote_tooltip', effect: 'fade', predelay: 0, fadeInSpeed: 200, delay: 400, fadeOutSpeed: 200, position: 'center right', relative: true, offset: [0, 0], });</script>\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\nאבינו שבשמים צור ישראל וגואלו,<br />\nעזר נא לכל קצוות עמך<br />\nלהבין ולהכיר את הנס הגדול<br />\nולידע שכבר לא עת<br />\nאבל הוא אלא עת שמחה<br />\nוהודיה לשמך הגדול\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\nOur Father in Heaven, Rock of Yisra&#8217;el and its redeemer,<br />\nPlease help all the factions of your people<br />\nunderstand and recognize the great miracle<br />\nand know that this is no longer a time of mourning<br />\nbut rather a time of joy<br />\nand of giving thanks to your Great Name.\n</div>\n</td>\n</tr>\n</tbody>\n</table>\n<hr />\n<p>Composed on the 17th of Tamuz, 5777 (2017), by Rav Ḥanan Schlesinger. English translation shared by Shoshana Michael Zucker and edited by Aharon Varady for 17 Tamuz, 5778 (2018).</p>\n<div class=\"speaker-mute footnotes_reference_container\"> <div class=\"footnote_container_prepare\"><p><span role=\"button\" tabindex=\"0\" class=\"footnote_reference_container_label pointer\" onclick=\"footnote_expand_collapse_reference_container__1();\">Notes</span><span role=\"button\" tabindex=\"0\" class=\"footnote_reference_container_collapse_button\" style=\"display: none;; display: none;\" onclick=\"footnote_expand_collapse_reference_container__1();\"></span></p></div> <div id=\"footnote_references_container__1\" style=\"\"><table class=\"footnotes_table footnote-reference-container\"><caption class=\"accessibility\">Notes</caption> <tbody> \r\n\r\n<tr class=\"footnotes_plugin_reference_row\"> <th scope=\"row\" id=\"footnote_plugin_reference__1_1\" class=\"footnote_plugin_index pointer\" onclick=\"footnote_moveToAnchor__1('footnote_plugin_tooltip__1_1');\"><a role=\"button\" tabindex=\"0\" class=\"footnote_plugin_link\" >1</a></th> <td class=\"footnote_plugin_text\">Zechariah 8:19.</td></tr>\r\n\r\n </tbody> </table> </div></div><script type=\"text/javascript\"> function footnote_expand_reference_container__1() { jQuery('#footnote_references_container__1').show(); jQuery('#footnote_reference_container_collapse_button__1').text('−'); } function footnote_collapse_reference_container__1() { jQuery('#footnote_references_container__1').hide(); jQuery('#footnote_reference_container_collapse_button__1').text('+'); } function footnote_expand_collapse_reference_container__1() { if (jQuery('#footnote_references_container__1').is(':hidden')) { footnote_expand_reference_container__1(); } else { footnote_collapse_reference_container__1(); } } function footnote_moveToReference__1(p_str_TargetID) { footnote_expand_reference_container__1(); var l_obj_Target = jQuery('#' + p_str_TargetID); if (l_obj_Target.length) { jQuery( 'html, body' ).delay( 0 ); jQuery('html, body').animate({ scrollTop: l_obj_Target.offset().top - window.innerHeight * 0.2 }, 380); } } function footnote_moveToAnchor__1(p_str_TargetID) { footnote_expand_reference_container__1(); var l_obj_Target = jQuery('#' + p_str_TargetID); if (l_obj_Target.length) { jQuery( 'html, body' ).delay( 0 ); jQuery('html, body').animate({ scrollTop: l_obj_Target.offset().top - window.innerHeight * 0.2 }, 380); } }</script>",
     "categories": [
@@ -69,5 +71,63 @@
     },
     "source_link": "https://opensiddur.org/?p=20443",
     "permalink": "https://opensiddur.org/prayers/lunisolar/commemorative-days/mourning-days/shivah-asar-btamuz/al-hanissim-for-sheva-asar-btamuz-by-hanan-schlesinger/",
-    "slug": "al-hanissim-for-sheva-asar-btamuz-by-hanan-schlesinger"
+    "slug": "al-hanissim-for-sheva-asar-btamuz-by-hanan-schlesinger",
+    "author_id": 346,
+    "category_terms": [
+        {
+            "id": 2773,
+            "name": "Shiv'ah Asar b'Tamuz"
+        }
+    ],
+    "tag_terms": [
+        {
+            "id": 1663,
+            "name": "21st century C.E."
+        },
+        {
+            "id": 1688,
+            "name": "58th century A.M."
+        },
+        {
+            "id": 340,
+            "name": "Gratitude"
+        },
+        {
+            "id": 1246,
+            "name": "Religious Zionism"
+        },
+        {
+            "id": 2779,
+            "name": "Three Weeks of Mourning"
+        },
+        {
+            "id": 2778,
+            "name": "Y'mei Bein haMitsrim"
+        },
+        {
+            "id": 1354,
+            "name": "ארץ ישראל Erets Yisrael"
+        },
+        {
+            "id": 962,
+            "name": "גאולה geūlah (redemption)"
+        },
+        {
+            "id": 3597,
+            "name": "ישראל Yisrael"
+        },
+        {
+            "id": 491,
+            "name": "על הנסים al hanissim"
+        },
+        {
+            "id": 1437,
+            "name": "Needing Vocalization"
+        },
+        {
+            "id": 489,
+            "name": "מודים Modim"
+        }
+    ],
+    "content_raw": "<table style=\"margin-left: auto; margin-right: auto;\" class=\"draggable toggleable-table\">\r\n<thead><tr><th id=\"x\" style=\"text-align: right;\">Source (Hebrew)</th><th style=\"text-align: left;\">Translation (English)</th></tr></thead>\r\n<tbody>\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\nעַל הַנִּסִּים \r\nוְעַל הַפֻּרְקָן \r\nוְעַל הַגְּבוּרוֹת \r\nוְעַל הַתְּשׁוּעוֹת \r\nוְעַל הַנִּפְלָאוֹת \r\nשֶׁעָשִׂיתָ לָנוּ וְלַאֲבוֹתֵינוּ \r\nבַּיָּמִים הָהֵם \r\nוּבַּזְּמַן הַזֶּה\r\n</div></td>\r\n \r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\nFor the miracles\r\nand the relief \r\nand the mighty acts\r\nand the redemption\r\nand the wonders\r\nyou did for us and our ancestors \r\nin those days\r\nand in this time\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\nבימי אבותינו הקדמונים \r\nגלינו מארצינו \r\nוחרבה ארצינו \r\nבראשונה ובשניה. \r\nבימי בית המקדש השני \r\nקרב הקץ באותו יום קשה \r\nשבו נפרצו חומות עיר קודשינו, \r\nויתר על אלפיים שנה \r\nצמנו ובכינו בו ביום \r\nבזכרינו מר גורלנו\r\n</div></td>\r\n \r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\nIn the days of our ancestors, \r\nwe were exiled from our land\r\nand our land was ruined, \r\nonce and then again.\r\nIn the days of the Second Temple, \r\nas the end was approaching, on that difficult day\r\nwhen the walls of our holy city were breached,\r\nAnd for more than two thousand years, \r\nwe fasted and cried on that day, \r\nremembering our fate.\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\nוהנה בדורינו \r\nלעמך ישראל פניך הארת \r\nוזכינו אנו נדחי ישראל \r\nלהתכנס מכל ארצות תבל \r\nלארץ חמדה נחלתך \r\nלעבוד את אדמתה, \r\nלבנותה מחרבותיה \r\nולהקימה משממתה. \r\nאף לירושלים עיר קודשינו \r\nשבנו ובנינו אותה לתפראתך\r\n</div></td>\r\n \r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\nAnd now, in our generation, \r\nyou shined your light on your people, Yisra'el\r\nAnd we have merited having the dispersed of Yisra'el\r\ngathered from around the world\r\nto the beloved land of your inheritance \r\nto work its soil,\r\nto rebuild it from its ruins\r\nand to establish it from its desolation.\r\nWe even returned to Yerushalayim our holy city\r\nand rebuilt its glory.\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\nמצווארינו פירקנו את עול הגויים \r\nוזכינו להקים את מדינת ישראל \r\nראשית צמיחת גאולתינו\r\nהיינו כחולמים, \r\nפינו מלא שירה ורינה - \r\nהנה אמת נכון הדבר הפכת יגון לשמחה, \r\nוהתקיים בנו הנאמר על ידי זכריה נביאך\r\n”כֹּה־אָמַר יְהוָה צְבָאוֹת \r\nצוֹם הָרְבִיעִי \r\nוְצוֹם הַחֲמִישִׁי \r\nוְצוֹם הַשְּׁבִיעִי \r\nוְצוֹם הָעֲשִׂירִי \r\nיִהְיֶה לְבֵית־יְהוּדָה \r\nלְשָׂשׂוֹן וּלְשִׂמְחָה \r\nוּלְמֹעֲדִים טוֹבִים \r\nוְהָאֱמֶת וְהַשָּׁלוֹם אֱהָבוּ׃“ <span class=\"citation\">(זכריה ח:יט)</span>\r\n</div></td>\r\n \r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\nWe threw the yoke of the Gentile nations off our necks \r\nand we were privileged to establish the State of Israel,\r\nthe beginning of our growing redemption.\r\nWe were as dreamers,\r\nwith mouths full of poetry and singing–\r\nindeed, our grief has truly been turned into joy,\r\nin fulfillment of the words spoken by Zekharyah your prophet:\r\n“Thus said YHVH Tsevaöt: \r\n‘The fast of the fourth month, \r\nand the fast of fifth month,\r\nand the fast of the seventh month, \r\nand the fast of the tenth month,\r\nwill become for the House of Yehudah,\r\ngladness and joy --\r\nfestive times!\r\nand Truth and Peace you shall love.’”[foot]Zechariah 8:19.[/foot]\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\nאבינו שבשמים צור ישראל וגואלו, \r\nעזר נא לכל קצוות עמך \r\nלהבין ולהכיר את הנס הגדול \r\nולידע שכבר לא עת \r\nאבל הוא אלא עת שמחה \r\nוהודיה לשמך הגדול\r\n</div></td>\r\n \r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\nOur Father in Heaven, Rock of Yisra'el and its redeemer,\r\nPlease help all the factions of your people\r\nunderstand and recognize the great miracle\r\nand know that this is no longer a time of mourning \r\nbut rather a time of joy \r\nand of giving thanks to your Great Name.\r\n</div></td></tr>\r\n</tbody></table>\r\n\r\n<hr />\r\n\r\nComposed on the 17th of Tamuz, 5777 (2017), by Rav Ḥanan Schlesinger. English translation shared by Shoshana Michael Zucker and edited by Aharon Varady for 17 Tamuz, 5778 (2018)."
 }

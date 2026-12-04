@@ -8,25 +8,28 @@
             "bio": "HaTenu'ah haMasortit (התנועה המסורתית, the Masorti Movement in Israel) creates opportunities for all Jews to live Jewish lives in Israel unhindered, and on their own terms. It is a religious movement based on values of inclusion combined with traditional practice and Halakha (Jewish Law). Masorti represents a “third” way. Not secular Judaism. Not ultra-Orthodoxy. But a Jewish life that integrates secular beliefs. Halakhah with inclusion and egalitarianism. Tradition that recognizes the realities of today’s world. The Masorti Movement is committed to a pluralistic, egalitarian, and democratic vision of Zionism. Masorti engages tens of thousands of Israelis each year, young and old, native born as well as olim from around the globe.",
             "website": "http://www.masorti.org.il",
             "avatar": "https://opensiddur.org/wp-content/uploads/2016/11/Masorti_Movement_Israel_logo-144x109-96x96.png",
-            "profile_link": "https://opensiddur.org/profile/masorti-foundation"
+            "profile_link": "https://opensiddur.org/profile/masorti-foundation",
+            "id": 322
         },
         {
             "name": "Aharon N. Varady (transcription)",
             "bio": "Aharon Varady (M.A.J.Ed./JTSA Davidson) is a volunteer transcriber for the Open Siddur Project. If you find any mistakes in his transcriptions, please <a href=\"/contact/\">let him know</a>. <em>Shgiyot mi yavin; Ministarot naqeni</em> <span lang=\"he\" class=\"scribe\">שְׁגִיאוֹת מִי־יָבִין; מִנִּסְתָּרוֹת נַקֵּנִי</span> \"Who can know all one's flaws? From hidden errors, correct me\" (Psalms 19:13). If you'd like to directly support his work, please consider donating via his <a href=\"https://www.patreon.com/aharonium\">Patreon account</a>. (Varady also <a href=\"/profile/aharon-varady-translation/\">translates prayers</a> and <a href=\"/profile/aharon-varady/\">contributes his own original work</a> besides serving as the primary <em>shammes</em> of the Open Siddur Project and its website, opensiddur.org.)",
             "website": "https://aharon.varady.net",
             "avatar": "https://opensiddur.org/wp-content/uploads/2013/12/Aharon-Varady-2002.jpg",
-            "profile_link": "https://opensiddur.org/profile/aharon-varady-transcription"
+            "profile_link": "https://opensiddur.org/profile/aharon-varady-transcription",
+            "id": 131
         },
         {
             "name": "Shoshana Michael Zucker (translation)",
             "bio": "Shoshana Michael Zucker was first fascinated by the boundaries and history of Jewish liturgy as a teenager in NFTY in the early 1970s, the waning days of the Union Prayer Book. Since then, she has moved to Israel, raised a family and launched them into adulthood, while praying from varied siddurim with countless notes in the margin and extra notes stuck between the pages. A translator and editor by profession, she would rather study and teach Torah.",
             "website": "http://kevakavanna.blogspot.com",
             "avatar": "https://opensiddur.org/wp-content/uploads/2021/02/shoshana-michael-zucker-96x96.jpg",
-            "profile_link": "https://opensiddur.org/profile/shoshana-michael-zucker-translation"
+            "profile_link": "https://opensiddur.org/profile/shoshana-michael-zucker-translation",
+            "id": 219
         }
     ],
     "date": "2020-03-13",
-    "last_updated": "2026-11-20",
+    "last_updated": "2026-12-03",
     "excerpt": "A Mi Sheberakh prayer offered on behalf of those battling, suffering from, and imperiled by the 2019-2020 Coronavirus Outbreak and pandemic.",
     "content": "<table style=\"margin-left: auto; margin-right: auto;\" class=\"draggable toggleable-table\">\n<thead>\n<tr>\n<th id=\"x\" style=\"text-align: right;\">Source (Hebrew)</th>\n<th style=\"text-align: left;\">Translation (English)</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\nמי שברך אבות־אבותינו,<br />\nאדם וחוה, נח ומשפחתו,<br />\nהוא יברך וירפא את החולים במגפה<br />\nשפוקדת את עולמינו ואותנו<br />\nהקדוש ברוך הוא ימלא רחמים עליהם<br />\nלהחלימם ולרפאותם ולהחזיקם ולהחיותם<br />\nוישלח להם מהרה מן השמים<br />\nרפואת הגוף ורפואת הנפש<br />\nבתוך שאר החולים.\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\nMay the one who blessed our distant ancestors,<br />\nAdam and Ḥava, Noaḥ and his family,<br />\nbless ‎and heal those stricken with the coronavirus and the plague<br />\nthat has afflicted us and our ‎world and us.<br />\nMay <span class=\"divine-referent\">the blessed Holy One</span> be overcome by mercy for them,<br />\nso as to heal, ‎restore, strengthen and revive them.<br />\nSend them complete healing from heaven,<br />\nto both ‎body and soul,<br />\ntogether with all who are ill.‎\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\nמקור החיים,<br />\nסייע ותמוך בשוהים בבידוד<br />\nובמשפחות החולים.<br />\nאלהי העולמים,<br />\nאמץ את כוחם של הנאבקים לצד החולים.<br />\nתן בלב משפחותיהם תקווה ותעצומות נפש;<br />\nתן בלב רופאיהם וסועדיהם אומץ ורגישות;<br />\nתן בלב מדעני העולם עצה ותבונה<br />\nלגבור על הנגיף<br />\nותן בליבנו הזדהות וחמלה לתמוך בחולים במשפחותם<br />\nבקהילותיהם ובמדינותיהם.\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\nSource of life,<br />\naid those who are quarantine,<br />\nand the families of the sick.<br />\nElohim of the ‎entire universe,<br />\nstrengthen those who are fighting alongside the ailing.<br />\nPlant hope and ‎strength of spirit in the hearts of their families;<br />\nfill the hearts of the physicians and ‎caregivers with courage and sensitivity;<br />\ngrant wisdom and understanding to scientists ‎around the world<br />\nthat they may overcome the virus;<br />\nand grant us the ability to identify ‎with the sick and their families,<br />\ncommunities and nations. ‎\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\nמי יתן ובעת הזו<br />\nיתאחדו מנהיגי העולם ותושביו לטובה,<br />\nויהי אחרי המגפה,<br />\nיימשך מתוך האבדן חוט של חסד,<br />\nוישרת בעולמנו אהבה ואחווה ושלום ובריאות.<br />\nאל נא, רפא להם,<br />\nונאמר אמן׃\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\nGrant that world leaders and the residents of all nations<br />\ncome together at this time for the ‎good of all,<br />\nand after the plague has passed<br />\nmay we extract a thread of compassion from ‎the loss.<br />\nMay love, solidarity, peace and health reign in the world.<br />\nEl, please: heal them, ‎<br />\nand let us say, <em>Amen</em>.\n</div>\n</td>\n</tr>\n</tbody>\n</table>\n<hr />\n<h3>Source(s)</h3>\n<div id=\"attachment_30603\" style=\"width: 650px\" class=\"wp-caption alignnone\"><a href=\"https://opensiddur.org/wp-content/uploads/2020/03/mi-sheberakh-for-those-ill-from-the-coronavirus-Schechter-Rabbinical-Seminary-2020.jpg\"><img loading=\"lazy\" decoding=\"async\" aria-describedby=\"caption-attachment-30603\" src=\"https://opensiddur.org/wp-content/uploads/2020/03/mi-sheberakh-for-those-ill-from-the-coronavirus-Schechter-Rabbinical-Seminary-2020-1024x576.jpg\" alt=\"\" width=\"640\" height=\"360\" class=\"size-large wp-image-30603\" srcset=\"https://opensiddur.org/wp-content/uploads/2020/03/mi-sheberakh-for-those-ill-from-the-coronavirus-Schechter-Rabbinical-Seminary-2020-1024x576.jpg 1024w, https://opensiddur.org/wp-content/uploads/2020/03/mi-sheberakh-for-those-ill-from-the-coronavirus-Schechter-Rabbinical-Seminary-2020-300x169.jpg 300w, https://opensiddur.org/wp-content/uploads/2020/03/mi-sheberakh-for-those-ill-from-the-coronavirus-Schechter-Rabbinical-Seminary-2020.jpg 1280w\" sizes=\"auto, (max-width: 640px) 100vw, 640px\" /></a><p id=\"caption-attachment-30603\" class=\"wp-caption-text\">mi sheberakh for those ill from the coronavirus (Schechter Rabbinical Seminary 2020)</p></div>\n<p>&nbsp;</p>\n",
     "categories": [
@@ -74,5 +77,55 @@
     },
     "source_link": "https://opensiddur.org/?p=30602",
     "permalink": "https://opensiddur.org/prayers/collective-welfare/trouble/epidemics/mi-sheberakh-for-the-welfare-of-those-ill-from-the-coronavirus-epidemic/",
-    "slug": "mi-sheberakh-for-the-welfare-of-those-ill-from-the-coronavirus-epidemic"
+    "slug": "mi-sheberakh-for-the-welfare-of-those-ill-from-the-coronavirus-epidemic",
+    "author_id": 322,
+    "category_terms": [
+        {
+            "id": 1075,
+            "name": "Epidemics &amp; Pandemics"
+        }
+    ],
+    "tag_terms": [
+        {
+            "id": 4242,
+            "name": "2019–20 coronavirus outbreak"
+        },
+        {
+            "id": 4532,
+            "name": "2020 coronavirus outbreak in Israel"
+        },
+        {
+            "id": 1663,
+            "name": "21st century C.E."
+        },
+        {
+            "id": 1688,
+            "name": "58th century A.M."
+        },
+        {
+            "id": 4186,
+            "name": "coronavirus"
+        },
+        {
+            "id": 1859,
+            "name": "Epidemic"
+        },
+        {
+            "id": 4016,
+            "name": "Pandemic"
+        },
+        {
+            "id": 3597,
+            "name": "ישראל Yisrael"
+        },
+        {
+            "id": 1104,
+            "name": "מי שברך mi sheberakh"
+        },
+        {
+            "id": 1437,
+            "name": "Needing Vocalization"
+        }
+    ],
+    "content_raw": "<table style=\"margin-left: auto; margin-right: auto;\" class=\"draggable toggleable-table\">\r\n<thead><tr><th id=\"x\" style=\"text-align: right;\">Source (Hebrew)</th><th style=\"text-align: left;\">Translation (English)</th></tr></thead>\r\n<tbody>\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\nמי שברך אבות־אבותינו, \r\nאדם וחוה, נח ומשפחתו, \r\nהוא יברך וירפא את החולים במגפה \r\nשפוקדת את עולמינו ואותנו \r\nהקדוש ברוך הוא ימלא רחמים עליהם \r\nלהחלימם ולרפאותם ולהחזיקם ולהחיותם \r\nוישלח להם מהרה מן השמים \r\nרפואת הגוף ורפואת הנפש \r\nבתוך שאר החולים.\r\n</div></td>\r\n \r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\nMay the one who blessed our distant ancestors, \r\nAdam and Ḥava, Noaḥ and his family, \r\nbless ‎and heal those stricken with the coronavirus and the plague \r\nthat has afflicted us and our ‎world and us. \r\nMay <span class=\"divine-referent\">the blessed Holy One</span> be overcome by mercy for them, \r\nso as to heal, ‎restore, strengthen and revive them. \r\nSend them complete healing from heaven, \r\nto both ‎body and soul, \r\ntogether with all who are ill.‎\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\nמקור החיים, \r\nסייע ותמוך בשוהים בבידוד \r\nובמשפחות החולים.\r\nאלהי העולמים, \r\nאמץ את כוחם של הנאבקים לצד החולים. \r\nתן בלב משפחותיהם תקווה ותעצומות נפש; \r\nתן בלב רופאיהם וסועדיהם אומץ ורגישות; \r\nתן בלב מדעני העולם עצה ותבונה \r\nלגבור על הנגיף \r\nותן בליבנו הזדהות וחמלה לתמוך בחולים במשפחותם \r\nבקהילותיהם ובמדינותיהם.\r\n</div></td>\r\n \r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\nSource of life, \r\naid those who are quarantine, \r\nand the families of the sick. \r\nElohim of the ‎entire universe, \r\nstrengthen those who are fighting alongside the ailing. \r\nPlant hope and ‎strength of spirit in the hearts of their families; \r\nfill the hearts of the physicians and ‎caregivers with courage and sensitivity; \r\ngrant wisdom and understanding to scientists ‎around the world \r\nthat they may overcome the virus; \r\nand grant us the ability to identify ‎with the sick and their families, \r\ncommunities and nations. ‎\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\nמי יתן ובעת הזו \r\nיתאחדו מנהיגי העולם ותושביו לטובה, \r\nויהי אחרי המגפה, \r\nיימשך מתוך האבדן חוט של חסד, \r\nוישרת בעולמנו אהבה ואחווה ושלום ובריאות. \r\nאל נא, רפא להם, \r\nונאמר אמן׃\r\n</div></td>\r\n \r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\nGrant that world leaders and the residents of all nations \r\ncome together at this time for the ‎good of all, \r\nand after the plague has passed \r\nmay we extract a thread of compassion from ‎the loss. \r\nMay love, solidarity, peace and health reign in the world. \r\nEl, please: heal them, ‎\r\nand let us say, <em>Amen</em>.\r\n</div></td></tr>\r\n</tbody></table>\r\n\r\n<hr />\r\n\r\n<h3>Source(s)</h3>\r\n\r\n[caption id=\"attachment_30603\" align=\"alignnone\" width=\"640\"]<a href=\"https://opensiddur.org/wp-content/uploads/2020/03/mi-sheberakh-for-those-ill-from-the-coronavirus-Schechter-Rabbinical-Seminary-2020.jpg\"><img src=\"https://opensiddur.org/wp-content/uploads/2020/03/mi-sheberakh-for-those-ill-from-the-coronavirus-Schechter-Rabbinical-Seminary-2020-1024x576.jpg\" alt=\"\" width=\"640\" height=\"360\" class=\"size-large wp-image-30603\" /></a> mi sheberakh for those ill from the coronavirus (Schechter Rabbinical Seminary 2020)[/caption]\r\n\r\n&nbsp;"
 }

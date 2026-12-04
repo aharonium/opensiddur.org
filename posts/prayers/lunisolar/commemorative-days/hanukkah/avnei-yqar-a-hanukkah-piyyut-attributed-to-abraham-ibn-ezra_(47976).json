@@ -8,18 +8,20 @@
             "bio": "From a family of musicians, Isaac Gantwerk Mayer believes that creative art is one of the most powerful ways to get in touch with the divine. He composes music and poetry in Hebrew and English. (He also <a href=\"/index.php?user_ID=342\">translates</a> and <a href=\"/index.php?user_ID=2240\">authors</a> his own original works.) Isaac runs a Jewish music transcription service, which will transcribe and set any Jewish music in any language, recorded or written. Contact his service on <a href=\"https://www.facebook.com/pg/isaacgmayerjewishtranscription/\">Facebook</a> or via <a href=\"https://igmjewishcreativeworks.com/contact\">his music blog</a>.",
             "website": "https://igmjewishcreativeworks.com",
             "avatar": "https://opensiddur.org/wp-content/uploads/2021/12/isaac-gantwerk-mayer-2021-e1674561264977-96x96.jpg",
-            "profile_link": "https://opensiddur.org/profile/isaac-gantwerk-mayer-transcription"
+            "profile_link": "https://opensiddur.org/profile/isaac-gantwerk-mayer-transcription",
+            "id": 820
         },
         {
             "name": "Isaac Gantwerk Mayer (translation)",
             "bio": "From a family of musicians, Isaac Gantwerk Mayer believes that creative art is one of the most powerful ways to get in touch with the divine. He composes music and poetry in Hebrew and English.  (He also <a href=\"/index.php?user_ID=2240\">authors</a> his own original works and <a href=\"/index.php?user_ID=820\">transcribes</a> Hebrew and Aramaic text, adding niqqud and t'amim as needed.) Isaac runs a Jewish music transcription service, which will transcribe and set any Jewish music in any language, recorded or written. Contact his service on <a href=\"https://www.facebook.com/pg/isaacgmayerjewishtranscription/\">Facebook</a> or via <a href=\"https://igmjewishcreativeworks.com/contact\">his music blog</a>.",
             "website": "https://igmjewishcreativeworks.com",
             "avatar": "https://opensiddur.org/wp-content/uploads/2021/12/isaac-gantwerk-mayer-2021-e1674561264977-96x96.jpg",
-            "profile_link": "https://opensiddur.org/profile/isaac-gantwerk-mayer-translation"
+            "profile_link": "https://opensiddur.org/profile/isaac-gantwerk-mayer-translation",
+            "id": 342
         }
     ],
     "date": "2022-12-19",
-    "last_updated": "2026-11-20",
+    "last_updated": "2026-12-03",
     "excerpt": "\"Avnei Y'qar\" is a succint piyyut for Ḥanukkah, traditionally attributed to R. Abraham ibn Ezra, and particularly beloved by the Yemenites. Interestingly, it doesn't mention the miracle of the oil whatsoever, focusing on the degradation of the land under Greek occupation as well as the Hasmonean victory itself. Included is a poetic acrostic translation into English.\r\n",
     "content": "<div class=\"english\" lang=\"eng-Latn\" style=\"font-size: 1.2em;\">\n&#8220;Avnei Y&#8217;qar&#8221; is a succint piyyut for Ḥanukkah, traditionally attributed to R. Abraham ibn Ezra, and particularly beloved among Yemenite Jewry. Interestingly, it doesn&#8217;t mention the miracle of the oil whatsoever, focusing on the degradation of the land under Seleucid Greek occupation as well as the Hasmonean victory itself. Included is a poetic acrostic translation into English.\n</div>\n<hr />\n<table style=\"margin-left: auto; margin-right: auto;\" class=\"draggable toggleable-table\">\n<thead>\n<tr>\n<th id=\"x\" style=\"text-align: right;\">Source (Hebrew)</th>\n<th style=\"text-align: left;\">Translation (English)</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\n<span class=\"acrostic\">אַ</span>בְנֵי יְקָר<br />\nעַל־הַר צְבִי הִתְפָּרְקוּ\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\n<span class=\"acrostic\">A</span>s stones of fame,<br />\nupon the fairest hill were breached\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\n<span class=\"acrostic\">בָּ</span>אוּ יְמֵי<br />\nשִׁלּוּם עֲדֵי הִתְחַזְּקוּ\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\n<span class=\"acrostic\">B</span>ad days came,<br />\nwe strengthened till requital was reached.\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\n<span class=\"acrostic\">רָ</span>מָה יְמִינָם<br />\nיוֹם יְוָנִים דָּלְקוּ\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\n<span class=\"acrostic\">R</span>iding high,<br />\nthe day the Greeks pursued,\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\n<span class=\"acrostic\">הֵ</span>יכָל אֲזַי<br />\nחָנְכוּ וְנֵרוֹת דָּלְקוּ,\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\n<span class=\"acrostic\">A</span>nd by the by,<br />\nthey kindled lamps, the Palace renewed.\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\n<span class=\"acrostic\">מִ</span>צּוּף יְשׁוּעוֹת<br />\nאֶל־לְבָבוֹת מָתְקוּ\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\n<span class=\"acrostic\">H</span>oneyed success<br />\nbrought sweetness to their mind,\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\nעַל־זֹאת לְבָרֵךְ<br />\nשֵׁם כְּבוֹדוֹ חָשְׁקוּ\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\n<span class=\"acrostic\">A</span>nd so to bless<br />\nthe <span class=\"acrostic\">M</span>oniker of Glory they assigned.\n</div>\n</td>\n</tr>\n</tbody>\n</table>\n",
     "categories": [
@@ -65,5 +67,47 @@
     },
     "source_link": "https://opensiddur.org/?p=47976",
     "permalink": "https://opensiddur.org/prayers/lunisolar/commemorative-days/hanukkah/avnei-yqar-a-hanukkah-piyyut-attributed-to-abraham-ibn-ezra/",
-    "slug": "avnei-yqar-a-hanukkah-piyyut-attributed-to-abraham-ibn-ezra"
+    "slug": "avnei-yqar-a-hanukkah-piyyut-attributed-to-abraham-ibn-ezra",
+    "author_id": 820,
+    "category_terms": [
+        {
+            "id": 183,
+            "name": "Ḥanukkah"
+        }
+    ],
+    "tag_terms": [
+        {
+            "id": 1897,
+            "name": "12th century C.E."
+        },
+        {
+            "id": 2158,
+            "name": "49th century A.M."
+        },
+        {
+            "id": 373,
+            "name": "acrostic"
+        },
+        {
+            "id": 2254,
+            "name": "Acrostic signature"
+        },
+        {
+            "id": 3987,
+            "name": "rhyming translation"
+        },
+        {
+            "id": 1892,
+            "name": "Yemenite Jewry"
+        },
+        {
+            "id": 365,
+            "name": "זמירות zemirot"
+        },
+        {
+            "id": 1137,
+            "name": "פיוטים piyyuṭim"
+        }
+    ],
+    "content_raw": "<div class=\"english\" lang=\"eng-Latn\" style=\"font-size: 1.2em;\">\r\n\"Avnei Y'qar\" is a succint piyyut for Ḥanukkah, traditionally attributed to R. Abraham ibn Ezra, and particularly beloved among Yemenite Jewry. Interestingly, it doesn't mention the miracle of the oil whatsoever, focusing on the degradation of the land under Seleucid Greek occupation as well as the Hasmonean victory itself. Included is a poetic acrostic translation into English.\r\n</div>\r\n\r\n<hr />\r\n\r\n<table style=\"margin-left: auto; margin-right: auto;\" class=\"draggable toggleable-table\">\r\n<thead><tr><th id=\"x\" style=\"text-align: right;\">Source (Hebrew)</th><th style=\"text-align: left;\">Translation (English)</th></tr></thead>\r\n<tbody>\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\r\n<span class=\"acrostic\">אַ</span>בְנֵי יְקָר \r\nעַל־הַר צְבִי הִתְפָּרְקוּ\r\n</div></td>\r\n\r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\r\n<span class=\"acrostic\">A</span>s stones of fame, \r\nupon the fairest hill were breached\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\r\n<span class=\"acrostic\">בָּ</span>אוּ יְמֵי \r\nשִׁלּוּם עֲדֵי הִתְחַזְּקוּ\r\n</div></td>\r\n\r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\r\n<span class=\"acrostic\">B</span>ad days came,\r\nwe strengthened till requital was reached.\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\r\n<span class=\"acrostic\">רָ</span>מָה יְמִינָם \r\nיוֹם יְוָנִים דָּלְקוּ\r\n</div></td>\r\n\r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\r\n<span class=\"acrostic\">R</span>iding high,\r\nthe day the Greeks pursued,\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\r\n<span class=\"acrostic\">הֵ</span>יכָל אֲזַי \r\nחָנְכוּ וְנֵרוֹת דָּלְקוּ,\r\n</div></td>\r\n\r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\r\n<span class=\"acrostic\">A</span>nd by the by,\r\nthey kindled lamps, the Palace renewed.\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\r\n<span class=\"acrostic\">מִ</span>צּוּף יְשׁוּעוֹת \r\nאֶל־לְבָבוֹת מָתְקוּ\r\n</div></td>\r\n\r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\r\n<span class=\"acrostic\">H</span>oneyed success\r\nbrought sweetness to their mind,\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\r\nעַל־זֹאת לְבָרֵךְ \r\nשֵׁם כְּבוֹדוֹ חָשְׁקוּ\r\n</div></td>\r\n\r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\r\n<span class=\"acrostic\">A</span>nd so to bless\r\nthe <span class=\"acrostic\">M</span>oniker of Glory they assigned.\r\n</div></td></tr>\r\n</tbody></table>\r\n"
 }

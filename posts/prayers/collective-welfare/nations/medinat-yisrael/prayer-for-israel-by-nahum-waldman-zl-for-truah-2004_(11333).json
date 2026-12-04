@@ -8,18 +8,20 @@
             "bio": "Founded 2002, <a href=\"http://truah.org\">T'ruah: The Rabbinic Call for Human Rights</a>, (formerly Rabbis for Human Rights - North America) is a multi-denominational rabbinical organization dedicated to giving voice to the tradition of human rights in Judaism.",
             "website": "http://truah.org",
             "avatar": "https://opensiddur.org/wp-content/uploads/2013/07/Truah-96x96.png",
-            "profile_link": "https://opensiddur.org/profile/truah"
+            "profile_link": "https://opensiddur.org/profile/truah",
+            "id": 215
         },
         {
             "name": "Nahum Waldman",
             "bio": "Rabbi Nahum Mayer Waldman (1931-2004) was professor of Bible and Hebrew at Gratz College in Philadelphia.",
             "website": "",
             "avatar": "https://opensiddur.org/wp-content/uploads/2014/11/Keith-Evans-Green-Tree-Yellow-Field-CC-BY-SA-250x250.jpg",
-            "profile_link": "https://opensiddur.org/profile/nahum-waldman"
+            "profile_link": "https://opensiddur.org/profile/nahum-waldman",
+            "id": 417
         }
     ],
     "date": "2015-04-23",
-    "last_updated": "2026-11-20",
+    "last_updated": "2026-12-03",
     "excerpt": "This prayer for Israel was written by Rabbi Naḥum Waldman (1931-2004) for T'ruah: the Rabbinic Call for Human Rights. T'ruah works to ensure that Israel remains a safe and secure home for Jews and a place that lives up to the ideal stated in the State of Israel's 1948 Declaration of Independence that Israel \"will foster the development of the country for all of its inhabitants; it will be based on freedom, justice, and peace as envisaged by the prophets of Israel; it will ensure complete equality of social and political rights to all its inhabitants irrespective of religion, race or sex.”",
     "content": "<table style=\"margin-left: auto; margin-right: auto;\" class=\"draggable toggleable-table\">\n<thead>\n<tr>\n<th id=\"x\" style=\"text-align: right;\"><a href=\"/translate/\" target=\"_blank\" rel=\"noopener\">Contribute&nbsp;a&nbsp;translation</a></th>\n<th style=\"text-align: left;\">Source (English)</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\n<p></span></div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\nWe pray for Israel,<br />\nBoth the mystic ideal of our [ancestors’] dreams,<br />\nAnd the living miracle, here and now,<br />\nBuilt of heart, muscle, and steel.\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align: top;\" width=\"46%\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\n</div>\n</td>\n<td style=\"vertical-align: top;\" width=\"53%\">\n<div class=\"english\" lang=\"eng-Latn\">\nMay she endure and guard her soul,<br />\nSurviving the relentless, age-old hatreds,<br />\nThe cynical concealment of diplomatic deceit,<br />\nAnd the rumblings that warn of war.\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align: top;\" width=\"46%\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\n</div>\n</td>\n<td style=\"vertical-align: top;\" width=\"53%\">\n<div class=\"english\" lang=\"eng-Latn\">\nMay Israel continue to be the temple that magnetizes<br />\nThe loving eyes of Jews in all corners:<br />\nThe Jew in a land of affluence and relative peace,<br />\nWho forgets the glory and pain of his being,<br />\nAnd the Jew in a land of oppression whose bloodied fist<br />\nBeats in anguish and pride<br />\nAgainst the cage of his enslavement.\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align: top;\" width=\"46%\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\n</div>\n</td>\n<td style=\"vertical-align: top;\" width=\"53%\">\n<div class=\"english\" lang=\"eng-Latn\">\nMay Israel yet embrace her homeless, her own,<br />\nAnd bind the ingathered into one people.<br />\nMay those who yearn for a society built on human concern<br />\nFind the vision of the prophets realized in her.\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align: top;\" width=\"46%\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\n</div>\n</td>\n<td style=\"vertical-align: top;\" width=\"53%\">\n<div class=\"english\" lang=\"eng-Latn\">\nMay her readiness to defend<br />\nNever diminish her search for peace.\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align: top;\" width=\"46%\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\n</div>\n</td>\n<td style=\"vertical-align: top;\" width=\"53%\">\n<div class=\"english\" lang=\"eng-Latn\">\nMay we always dare to hope<br />\nThat in our day the antagonisms will end,<br />\nThat all the displaced, Arab and Jew, will be rooted again,<br />\nThat within Israel and across her borders<br />\nAll God’s children will touch hands in peace.\n</div>\n</td>\n</tr>\n</tbody>\n</table>\n<hr />\n<p>This prayer for Israel was written by Rabbi Naḥum Waldman (1931-2004) for T&#8217;ruah: the Rabbinic Call for Human Rights. T&#8217;ruah works to ensure that Israel remains a safe and secure home for Jews and a place that lives up to the ideal stated in the State of Israel&#8217;s 1948 Declaration of Independence that Israel &#8220;will foster the development of the country for all of its inhabitants; it will be based on freedom, justice, and peace as envisaged by the prophets of Israel; it will ensure complete equality of social and political rights to all its inhabitants irrespective of religion, race or sex.”</p>\n",
     "categories": [
@@ -62,5 +64,47 @@
     },
     "source_link": "https://opensiddur.org/?p=11333",
     "permalink": "https://opensiddur.org/prayers/collective-welfare/nations/medinat-yisrael/prayer-for-israel-by-nahum-waldman-zl-for-truah-2004/",
-    "slug": "prayer-for-israel-by-nahum-waldman-zl-for-truah-2004"
+    "slug": "prayer-for-israel-by-nahum-waldman-zl-for-truah-2004",
+    "author_id": 215,
+    "category_terms": [
+        {
+            "id": 2554,
+            "name": "&#x1f1ee;&#x1f1f1; Medinat Yisra'el (the State of Israel)"
+        }
+    ],
+    "tag_terms": [
+        {
+            "id": 1663,
+            "name": "21st century C.E."
+        },
+        {
+            "id": 1688,
+            "name": "58th century A.M."
+        },
+        {
+            "id": 2051,
+            "name": "English vernacular prayer"
+        },
+        {
+            "id": 4180,
+            "name": "Needing Translation (into Hebrew)"
+        },
+        {
+            "id": 493,
+            "name": "North America"
+        },
+        {
+            "id": 522,
+            "name": "Progressive Zionism"
+        },
+        {
+            "id": 3597,
+            "name": "ישראל Yisrael"
+        },
+        {
+            "id": 429,
+            "name": "מדינת ישראל Medinat Yisrael"
+        }
+    ],
+    "content_raw": "<table style=\"margin-left: auto; margin-right: auto;\" class=\"draggable toggleable-table\">\r\n<thead><tr><th id=\"x\" style=\"text-align: right;\"><a href=\"/translate/\" target=\"_blank\" rel=\"noopener\">Contribute&nbsp;a&nbsp;translation</a></th><th style=\"text-align: left;\">Source (English)</th></tr></thead>\r\n<tbody>\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\r\n\r\n</span></div>\r\n</td>\r\n \r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\nWe pray for Israel,\r\nBoth the mystic ideal of our [ancestors’] dreams,\r\nAnd the living miracle, here and now,\r\nBuilt of heart, muscle, and steel.\r\n</div></td>\r\n</tr>\r\n\r\n\r\n<tr>\r\n<td style=\"vertical-align: top;\" width=\"46%\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\n\r\n</div></td>\r\n\r\n\r\n<td style=\"vertical-align: top;\" width=\"53%\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\nMay she endure and guard her soul,\r\nSurviving the relentless, age-old hatreds,\r\nThe cynical concealment of diplomatic deceit,\r\nAnd the rumblings that warn of war.\r\n</div></td>\r\n</tr>\r\n\r\n\r\n<tr>\r\n<td style=\"vertical-align: top;\" width=\"46%\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\n\r\n</div></td>\r\n\r\n\r\n<td style=\"vertical-align: top;\" width=\"53%\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\nMay Israel continue to be the temple that magnetizes\r\nThe loving eyes of Jews in all corners:\r\nThe Jew in a land of affluence and relative peace,\r\nWho forgets the glory and pain of his being,\r\nAnd the Jew in a land of oppression whose bloodied fist\r\nBeats in anguish and pride\r\nAgainst the cage of his enslavement.\r\n</div></td>\r\n</tr>\r\n\r\n\r\n<tr>\r\n<td style=\"vertical-align: top;\" width=\"46%\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\n\r\n</div></td>\r\n\r\n\r\n<td style=\"vertical-align: top;\" width=\"53%\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\nMay Israel yet embrace her homeless, her own,\r\nAnd bind the ingathered into one people.\r\nMay those who yearn for a society built on human concern\r\nFind the vision of the prophets realized in her.\r\n</div></td>\r\n</tr>\r\n\r\n\r\n<tr>\r\n<td style=\"vertical-align: top;\" width=\"46%\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\n\r\n</div></td>\r\n\r\n\r\n<td style=\"vertical-align: top;\" width=\"53%\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\nMay her readiness to defend\r\nNever diminish her search for peace.\r\n</div></td>\r\n</tr>\r\n\r\n\r\n<tr>\r\n<td style=\"vertical-align: top;\" width=\"46%\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\n\r\n</div></td>\r\n\r\n\r\n<td style=\"vertical-align: top;\" width=\"53%\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\nMay we always dare to hope\r\nThat in our day the antagonisms will end,\r\nThat all the displaced, Arab and Jew, will be rooted again,\r\nThat within Israel and across her borders\r\nAll God’s children will touch hands in peace.\r\n</div>\r\n</td></tr>\r\n</tbody></table>\r\n\r\n<hr />\r\n\r\nThis prayer for Israel was written by Rabbi Naḥum Waldman (1931-2004) for T'ruah: the Rabbinic Call for Human Rights. T'ruah works to ensure that Israel remains a safe and secure home for Jews and a place that lives up to the ideal stated in the State of Israel's 1948 Declaration of Independence that Israel \"will foster the development of the country for all of its inhabitants; it will be based on freedom, justice, and peace as envisaged by the prophets of Israel; it will ensure complete equality of social and political rights to all its inhabitants irrespective of religion, race or sex.”"
 }

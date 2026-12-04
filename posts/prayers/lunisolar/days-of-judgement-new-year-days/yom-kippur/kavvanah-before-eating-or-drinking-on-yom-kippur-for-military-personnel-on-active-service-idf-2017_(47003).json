@@ -8,25 +8,28 @@
             "bio": "Sometimes the best we can do in attributing a historical work is to indicate the period and place it was written, the first prayer book it may have been printed in, or the archival collection in which the manuscript was found. We invite the public to help to attribute all works to their original composers. If you know something not mentioned in the commentary offered, please leave a comment or <a href=\"/contact/\">contact us</a>.",
             "website": "",
             "avatar": "https://opensiddur.org/wp-content/uploads/2014/11/Keith-Evans-Green-Tree-Yellow-Field-CC-BY-SA-250x250.jpg",
-            "profile_link": "https://opensiddur.org/profile/unknown"
+            "profile_link": "https://opensiddur.org/profile/unknown",
+            "id": 295
         },
         {
             "name": "Tsva ha-Haganah l'Yisrael",
             "bio": "The Israel Defense Forces (IDF; Hebrew: צְבָא הַהֲגָנָה לְיִשְׂרָאֵל Tsva ha-Haganah l'Yisrael, lit. 'The Army of Defense for Israel'), alternatively referred to by the Hebrew-language acronym Tsahal (צה״ל), is the national military of the State of Israel. It consists of three service branches: the Israeli Ground Forces, the Israeli Air Force, and the Israeli Navy. It is the sole military wing of the Israeli security apparatus, and has no civilian jurisdiction within Israel. The IDF is headed by the Chief of the General Staff, who is subordinate to the Israeli Defense Minister.",
             "website": "https://en.wikipedia.org/wiki/Israel_Defense_Forces",
             "avatar": "https://opensiddur.org/wp-content/uploads/2022/09/IDF_Symbol.svg-96x96.png",
-            "profile_link": "https://opensiddur.org/profile/tsva-hahaganah-lyisrael"
+            "profile_link": "https://opensiddur.org/profile/tsva-hahaganah-lyisrael",
+            "id": 1881
         },
         {
             "name": "Aharon N. Varady (transcription)",
             "bio": "Aharon Varady (M.A.J.Ed./JTSA Davidson) is a volunteer transcriber for the Open Siddur Project. If you find any mistakes in his transcriptions, please <a href=\"/contact/\">let him know</a>. <em>Shgiyot mi yavin; Ministarot naqeni</em> <span lang=\"he\" class=\"scribe\">שְׁגִיאוֹת מִי־יָבִין; מִנִּסְתָּרוֹת נַקֵּנִי</span> \"Who can know all one's flaws? From hidden errors, correct me\" (Psalms 19:13). If you'd like to directly support his work, please consider donating via his <a href=\"https://www.patreon.com/aharonium\">Patreon account</a>. (Varady also <a href=\"/profile/aharon-varady-translation/\">translates prayers</a> and <a href=\"/profile/aharon-varady/\">contributes his own original work</a> besides serving as the primary <em>shammes</em> of the Open Siddur Project and its website, opensiddur.org.)",
             "website": "https://aharon.varady.net",
             "avatar": "https://opensiddur.org/wp-content/uploads/2013/12/Aharon-Varady-2002.jpg",
-            "profile_link": "https://opensiddur.org/profile/aharon-varady-transcription"
+            "profile_link": "https://opensiddur.org/profile/aharon-varady-transcription",
+            "id": 131
         }
     ],
     "date": "2022-09-29",
-    "last_updated": "2026-11-20",
+    "last_updated": "2026-12-03",
     "excerpt": "This is a kavvanah (intention) distributed beginning in 2017 for Jewish soldiers on active service during Yom Kippur to use before eating or drinking a limited amount of nourishment in order to sustain their attention and readiness. The text of the prayer here is that which was distributed by Rabbi Captain Udi Schwartz, head of the chief rabbi for Tsahal (IDF), and published by <a href=\"https://www.inn.co.il/news/356338\">Arutz 7</a>.  The kavvanah is derived from one published in 1983 by Rav Yitschok Zilberstein for those who, due to their state of health, must eat or drink in order to live (find <a href=\"https://opensiddur.org/?p=46976\"><em>Toras haYoledes</a></em> (1983), chapter 52, section 10, p. 357; pp. 331-332 in the bilingual edition 1989). That kavvanah, according to Rabbi Zilberstein was, \"הועתק ממחזור עתיק\" (\"copied from an old maḥzor\"). ",
     "content": "<table style=\"margin-left: auto; margin-right: auto;\" class=\"draggable toggleable-table\">\n<thead>\n<tr>\n<th id=\"x\" style=\"text-align: right;\">Source (Hebrew)</th>\n<th style=\"text-align: left;\">Translation (English)</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\nהִנְנִי<br />\nמוּכָן וּמְזֻמָּן<br />\nלְקַיֵּם מִצְוַת<br />\nאֲכִילָה וּשְׁתִיָּה בְּיוֹם הַכִּפּוּרִים,<br />\nכְּמוֹ שֶׁכָּתַבְתָּ בְּתוֹרָתֶךָ<br />\n”וּשְׁמַרְתֶּם אֶת־חֻקֹּתַי וְאֶת־מִשְׁפָּטַי<br />\nאֲשֶׁר יַעֲשֶׂה אֹתָם הָאָדָם וָחַי בָּהֶם<br />\nאֲנִי ה׳׃“ <span class=\"citation\">(ויקרא יח:ה)</span>\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\nHere I am,<br />\nready and able<br />\nto perform the mitsvah<br />\nof eating and drinking on Yom Kippur,<br />\nas you wrote in your Torah:<br />\n“You shall keep My laws and My rules,<br />\nby the pursuit of which a person shall live:<br />\nI am Hashem” <span class=\"citation\">(Leviticus 18:5)</span>.\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\nוּבְכֹחַ אֲכִילָתִי וּשְׁתִיָּתִי<br />\nאֶעֱמֹד אֵיתָן עַל מִשְׁמַר אַרְצֵנוּ<br />\nוְעָרֵי אֱלֹהֵינוּ.<br />\nוּבִזְכוּת קִיּוּם מִצְוָה זוֹ<br />\nתַּחְתֹּם אוֹתִי<br />\nוְאֶת כׇּל עַמְּךָ יִשְׂרָאֵל<br />\nלְחַיִּים טוֹבִים וַאֲרֻכִּים<br />\nוּלְשָׁלוֹם.<br />\nאָמֵן<br />\nוְכֵן יְהִי רָצוֹן.\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\nAnd with the energy of my eating and drinking,<br />\nI will stand ready on guard for our country<br />\nand the cities of our <em>elo&#8217;ah</em>.<br />\nAn in the the merit of fulfilling this mitsvah,<br />\nmay you designate for me<br />\nand all the people of Yisrael<br />\na good and long life<br />\nfor peace.<br />\n<em>Amen</em>,<br />\nand may it be your will.\n</div>\n</td>\n</tr>\n</tbody>\n</table>\n<hr />\n<p>This is a kavvanah (intention) distributed beginning in 2017 for Jewish soldiers on active service during Yom Kippur to use before eating or drinking a limited amount of nourishment in order to sustain their attention and readiness. The text of the prayer here is that which was distributed by Rabbi Captain Udi Schwartz, head of the chief rabbi for Tsahal (IDF), and published by <a href=\"https://www.inn.co.il/news/356338\">Arutz 7</a>.  The kavvanah is derived from one published in 1983 by Rav Yitschok Zilberstein for those who, due to their state of health, must eat or drink in order to live (find <a href=\"/?p=46976\"><em>Toras haYoledes</a></em> (1983), chapter 52, section 10, p. 357; pp. 331-332 in the bilingual edition 1989). The text of the kavvanah was, according to Rabbi Zilberstein, &#8220;הועתק ממחזור עתיק&#8221; (&#8220;copied from an old maḥzor&#8221;).  </p>\n<p>&nbsp;</p>\n",
     "categories": [
@@ -73,5 +76,51 @@
     },
     "source_link": "https://opensiddur.org/?p=47003",
     "permalink": "https://opensiddur.org/prayers/lunisolar/days-of-judgement-new-year-days/yom-kippur/kavvanah-before-eating-or-drinking-on-yom-kippur-for-military-personnel-on-active-service-idf-2017/",
-    "slug": "kavvanah-before-eating-or-drinking-on-yom-kippur-for-military-personnel-on-active-service-idf-2017"
+    "slug": "kavvanah-before-eating-or-drinking-on-yom-kippur-for-military-personnel-on-active-service-idf-2017",
+    "author_id": 295,
+    "category_terms": [
+        {
+            "id": 406,
+            "name": "Yom Kippur"
+        },
+        {
+            "id": 1257,
+            "name": "Military Personnel &amp; Veterans"
+        }
+    ],
+    "tag_terms": [
+        {
+            "id": 1663,
+            "name": "21st century C.E."
+        },
+        {
+            "id": 1688,
+            "name": "58th century A.M."
+        },
+        {
+            "id": 692,
+            "name": "fasting"
+        },
+        {
+            "id": 958,
+            "name": "Nusaḥ TsaHaL"
+        },
+        {
+            "id": 1697,
+            "name": "כוונות kavvanot"
+        },
+        {
+            "id": 3532,
+            "name": "עינוי Innui (self-affliction)"
+        },
+        {
+            "id": 5833,
+            "name": "פיקוח נפש piqoaḥ nefesh"
+        },
+        {
+            "id": 289,
+            "name": "צה״ל IDF"
+        }
+    ],
+    "content_raw": "<table style=\"margin-left: auto; margin-right: auto;\" class=\"draggable toggleable-table\">\r\n<thead><tr><th id=\"x\" style=\"text-align: right;\">Source (Hebrew)</th><th style=\"text-align: left;\">Translation (English)</th></tr></thead>\r\n<tbody>\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\r\nהִנְנִי \r\nמוּכָן וּמְזֻמָּן\r\nלְקַיֵּם מִצְוַת\r\nאֲכִילָה וּשְׁתִיָּה בְּיוֹם הַכִּפּוּרִים, \r\nכְּמוֹ שֶׁכָּתַבְתָּ בְּתוֹרָתֶךָ\r\n”וּשְׁמַרְתֶּם אֶת־חֻקֹּתַי וְאֶת־מִשְׁפָּטַי \r\nאֲשֶׁר יַעֲשֶׂה אֹתָם הָאָדָם וָחַי בָּהֶם \r\nאֲנִי ה׳׃“ <span class=\"citation\">(ויקרא יח:ה)</span>\r\n</div></td>\r\n\r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\r\nHere I am, \r\nready and able \r\nto perform the mitsvah \r\nof eating and drinking on Yom Kippur, \r\nas you wrote in your Torah: \r\n“You shall keep My laws and My rules, \r\nby the pursuit of which a person shall live: \r\nI am Hashem” <span class=\"citation\">(Leviticus 18:5)</span>. \r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\r\nוּבְכֹחַ אֲכִילָתִי וּשְׁתִיָּתִי \r\nאֶעֱמֹד אֵיתָן עַל מִשְׁמַר אַרְצֵנוּ \r\nוְעָרֵי אֱלֹהֵינוּ.  \r\nוּבִזְכוּת קִיּוּם מִצְוָה זוֹ\r\nתַּחְתֹּם אוֹתִי \r\nוְאֶת כׇּל עַמְּךָ יִשְׂרָאֵל \r\nלְחַיִּים טוֹבִים וַאֲרֻכִּים  \r\nוּלְשָׁלוֹם. \r\nאָמֵן \r\nוְכֵן יְהִי רָצוֹן.\r\n</div></td>\r\n\r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\r\nAnd with the energy of my eating and drinking, \r\nI will stand ready on guard for our country\r\nand the cities of our <em>elo'ah</em>. \r\nAn in the the merit of fulfilling this mitsvah,\r\nmay you designate for me\r\nand all the people of Yisrael\r\na good and long life\r\nfor peace.\r\n<em>Amen</em>,\r\nand may it be your will. \r\n</div></td></tr>\r\n</tbody></table>\r\n\r\n<hr />\r\n\r\nThis is a kavvanah (intention) distributed beginning in 2017 for Jewish soldiers on active service during Yom Kippur to use before eating or drinking a limited amount of nourishment in order to sustain their attention and readiness. The text of the prayer here is that which was distributed by Rabbi Captain Udi Schwartz, head of the chief rabbi for Tsahal (IDF), and published by <a href=\"https://www.inn.co.il/news/356338\">Arutz 7</a>.  The kavvanah is derived from one published in 1983 by Rav Yitschok Zilberstein for those who, due to their state of health, must eat or drink in order to live (find <a href=\"/?p=46976\"><em>Toras haYoledes</a></em> (1983), chapter 52, section 10, p. 357; pp. 331-332 in the bilingual edition 1989). The text of the kavvanah was, according to Rabbi Zilberstein, \"הועתק ממחזור עתיק\" (\"copied from an old maḥzor\").  \r\n\r\n&nbsp;"
 }

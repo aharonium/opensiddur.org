@@ -8,18 +8,20 @@
             "bio": "Rabbi Dr. Zalman Meshullam Schachter-Shalomi, affectionately known as \"Reb Zalman\" (28 August 1924 – 3 July 2014) was one of the founders of the Jewish Renewal movement. Born in Żółkiew, Poland (now Ukraine) and raised in Vienna, he was interned in detention camps under the Vichy Regime but managed to flee the Nazi advance, emigrating to the United States in 1941. He was ordained as an Orthodox rabbi in 1947 within the ḤaBaD Hasidic movement while under the leadership of the sixth Lubavitcher Rebbe, Yosef Yitzchok Schneersohn, and served ḤaBaD communities in Massachusetts and Connecticut. He subsequently earned an M.A. in psychology of religion at Boston University, and a doctorate from the Hebrew Union College. He was initially sent out to speak on college campuses by the Lubavitcher Rebbe, but  in the early 1960s, after experimenting with \"the sacramental value of lysergic acid\", the main ingredient in LSD, leadership within ḤaBaD circles cut ties with him. He continued teaching the Torah of Ḥassidut until the end of his life to creative, free and open-minded Jewish thinkers with humility and kindness and established warm ecumenical ties as well. In September 2009, he became the first contributor of a siddur to the Open Siddur Project database of Jewish liturgy and related work. Reb Zalman supported the Open Siddur Project telling its founder, \"this is what I've been looking forward to!\" and sharing among many additional works of liturgy, an interview he had with Havurah magazine in the early to mid-1980s detailing his vision of \"<a href=\"http://opensiddur.org/development/press/database-davvenen-by-reb-zalman-schachter-shalomi-havurah/\">Database Davenen</a>.\" The Open Siddur Project is proud to be realizing one of Reb Zalman's long held dreams.",
             "website": "https://en.wikipedia.org/wiki/Zalman_Schachter-Shalomi",
             "avatar": "https://opensiddur.org/wp-content/uploads/2009/10/cropped-reb-zalman-96x96.jpg",
-            "profile_link": "https://opensiddur.org/profile/zalman-schachter-shalomi-translation"
+            "profile_link": "https://opensiddur.org/profile/zalman-schachter-shalomi-translation",
+            "id": 2242
         },
         {
             "name": "Unknown",
             "bio": "Sometimes the best we can do in attributing a historical work is to indicate the period and place it was written, the first prayer book it may have been printed in, or the archival collection in which the manuscript was found. We invite the public to help to attribute all works to their original composers. If you know something not mentioned in the commentary offered, please leave a comment or <a href=\"/contact/\">contact us</a>.",
             "website": "",
             "avatar": "https://opensiddur.org/wp-content/uploads/2014/11/Keith-Evans-Green-Tree-Yellow-Field-CC-BY-SA-250x250.jpg",
-            "profile_link": "https://opensiddur.org/profile/unknown"
+            "profile_link": "https://opensiddur.org/profile/unknown",
+            "id": 295
         }
     ],
     "date": "2013-10-09",
-    "last_updated": "2026-11-20",
+    "last_updated": "2026-12-03",
     "excerpt": "An interpretive translation of the Mourner's Kaddish, by Rabbi Zalman Schachter-Shalomi, z\"l.",
     "content": "<table style=\"margin-left: auto; margin-right: auto;\" class=\"draggable toggleable-table\">\n<thead>\n<tr>\n<th id=\"x\" style=\"text-align: right;\">Source (Aramaic)</th>\n<th style=\"text-align: left;\">Translation (English)</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\n&nbsp;<br />\nיִתְגַּדַּל<br />\nוְיִתְקַדַּשׁ<br />\nשְׁמֵהּ רַבָּא.<br />\nבְּעָלְמָא דִּי<br />\nבְרָא כִרְעוּתֵהּ<br />\nוְיַמְלִיךְ מַלְכוּתֵהּ,<br />\n(וְיַצְמַח פֻּרְקָנֵהּ<br />\nוִיקָרֵב מְשִׁיחֵהּ.)<br />\nבְּחַיֵּיכוֺן<br />\nוּבְיוֹמֵיכוֹן<br />\nוּבְחַיֵּי<br />\nדְכָל בֵּית יִשְׂרָאֵל,<br />\nבַּעֲגָלָא וּבִזְמַן קָרִיב.<br />\nוְאִמְרוּ<br />\nאָמֵן׃\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\nI pray  –<br />\nthat the power residing<br />\nin God&#8217;s Great Name<br />\nbe increased and made sacred,<br />\nin this world<br />\nwhich God created freely<br />\nin order to preside in it,<br />\n(and increase its freeing power<br />\nand bring about the messianic era.)<br />\nMay this happen<br />\nduring your lifetime<br />\nour lifetimes,<br />\nand those of all the house of Israel.<br />\nMake this happen soon, without delay.<br />\nWe express our agreement and hope<br />\nby saying *AMEN*\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\nיְהֵא<br />\nשְׁמֵהּ רַבָּא<br />\nמְבָרַךְ<br />\nלְעָלַם<br />\nוּלְעָלְמֵי עָלְמַיָּא:\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\n<strong>&#8220;May that immense power<br />\nresiding in God&#8217;s great name<br />\nflow freely<br />\ninto our world<br />\nand worlds beyond.&#8221;</strong>\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\nיִתְבָּרַךְ,<br />\n וְיִשְׁתַּבַּח,<br />\n וְיִתְפָּאֵר,<br />\n וְיִתְרוֹמֵם,<br />\n וְיִתְנַשּׂא,<br />\n וְיִתְהַדָּר,<br />\n וְיִתְעַלֶּה,<br />\n וְיִתְהַלָּל,<br />\nשְׁמֵהּ דְקֻדְשָׁא בְּרִיךְ הוּא.<br />\n&nbsp;<br />\nלְעֵלָּא מִן כָּל<br />\nבִּרְכָתָא וְשִׁירָתָא,<br />\n תֻּשְׁבְּחָתָא וְנֶחֱמָתָא,<br />\n דַּאֲמִירָן בְּעָלְמָא,<br />\n וְאִמְרוּ<br />\nאָמֵן׃\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\nMay that Great Name,<br />\nthat sacred energy,<br />\nbe shaped<br />\nand make effective<br />\nand be acknowledged<br />\nand be given the right honor<br />\nand be seen as beautiful<br />\nand elevating<br />\nand bring jubilation.<br />\n&nbsp;<br />\nWay beyond<br />\nour input<br />\nof worshipful song and praise,<br />\nwhich we express in this world,<br />\nAs we confirm our agreement and hope<br />\nby saying *AMEN*.\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\nיְהֵא שְׁלָמָה<br />\nרַבָּא מִן שְׁמַיָּא<br />\nוְחַיִּים טוֹבִים<br />\nוְעַל כָּל יִשְֹרָאֵל,<br />\nוְאִמְרוּ<br />\nאָמֵן׃\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\nMay that endless peace<br />\nthat heaven can release for us<br />\nbring about the good life<br />\nfor us and for all Israel<br />\nAs we express our agreement and hope<br />\nby saying: *AMEN*.\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\nעוֹשֶׂה שָׁלוֹם<br />\nבִּמְרוֹמָיו<br />\n הוּא יַעֲשֶׂה בְּרַחֲמָיו שָׁלוֹם עָלֵינוּ<br />\n וְעַל כָּל יִשְׂרָאֵל וְעַל כָּל יוֺשְׁבֵי תֵבֶל\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\nYou, who harmonize it all<br />\non the highest planes –<br />\nbring harmony and peace to us,<br />\nto all Israel and all sentient beings\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\nוְאִמְרוּ<br />\nאָמֵן׃\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\nAs we express our agreement and hope<br />\nby saying: *AMEN*\n</td>\n</tr>\n</tbody>\n</table>\n<hr />\n<p>&nbsp;</p>\n",
     "categories": [
@@ -63,5 +65,51 @@
     },
     "source_link": "https://opensiddur.org/?p=7680",
     "permalink": "https://opensiddur.org/prayers/life-cycle/death/mourning/kaddish-freely-translated-by-reb-zalman-schachter-shalomi/",
-    "slug": "kaddish-freely-translated-by-reb-zalman-schachter-shalomi"
+    "slug": "kaddish-freely-translated-by-reb-zalman-schachter-shalomi",
+    "author_id": 2242,
+    "category_terms": [
+        {
+            "id": 326,
+            "name": "Mourning"
+        },
+        {
+            "id": 764,
+            "name": "Ḳaddish"
+        }
+    ],
+    "tag_terms": [
+        {
+            "id": 1663,
+            "name": "21st century C.E."
+        },
+        {
+            "id": 1688,
+            "name": "58th century A.M."
+        },
+        {
+            "id": 1071,
+            "name": "Aramaic"
+        },
+        {
+            "id": 424,
+            "name": "English Translation"
+        },
+        {
+            "id": 264,
+            "name": "interpretive translation"
+        },
+        {
+            "id": 1956,
+            "name": "Prayer by Proxy"
+        },
+        {
+            "id": 4409,
+            "name": "prayers of orphans"
+        },
+        {
+            "id": 4323,
+            "name": "קדיש יתום Mourner's Ḳaddish"
+        }
+    ],
+    "content_raw": "<table style=\"margin-left: auto; margin-right: auto;\" class=\"draggable toggleable-table\">\r\n<thead><tr><th id=\"x\" style=\"text-align: right;\">Source (Aramaic)</th><th style=\"text-align: left;\">Translation (English)</th></tr></thead>\r\n<tbody>\r\n<tr>\r\n<td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\n&nbsp;\r\nיִתְגַּדַּל \r\nוְיִתְקַדַּשׁ \r\nשְׁמֵהּ רַבָּא.\r\nבְּעָלְמָא דִּי \r\nבְרָא כִרְעוּתֵהּ \r\nוְיַמְלִיךְ מַלְכוּתֵהּ,\r\n(וְיַצְמַח פֻּרְקָנֵהּ\r\nוִיקָרֵב מְשִׁיחֵהּ.)\r\nבְּחַיֵּיכוֺן \r\nוּבְיוֹמֵיכוֹן \r\nוּבְחַיֵּי \r\nדְכָל בֵּית יִשְׂרָאֵל,\r\nבַּעֲגָלָא וּבִזְמַן קָרִיב.\r\nוְאִמְרוּ \r\nאָמֵן׃  \r\n</div></td>\r\n \r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\nI pray  –\r\nthat the power residing\r\nin God's Great Name\r\nbe increased and made sacred,\r\nin this world\r\nwhich God created freely\r\nin order to preside in it,\r\n(and increase its freeing power\r\nand bring about the messianic era.)\r\nMay this happen\r\nduring your lifetime\r\nour lifetimes,\r\nand those of all the house of Israel.\r\nMake this happen soon, without delay.\r\nWe express our agreement and hope\r\nby saying *AMEN*\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\nיְהֵא \r\nשְׁמֵהּ רַבָּא \r\nמְבָרַךְ \r\nלְעָלַם \r\nוּלְעָלְמֵי עָלְמַיָּא:\r\n</div></td>\r\n \r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\n<strong>\"May that immense power\r\nresiding in God's great name\r\nflow freely\r\ninto our world\r\nand worlds beyond.\"</strong>\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\nיִתְבָּרַךְ,\r\n וְיִשְׁתַּבַּח,\r\n וְיִתְפָּאֵר,\r\n וְיִתְרוֹמֵם,\r\n וְיִתְנַשּׂא,\r\n וְיִתְהַדָּר,\r\n וְיִתְעַלֶּה,\r\n וְיִתְהַלָּל,\r\nשְׁמֵהּ דְקֻדְשָׁא בְּרִיךְ הוּא.\r\n&nbsp;\r\nלְעֵלָּא מִן כָּל \r\nבִּרְכָתָא וְשִׁירָתָא,\r\n תֻּשְׁבְּחָתָא וְנֶחֱמָתָא,\r\n דַּאֲמִירָן בְּעָלְמָא,\r\n וְאִמְרוּ \r\nאָמֵן׃ \r\n</div></td>\r\n \r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\nMay that Great Name,\r\nthat sacred energy,\r\nbe shaped\r\nand make effective\r\nand be acknowledged\r\nand be given the right honor\r\nand be seen as beautiful\r\nand elevating\r\nand bring jubilation.\r\n&nbsp;\r\nWay beyond\r\nour input\r\nof worshipful song and praise,\r\nwhich we express in this world,\r\nAs we confirm our agreement and hope\r\nby saying *AMEN*.\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\nיְהֵא שְׁלָמָה \r\nרַבָּא מִן שְׁמַיָּא \r\nוְחַיִּים טוֹבִים  \r\nוְעַל כָּל יִשְֹרָאֵל, \r\nוְאִמְרוּ \r\nאָמֵן׃\r\n</div></td>\r\n \r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\nMay that endless peace\r\nthat heaven can release for us\r\nbring about the good life\r\nfor us and for all Israel\r\nAs we express our agreement and hope\r\nby saying: *AMEN*.\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\nעוֹשֶׂה שָׁלוֹם \r\nבִּמְרוֹמָיו\r\n הוּא יַעֲשֶׂה בְּרַחֲמָיו שָׁלוֹם עָלֵינוּ\r\n וְעַל כָּל יִשְׂרָאֵל וְעַל כָּל יוֺשְׁבֵי תֵבֶל\r\n</div></td>\r\n \r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\nYou, who harmonize it all\r\non the highest planes –\r\nbring harmony and peace to us,\r\nto all Israel and all sentient beings\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\nוְאִמְרוּ \r\nאָמֵן׃\r\n</div></td>\r\n \r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\nAs we express our agreement and hope\r\nby saying: *AMEN*\r\n</td></tr>\r\n</tbody></table>\r\n\r\n<hr />\r\n\r\n&nbsp;"
 }

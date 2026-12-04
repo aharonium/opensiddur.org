@@ -8,18 +8,20 @@
             "bio": "Brant Rosen is the founding rabbi of Tzedek Chicago and the author of <em>Wrestling in the Daylight: A Rabbis Path to Palestinian Solidarity</em> (2012) and <em>Songs After the Revolution: New Jewish Liturgy</em> (2018). In 2020, he was named as a Topol Fellow at Harvard Divinity School.",
             "website": "http://rabbibrant.com",
             "avatar": "https://opensiddur.org/wp-content/uploads/2019/05/brant-rosen-96x96.png",
-            "profile_link": "https://opensiddur.org/profile/ravboaz"
+            "profile_link": "https://opensiddur.org/profile/ravboaz",
+            "id": 618
         },
         {
             "name": "Congregation Tzedek Chicago",
             "bio": "Founded in 2015, Tzedek Chicago is an intentional Jewish congregation based on core values of justice, equity and solidarity. The congregation's core values emphasize the Torah’s central narrative of liberation, the prophetic imperative to speak truth to power, and an expansive diasporic vision that views the entire world as a Jewish homeland with open borders for all.",
             "website": "https://www.tzedekchicago.org",
             "avatar": "https://opensiddur.org/wp-content/uploads/2021/06/tzedek-chicago-96x96.jpg",
-            "profile_link": "https://opensiddur.org/profile/tzedek-chicago"
+            "profile_link": "https://opensiddur.org/profile/tzedek-chicago",
+            "id": 1430
         }
     ],
     "date": "2021-06-06",
-    "last_updated": "2026-11-20",
+    "last_updated": "2026-12-03",
     "excerpt": "A paraliturgical adaptation of Psalms 92.",
     "content": "<table style=\"margin-left: auto; margin-right: auto;\" class=\"draggable toggleable-table\">\n<thead>\n<tr>\n<th id=\"x\" style=\"text-align: right;\"><a href=\"/translate/\" target=\"_blank\" rel=\"noopener\">Contribute&nbsp;a&nbsp;translation</a></th>\n<th style=\"text-align: left;\">Source (English)</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\nTonight we raise the cup,<br />\ntomorrow we’ll breathe deeply<br />\nand dwell in a world<br />\nwithout borders, without limit<br />\nin space or in time,<br />\na world beyond wealth or scarcity,<br />\na world where there is nothing<br />\nfor us to do but to be.\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\nThey said this day would never come,<br />\nyet here we are:<br />\nthe surging waters have receded,<br />\nthere is no oppressor, no oppressed,<br />\nno power but the one<br />\ncoursing through every living<br />\nbreathing satiated soul.\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\nMemories of past battles fading<br />\nlike dry grass in the warm sun,<br />\nno more talk of enemies and strategies,<br />\nno more illusions, no more dreams, only<br />\nthis eternal moment of victory<br />\nto celebrate and savor the world<br />\nas we always knew it could be.\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\nSee how the justice we planted in the deep<br />\ndark soil now soars impossibly skyward,<br />\nrising up like a palm tree,<br />\nlike a cedar, flourishing forever<br />\never swaying, ever bending<br />\nbut never breaking.\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\nSo tonight we raise the cup,<br />\ntomorrow we’ll breathe deeply<br />\nto savor a world recreated,<br />\nand when sun sets once again<br />\nwe continue the struggle.\n</div>\n</td>\n</tr>\n</tbody>\n</table>\n<hr />\n<p>This prayer for the evening of Shabbat is an adaptation of Psalms 92 (the Song for the Sabbath Day), a poetic rendering by Rabbi Brant Rosen for his congregation Tzedek Chicago. It was first published on his blog on 3 June 2021 in a post, &#8220;<a href=\"https://rabbibrant.com/2021/06/03/judaism-beyond-zionism-toward-a-new-jewish-liturgy/\">Judaism Beyond Zionism: Toward a New Jewish Liturgy</a>.&#8221;</p>\n<p>&nbsp;</p>\n",
     "categories": [
@@ -63,5 +65,39 @@
     },
     "source_link": "https://opensiddur.org/?p=37530",
     "permalink": "https://opensiddur.org/prayers/solilunar/shabbat/qabbalat-shabbat/song-after-the-revolution-an-adaptation-of-psalms-92-by-brant-rosen/",
-    "slug": "song-after-the-revolution-an-adaptation-of-psalms-92-by-brant-rosen"
+    "slug": "song-after-the-revolution-an-adaptation-of-psalms-92-by-brant-rosen",
+    "author_id": 618,
+    "category_terms": [
+        {
+            "id": 657,
+            "name": "Ḳabbalat Shabbat"
+        }
+    ],
+    "tag_terms": [
+        {
+            "id": 1663,
+            "name": "21st century C.E."
+        },
+        {
+            "id": 1688,
+            "name": "58th century A.M."
+        },
+        {
+            "id": 2051,
+            "name": "English vernacular prayer"
+        },
+        {
+            "id": 4068,
+            "name": "Paraliturgical Psalms 92"
+        },
+        {
+            "id": 3498,
+            "name": "Psalms 92"
+        },
+        {
+            "id": 3595,
+            "name": "צדק צדק תרדוף tsedeq tsedeq tirdof"
+        }
+    ],
+    "content_raw": "<table style=\"margin-left: auto; margin-right: auto;\" class=\"draggable toggleable-table\">\r\n<thead><tr><th id=\"x\" style=\"text-align: right;\"><a href=\"/translate/\" target=\"_blank\" rel=\"noopener\">Contribute&nbsp;a&nbsp;translation</a></th><th style=\"text-align: left;\">Source (English)</th></tr></thead>\r\n<tbody>\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\n\r\n</div></td>\r\n \r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\nTonight we raise the cup,\r\ntomorrow we’ll breathe deeply\r\nand dwell in a world\r\nwithout borders, without limit\r\nin space or in time,\r\na world beyond wealth or scarcity,\r\na world where there is nothing\r\nfor us to do but to be.\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\n\r\n</div></td>\r\n\r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\nThey said this day would never come,\r\nyet here we are:\r\nthe surging waters have receded,\r\nthere is no oppressor, no oppressed,\r\nno power but the one\r\ncoursing through every living\r\nbreathing satiated soul.\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\n\r\n</div></td>\r\n\r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\nMemories of past battles fading\r\nlike dry grass in the warm sun,\r\nno more talk of enemies and strategies,\r\nno more illusions, no more dreams, only\r\nthis eternal moment of victory\r\nto celebrate and savor the world\r\nas we always knew it could be.\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\n\r\n</div></td>\r\n\r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\nSee how the justice we planted in the deep\r\ndark soil now soars impossibly skyward,\r\nrising up like a palm tree,\r\nlike a cedar, flourishing forever\r\never swaying, ever bending\r\nbut never breaking.\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\n\r\n</div></td>\r\n\r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\nSo tonight we raise the cup,\r\ntomorrow we’ll breathe deeply\r\nto savor a world recreated,\r\nand when sun sets once again\r\nwe continue the struggle.\r\n</div></td></tr>\r\n</tbody></table>\r\n\r\n<hr />\r\n\r\nThis prayer for the evening of Shabbat is an adaptation of Psalms 92 (the Song for the Sabbath Day), a poetic rendering by Rabbi Brant Rosen for his congregation Tzedek Chicago. It was first published on his blog on 3 June 2021 in a post, \"<a href=\"https://rabbibrant.com/2021/06/03/judaism-beyond-zionism-toward-a-new-jewish-liturgy/\">Judaism Beyond Zionism: Toward a New Jewish Liturgy</a>.\"\r\n\r\n&nbsp;\r\n"
 }

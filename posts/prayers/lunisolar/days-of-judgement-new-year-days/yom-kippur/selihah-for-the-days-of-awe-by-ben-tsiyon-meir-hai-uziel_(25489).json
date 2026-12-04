@@ -8,18 +8,20 @@
             "bio": "Ben-Tsiyon Meir Ḥai Uziel (Hebrew: בן ציון מאיר חי עוזיאל‬, born 23 May 1880, died 4 September 1953) was the Sephardi chief rabbi of Mandatory Palestine from 1939 to 1948, and of Israel from 1948 until his death in 1953. In 1911, Uziel was appointed Hakham Bashi of Jaffa and the district. There he worked closely Abraham Isaac Kook, who was the spiritual leader of the Ashkenazi community. Immediately upon his arrival in Jaffa he began to work vigorously to raise the status of the Sepharadi, Temani, and other non-Ashkenazi communities there. In spirit and ideas he was close to the Kook, and their affinity helped to bring about more harmonious relations than previously existed between the two communities. Uziel was an advocate for strong relationships between the indigenous Arab population of the new State of Israel and Jews. He spoke fluent Arabic, and believed in peace and harmony between the two parties.",
             "website": "https://en.wikipedia.org/wiki/Ben-Zion_Meir_Hai_Uziel",
             "avatar": "https://opensiddur.org/wp-content/uploads/2018/03/Ben-Zion-Meir-Hai-Uziel-96x96.png",
-            "profile_link": "https://opensiddur.org/profile/ben-tsiyon-meir-hai-uziel"
+            "profile_link": "https://opensiddur.org/profile/ben-tsiyon-meir-hai-uziel",
+            "id": 415
         },
         {
             "name": "Aharon N. Varady (transcription)",
             "bio": "Aharon Varady (M.A.J.Ed./JTSA Davidson) is a volunteer transcriber for the Open Siddur Project. If you find any mistakes in his transcriptions, please <a href=\"/contact/\">let him know</a>. <em>Shgiyot mi yavin; Ministarot naqeni</em> <span lang=\"he\" class=\"scribe\">שְׁגִיאוֹת מִי־יָבִין; מִנִּסְתָּרוֹת נַקֵּנִי</span> \"Who can know all one's flaws? From hidden errors, correct me\" (Psalms 19:13). If you'd like to directly support his work, please consider donating via his <a href=\"https://www.patreon.com/aharonium\">Patreon account</a>. (Varady also <a href=\"/profile/aharon-varady-translation/\">translates prayers</a> and <a href=\"/profile/aharon-varady/\">contributes his own original work</a> besides serving as the primary <em>shammes</em> of the Open Siddur Project and its website, opensiddur.org.)",
             "website": "https://aharon.varady.net",
             "avatar": "https://opensiddur.org/wp-content/uploads/2013/12/Aharon-Varady-2002.jpg",
-            "profile_link": "https://opensiddur.org/profile/aharon-varady-transcription"
+            "profile_link": "https://opensiddur.org/profile/aharon-varady-transcription",
+            "id": 131
         }
     ],
     "date": "2019-06-01",
-    "last_updated": "2026-11-20",
+    "last_updated": "2026-12-03",
     "excerpt": "Source (Hebrew) Contribute a translation בִּרְעָדָה וְיִרְאָה בָאנוּ לְפָנֶיךָ כִּי מִי לֹא יִירָא מֵאֵימָת דִּינֶךָ, בְּגִילָה וְצָהֲלָה נַעֲמוֹד לִפְנֵי כִסֵא מִשְׁפָּטֶךָ, כִּי אַתָּה חַנוּן וְרַחוּם לְכָל דּוֹרְשֶיךָ, טוֹב וְסַלָּח וְרַב חֶסֶד לְכָל קוֹרְאֶיךָ. נַקֵּנוּ יי מִטֻּמְאַת מַחְשְׁבוֹתֵינוּ. טַהֲרֵנוּ וְכַפֵּר פְּשָׁעֵינוּ וְעַווֹנֵינוּ, לֵב טָהוֹר בְּרָא לָנוּ אֱלֹהֵינוּ וְרוּחַ נָכוֹן חַדֵּשׁ בְּקִרְבֵּנוּ, וְלֹא נָשׁוּב עוֹד לְכִסְלָה בְרוֹעַ מַעֲשֵׂינוּ. טוֹב וְסַלָּח וְרַב חֶסֶד לְכָל קוֹרְאֶיךָ. צַדְּקֵנוּ יי וְהוֹצֵא מִשְׁפָּטֵנוּ לָאוֹר, קְרָא לָנוּ מֽיִּצְרֵנוּ וְאוֹיְבֵינוּ חוֹפֶשׁ וּדְרוֹר, הֲשִׁיבֵנוּ אֵלֶיךָ וְנָשׁוּבָה, אֵל אָדִיר וְנָאוֹר כָּלְתָה נַפְשֵׁנוּ מִיַּחֵל לִישׁוּעָתְךָ, וְהָיָה לְעֵת עֶרֶב יְהִי אוֹר וְכִימֵי קֶדֶם נַדְלִיק בְּמִקְדָּשְׁךָ מְנוֹרַת הַמָּאוֹר. טוֹב וְסַלָּח וְרַב חֶסֶד לְכָל קוֹרְאֶיךָ. יֶהֱמוּ [&hellip;]",
     "content": "<table style=\"margin-left: auto; margin-right: auto;\" class=\"draggable toggleable-table\">\n<thead>\n<tr>\n<th id=\"x\" style=\"text-align: right;\">Source (Hebrew)</th>\n<th style=\"text-align: left;\"><a href=\"/translate/\" target=\"_blank\" rel=\"noopener\">Contribute a translation</a></th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\nבִּרְעָדָה וְיִרְאָה בָאנוּ לְפָנֶיךָ<br />\nכִּי מִי לֹא יִירָא מֵאֵימָת דִּינֶךָ,<br />\nבְּגִילָה וְצָהֲלָה נַעֲמוֹד לִפְנֵי כִסֵא מִשְׁפָּטֶךָ,<br />\nכִּי אַתָּה חַנוּן וְרַחוּם לְכָל דּוֹרְשֶיךָ,<br />\nטוֹב וְסַלָּח וְרַב חֶסֶד לְכָל קוֹרְאֶיךָ.\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\nנַקֵּנוּ יי מִטֻּמְאַת מַחְשְׁבוֹתֵינוּ.<br />\nטַהֲרֵנוּ וְכַפֵּר פְּשָׁעֵינוּ וְעַווֹנֵינוּ,<br />\nלֵב טָהוֹר בְּרָא לָנוּ אֱלֹהֵינוּ<br />\nוְרוּחַ נָכוֹן חַדֵּשׁ בְּקִרְבֵּנוּ,<br />\nוְלֹא נָשׁוּב עוֹד לְכִסְלָה בְרוֹעַ מַעֲשֵׂינוּ.<br />\nטוֹב וְסַלָּח וְרַב חֶסֶד לְכָל קוֹרְאֶיךָ.\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\nצַדְּקֵנוּ יי וְהוֹצֵא מִשְׁפָּטֵנוּ לָאוֹר,<br />\nקְרָא לָנוּ מֽיִּצְרֵנוּ וְאוֹיְבֵינוּ חוֹפֶשׁ וּדְרוֹר,<br />\nהֲשִׁיבֵנוּ אֵלֶיךָ וְנָשׁוּבָה, אֵל אָדִיר וְנָאוֹר<br />\nכָּלְתָה נַפְשֵׁנוּ מִיַּחֵל לִישׁוּעָתְךָ, וְהָיָה לְעֵת עֶרֶב יְהִי אוֹר<br />\nוְכִימֵי קֶדֶם נַדְלִיק בְּמִקְדָּשְׁךָ מְנוֹרַת הַמָּאוֹר.<br />\nטוֹב וְסַלָּח וְרַב חֶסֶד לְכָל קוֹרְאֶיךָ.\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\nיֶהֱמוּ עָלֵינוּ הָמוֹן רַחֲמֶיךָ,<br />\nעֲמָלֵנוּ וְעָנְיֵנוּ הַבֵּט מִמְּעוֹן שָׁמֶיךָ,<br />\nחוּסָה וְרַחֵם, וּפְדֵנוּ מִצָּרוֹתֵינוּ וְאוֹיְבֵינוּ לְמַעַן שְׁמֶךָ.<br />\nכַּפֵּר וּסְלַח עֲו&#x200d;ֹן עַמְךָ כְּגֹדֶל חַסְדֶּךָ<br />\nהָשִׁיבָה לָנוּ שְׂשׂוֹן יִשְׁעֶךָ וְזִיו שְׁכִינַת קָדְשֶׁךָ.<br />\nטוֹב וְסַלָּח וְרַב חֶסֶד לְכָל קוֹרְאֶיךָ.\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\nוַעֲשֵׂה עִמָּנוּ לְטוֹבָה אוֹת,<br />\nקָרֵב לָנוּ קֵץ הַפְּלָאוֹת,<br />\nכִּי רַב שָׂבַעְנוּ תְלָאוֹת<br />\nוְאַתָּה הוּא גֹּאֲלֵנוּ יי צְבָאוֹת,<br />\nצֵא נָא בְּצִבְאוֹתֵינוּ וְהַרְאֵנוּ יְשׁוּעוֹת.<br />\nטוֹב וְסַלָּח וְרַב חֶסֶד לְכָל קוֹרְאֶיךָ.\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\nנוֹרָא תְהִלּוֹת, וְאֲדוֹן כָּל הַנְּשָׁמוֹת<br />\nבַּשְּׂרֵנוּ בִּסְלִיחָתְךָ אַב הָרַחֲמִים וְהַסְּלִיחוֹת<br />\nזָכְרֵנוּ לְחַיִּים טוֹבִים וּפָקְדֵנוּ בִּישׁוּעוֹת וְנֶחָמוֹת<br />\nוְכִסֵּא דָוִד עַבְדֶּךָ בִּירוּשָׁלַיִם תָּכִין, וּלְעוֹלָם בַּל יִמוֹט.<br />\nטוֹב וְסַלָּח וְרַב חֶסֶד לְכָל קוֹרְאֶיךָ.\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\nעֻזִּי! אֵלִי! מִקְדָּשְׁךָ תִּבְנֶה בְּהַר נַחֲלָתְךָ לְמוֹפַת וּלְאוֹת<br />\nוְנָהֲרוּ אֵלָיו כׇּל הָעַמִּים וְהַמַמְלָכוֹת<br />\nוְאָמְרוּ לְכוּ וְנַעֲלֶה אֶל הַר יי צְבָאוֹת<br />\nכְּיִעוּדְךָ מִפִּי נָבִיא הַנֶּחָמוֹת<br />\nכִּי מִצִּיּוֹן תֵּצֵא תוֹרָה וּדְבַר יי מִירוּשָׁלָ͏יִם.<br />\nטוֹב וְסַלָּח וְרַב חֶסֶד לְכָל קוֹרְאֶיךָ.\n</div>\n</td>\n</tr>\n</tbody>\n</table>\n<hr />\n<p>Many thanks to Nir Krakauer for vocalizing this text.</p>\n<h3>Source(s)</h3>\n<div id=\"attachment_25490\" style=\"width: 260px\" class=\"wp-caption alignnone\"><a href=\"https://opensiddur.org/wp-content/uploads/2019/06/11988246_1057925320895056_3947934455505689287_n.jpg\"><img loading=\"lazy\" decoding=\"async\" aria-describedby=\"caption-attachment-25490\" src=\"https://opensiddur.org/wp-content/uploads/2019/06/11988246_1057925320895056_3947934455505689287_n-250x250.jpg\" alt=\"\" width=\"250\" height=\"250\" class=\"size-thumbnail wp-image-25490\" /></a><p id=\"caption-attachment-25490\" class=\"wp-caption-text\">Seliḥah for the Days of Awe, by Rabbi Meir Ḥai Uziel from an unnamed maḥzor</p></div>\n<p>&nbsp;</p>\n",
     "categories": [
@@ -65,5 +67,47 @@
     },
     "source_link": "https://opensiddur.org/?p=25489",
     "permalink": "https://opensiddur.org/prayers/lunisolar/days-of-judgement-new-year-days/yom-kippur/selihah-for-the-days-of-awe-by-ben-tsiyon-meir-hai-uziel/",
-    "slug": "selihah-for-the-days-of-awe-by-ben-tsiyon-meir-hai-uziel"
+    "slug": "selihah-for-the-days-of-awe-by-ben-tsiyon-meir-hai-uziel",
+    "author_id": 415,
+    "category_terms": [
+        {
+            "id": 406,
+            "name": "Yom Kippur"
+        }
+    ],
+    "tag_terms": [
+        {
+            "id": 153,
+            "name": "20th century C.E."
+        },
+        {
+            "id": 1688,
+            "name": "58th century A.M."
+        },
+        {
+            "id": 373,
+            "name": "acrostic"
+        },
+        {
+            "id": 2254,
+            "name": "Acrostic signature"
+        },
+        {
+            "id": 1501,
+            "name": "days of awe"
+        },
+        {
+            "id": 4181,
+            "name": "Needing Translation (into English)"
+        },
+        {
+            "id": 3597,
+            "name": "ישראל Yisrael"
+        },
+        {
+            "id": 2675,
+            "name": "Needing citation references"
+        }
+    ],
+    "content_raw": "<table style=\"margin-left: auto; margin-right: auto;\" class=\"draggable toggleable-table\">\r\n<thead><tr><th id=\"x\" style=\"text-align: right;\">Source (Hebrew)</th><th style=\"text-align: left;\"><a href=\"/translate/\" target=\"_blank\" rel=\"noopener\">Contribute a translation</a></th></tr></thead>\r\n<tbody>\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\nבִּרְעָדָה וְיִרְאָה בָאנוּ לְפָנֶיךָ\r\nכִּי מִי לֹא יִירָא מֵאֵימָת דִּינֶךָ,\r\nבְּגִילָה וְצָהֲלָה נַעֲמוֹד לִפְנֵי כִסֵא מִשְׁפָּטֶךָ,\r\nכִּי אַתָּה חַנוּן וְרַחוּם לְכָל דּוֹרְשֶיךָ,\r\nטוֹב וְסַלָּח וְרַב חֶסֶד לְכָל קוֹרְאֶיךָ.\r\n</div></td>\r\n \r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\n\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\nנַקֵּנוּ יי מִטֻּמְאַת מַחְשְׁבוֹתֵינוּ.\r\nטַהֲרֵנוּ וְכַפֵּר פְּשָׁעֵינוּ וְעַווֹנֵינוּ,\r\nלֵב טָהוֹר בְּרָא לָנוּ אֱלֹהֵינוּ\r\nוְרוּחַ נָכוֹן חַדֵּשׁ בְּקִרְבֵּנוּ,\r\nוְלֹא נָשׁוּב עוֹד לְכִסְלָה בְרוֹעַ מַעֲשֵׂינוּ.\r\nטוֹב וְסַלָּח וְרַב חֶסֶד לְכָל קוֹרְאֶיךָ.\r\n</div></td>\r\n \r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\n\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\nצַדְּקֵנוּ יי וְהוֹצֵא מִשְׁפָּטֵנוּ לָאוֹר,\r\nקְרָא לָנוּ מֽיִּצְרֵנוּ וְאוֹיְבֵינוּ חוֹפֶשׁ וּדְרוֹר,\r\nהֲשִׁיבֵנוּ אֵלֶיךָ וְנָשׁוּבָה, אֵל אָדִיר וְנָאוֹר\r\nכָּלְתָה נַפְשֵׁנוּ מִיַּחֵל לִישׁוּעָתְךָ, וְהָיָה לְעֵת עֶרֶב יְהִי אוֹר\r\nוְכִימֵי קֶדֶם נַדְלִיק בְּמִקְדָּשְׁךָ מְנוֹרַת הַמָּאוֹר.\r\nטוֹב וְסַלָּח וְרַב חֶסֶד לְכָל קוֹרְאֶיךָ.\r\n</div></td>\r\n \r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\n\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\nיֶהֱמוּ עָלֵינוּ הָמוֹן רַחֲמֶיךָ,\r\nעֲמָלֵנוּ וְעָנְיֵנוּ הַבֵּט מִמְּעוֹן שָׁמֶיךָ,\r\nחוּסָה וְרַחֵם, וּפְדֵנוּ מִצָּרוֹתֵינוּ וְאוֹיְבֵינוּ לְמַעַן שְׁמֶךָ.\r\nכַּפֵּר וּסְלַח עֲו&#x200d;ֹן עַמְךָ כְּגֹדֶל חַסְדֶּךָ\r\nהָשִׁיבָה לָנוּ שְׂשׂוֹן יִשְׁעֶךָ וְזִיו שְׁכִינַת קָדְשֶׁךָ.\r\nטוֹב וְסַלָּח וְרַב חֶסֶד לְכָל קוֹרְאֶיךָ.\r\n</div></td>\r\n \r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\n\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\nוַעֲשֵׂה עִמָּנוּ לְטוֹבָה אוֹת,\r\nקָרֵב לָנוּ קֵץ הַפְּלָאוֹת,\r\nכִּי רַב שָׂבַעְנוּ תְלָאוֹת\r\nוְאַתָּה הוּא גֹּאֲלֵנוּ יי צְבָאוֹת,\r\nצֵא נָא בְּצִבְאוֹתֵינוּ וְהַרְאֵנוּ יְשׁוּעוֹת.\r\nטוֹב וְסַלָּח וְרַב חֶסֶד לְכָל קוֹרְאֶיךָ.\r\n</div></td>\r\n \r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\n\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\nנוֹרָא תְהִלּוֹת, וְאֲדוֹן כָּל הַנְּשָׁמוֹת\r\nבַּשְּׂרֵנוּ בִּסְלִיחָתְךָ אַב הָרַחֲמִים וְהַסְּלִיחוֹת\r\nזָכְרֵנוּ לְחַיִּים טוֹבִים וּפָקְדֵנוּ בִּישׁוּעוֹת וְנֶחָמוֹת\r\nוְכִסֵּא דָוִד עַבְדֶּךָ בִּירוּשָׁלַיִם תָּכִין, וּלְעוֹלָם בַּל יִמוֹט.\r\nטוֹב וְסַלָּח וְרַב חֶסֶד לְכָל קוֹרְאֶיךָ.\r\n</div></td>\r\n \r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\n\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\nעֻזִּי! אֵלִי! מִקְדָּשְׁךָ תִּבְנֶה בְּהַר נַחֲלָתְךָ לְמוֹפַת וּלְאוֹת\r\nוְנָהֲרוּ אֵלָיו כׇּל הָעַמִּים וְהַמַמְלָכוֹת\r\nוְאָמְרוּ לְכוּ וְנַעֲלֶה אֶל הַר יי צְבָאוֹת\r\nכְּיִעוּדְךָ מִפִּי נָבִיא הַנֶּחָמוֹת\r\nכִּי מִצִּיּוֹן תֵּצֵא תוֹרָה וּדְבַר יי מִירוּשָׁלָ͏יִם.\r\nטוֹב וְסַלָּח וְרַב חֶסֶד לְכָל קוֹרְאֶיךָ.\r\n</div></td></tr>\r\n</tbody></table>\r\n\r\n<hr />\r\n\r\nMany thanks to Nir Krakauer for vocalizing this text.\r\n\r\n<h3>Source(s)</h3>\r\n\r\n[caption id=\"attachment_25490\" align=\"alignnone\" width=\"250\"]<a href=\"https://opensiddur.org/wp-content/uploads/2019/06/11988246_1057925320895056_3947934455505689287_n.jpg\"><img src=\"https://opensiddur.org/wp-content/uploads/2019/06/11988246_1057925320895056_3947934455505689287_n-250x250.jpg\" alt=\"\" width=\"250\" height=\"250\" class=\"size-thumbnail wp-image-25490\" /></a> Seliḥah for the Days of Awe, by Rabbi Meir Ḥai Uziel from an unnamed maḥzor[/caption]\r\n\r\n&nbsp;"
 }

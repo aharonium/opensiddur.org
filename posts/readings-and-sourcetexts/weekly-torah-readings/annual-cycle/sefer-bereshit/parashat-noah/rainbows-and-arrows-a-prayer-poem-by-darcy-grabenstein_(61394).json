@@ -8,11 +8,12 @@
             "bio": "A marketing writer by profession, Darcy Grabenstein turns to poetry as a creative outlet. Her poetry has been published on Ritualwell, in the 25th annual Yom HaShoah (Holocaust Remembrance Day) issue of <em>Poetry Super Highway</em>, in two holiday supplements of the Academy for Jewish Religion, and two anthologies published by Moonstone Arts Center. She participated in the Poets and Scholars Writing Retreat 2022, sponsored by Rutgers’ Institute for the Study of Global Racial Justice. Her writing has appeared in Momentmag.com, <em>The Times of Israel</em>, and in two <em>Chicken Soup for the Soul</em> books, among others.",
             "website": "",
             "avatar": "https://opensiddur.org/wp-content/uploads/2025/04/darcy-grabenstein-96x96.jpg",
-            "profile_link": "https://opensiddur.org/profile/darcy-grabenstein"
+            "profile_link": "https://opensiddur.org/profile/darcy-grabenstein",
+            "id": 2268
         }
     ],
     "date": "2025-04-15",
-    "last_updated": "2026-11-20",
+    "last_updated": "2026-12-03",
     "excerpt": "A prayer-poem inspired by the story of Noah and the ark to embrace all people regardless of gender identity or whom they love.\r\n",
     "content": "<div class=\"english\" lang=\"eng-Latn\" style=\"font-size: 1.2em;\">\nI wrote this prayer-poem, inspired by the story of Noah and the ark, to embrace all people regardless of gender identity or whom they love.\n</div>\n<hr />\n<table style=\"margin-left: auto; margin-right: auto;\">\n<tbody>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\n<span style=\"text-decoration: underline; text-underline-offset: 10px; text-decoration-thickness: from-font;\"><br />\nRainBows and Arrows<br />\n</span>\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\n<span class=\"divine-referent\">G!d</span>, you chose a beautiful rainbow<br />\nas a signal to Noaḥ<br />\nafter the floods had receded<br />\nthat all would be spared</p>\n<p>Just as the ark held life and hope,<br />\nthe multicolored rainbow<br />\nheld the promise<br />\nof Your covenant</p>\n<p>How fitting that the rainbow<br />\nis a symbol of diversity<br />\nembracing all those who walk<br />\nside-by-side, two-by-two</p>\n<p>How sorrowful that,<br />\nlike bows and arrows,<br />\nthe ignorant use words<br />\nto inflict heart-piercing pain</p>\n<p>And so I ask as we navigate<br />\nthe waters of life:<br />\nGuide us towards sheltering<br />\nall in the ark of our <em>neshamah</em>.\n</div>\n</td>\n</tr>\n</tbody>\n</table>\n",
     "categories": [
@@ -57,5 +58,43 @@
     },
     "source_link": "https://opensiddur.org/?p=61394",
     "permalink": "https://opensiddur.org/readings-and-sourcetexts/weekly-torah-readings/annual-cycle/sefer-bereshit/parashat-noah/rainbows-and-arrows-a-prayer-poem-by-darcy-grabenstein/",
-    "slug": "rainbows-and-arrows-a-prayer-poem-by-darcy-grabenstein"
+    "slug": "rainbows-and-arrows-a-prayer-poem-by-darcy-grabenstein",
+    "author_id": 2268,
+    "category_terms": [
+        {
+            "id": 3147,
+            "name": "Parashat Noaḥ"
+        },
+        {
+            "id": 3620,
+            "name": "Yom haḲeshet (Day of the Rainbow, 27 Iyyar)"
+        },
+        {
+            "id": 6459,
+            "name": "&#127760; LGBT Pride Day (June 28th)"
+        }
+    ],
+    "tag_terms": [
+        {
+            "id": 1663,
+            "name": "21st century C.E."
+        },
+        {
+            "id": 1688,
+            "name": "58th century A.M."
+        },
+        {
+            "id": 2051,
+            "name": "English vernacular prayer"
+        },
+        {
+            "id": 2770,
+            "name": "LGBTQIA+"
+        },
+        {
+            "id": 2018,
+            "name": "Prayers as poems"
+        }
+    ],
+    "content_raw": "<div class=\"english\" lang=\"eng-Latn\" style=\"font-size: 1.2em;\">\r\nI wrote this prayer-poem, inspired by the story of Noah and the ark, to embrace all people regardless of gender identity or whom they love.\r\n</div>\r\n\r\n<hr />\r\n\r\n<table style=\"margin-left: auto; margin-right: auto;\">\r\n<tbody>\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\r\n<span style=\"text-decoration: underline; text-underline-offset: 10px; text-decoration-thickness: from-font;\">\r\nRainBows and Arrows\r\n</span>\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\n<span class=\"divine-referent\">G!d</span>, you chose a beautiful rainbow\r\nas a signal to Noaḥ\r\nafter the floods had receded\r\nthat all would be spared\r\n\r\nJust as the ark held life and hope,\r\nthe multicolored rainbow \r\nheld the promise\r\nof Your covenant\r\n\r\nHow fitting that the rainbow\r\nis a symbol of diversity\r\nembracing all those who walk\r\nside-by-side, two-by-two\r\n\r\nHow sorrowful that,\r\nlike bows and arrows,\r\nthe ignorant use words\r\nto inflict heart-piercing pain\r\n\r\nAnd so I ask as we navigate \r\nthe waters of life:\r\nGuide us towards sheltering\r\nall in the ark of our <em>neshamah</em>.\r\n</div></td></tr>\r\n</tbody></table>\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n"
 }

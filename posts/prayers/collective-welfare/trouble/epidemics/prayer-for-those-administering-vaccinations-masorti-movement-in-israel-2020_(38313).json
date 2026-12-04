@@ -8,32 +8,36 @@
             "bio": "The Knesset haRabanim b'Yisrael (Rabbinical Assembly in Israel) is the central body of Masorti-affiliated rabbis in the State of Israel. It is closely associated with the Masorti Movement for Conservative Judaism in Israel, and the international Rabbinical Assembly.",
             "website": "https://www.facebook.com/pages/category/Religious-Organization/כנסת-הרבנים-בישראל-1446203438948577/",
             "avatar": "https://opensiddur.org/wp-content/uploads/2019/10/knesset-harabanim-byisrael-96x96.jpg",
-            "profile_link": "https://opensiddur.org/profile/knesset-harabanim-byisrael"
+            "profile_link": "https://opensiddur.org/profile/knesset-harabanim-byisrael",
+            "id": 763
         },
         {
             "name": "the Masorti Movement in Israel",
             "bio": "HaTenu'ah haMasortit (התנועה המסורתית, the Masorti Movement in Israel) creates opportunities for all Jews to live Jewish lives in Israel unhindered, and on their own terms. It is a religious movement based on values of inclusion combined with traditional practice and Halakha (Jewish Law). Masorti represents a “third” way. Not secular Judaism. Not ultra-Orthodoxy. But a Jewish life that integrates secular beliefs. Halakhah with inclusion and egalitarianism. Tradition that recognizes the realities of today’s world. The Masorti Movement is committed to a pluralistic, egalitarian, and democratic vision of Zionism. Masorti engages tens of thousands of Israelis each year, young and old, native born as well as olim from around the globe.",
             "website": "http://www.masorti.org.il",
             "avatar": "https://opensiddur.org/wp-content/uploads/2016/11/Masorti_Movement_Israel_logo-144x109-96x96.png",
-            "profile_link": "https://opensiddur.org/profile/masorti-foundation"
+            "profile_link": "https://opensiddur.org/profile/masorti-foundation",
+            "id": 322
         },
         {
             "name": "Aharon N. Varady (transcription)",
             "bio": "Aharon Varady (M.A.J.Ed./JTSA Davidson) is a volunteer transcriber for the Open Siddur Project. If you find any mistakes in his transcriptions, please <a href=\"/contact/\">let him know</a>. <em>Shgiyot mi yavin; Ministarot naqeni</em> <span lang=\"he\" class=\"scribe\">שְׁגִיאוֹת מִי־יָבִין; מִנִּסְתָּרוֹת נַקֵּנִי</span> \"Who can know all one's flaws? From hidden errors, correct me\" (Psalms 19:13). If you'd like to directly support his work, please consider donating via his <a href=\"https://www.patreon.com/aharonium\">Patreon account</a>. (Varady also <a href=\"/profile/aharon-varady-translation/\">translates prayers</a> and <a href=\"/profile/aharon-varady/\">contributes his own original work</a> besides serving as the primary <em>shammes</em> of the Open Siddur Project and its website, opensiddur.org.)",
             "website": "https://aharon.varady.net",
             "avatar": "https://opensiddur.org/wp-content/uploads/2013/12/Aharon-Varady-2002.jpg",
-            "profile_link": "https://opensiddur.org/profile/aharon-varady-transcription"
+            "profile_link": "https://opensiddur.org/profile/aharon-varady-transcription",
+            "id": 131
         },
         {
             "name": "Shoshana Michael Zucker (translation)",
             "bio": "Shoshana Michael Zucker was first fascinated by the boundaries and history of Jewish liturgy as a teenager in NFTY in the early 1970s, the waning days of the Union Prayer Book. Since then, she has moved to Israel, raised a family and launched them into adulthood, while praying from varied siddurim with countless notes in the margin and extra notes stuck between the pages. A translator and editor by profession, she would rather study and teach Torah.",
             "website": "http://kevakavanna.blogspot.com",
             "avatar": "https://opensiddur.org/wp-content/uploads/2021/02/shoshana-michael-zucker-96x96.jpg",
-            "profile_link": "https://opensiddur.org/profile/shoshana-michael-zucker-translation"
+            "profile_link": "https://opensiddur.org/profile/shoshana-michael-zucker-translation",
+            "id": 219
         }
     ],
     "date": "2021-07-23",
-    "last_updated": "2026-11-20",
+    "last_updated": "2026-12-03",
     "excerpt": "A prayer for those administering vaccinations.",
     "content": "<table style=\"margin-left: auto; margin-right: auto;\" class=\"draggable toggleable-table\">\n<thead>\n<tr>\n<th id=\"x\" style=\"text-align: right;\">Source (Hebrew)</th>\n<th style=\"text-align: left;\">Translation (English)</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\n”אוֹדֶה ה׳ בְּכָל־לֵבָב,<br />\nבְּסוֹד יְשָׁרִים וְעֵדָה.<br />\nגְּדֹלִים מַעֲשֵׂי ה׳<br />\nדְּרוּשִׁים לְכָל־חֶפְצֵיהֶם“. <span class=\"citation\">(תהלים קיא:א-ב)</span>\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\n“I praise YHVH with all my heart<br />\nin the assembled congregation of the upright.<br />\nThe works of YHVH are great,<br />\nwithin reach of all who desire them.” <span class=\"citation\">(Psalms 111:1-2)</span>\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\nהָאֵל הָעוֹנֶה בְּעֵת צָרָה וּמוֹשִׁיעַ,<br />\nהָרֹפֵא לִשְׁבוּרֵי לֵב וּמְחַבֵּשׁ לְעַצְּבוֹתָם <span class=\"citation\">(תהלים קמז:ג)</span>,<br />\nשֶׁחָלַק מֵחָכְמָתוֹ לְבָשָׂר וָדָם<br />\nוְנָתָן בָּנוּ בִּינָה, מַדָּע וְהַשְׂכֵּל<br />\nלִיצִירַת חִסּוּן זֶה.\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\nEl who answers in times of distress and saves,<br />\n“Healer of broken hearts who binds their wounds” <span class=\"citation\">(Psalm 147:3)</span>,<br />\nWho shares divine wisdom with flesh and blood<br />\nand has given us understanding, science and discernment<br />\nto create this vaccine:\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\nיְהִי רָצוֹן מִלְּפָנֶיךָ,<br />\nשֶׁבְּכֹחַ מַעֲשַׂי<br />\nאֶזְכֶּה לְרַפֵּא וּלְהַצִּיל נֶפֶשׁ כׇּל חָי,<br />\nוִיקֻיַּם בִּי<br />\n”כָל הַמְקַיֵּם נֶפֶשׁ אַחַת&#8230;<br />\nכְּאִלּוּ קִיֵּם עוֹלָם מָלֵא“. <span class=\"citation\">(משנה סנהדרין ד:ה)</span><br />\nכַּכָּתוּב: ”הִנְנִי מַעֲלֶה־לָּהּ אֲרֻכָה וּמַרְפֵּא<br />\nוּרְפָאתִים“ <span class=\"citation\">(ירמיה לג:ו חלק)</span>\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\nMay it be your will<br />\nthat through the power of this act<br />\nI will merit healing and saving lives of all the living,<br />\nand be able to fulfill the teaching,<br />\n“whoever saves a single life&#8230;<br />\nsaves an entire world” <span class=\"citation\">(Mishnah Sanhedrin 4:5)</span><br />\nas it is written “I am going to bring her healing and cure,<br />\nand I will cure them” <span class=\"citation\">(Jeremiah 33:6)</span>.\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\nבָּרוּךְ אַתָּה,<br />\nרוֹפֵא כׇל בָּשָׂר<br />\nוּמַפְלִיא לַעֲשׂוֹת.\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\nBlessed are you,<br />\nwho brings healing to all flesh<br />\nand makes wondrous works.\n</div>\n</td>\n</tr>\n</tbody>\n</table>\n<hr />\n<p>This prayer, for those administering vaccinations, was offered by the Masorti Movement in Israel and the Knesset haRabanim b&#8217;Yisrael. It was shared on 27 December 2020 via the <a href=\"https://www.facebook.com/groups/opensiddur/permalink/10158251497872746/\">Open Siddur Project Discussion group</a> on Facebook. The English translation was made by Shoshana Michael Zucker with editing by Aharon Varady.</p>\n<h3>Source(s)</h3>\n<p>https://www.masorti.org.il/uploads/editor/files/1609060088.pdf</p>\n<p>&nbsp;</p>\n",
     "categories": [
@@ -80,5 +84,51 @@
     },
     "source_link": "https://opensiddur.org/?p=38313",
     "permalink": "https://opensiddur.org/prayers/collective-welfare/trouble/epidemics/prayer-for-those-administering-vaccinations-masorti-movement-in-israel-2020/",
-    "slug": "prayer-for-those-administering-vaccinations-masorti-movement-in-israel-2020"
+    "slug": "prayer-for-those-administering-vaccinations-masorti-movement-in-israel-2020",
+    "author_id": 763,
+    "category_terms": [
+        {
+            "id": 1075,
+            "name": "Epidemics &amp; Pandemics"
+        },
+        {
+            "id": 2638,
+            "name": "Well-being, health, and caregiving"
+        }
+    ],
+    "tag_terms": [
+        {
+            "id": 4532,
+            "name": "2020 coronavirus outbreak in Israel"
+        },
+        {
+            "id": 4274,
+            "name": "2020 coronavirus pandemic"
+        },
+        {
+            "id": 1663,
+            "name": "21st century C.E."
+        },
+        {
+            "id": 1688,
+            "name": "58th century A.M."
+        },
+        {
+            "id": 4250,
+            "name": "COVID-19 coronavirus"
+        },
+        {
+            "id": 4388,
+            "name": "prayers of health care workers"
+        },
+        {
+            "id": 3614,
+            "name": "חיסון vaccination"
+        },
+        {
+            "id": 478,
+            "name": "שמירת הגוף shmirat haguf"
+        }
+    ],
+    "content_raw": "<table style=\"margin-left: auto; margin-right: auto;\" class=\"draggable toggleable-table\">\r\n<thead><tr><th id=\"x\" style=\"text-align: right;\">Source (Hebrew)</th><th style=\"text-align: left;\">Translation (English)</th></tr></thead>\r\n<tbody>\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\n”אוֹדֶה ה׳ בְּכָל־לֵבָב, \r\nבְּסוֹד יְשָׁרִים וְעֵדָה.\r\nגְּדֹלִים מַעֲשֵׂי ה׳ \r\nדְּרוּשִׁים לְכָל־חֶפְצֵיהֶם“. <span class=\"citation\">(תהלים קיא:א-ב)</span>\r\n</div></td>\r\n \r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\n“I praise YHVH with all my heart \r\nin the assembled congregation of the upright.\r\nThe works of YHVH are great, \r\nwithin reach of all who desire them.” <span class=\"citation\">(Psalms 111:1-2)</span>\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\nהָאֵל הָעוֹנֶה בְּעֵת צָרָה וּמוֹשִׁיעַ,\r\nהָרֹפֵא לִשְׁבוּרֵי לֵב וּמְחַבֵּשׁ לְעַצְּבוֹתָם <span class=\"citation\">(תהלים קמז:ג)</span>, \r\nשֶׁחָלַק מֵחָכְמָתוֹ לְבָשָׂר וָדָם \r\nוְנָתָן בָּנוּ בִּינָה, מַדָּע וְהַשְׂכֵּל \r\nלִיצִירַת חִסּוּן זֶה.\r\n</div></td>\r\n \r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\nEl who answers in times of distress and saves, \r\n“Healer of broken hearts who binds their wounds” <span class=\"citation\">(Psalm 147:3)</span>, \r\nWho shares divine wisdom with flesh and blood \r\nand has given us understanding, science and discernment \r\nto create this vaccine:\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\nיְהִי רָצוֹן מִלְּפָנֶיךָ,\r\nשֶׁבְּכֹחַ מַעֲשַׂי \r\nאֶזְכֶּה לְרַפֵּא וּלְהַצִּיל נֶפֶשׁ כׇּל חָי,\r\nוִיקֻיַּם בִּי \r\n”כָל הַמְקַיֵּם נֶפֶשׁ אַחַת... \r\nכְּאִלּוּ קִיֵּם עוֹלָם מָלֵא“. <span class=\"citation\">(משנה סנהדרין ד:ה)</span>\r\nכַּכָּתוּב: ”הִנְנִי מַעֲלֶה־לָּהּ אֲרֻכָה וּמַרְפֵּא \r\nוּרְפָאתִים“ <span class=\"citation\">(ירמיה לג:ו חלק)</span>\r\n</div></td>\r\n \r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\nMay it be your will \r\nthat through the power of this act \r\nI will merit healing and saving lives of all the living, \r\nand be able to fulfill the teaching, \r\n“whoever saves a single life... \r\nsaves an entire world” <span class=\"citation\">(Mishnah Sanhedrin 4:5)</span> \r\nas it is written “I am going to bring her healing and cure, \r\nand I will cure them” <span class=\"citation\">(Jeremiah 33:6)</span>.\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\nבָּרוּךְ אַתָּה, \r\nרוֹפֵא כׇל בָּשָׂר \r\nוּמַפְלִיא לַעֲשׂוֹת.\r\n</div></td>\r\n \r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\nBlessed are you, \r\nwho brings healing to all flesh \r\nand makes wondrous works.\r\n</div></td></tr>\r\n</tbody></table>\r\n\r\n<hr />\r\n\r\nThis prayer, for those administering vaccinations, was offered by the Masorti Movement in Israel and the Knesset haRabanim b'Yisrael. It was shared on 27 December 2020 via the <a href=\"https://www.facebook.com/groups/opensiddur/permalink/10158251497872746/\">Open Siddur Project Discussion group</a> on Facebook. The English translation was made by Shoshana Michael Zucker with editing by Aharon Varady.\r\n\r\n<h3>Source(s)</h3>\r\n\r\nhttps://www.masorti.org.il/uploads/editor/files/1609060088.pdf\r\n\r\n&nbsp;"
 }

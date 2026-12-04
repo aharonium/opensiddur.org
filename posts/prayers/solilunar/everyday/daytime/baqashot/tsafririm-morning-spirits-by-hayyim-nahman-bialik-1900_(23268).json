@@ -8,32 +8,36 @@
             "bio": "Founded in 1999, the Ben Yehuda Project digitally transcribes Hebrew works in the Public Domain.",
             "website": "https://benyehuda.org",
             "avatar": "https://opensiddur.org/wp-content/uploads/2018/12/project-ben-yehuda-96x96.jpg",
-            "profile_link": "https://opensiddur.org/profile/project-ben-yehuda"
+            "profile_link": "https://opensiddur.org/profile/project-ben-yehuda",
+            "id": 529
         },
         {
             "name": "Ben Aronin",
             "bio": "Ben Aronin (1904-1980), Hebrew translator, US television performer, scriptwriter, poet and author. The Chicago Jewish Historical Society dubbed him \"the Chicago Jewish community’s quintessential Renaissance Man...a lawyer, scholar, teacher, writer, summer camp counselor, and for many years director of extension activities at Anshe Emet. He wrote Jewish-themed songs and plays which are still performed today.\" He appeared as Uncle Ben in the <em>Magic Door</em> series for children; as an author, he began publishing work of genre interest with \"The Doubt\" for Amazing in May 1932, and who wrote the Raphael Drale sequence of Lost Race tales about the Lost Tribes of Israel, comprising <em>The Lost Tribe: Being the Strange Adventures of Raphael Drale in Search of the Lost Tribes of Israel</em> (1934) and <em>Cavern of Destiny</em> (1943). In 1941, his <em>The Abramiad</em>, a book-length mythological poem on the emergence of the Jewish people, was published by Argus Books.",
             "website": "http://www.sf-encyclopedia.com/entry/aronin_ben",
             "avatar": "https://opensiddur.org/wp-content/uploads/2019/01/ben-aronin-96x96.jpg",
-            "profile_link": "https://opensiddur.org/profile/ben-aronin"
+            "profile_link": "https://opensiddur.org/profile/ben-aronin",
+            "id": 535
         },
         {
             "name": "Ḥayyim Naḥman Bialik",
             "bio": "Hayim Nahman Bialik (Hebrew: חיים נחמן ביאליק‎‎; January 9, 1873 – July 4, 1934), was a Jewish poet who wrote primarily in Hebrew but also in Yiddish. Bialik was one of the pioneers of modern Hebrew poetry.  (via <a href=\"https://en.wikipedia.org/wiki/Hayim_Nahman_Bialik\">wikipedia</a>)",
             "website": "https://en.wikipedia.org/wiki/Hayim_Nahman_Bialik",
             "avatar": "https://opensiddur.org/wp-content/uploads/2017/02/Hayyim_Nahman_Bialik_1923-96x96.jpg",
-            "profile_link": "https://opensiddur.org/profile/hayyim-nahman-bialik"
+            "profile_link": "https://opensiddur.org/profile/hayyim-nahman-bialik",
+            "id": 330
         },
         {
             "name": "Aharon N. Varady (transcription)",
             "bio": "Aharon Varady (M.A.J.Ed./JTSA Davidson) is a volunteer transcriber for the Open Siddur Project. If you find any mistakes in his transcriptions, please <a href=\"/contact/\">let him know</a>. <em>Shgiyot mi yavin; Ministarot naqeni</em> <span lang=\"he\" class=\"scribe\">שְׁגִיאוֹת מִי־יָבִין; מִנִּסְתָּרוֹת נַקֵּנִי</span> \"Who can know all one's flaws? From hidden errors, correct me\" (Psalms 19:13). If you'd like to directly support his work, please consider donating via his <a href=\"https://www.patreon.com/aharonium\">Patreon account</a>. (Varady also <a href=\"/profile/aharon-varady-translation/\">translates prayers</a> and <a href=\"/profile/aharon-varady/\">contributes his own original work</a> besides serving as the primary <em>shammes</em> of the Open Siddur Project and its website, opensiddur.org.)",
             "website": "https://aharon.varady.net",
             "avatar": "https://opensiddur.org/wp-content/uploads/2013/12/Aharon-Varady-2002.jpg",
-            "profile_link": "https://opensiddur.org/profile/aharon-varady-transcription"
+            "profile_link": "https://opensiddur.org/profile/aharon-varady-transcription",
+            "id": 131
         }
     ],
     "date": "2019-01-13",
-    "last_updated": "2026-11-20",
+    "last_updated": "2026-12-03",
     "excerpt": "The poem \"Tsafririm\" (1900) by Ḥayyim Naḥman Bialik with an English translation by Ben Aronin.",
     "content": "<table style=\"margin-left: auto; margin-right: auto;\" class=\"draggable toggleable-table\">\n<thead>\n<tr>\n<th id=\"x\" style=\"text-align: right;\">Source (Hebrew)</th>\n<th style=\"text-align: left;\">Translation (English)</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\nצַפְרִירִים\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\n<u>Morning Spirits</u>\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\nהַנְשִׁיקַת פִּי אִמִּי, אִם־צִפְצוּף הַדְּרוֹר<br />\nתְּנוּמָתִי וַחֲלוֹמִי הַמָּתוֹק הַפְסִיקוּ? –<br />\nאֲנִי הֱקִיצוֹתִי וַאֲגֻדּוֹת שֶׁל־אוֹר<br />\nהִצְלִיפוּ עַל־פָּנַי וּבְעֵינַי הִבְהִיקוּ.<br />\nמֵעַפְעַפַּי לֹא־נִמְחוּ עוֹד קוּרֵי הַחֲלוֹם,<br />\nעוֹד כְּרוּבָיו מְתַפְּשִׂים בְּכַרְכֹּב הַקִּיר –<br />\nוּכְבָר יִצְהַל בֹּקֶר, יִשְׁתַּקְשַׁק הַיּוֹם<br />\nבְּדַהֲרוֹת עֲגָלָה עַל־מַרְצֶפֶת הָעִיר.\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\nWas it my mother’s kiss, was it the swallow<br />\nWith its “twit-twitter”, broke off my sweet dream?<br />\nLo, I awoke and seemed crowned with a halo,<br />\nLegions of rays smote my eyes with their gleam.<br />\nStill on my eyelids the dream-web was clinging,<br />\nStill lingered its cherubs and would not retreat.<br />\nAlready the glory of morning was swinging<br />\nIn a galloping cart oe’r the cobble-stone street.\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\nעַל־מַשְׁקוֹף אֶשְׁנַבִּי הִתְנַעֵר הַקֵּן,<br />\nוִירֹעַע וִיצֻפְצַף ”צְוִיץ, צְוִיץ“ עַד־בְּלִי דָי,<br />\nובְזֹהַר אֶשְׁנַבִּי בְּפַחֲזוּת חֵן־חֵן<br />\nצַפְרִירֵי הַבֹּקֶר מְשַׂקְּרִים אֵלָי.<br />\nהֵם מְפַזְּזִים וְנוֹצְצִים בִּמְשׁוּבָה צֹהֶלֶת,<br />\nמִתְדַּפְּקִים כְּיוֹנִים עַל זְכוּכִית אֶשְׁנַבִּי,<br />\nמַחֲלִיקִים, מִתְחַמְּקִים בְּאוֹרָה נֹזֶלֶת<br />\nהַשֹּׁפַעַת, שֹּׁפַעַת עַל־גַּבִּי.\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\nThe nest o’er my lintel awoke with a flutter,<br />\nAroused itself quickly with shout and with song,<br />\nThe Spirits of Morning poured in through the shutter<br />\nAnd frolicked and beckoned — a radiant throng.<br />\nThey sparkled in dances so joyously soaring,<br />\nThey beat on my pane as white doves in their glee,<br />\nThey glided and vanished in light outpouring<br />\nAnd flowing abundantly down upon me.\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\nהֵם קֹרְצִים וְרֹמְזִים וּפְנֵיהֶם יִקְרָנוּ:<br />\n&#8220;אֵלֵינוּ צֵא, פֹּחַז! זְרַח, הַזְהֵר עִמָּנוּ!<br />\nעַלִּיזֵי גִיל יַלְדוּת נָפוּצָה, נְצַחֵקָה,<br />\nוּבַאֲשֶׁר נִמְצָאָה אוֹר נַזֶּה, נִזְרֹקָה:<br />\nבִּשְׂעַר רֹאשׁ שִׁבֳּלִים, בִּקְוֻצּוֹת תַּלְתַּלִּים,<br />\nעַל־חֶלְקַת הַמַּיִם, בֵּין רַצֵּי הַגַּלִּים,<br />\nבִּשְׂחוֹק יֶלֶד יָשֵׁן,<br />\n&nbsp;&nbsp;&nbsp;בְּלֵב אֵם רַחֲמָנִיָּה,<br />\nבִּרְסִיסֵי טַל־בֹּקֶר, בִּלְחִי יְפֵה־פִיָּה,<br />\nבְּדִמְעַת יְלָדִים, בִּכְנַף הַצִּפֹּרֶת,<br />\nבִּמְכִתּוֹת כּוֹס זְכוּכִית, בּבוּעָה שֶׁל־בֹּרִית,<br />\nבְּכַפְתּוֹר נְחֹשֶׁת, בַּחֲרוּזֵי הַשִּׁירָה –<br />\nאֵלֵינוּ צֵא, פֹּחַז! נִזְרָחָה, נַזְהִירָה!&#8221;<br />\nהֵם קֹרְצִים וְרֹמְזִים, עֵינֵיהֶם מַזְהִירוֹת<br />\nוּפְנֵיהֶם הַקְּטַנּוֹת מְאִירוֹת מְאִירוֹת,<br />\nגַּפֵּיהֶם הַזַּכּוֹת וּבְהִירוֹת מַשִּׁיקִים,<br />\nאוֹרִים חַמִּים וּגְדוֹלִים עַל־פָּנַי מַבְהִיקִים.<br />\nמַה־נָּמוֹג הַלֵּב!<br />\n&nbsp;&nbsp;&nbsp;עֵינַי אֶפְקַח, אֶסְגֹּרָה –<br />\nאֱלֹהִים, שְׁטָפַתְנִי הָאוֹרָה!\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\nThey winked and they beckoned, their faces bright beaming:<br />\n“Come forth, roguish one, shine with us in our flight!<br />\nWith childhood’s exulting we’ll send our rays streaming,<br />\nOn all that we find we will sprinkle our light:<br />\nOn the soft tufts of sheaves, on curls and on tresses,<br />\nOn the smooth of the waters that sleep between crests,<br />\nIn the smile of a child whose lips slumber caresses,<br />\nIn the heart of a mother where soft pity rests,<br />\nIn the dew of the morn, in the cheek of fair maiden,<br />\nIn the pure tears of children, on the wing of a bird,<br />\nIn fragments of glass, in a bubble air-laden,<br />\nOn a door-knob of brass, in the poet’s rhymed word.<br />\nCome forth, roguish one, let us send our rays streaming.”<br />\nThey wink and they beckon, their eyes brightly shine.<br />\nTheir faces so tiny give light with their beaming,<br />\nTheir pure brilliant bodies aflutter seek mine.<br />\nGreat waves of warm light come and surge on my face,<br />\nMy heart faints within me and melts at the sight!<br />\nI open my eyes and I close them apace —<br />\nO God, I am swept, I am flooded with light!\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\nהוֹ, אֵלַי בֹּאוּ, זַכִּים! צַפְרִירֵי הַתֹּם!<br />\nאֶל־מִתַּחַת לִסְדִינִי הַצָּחֹר, הַצָּח!<br />\nשָׁם נִתְפַּלַּשׁ, נִתַּפַּל עַד־יִכּוֹן הַיּוֹם,<br />\nוּפִזַּזְתֶּם עַל־עוֹרִי וּבְשָׂרִי הָרָךְ.<br />\nהוֹ, אֵלַי! עַל־תַּלְתַּלַּי, עַפְעַפַּי, שִׂפְתוֹתָי,<br />\nאֱלֵי גוּמוֹת לְחָיַי, מַעֲמַקֵּי בָבוֹתָי;<br />\nהֲזִכּוּנִי, שִׁטְפוּנִי, אֶל־לִבִּי חֲדֹרוּ,<br />\nבֹּאוּ רְדוּ אֶל־נִשְׁמָתִי, הֱיוּ שָׁם וָאוֹרוּ! –<br />\nחֶמְדָּה מְתוּקָה וְנוּמָה נֹפֶלֶת עָלָי,<br />\nוְכָל־עֹרֵק וָגִיד צִנּוֹר תַּעֲנוּג שֹׁפֵעַ,<br />\nוְהַלֵּב שֹׁטֵף עֹבֵר עַל־גְּדוֹתָיו בְּלִי־דָי,<br />\nוּמִתְפָּרֵץ<br />\n&nbsp;&nbsp;&nbsp;כְּמַעְיָן שֶׁל־נֹגַהּ נֹבֵעַ – – –<br />\nהוֹ, מַה־מָּתוֹק!<br />\n&nbsp;&nbsp;&nbsp;עַפְעַפַּי אֶפְקָחָה, אֶסְגֹּרָה –<br />\nאֱלֹהִים, שְׁטָפַתְנִי הָאוֹרָה!\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\nO, come to me, pure ones, pure Spirits of Morning,<br />\nCome under my cover, my sparkling white sheet,<br />\nAnd there let us play till the day gives us warning,<br />\nLet me feel your bright warmth from my head to my feet,<br />\nOn my locks, on my lips, on my eyelids come beaming,<br />\nOn the dimple of cheek; then through lens of my sight,<br />\nOh, enter and flood me with radiance gleaming,<br />\nCleanse my heart and my soul and suffuse them with light.<br />\nThe charm overpowers me languid, sweet-flowing,<br />\nAnd each of my veins feels the flow warm and bright<br />\n’Til the banks of my heart, ’neath the surge ever growing,<br />\nAre flooded completely with radiance of light.<br />\nLike a fountain forth bursting, its brilliance outpouring.<br />\nHow sweet! How my eyelids respond at the sight!<br />\nI open and close them, the radiance adoring —<br />\nO God, I am swept, I am flooded with light!\n</div>\n</td>\n</tr>\n</tbody>\n</table>\n<hr />\n<p>The poem &#8220;Tsafririm&#8221; was written by Ḥayyim Naḥman Bialik in Sivan 5660 (May/June 1900) soon after his move from Sosnowiec to Odessa. This English translation with an alternate rhyming scheme was made by Ben Aronin (1904-1980) and appears in the <em>Complete Poetic Works of Hayyim Nahman Bialik: Translated from the Hebrew, volume I</em> (ed. Israel Efros, New York: 1948, Histadruth Ivrith of America, Inc.), p.92. The Hebrew transcription of &#8220;Tsafririm&#8221; was made by volunteer contributors to the <a href=\"https://benyehuda.org/bialik/bia040.html\">Ben Yehuda Project</a>. (Thank you!) I&#8217;ve adjusted Bialik&#8217;s lines slightly so as to conform to my linear setting with Aronin&#8217;s translation. &#8211;Aharon Varady</p>\n",
     "categories": [
@@ -84,5 +88,67 @@
     },
     "source_link": "https://opensiddur.org/?p=23268",
     "permalink": "https://opensiddur.org/prayers/solilunar/everyday/daytime/baqashot/tsafririm-morning-spirits-by-hayyim-nahman-bialik-1900/",
-    "slug": "tsafririm-morning-spirits-by-hayyim-nahman-bialik-1900"
+    "slug": "tsafririm-morning-spirits-by-hayyim-nahman-bialik-1900",
+    "author_id": 529,
+    "category_terms": [
+        {
+            "id": 4268,
+            "name": "Morning Baqashot"
+        }
+    ],
+    "tag_terms": [
+        {
+            "id": 151,
+            "name": "19th century C.E."
+        },
+        {
+            "id": 1687,
+            "name": "57th century A.M."
+        },
+        {
+            "id": 3317,
+            "name": "alternate rhyming scheme"
+        },
+        {
+            "id": 3318,
+            "name": "animistic spirits"
+        },
+        {
+            "id": 3328,
+            "name": "entering magical territory"
+        },
+        {
+            "id": 1205,
+            "name": "first person"
+        },
+        {
+            "id": 3320,
+            "name": "Jewish faeries"
+        },
+        {
+            "id": 343,
+            "name": "Light"
+        },
+        {
+            "id": 1592,
+            "name": "modern hebrew poetry"
+        },
+        {
+            "id": 1609,
+            "name": "mythopoetic"
+        },
+        {
+            "id": 3319,
+            "name": "numinous beings"
+        },
+        {
+            "id": 2018,
+            "name": "Prayers as poems"
+        },
+        {
+            "id": 17,
+            "name": "romanticism"
+        }
+    ],
+    "content_raw": "<table style=\"margin-left: auto; margin-right: auto;\" class=\"draggable toggleable-table\">\r\n<thead><tr><th id=\"x\" style=\"text-align: right;\">Source (Hebrew)</th><th style=\"text-align: left;\">Translation (English)</th></tr></thead>\r\n<tbody>\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\nצַפְרִירִים\r\n</div></td>\r\n \r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\n<u>Morning Spirits</u>\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\nהַנְשִׁיקַת פִּי אִמִּי, אִם־צִפְצוּף הַדְּרוֹר\r\nתְּנוּמָתִי וַחֲלוֹמִי הַמָּתוֹק הַפְסִיקוּ? –\r\nאֲנִי הֱקִיצוֹתִי וַאֲגֻדּוֹת שֶׁל־אוֹר\r\nהִצְלִיפוּ עַל־פָּנַי וּבְעֵינַי הִבְהִיקוּ.\r\nמֵעַפְעַפַּי לֹא־נִמְחוּ עוֹד קוּרֵי הַחֲלוֹם,\r\nעוֹד כְּרוּבָיו מְתַפְּשִׂים בְּכַרְכֹּב הַקִּיר –\r\nוּכְבָר יִצְהַל בֹּקֶר, יִשְׁתַּקְשַׁק הַיּוֹם\r\nבְּדַהֲרוֹת עֲגָלָה עַל־מַרְצֶפֶת הָעִיר.\r\n</div></td>\r\n \r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\nWas it my mother’s kiss, was it the swallow \r\nWith its “twit-twitter”, broke off my sweet dream?\r\nLo, I awoke and seemed crowned with a halo,\r\nLegions of rays smote my eyes with their gleam.\r\nStill on my eyelids the dream-web was clinging,\r\nStill lingered its cherubs and would not retreat.\r\nAlready the glory of morning was swinging \r\nIn a galloping cart oe’r the cobble-stone street.\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\nעַל־מַשְׁקוֹף אֶשְׁנַבִּי הִתְנַעֵר הַקֵּן,\r\nוִירֹעַע וִיצֻפְצַף ”צְוִיץ, צְוִיץ“ עַד־בְּלִי דָי,\r\nובְזֹהַר אֶשְׁנַבִּי בְּפַחֲזוּת חֵן־חֵן\r\nצַפְרִירֵי הַבֹּקֶר מְשַׂקְּרִים אֵלָי.\r\nהֵם מְפַזְּזִים וְנוֹצְצִים בִּמְשׁוּבָה צֹהֶלֶת,\r\nמִתְדַּפְּקִים כְּיוֹנִים עַל זְכוּכִית אֶשְׁנַבִּי,\r\nמַחֲלִיקִים, מִתְחַמְּקִים בְּאוֹרָה נֹזֶלֶת\r\nהַשֹּׁפַעַת, שֹּׁפַעַת עַל־גַּבִּי.\r\n</div></td>\r\n \r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\nThe nest o’er my lintel awoke with a flutter,\r\nAroused itself quickly with shout and with song,\r\nThe Spirits of Morning poured in through the shutter \r\nAnd frolicked and beckoned — a radiant throng.\r\nThey sparkled in dances so joyously soaring,\r\nThey beat on my pane as white doves in their glee,\r\nThey glided and vanished in light outpouring \r\nAnd flowing abundantly down upon me.\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\nהֵם קֹרְצִים וְרֹמְזִים וּפְנֵיהֶם יִקְרָנוּ:\r\n\"אֵלֵינוּ צֵא, פֹּחַז! זְרַח, הַזְהֵר עִמָּנוּ!\r\nעַלִּיזֵי גִיל יַלְדוּת נָפוּצָה, נְצַחֵקָה,\r\nוּבַאֲשֶׁר נִמְצָאָה אוֹר נַזֶּה, נִזְרֹקָה:\r\nבִּשְׂעַר רֹאשׁ שִׁבֳּלִים, בִּקְוֻצּוֹת תַּלְתַּלִּים,\r\nעַל־חֶלְקַת הַמַּיִם, בֵּין רַצֵּי הַגַּלִּים,\r\nבִּשְׂחוֹק יֶלֶד יָשֵׁן, \r\n&nbsp;&nbsp;&nbsp;בְּלֵב אֵם רַחֲמָנִיָּה,\r\nבִּרְסִיסֵי טַל־בֹּקֶר, בִּלְחִי יְפֵה־פִיָּה,\r\nבְּדִמְעַת יְלָדִים, בִּכְנַף הַצִּפֹּרֶת,\r\nבִּמְכִתּוֹת כּוֹס זְכוּכִית, בּבוּעָה שֶׁל־בֹּרִית,\r\nבְּכַפְתּוֹר נְחֹשֶׁת, בַּחֲרוּזֵי הַשִּׁירָה –\r\nאֵלֵינוּ צֵא, פֹּחַז! נִזְרָחָה, נַזְהִירָה!\"\r\nהֵם קֹרְצִים וְרֹמְזִים, עֵינֵיהֶם מַזְהִירוֹת\r\nוּפְנֵיהֶם הַקְּטַנּוֹת מְאִירוֹת מְאִירוֹת,\r\nגַּפֵּיהֶם הַזַּכּוֹת וּבְהִירוֹת מַשִּׁיקִים,\r\nאוֹרִים חַמִּים וּגְדוֹלִים עַל־פָּנַי מַבְהִיקִים.\r\nמַה־נָּמוֹג הַלֵּב! \r\n&nbsp;&nbsp;&nbsp;עֵינַי אֶפְקַח, אֶסְגֹּרָה –\r\nאֱלֹהִים, שְׁטָפַתְנִי הָאוֹרָה!\r\n</div></td>\r\n \r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\nThey winked and they beckoned, their faces bright beaming: \r\n“Come forth, roguish one, shine with us in our flight!\r\nWith childhood’s exulting we’ll send our rays streaming,\r\nOn all that we find we will sprinkle our light:\r\nOn the soft tufts of sheaves, on curls and on tresses,\r\nOn the smooth of the waters that sleep between crests,\r\nIn the smile of a child whose lips slumber caresses,\r\nIn the heart of a mother where soft pity rests,\r\nIn the dew of the morn, in the cheek of fair maiden,\r\nIn the pure tears of children, on the wing of a bird,\r\nIn fragments of glass, in a bubble air-laden,\r\nOn a door-knob of brass, in the poet’s rhymed word.\r\nCome forth, roguish one, let us send our rays streaming.” \r\nThey wink and they beckon, their eyes brightly shine. \r\nTheir faces so tiny give light with their beaming,\r\nTheir pure brilliant bodies aflutter seek mine.\r\nGreat waves of warm light come and surge on my face,\r\nMy heart faints within me and melts at the sight!\r\nI open my eyes and I close them apace —\r\nO God, I am swept, I am flooded with light!\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\nהוֹ, אֵלַי בֹּאוּ, זַכִּים! צַפְרִירֵי הַתֹּם!\r\nאֶל־מִתַּחַת לִסְדִינִי הַצָּחֹר, הַצָּח!\r\nשָׁם נִתְפַּלַּשׁ, נִתַּפַּל עַד־יִכּוֹן הַיּוֹם,\r\nוּפִזַּזְתֶּם עַל־עוֹרִי וּבְשָׂרִי הָרָךְ.\r\nהוֹ, אֵלַי! עַל־תַּלְתַּלַּי, עַפְעַפַּי, שִׂפְתוֹתָי,\r\nאֱלֵי גוּמוֹת לְחָיַי, מַעֲמַקֵּי בָבוֹתָי;\r\nהֲזִכּוּנִי, שִׁטְפוּנִי, אֶל־לִבִּי חֲדֹרוּ,\r\nבֹּאוּ רְדוּ אֶל־נִשְׁמָתִי, הֱיוּ שָׁם וָאוֹרוּ! –\r\nחֶמְדָּה מְתוּקָה וְנוּמָה נֹפֶלֶת עָלָי,\r\nוְכָל־עֹרֵק וָגִיד צִנּוֹר תַּעֲנוּג שֹׁפֵעַ,\r\nוְהַלֵּב שֹׁטֵף עֹבֵר עַל־גְּדוֹתָיו בְּלִי־דָי,\r\nוּמִתְפָּרֵץ \r\n&nbsp;&nbsp;&nbsp;כְּמַעְיָן שֶׁל־נֹגַהּ נֹבֵעַ – – –\r\nהוֹ, מַה־מָּתוֹק! \r\n&nbsp;&nbsp;&nbsp;עַפְעַפַּי אֶפְקָחָה, אֶסְגֹּרָה –\r\nאֱלֹהִים, שְׁטָפַתְנִי הָאוֹרָה!\r\n</div></td>\r\n \r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\nO, come to me, pure ones, pure Spirits of Morning,\r\nCome under my cover, my sparkling white sheet,\r\nAnd there let us play till the day gives us warning,\r\nLet me feel your bright warmth from my head to my feet, \r\nOn my locks, on my lips, on my eyelids come beaming,\r\nOn the dimple of cheek; then through lens of my sight,\r\nOh, enter and flood me with radiance gleaming,\r\nCleanse my heart and my soul and suffuse them with light. \r\nThe charm overpowers me languid, sweet-flowing,\r\nAnd each of my veins feels the flow warm and bright\r\n’Til the banks of my heart, ’neath the surge ever growing, \r\nAre flooded completely with radiance of light.\r\nLike a fountain forth bursting, its brilliance outpouring. \r\nHow sweet! How my eyelids respond at the sight!\r\nI open and close them, the radiance adoring —\r\nO God, I am swept, I am flooded with light!\r\n</div></td></tr>\r\n</tbody></table>\r\n\r\n<hr />\r\nThe poem \"Tsafririm\" was written by Ḥayyim Naḥman Bialik in Sivan 5660 (May/June 1900) soon after his move from Sosnowiec to Odessa. This English translation with an alternate rhyming scheme was made by Ben Aronin (1904-1980) and appears in the <em>Complete Poetic Works of Hayyim Nahman Bialik: Translated from the Hebrew, volume I</em> (ed. Israel Efros, New York: 1948, Histadruth Ivrith of America, Inc.), p.92. The Hebrew transcription of \"Tsafririm\" was made by volunteer contributors to the <a href=\"https://benyehuda.org/bialik/bia040.html\">Ben Yehuda Project</a>. (Thank you!) I've adjusted Bialik's lines slightly so as to conform to my linear setting with Aronin's translation. --Aharon Varady"
 }

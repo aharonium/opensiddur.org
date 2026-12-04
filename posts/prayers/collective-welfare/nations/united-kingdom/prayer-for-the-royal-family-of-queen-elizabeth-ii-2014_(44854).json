@@ -8,25 +8,28 @@
             "bio": "Ephraim Mirvis (born 1956) is an Orthodox rabbi who serves as the Chief Rabbi of the United Hebrew Congregations of the Commonwealth. Traditionally the post has entailed that he also serves as the head of all British Jews as the Chief Rabbi of the United Kingdom and Commonwealth. He served as the Chief Rabbi of Ireland between 1985 and 1992. (via his <a href=\"https://en.wikipedia.org/wiki/Ephraim_Mirvis\">Wikipedia article</a>)",
             "website": "https://en.wikipedia.org/wiki/Ephraim_Mirvis",
             "avatar": "https://opensiddur.org/wp-content/uploads/2018/06/ephraim-mirvis-96x96.jpg",
-            "profile_link": "https://opensiddur.org/profile/ephraim-mirvis"
+            "profile_link": "https://opensiddur.org/profile/ephraim-mirvis",
+            "id": 442
         },
         {
             "name": "Office of the Chief Rabbi of the United Hebrew Congregations",
             "bio": "The Office of the Chief Rabbi is the institutional identity for the Chief Rabbi of the United Hebrew Congregations of the Commonwealth [UK]. Unlike in other European countries, individuals serving as the Chief Rabbi of the United Hebrew Congregations are not formally designated by an authoritative state or civic body. Rather, the \"office\" is occupied by the senior rabbi of the <a href=\"https://en.wikipedia.org/wiki/United_Synagogue\">United Synagogue</a>, the umbrella institution for its affiliated Orthodox and Ashkenazi synagogues in the United Kingdom. The position of Chief Rabbi in the UK grew out of an 18th century desire among British Jewry for a respected representative figure comparable to the Archbishop of Canterbury for Anglican Christians. Rabbi <a href=\"https://en.wikipedia.org/wiki/Aaron_Hart_(rabbi)\">Aaron Hart</a> (1670–1756), rabbi of the <a href=\"https://en.wikipedia.org/wiki/Great_Synagogue_of_London\">Great Synagogue</a> in London since 1704, was thus regarded by the 1750s as the first of the British chief rabbis. Over the next century and as British Jewry continued to grow, by the tenure of Rabbi Nathan Marcus Adler (from 1845-1890) the communal leadership and halakhic authority of the position had become firmly established. When in 1870, the Great Synagogue joined with four other synagogues, and was formally recognized as the United Synagogue by an <a href=\"https://www.legislation.gov.uk/ukla/Vict/33-34/116/pdfs/ukla_18700116_en.pdf\">Act of Parliament</a>, the Chief Rabbi was legally established as its head. The current chief rabbi of the UHC and senior rabbi of the United Synagogue is Rabbi Sir Ephraim Mirvis. (The Office of the Chief Rabbi should not be mistaken for the London Beit Din, the Court of the Chief Rabbi of the United Hebrew Congregations.)",
             "website": "https://chiefrabbi.org",
             "avatar": "https://opensiddur.org/wp-content/uploads/2018/06/OCR-logo-2-e1674565447497-96x96.jpg",
-            "profile_link": "https://opensiddur.org/profile/office-of-the-chief-rabbi"
+            "profile_link": "https://opensiddur.org/profile/office-of-the-chief-rabbi",
+            "id": 443
         },
         {
             "name": "Unknown",
             "bio": "Sometimes the best we can do in attributing a historical work is to indicate the period and place it was written, the first prayer book it may have been printed in, or the archival collection in which the manuscript was found. We invite the public to help to attribute all works to their original composers. If you know something not mentioned in the commentary offered, please leave a comment or <a href=\"/contact/\">contact us</a>.",
             "website": "",
             "avatar": "https://opensiddur.org/wp-content/uploads/2014/11/Keith-Evans-Green-Tree-Yellow-Field-CC-BY-SA-250x250.jpg",
-            "profile_link": "https://opensiddur.org/profile/unknown"
+            "profile_link": "https://opensiddur.org/profile/unknown",
+            "id": 295
         }
     ],
     "date": "2022-06-06",
-    "last_updated": "2026-11-20",
+    "last_updated": "2026-12-03",
     "excerpt": "In 2014, the formula of \"haNoten Teshua\" suggested by the Office of the Chief Rabbi of the UK and the Commonwealth, <a href=\"https://chiefrabbi.org/remembrance-2014/\">was amended</a> by the chief rabbi, Ephraim Mirvis, to include a short passage in recognition of the United Kingdom's armed forces. \r\n",
     "content": "<table style=\"margin-left: auto; margin-right: auto;\" class=\"draggable toggleable-table\">\n<thead>\n<tr>\n<th id=\"x\" style=\"text-align: right;\">Source (Hebrew)</th>\n<th style=\"text-align: left;\">Translation (English)</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\n<span class=\"instruction\">The <span class=\"hebrew\">סֵֽפֶר תּוֹרָה</span> (Torah scroll) is held while the following prayer is said.</span>\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\nהַנּוֹתֵן תְּשׁוּעָה לַמְּלָכִים<br />\nוּמֶמְשָׁלָה לַנְּסִיכִים<br />\nמַלְכוּתוֹ מַלְכוּת כׇּל־עוֹלָמִים.\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\nHe who gives salvation to kings<br />\nand dominion to princes,<br />\nwhose kingdom is an everlasting kingdom —\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\nהוּא יְבָרֵֽךְ\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\nmay He bless<br />\nour Sovereign Lady, Queen Elizabeth (Ⅱ)<br />\nPhilip, Duke of Edinburgh<br />\nCharles, Prince of Wales<br />\nand all the Royal Family.\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\nמֶֽלֶךְ מַלְכֵי הַמְּלָכִים<br />\nבְּרַחֲמָיו, יְחַיֶּֽיהָ,<br />\nוְיִשְׁמְרֶֽהָ,<br />\nוּמִכׇּל־צָרָה וְיָגוֹן יַצִּילֶֽהָ.\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\nMay the supreme King of kings<br />\nin His mercy preserve the Queen in life,<br />\nguard her<br />\nand deliver her from all trouble and sorrow.\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\nוִיבָרֵךְ וְיִשְׁמֹר<br />\nאֶת צְבָא הַמַּלְכָּה.\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\nMay He bless and protect<br />\nHer Majesty’s Armed Forces.\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\nוְיִתֵּן בְּלִבָּהּ<br />\nוּבְלֵב כׇּל־יוֹעֲצֶיהָ<br />\nרוּחַ חָכְמָה וּבִינָה<br />\nלְהַחֲזִיק שְׁלוֹם הַמַּלְכוּת<br />\nוְשַׁלְוַת עַמָּהּ<br />\nוְלַעֲשׂוֹת חֶֽסֶד וֶאֶמֶת עִם־כׇּל־יִשְׂרָאֵל׃\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\nMay He put into her heart<br />\nand into the hearts of all her counsellors,<br />\na spirit of wisdom and understanding<br />\nthat they may uphold the peace of the realm,<br />\nadvance the welfare of the nation<br />\nand deal kindly and justly with all the House of Israel.\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\nבְּיָמֶיהָ וּבְיָמֵֽינוּ<br />\nיִפְרֹשׂ אָבִֽינוּ שֶׁבַּשָׁמַֽיִם<br />\nסֻכַּת שָׁלוֹם<br />\nעַל־כׇּל־יוֹשְׁבֵי תֵבֵל<br />\nוּבָא לְצִיּוֹן גּוֹאֵל<br />\nוְנֺאמַר אָמֵן׃\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\nIn her days and in ours,<br />\nmay our Heavenly Father spread<br />\nthe tabernacle of peace<br />\nover all the dwellers on earth;<br />\nand may the redeemer come to Ẓion;<br />\nand let us say <em>Amen</em>.\n</div>\n</td>\n</tr>\n</tbody>\n</table>\n<hr />\n<p>In 2014, the formula of &#8220;haNoten Teshua&#8221; suggested by the Office of the Chief Rabbi of the UK and the Commonwealth, <a href=\"https://chiefrabbi.org/remembrance-2014/\">was amended</a> by the chief rabbi, Ephraim Mirvis, to include a short passage in recognition of the United Kingdom&#8217;s armed forces. </p>\n<h3>Source(s)</h3>\n<p><div id=\"attachment_44834\" style=\"width: 310px\" class=\"wp-caption alignnone\"><a href=\"https://opensiddur.org/wp-content/uploads/2022/06/Prayer-For-The-Royal-Family-2014.png\"><img loading=\"lazy\" decoding=\"async\" aria-describedby=\"caption-attachment-44834\" src=\"https://opensiddur.org/wp-content/uploads/2022/06/Prayer-For-The-Royal-Family-2014-300x220.png\" alt=\"\" width=\"300\" height=\"220\" class=\"size-medium wp-image-44834\" srcset=\"https://opensiddur.org/wp-content/uploads/2022/06/Prayer-For-The-Royal-Family-2014-300x220.png 300w, https://opensiddur.org/wp-content/uploads/2022/06/Prayer-For-The-Royal-Family-2014-1024x752.png 1024w\" sizes=\"auto, (max-width: 300px) 100vw, 300px\" /></a><p id=\"caption-attachment-44834\" class=\"wp-caption-text\"><a href=\"https://www.theus.org.uk/sites/default/files/ocrPrayer%20For%20The%20Royal%20Family%202014_0.pdf\">Prayer For The Royal Family 2014</a> (Office of the Chief Rabbi 2014)</p></div><br />\n&nbsp;</p>\n",
     "categories": [
@@ -74,5 +77,55 @@
     },
     "source_link": "https://opensiddur.org/?p=44854",
     "permalink": "https://opensiddur.org/prayers/collective-welfare/nations/united-kingdom/prayer-for-the-royal-family-of-queen-elizabeth-ii-2014/",
-    "slug": "prayer-for-the-royal-family-of-queen-elizabeth-ii-2014"
+    "slug": "prayer-for-the-royal-family-of-queen-elizabeth-ii-2014",
+    "author_id": 442,
+    "category_terms": [
+        {
+            "id": 5362,
+            "name": "&#x1f1ec;&#x1f1e7; United Kingdom"
+        }
+    ],
+    "tag_terms": [
+        {
+            "id": 1663,
+            "name": "21st century C.E."
+        },
+        {
+            "id": 1688,
+            "name": "58th century A.M."
+        },
+        {
+            "id": 1628,
+            "name": "British Commonwealth"
+        },
+        {
+            "id": 1695,
+            "name": "British Jewry"
+        },
+        {
+            "id": 3293,
+            "name": "British Monarchy"
+        },
+        {
+            "id": 3294,
+            "name": "Constitutional Monarchy"
+        },
+        {
+            "id": 199,
+            "name": "Great Britain"
+        },
+        {
+            "id": 3290,
+            "name": "Queen Elizabeth Ⅱ"
+        },
+        {
+            "id": 3295,
+            "name": "Queens"
+        },
+        {
+            "id": 2372,
+            "name": "הנותן תשועה haNotén Teshuah"
+        }
+    ],
+    "content_raw": "<table style=\"margin-left: auto; margin-right: auto;\" class=\"draggable toggleable-table\">\r\n<thead><tr><th id=\"x\" style=\"text-align: right;\">Source (Hebrew)</th><th style=\"text-align: left;\">Translation (English)</th></tr></thead>\r\n<tbody>\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\r\n\r\n</div></td>\r\n\r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\r\n<span class=\"instruction\">The <span class=\"hebrew\">סֵֽפֶר תּוֹרָה</span> (Torah scroll) is held while the following prayer is said.</span>\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\r\nהַנּוֹתֵן תְּשׁוּעָה לַמְּלָכִים\r\nוּמֶמְשָׁלָה לַנְּסִיכִים\r\nמַלְכוּתוֹ מַלְכוּת כׇּל־עוֹלָמִים.\r\n</div></td>\r\n\r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\r\nHe who gives salvation to kings \r\nand dominion to princes, \r\nwhose kingdom is an everlasting kingdom —\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\r\nהוּא יְבָרֵֽךְ\r\n</div></td>\r\n\r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\r\nmay He bless\r\nour Sovereign Lady, Queen Elizabeth (Ⅱ)\r\nPhilip, Duke of Edinburgh\r\nCharles, Prince of Wales\r\nand all the Royal Family.\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\r\nמֶֽלֶךְ מַלְכֵי הַמְּלָכִים\r\nבְּרַחֲמָיו, יְחַיֶּֽיהָ,\r\nוְיִשְׁמְרֶֽהָ,\r\nוּמִכׇּל־צָרָה וְיָגוֹן יַצִּילֶֽהָ.\r\n</div></td>\r\n\r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\r\nMay the supreme King of kings \r\nin His mercy preserve the Queen in life, \r\nguard her\r\nand deliver her from all trouble and sorrow. \r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\r\nוִיבָרֵךְ וְיִשְׁמֹר\r\nאֶת צְבָא הַמַּלְכָּה.\r\n</div></td>\r\n\r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\r\nMay He bless and protect \r\nHer Majesty’s Armed Forces. \r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\r\nוְיִתֵּן בְּלִבָּהּ\r\nוּבְלֵב כׇּל־יוֹעֲצֶיהָ\r\nרוּחַ חָכְמָה וּבִינָה\r\nלְהַחֲזִיק שְׁלוֹם הַמַּלְכוּת\r\nוְשַׁלְוַת עַמָּהּ\r\nוְלַעֲשׂוֹת חֶֽסֶד וֶאֶמֶת עִם־כׇּל־יִשְׂרָאֵל׃\r\n</div></td>\r\n\r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\r\nMay He put into her heart \r\nand into the hearts of all her counsellors, \r\na spirit of wisdom and understanding \r\nthat they may uphold the peace of the realm, \r\nadvance the welfare of the nation \r\nand deal kindly and justly with all the House of Israel.\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\r\nבְּיָמֶיהָ וּבְיָמֵֽינוּ\r\nיִפְרֹשׂ אָבִֽינוּ שֶׁבַּשָׁמַֽיִם\r\nסֻכַּת שָׁלוֹם\r\nעַל־כׇּל־יוֹשְׁבֵי תֵבֵל\r\nוּבָא לְצִיּוֹן גּוֹאֵל\r\nוְנֺאמַר אָמֵן׃\r\n</div></td>\r\n\r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\r\nIn her days and in ours, \r\nmay our Heavenly Father spread \r\nthe tabernacle of peace \r\nover all the dwellers on earth; \r\nand may the redeemer come to Ẓion; \r\nand let us say <em>Amen</em>.\r\n</div></td></tr>\r\n</tbody></table>\r\n\r\n<hr />\r\n\r\nIn 2014, the formula of \"haNoten Teshua\" suggested by the Office of the Chief Rabbi of the UK and the Commonwealth, <a href=\"https://chiefrabbi.org/remembrance-2014/\">was amended</a> by the chief rabbi, Ephraim Mirvis, to include a short passage in recognition of the United Kingdom's armed forces. \r\n\r\n<h3>Source(s)</h3>\r\n\r\n[caption id=\"attachment_44834\" align=\"alignnone\" width=\"300\"]<a href=\"https://opensiddur.org/wp-content/uploads/2022/06/Prayer-For-The-Royal-Family-2014.png\"><img src=\"https://opensiddur.org/wp-content/uploads/2022/06/Prayer-For-The-Royal-Family-2014-300x220.png\" alt=\"\" width=\"300\" height=\"220\" class=\"size-medium wp-image-44834\" /></a> <a href=\"https://www.theus.org.uk/sites/default/files/ocrPrayer%20For%20The%20Royal%20Family%202014_0.pdf\">Prayer For The Royal Family 2014</a> (Office of the Chief Rabbi 2014)[/caption]\r\n&nbsp;"
 }

@@ -8,18 +8,20 @@
             "bio": "Rabbi Arthur Waskow (1933-2025) was the director of <a href=\"http://www.theshalomcenter.org\">The Shalom Center</a>. In 2013, Rabbi Waskow received T’ruah’s first Lifetime Achievement Award as a “Human Rights Hero.” His chapter, “Jewish Environmental Ethics: Adam and Adamah,” appears in Oxford Handbook of Jewish Ethics and Morality (Dorff &amp; Crane, eds.; Oxford Univ. Press, 2013). Rabbi Waskow is the author of 22 books including <em>Godwrestling</em>, <em>Seasons of Our Joy</em> (JPS, 2012), and <em>Down-to-Earth Judaism: Food, Money, Sex, and the Rest of Life</em>. With Sister Joan Chittister and Murshid Saadi Shakur Chisht he co-authored <em>The Tent of Abraham: Stories of Hope and Peace for Jews, Christians, and Muslims</em>, and with with Rabbi Phyllis Berman wrote <em>Freedom Journeys: Exodus &amp; Wilderness Across Millennia</em> (Jewish Lts, 2011). He edited <em>Torah of the Earth</em> (two volumes, eco-Jewish thought from earliest Torah to our own generation).  These pioneering books on eco-Judaism are available at discount from “<a href=\"https://salsa.democracyinaction.org/o/602/t/4180/shop/shop.jsp?storefront_KEY=698\">Shouk Shalom</a>,” The Shalom center's online bookstore.",
             "website": "https://en.wikipedia.org/wiki/Arthur_Waskow",
             "avatar": "https://opensiddur.org/wp-content/uploads/2013/07/arthur-waskow-96x96.jpg",
-            "profile_link": "https://opensiddur.org/profile/arthur-waskow"
+            "profile_link": "https://opensiddur.org/profile/arthur-waskow",
+            "id": 41
         },
         {
             "name": "the Shalom Center",
             "bio": "Founded by Arthur Waskow, the Shalom Center equips activists and spiritual leaders with awareness and skills needed to lead in shaping a transformed and transformative Judaism that can help create a world of peace, justice, healing for the earth, and respect for the interconnectedness of all life.",
             "website": "https://theshalomcenter.org",
             "avatar": "https://opensiddur.org/wp-content/uploads/2018/03/the-shalom-center-logo-retouched-96x96.jpg",
-            "profile_link": "https://opensiddur.org/profile/shalom-center"
+            "profile_link": "https://opensiddur.org/profile/shalom-center",
+            "id": 404
         }
     ],
     "date": "2011-08-12",
-    "last_updated": "2026-11-20",
+    "last_updated": "2026-12-03",
     "excerpt": "Sh'sh'sh'ma Yisra'el —\r\nListen, You Godwrestlers!\r\nPause from your wrestling and hush'sh'sh\r\nTo hear —\r\nYHWH/ Yahh\r\n\r\nHear in the stillness the still silent voice,\r\nThe silent breathing that intertwines life;\r\n\r\nYHWH/ Yahh elohenu\r\nBreath of life is our God,\r\nWhat unites all the varied\r\nforces creating\r\nall worlds into one-ness,\r\nEach breath unique,\r\nAnd all unified;\r\n\r\nYHWH / Yahh echad!\r\nYahh is One.\r\nListen, You Godwrestlers!\r\nNo one people alone\r\nowns\r\nthis Unify-force;\r\nYHWH / Yahh is One.",
     "content": "<table style=\"margin-left: auto; margin-right: auto;\" class=\"draggable toggleable-table\">\n<thead>\n<tr>\n<th id=\"x\" style=\"text-align: right;\">Source (Hebrew)</th>\n<th style=\"text-align: left;\">Adaptation (English)</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\nשְׁמַ֖ע יִשְׂרָאֵ֑ל\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\nSh&#8217;sh&#8217;sh&#8217;ma Yisra&#8217;el —<br />\nListen, You Godwrestlers!<br />\nPause from your wrestling and hush&#8217;sh&#8217;sh<br />\nTo hear —<br />\nYHWH/ Yahh\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\nHear in the stillness the still silent voice,<br />\nThe silent breathing that intertwines life;\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\nיְהוָ֥ה אֱלֹהֵ֖ינוּ\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\nYHWH/ Yahh elohenu<br />\nBreath of life is our God,<br />\nWhat unites all the varied<br />\nforces creating<br />\nall worlds into one-ness,<br />\nEach breath unique,<br />\nAnd all unified;\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\nיְהוָ֥ה ׀ אֶחָֽד׃\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\nYHWH / Yahh echad!<br />\nYahh is One.<br />\nListen, You Godwrestlers!<br />\nNo one people alone<br />\nowns<br />\nthis Unify-force;<br />\nYHWH / Yahh is One.\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\nוּכְתַבְתָּ֛ם עַל־מְזוּזֹ֥ת בֵּיתֶ֖ךָ\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\nSo at the gates of your cities,<br />\nwhere your own culture ends,<br />\nand another begins,<br />\nAnd you halt there in fear:<br />\n&#8220;Here we speak the same language<br />\n&#8220;But out there is barbaric,<br />\n&#8220;They may kill without speaking.&#8221;\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\nוּבִשְׁעָרֶֽיךָ׃\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\nThen pause in the gateway to write on its wall<br />\nAnd to chant in its passage:<br />\n&#8220;Each gate is unique<br />\n&#8220;In the world that is One.&#8221;\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\nוְהָיָה אִם שָׁמֹעַ תִּשְׁמְעוּ<br />\nאֶל מִצְוֺתַי<br />\nאֲשֶׁר אָנֹכִי מְצַוֶּה אֶתְכֶם הַיּוֹם,<br />\nלְאַהֲבָה אֶת יְיָ אֱלֹהֵיכֶם<br />\nוּלְעָבְדוֹ בְּכָל לְבַבְכֶם וּבְכָל נַפְשְׁכֶם׃<br />\nוְנָתַתִּי מְטַר אַרְצְכֶם בְּעִתּוֹ יוֹרֶה וּמַלְקוֹשׁ,<br />\nוְאָסַפְתָּ דְגָנֶךָ,<br />\nוְתִירֹשְׁךָ וְיִצְהָרֶךָ:<br />\nוְנָתַתִּי עֵשֶׂב בְּשָׂדְךָ לִבְהֶמְתֶּךָ,<br />\nוְאָכַלְתָּ וְשָׂבָעְתָּ׃\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\nIf you listen, yes listen<br />\nto the teachings of YHWH/ Yahh,<br />\nthe One Breath of Life,<br />\nthat the world is One,<br />\nall its parts intertwined,<br />\nthen the rains will fall<br />\nTime by time,<br />\nTime by time;<br />\nThe rivers will run,<br />\nthe heavens will smile,<br />\nthe good earth will fruitfully feed you.\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\nהִשָּׁמְרוּ לָכֶם<br />\nפֶּן יִפְתֶּה לְבַבְכֶם,<br />\nוְסַרְתֶּם<br />\nוַעֲבַדְתֶּם אֱלֹהִים אֲחֵרִים<br />\nוְהִשְׁתַּחֲוִיתֶם לָהֶם׃\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\nBut —<br />\nchop the world into parts<br />\nand choose parts to worship —<br />\ngods of race or of nation,<br />\ngods of wealth and of power,<br />\ngods of greed and addiction;\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\nIf you Do and you Make,<br />\nand Produce without pausing;<br />\nIf you Do without Being —\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\nוְחָרָה אַף יְיָ בָּכֶם וְעָצַר אֶת הַשָּׁמַיִם<br />\nוְלֹא יִהְיֶה מָטָר<br />\nוְהָאֲדָמָה<br />\nלֹא תִתֵּן אֶת יְבוּלָהּ,<br />\nוַאֲבַדְתֶּם מְהֵרָה<br />\nמֵעַל הָאָרֶץ הַטֹּבָה<br />\nאֲשֶׁר יְיָ נֹתֵן לָכֶם׃\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\nThen the rain will not fall —<br />\nor will turn to sharp acid —<br />\nThe rivers won&#8217;t run —<br />\nor flood homes and cities;<br />\nThe heavens themselves<br />\nwill take arms against you:<br />\nthe ozone will fail you,<br />\nthe oil that you burn<br />\nwill scorch your whole planet<br />\nand from the good earth<br />\nthat the Breath of Life gives you,<br />\nyou will vanish;<br />\nyes, perish.\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\nוְהָיָ֣ה לָכֶם֮ לְצִיצִת֒ וּרְאִיתֶ֣ם אֹת֗וֹ\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\nSo on edge with your Self<br />\ntake care to weave fringes,<br />\nthreads of connection.<br />\nSo you end not with sharpness,<br />\nA fence or a wall,<br />\nBut with sacred mixing<br />\nof cloth and of air —<br />\nA fringe that is fuzzy,<br />\npart yours and part God&#8217;s:<br />\nThey bind us together,<br />\nMake One from our one-ness.\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\nוּזְכַרְתֶּם֙ אֶת־כָּל־מִצְוֺ֣ת יְהוָ֔ה<br />\nוַעֲשִׂיתֶ֖ם אֹתָ֑ם<br />\nוְלֹֽא־תָתֻ֜רוּ אַחֲרֵ֤י לְבַבְכֶם֙ וְאַחֲרֵ֣י עֵֽינֵיכֶ֔ם<br />\nאֲשֶׁר־אַתֶּ֥ם זֹנִ֖ים אַחֲרֵיהֶֽם׃\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\nGood fringes/ good neighbors.<br />\nDeep mirrors/ true seeing.<br />\nTime loving/ right action.<br />\nThe Infinite/ One.\n</div>\n</td>\n</tr>\n</tbody>\n</table>\n<hr />\n<p>Rabbi Arthur Waskow&#8217;s &#8220;Sh&#8217;ma: An Interpretation for the 21st Century&#8221; was originally composed on the 6th of Tishrei, 5764 (October 2nd, 2003).</p>\n<p>&nbsp;</p>\n",
     "categories": [
@@ -70,5 +72,67 @@
     },
     "source_link": "https://opensiddur.org/?p=3580",
     "permalink": "https://opensiddur.org/prayers/collective-welfare/earth/shema-by-arthur-waskow/",
-    "slug": "shema-by-arthur-waskow"
+    "slug": "shema-by-arthur-waskow",
+    "author_id": 41,
+    "category_terms": [
+        {
+            "id": 1127,
+            "name": "Earth, our Collective Home &amp; Life-Support System"
+        },
+        {
+            "id": 1130,
+            "name": "the Shema"
+        }
+    ],
+    "tag_terms": [
+        {
+            "id": 1663,
+            "name": "21st century C.E."
+        },
+        {
+            "id": 1688,
+            "name": "58th century A.M."
+        },
+        {
+            "id": 2032,
+            "name": "Deuteronomy 11:13-21"
+        },
+        {
+            "id": 2034,
+            "name": "Deuteronomy 6:4"
+        },
+        {
+            "id": 192,
+            "name": "eco-conscious"
+        },
+        {
+            "id": 2031,
+            "name": "interpretation as prayer"
+        },
+        {
+            "id": 2033,
+            "name": "Numbers 15:37-41"
+        },
+        {
+            "id": 2029,
+            "name": "paraliturgical shema"
+        },
+        {
+            "id": 2028,
+            "name": "Philadelphia"
+        },
+        {
+            "id": 2027,
+            "name": "Pnai Ohr"
+        },
+        {
+            "id": 2018,
+            "name": "Prayers as poems"
+        },
+        {
+            "id": 2030,
+            "name": "והיה אם שמע v'haya im shemo'a"
+        }
+    ],
+    "content_raw": "<table style=\"margin-left: auto; margin-right: auto;\" class=\"draggable toggleable-table\">\r\n<thead><tr><th id=\"x\" style=\"text-align: right;\">Source (Hebrew)</th><th style=\"text-align: left;\">Adaptation (English)</th></tr></thead>\r\n<tbody>\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\nשְׁמַ֖ע יִשְׂרָאֵ֑ל\r\n</div></td>\r\n\r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\nSh'sh'sh'ma Yisra'el —\r\nListen, You Godwrestlers!\r\nPause from your wrestling and hush'sh'sh\r\nTo hear —\r\nYHWH/ Yahh\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\n\r\n</div></td>\r\n\r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\nHear in the stillness the still silent voice,\r\nThe silent breathing that intertwines life;\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\nיְהוָ֥ה אֱלֹהֵ֖ינוּ \r\n</div></td>\r\n\r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\nYHWH/ Yahh elohenu\r\nBreath of life is our God,\r\nWhat unites all the varied\r\nforces creating\r\nall worlds into one-ness,\r\nEach breath unique,\r\nAnd all unified;\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\nיְהוָ֥ה ׀ אֶחָֽד׃\r\n</div></td>\r\n\r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\nYHWH / Yahh echad!\r\nYahh is One.\r\nListen, You Godwrestlers!\r\nNo one people alone\r\nowns\r\nthis Unify-force;\r\nYHWH / Yahh is One.\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\nוּכְתַבְתָּ֛ם עַל־מְזוּזֹ֥ת בֵּיתֶ֖ךָ \r\n</div></td>\r\n\r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\nSo at the gates of your cities,\r\nwhere your own culture ends,\r\nand another begins,\r\nAnd you halt there in fear:\r\n\"Here we speak the same language\r\n\"But out there is barbaric,\r\n\"They may kill without speaking.\"\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\nוּבִשְׁעָרֶֽיךָ׃\r\n</div></td>\r\n\r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\nThen pause in the gateway to write on its wall\r\nAnd to chant in its passage:\r\n\"Each gate is unique\r\n\"In the world that is One.\"\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\nוְהָיָה אִם שָׁמֹעַ תִּשְׁמְעוּ \r\nאֶל מִצְוֺתַי \r\nאֲשֶׁר אָנֹכִי מְצַוֶּה אֶתְכֶם הַיּוֹם, \r\nלְאַהֲבָה אֶת יְיָ אֱלֹהֵיכֶם \r\nוּלְעָבְדוֹ בְּכָל לְבַבְכֶם וּבְכָל נַפְשְׁכֶם׃\r\nוְנָתַתִּי מְטַר אַרְצְכֶם בְּעִתּוֹ יוֹרֶה וּמַלְקוֹשׁ, \r\nוְאָסַפְתָּ דְגָנֶךָ, \r\nוְתִירֹשְׁךָ וְיִצְהָרֶךָ: \r\nוְנָתַתִּי עֵשֶׂב בְּשָׂדְךָ לִבְהֶמְתֶּךָ, \r\nוְאָכַלְתָּ וְשָׂבָעְתָּ׃\r\n</div></td>\r\n\r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\nIf you listen, yes listen\r\nto the teachings of YHWH/ Yahh,\r\nthe One Breath of Life,\r\nthat the world is One,\r\nall its parts intertwined,\r\nthen the rains will fall\r\nTime by time,\r\nTime by time;\r\nThe rivers will run,\r\nthe heavens will smile,\r\nthe good earth will fruitfully feed you.\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\nהִשָּׁמְרוּ לָכֶם \r\nפֶּן יִפְתֶּה לְבַבְכֶם, \r\nוְסַרְתֶּם \r\nוַעֲבַדְתֶּם אֱלֹהִים אֲחֵרִים \r\nוְהִשְׁתַּחֲוִיתֶם לָהֶם׃\r\n</div></td>\r\n\r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\nBut —\r\nchop the world into parts\r\nand choose parts to worship —\r\ngods of race or of nation,\r\ngods of wealth and of power,\r\ngods of greed and addiction;\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\n\r\n</div></td>\r\n\r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\nIf you Do and you Make,\r\nand Produce without pausing;\r\nIf you Do without Being —\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\nוְחָרָה אַף יְיָ בָּכֶם וְעָצַר אֶת הַשָּׁמַיִם \r\nוְלֹא יִהְיֶה מָטָר \r\nוְהָאֲדָמָה \r\nלֹא תִתֵּן אֶת יְבוּלָהּ, \r\nוַאֲבַדְתֶּם מְהֵרָה \r\nמֵעַל הָאָרֶץ הַטֹּבָה \r\nאֲשֶׁר יְיָ נֹתֵן לָכֶם׃\r\n</div></td>\r\n\r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\nThen the rain will not fall —\r\nor will turn to sharp acid —\r\nThe rivers won't run —\r\nor flood homes and cities;\r\nThe heavens themselves\r\nwill take arms against you:\r\nthe ozone will fail you,\r\nthe oil that you burn\r\nwill scorch your whole planet\r\nand from the good earth\r\nthat the Breath of Life gives you,\r\nyou will vanish;\r\nyes, perish.\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\nוְהָיָ֣ה לָכֶם֮ לְצִיצִת֒ וּרְאִיתֶ֣ם אֹת֗וֹ\r\n</div></td>\r\n\r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\nSo on edge with your Self\r\ntake care to weave fringes,\r\nthreads of connection.\r\nSo you end not with sharpness,\r\nA fence or a wall,\r\nBut with sacred mixing\r\nof cloth and of air —\r\nA fringe that is fuzzy,\r\npart yours and part God's:\r\nThey bind us together,\r\nMake One from our one-ness.\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\nוּזְכַרְתֶּם֙ אֶת־כָּל־מִצְוֺ֣ת יְהוָ֔ה \r\nוַעֲשִׂיתֶ֖ם אֹתָ֑ם \r\nוְלֹֽא־תָתֻ֜רוּ אַחֲרֵ֤י לְבַבְכֶם֙ וְאַחֲרֵ֣י עֵֽינֵיכֶ֔ם \r\nאֲשֶׁר־אַתֶּ֥ם זֹנִ֖ים אַחֲרֵיהֶֽם׃ \r\n</div></td>\r\n\r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\n \r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\n</div></td>\r\n\r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\nGood fringes/ good neighbors.\r\nDeep mirrors/ true seeing.\r\nTime loving/ right action.\r\nThe Infinite/ One.\r\n</div></td></tr>\r\n</tbody></table>\r\n\r\n<hr />\r\n\r\nRabbi Arthur Waskow's \"Sh'ma: An Interpretation for the 21st Century\" was originally composed on the 6th of Tishrei, 5764 (October 2nd, 2003).\r\n\r\n&nbsp;"
 }

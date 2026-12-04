@@ -8,18 +8,20 @@
             "bio": "Maeera Y. Shreiber is Associate Professor of English, and former Director of Religious Studies, at the University of Utah, where she teaches and writes about poetry, Jewish American literature, ethnic American studies, religious studies, and interfaith relations. Professor Shreiber is the author of, among other books, Singing in a Strange Land: A Jewish American Poetics.",
             "website": "",
             "avatar": "https://opensiddur.org/wp-content/uploads/2025/09/maeera-shreiber-96x96.jpg",
-            "profile_link": "https://opensiddur.org/profile/maeera-shreiber"
+            "profile_link": "https://opensiddur.org/profile/maeera-shreiber",
+            "id": 2318
         },
         {
             "name": "Aryeh Cohen",
             "bio": "Aryeh Cohen is a professor, a social justice activist, a rabbi, and a lecturer. He teaches all things Rabbinic Literature (Mishnah, Talmud, midrash) and social justice at the <a href=\"http://ziegler.aju.edu/\">Ziegler School for Rabbinic Studies</a> of the American Jewish University. Prof. Cohen is a founder and member of the <a href=\"http://www.shtibl.com\">Shtibl Minyan</a>, a former chair of the Boards of the Progressive Jewish Alliance, and <a href=\"https://www.cluejustice.org/\">CLUE</a>. He is the co-convener of the Black Jewish Justice Alliance and is the author of <em><a title=\"Justice in the City: The Book\" href=\"http://www.justice-in-the-city.com/?page_id=9\">Justice in the City: An Argument from the Sources of Rabbinic Judaism</a></em> (2012).",
             "website": "http://www.justice-in-the-city.com/",
             "avatar": "https://opensiddur.org/wp-content/uploads/2015/02/aryeh-cohen-e1424370585127-96x96.jpg",
-            "profile_link": "https://opensiddur.org/profile/aryeh-cohen"
+            "profile_link": "https://opensiddur.org/profile/aryeh-cohen",
+            "id": 213
         }
     ],
     "date": "2025-10-01",
-    "last_updated": "2026-11-20",
+    "last_updated": "2026-12-03",
     "excerpt": "This is a seliḥah in piyut form. The first line borrows from the famous seliḥah <span class=\"hebrew\">במוצאי מנוחה</span>. The seliḥah is driven by the question: How can we ask for forgiveness as the death and destruction in Gaza continues?",
     "content": "<div class=\"english\" lang=\"eng-Latn\" style=\"font-size: 1.2em;\">\nThis is a seliḥah in piyut form. The first line borrows from the famous seliḥah <span class=\"hebrew\">במוצאי מנוחה</span>. The seliḥah is driven by the question: How can we ask for forgiveness as the death and destruction in Gaza continues?\n</div>\n<hr />\n<table style=\"margin-left: auto; margin-right: auto;\" class=\"draggable toggleable-table\">\n<thead>\n<tr>\n<th id=\"x\" style=\"text-align: right;\">Source (Hebrew)</th>\n<th style=\"text-align: left;\">Translation (English)</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\nוְהִנֵּה שׁוּב בְּמוֹצָאֵי מְנוּחָה<br />\nבָּאנוּ לְבַקֵּשׁ סְלִיחָה כִּבְכָל שָׁנָה וְשָׁנָה<br />\nאֲבָל אֵיךְ נִשָּׂא תְּפִלָּה לְאַחַר הַחֻרְבָּן בְּעַזָּה\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\nHere again we gather at the end of a day of rest<br />\nWe come to ask forgiveness as we do year after year<br />\nBut how to offer up prayer in the wake of the catastrophe that is Gaza?\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\nבְּמוֹ עֵינֵינוּ רָאִינוּ אֶת אֲשֶׁר קָרָה<br />\nהֶרֶס וּשְׁכוֹל בִּנְיָנִים וְאָדָם נִמְחֲקוּ בְּקוֹל רְעָדָה<br />\nוְאֵיךְ נִתְוַדֶּה ב״עַל חֵטְא״ כְּשֶׁהַסִּיּוּט עוֹד נִמְשָׁךְ בְּעַזָּה\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\nWith our own eyes we saw what happened<br />\nDevastation and bereavement, buildings and people obliterated in the bombings<br />\nhow can we confess, “<em>al ḥet</em>” even as the nightmare continues in Gaza\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\nטַף וְנָשִׁים נִמְלָטִים בָּרָעָב וּבְצָמָא<br />\nכְּבַחֲלוֹם בַּלָּהוֹת מְחַפְּשִׂים מִקְלָט מֵהַפְגָּזָה<br />\nוְאֵיךְ נַזִּיל דְּמָעוֹת עַל ״שִׂיחַ שִׂפְתוֹתֵינוּ״ וְלֹא עַל רֶצַח עַם בְּעַזָּה.\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\nChildren, women fleeing famine and drought<br />\nas in a nightmare seeking shelter from the attacks<br />\nhow to weep over “wounding words” and not over the genocide in Gaza?\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\nנִרְגָּזִים וְנֶאֱנָחִים הָיִינוּ לְאַחַר אוֹתָהּ שִׂמְחַת תּוֹרָה<br />\nבָּטַחְנוּ בַּאֲמִתַּת הַאִמְרוֹת שֶׁיֻּחְזְרוּ הַחֲטוּפִים כָּל דַּקָּה<br />\nוְלֹא חָשַׁבְנוּ לְרֶגַע שֶׁיֻּפְקְרוּ בְּעַד כֹּחַ הַשִּׁלְטוֹן והֶמְשֵׁךְ הַלְּחִימָה. בְּעַזָּה\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\nWe were enraged, grieving after that Simḥat Torah<br />\nwe trusted that the hostages would be returned at any moment<br />\nNot for a minute did we think that they would be abandoned for the sake of war, power. In Gaza\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\nכִּבְנֵי בְּרִית בּוֹכִים אָנוּ מוֹרִידִים דִּמְעָה<br />\nבֹּשְׁנוּ וְנִכְלַמְנוּ עַל אֲדִישׁוּתֵנוּ מוּל רֶצַח עַם וּמִשְׁפָּחָה<br />\nלָכֵן בַּעַל הָרַחֲמִים רַק בְּךָ תְּלוּיָה הַתִּקְוָה בְּעַזָּה\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\nAs children of the Covenant we weep, we shed tears<br />\nembarrassed, humiliated before the murder of a people, of kin<br />\n<span class=\"divine-referent\">Master of Mercy</span>, hope depends only on you, in Gaza.\n</div>\n</td>\n</tr>\n</tbody>\n</table>\n<p>&nbsp;</p>\n",
     "categories": [
@@ -62,5 +64,35 @@
     },
     "source_link": "https://opensiddur.org/?p=63701",
     "permalink": "https://opensiddur.org/prayers/collective-welfare/trouble/war/here-again-we-gather-at-the-end-of-a-day-of-rest-by-aryeh-cohen/",
-    "slug": "here-again-we-gather-at-the-end-of-a-day-of-rest-by-aryeh-cohen"
+    "slug": "here-again-we-gather-at-the-end-of-a-day-of-rest-by-aryeh-cohen",
+    "author_id": 2318,
+    "category_terms": [
+        {
+            "id": 1001,
+            "name": "War"
+        }
+    ],
+    "tag_terms": [
+        {
+            "id": 6160,
+            "name": "2023-2025 Israel–Hamas war"
+        },
+        {
+            "id": 529,
+            "name": "Gaza"
+        },
+        {
+            "id": 1916,
+            "name": "Yom Kippur"
+        },
+        {
+            "id": 328,
+            "name": "סליחות səliḥot"
+        },
+        {
+            "id": 1137,
+            "name": "פיוטים piyyuṭim"
+        }
+    ],
+    "content_raw": "<div class=\"english\" lang=\"eng-Latn\" style=\"font-size: 1.2em;\">\r\nThis is a seliḥah in piyut form. The first line borrows from the famous seliḥah <span class=\"hebrew\">במוצאי מנוחה</span>. The seliḥah is driven by the question: How can we ask for forgiveness as the death and destruction in Gaza continues?\r\n</div>\r\n\r\n<hr />\r\n\r\n<table style=\"margin-left: auto; margin-right: auto;\" class=\"draggable toggleable-table\">\r\n<thead><tr><th id=\"x\" style=\"text-align: right;\">Source (Hebrew)</th><th style=\"text-align: left;\">Translation (English)</th></tr></thead>\r\n<tbody>\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\r\nוְהִנֵּה שׁוּב בְּמוֹצָאֵי מְנוּחָה\r\nבָּאנוּ לְבַקֵּשׁ סְלִיחָה כִּבְכָל שָׁנָה וְשָׁנָה\r\nאֲבָל אֵיךְ נִשָּׂא תְּפִלָּה לְאַחַר הַחֻרְבָּן בְּעַזָּה\r\n</div></td>\r\n\r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\r\nHere again we gather at the end of a day of rest\r\nWe come to ask forgiveness as we do year after year\r\nBut how to offer up prayer in the wake of the catastrophe that is Gaza?\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\r\nבְּמוֹ עֵינֵינוּ רָאִינוּ אֶת אֲשֶׁר קָרָה\r\nהֶרֶס וּשְׁכוֹל בִּנְיָנִים וְאָדָם נִמְחֲקוּ בְּקוֹל רְעָדָה\r\nוְאֵיךְ נִתְוַדֶּה ב״עַל חֵטְא״ כְּשֶׁהַסִּיּוּט עוֹד נִמְשָׁךְ בְּעַזָּה\r\n</div></td>\r\n\r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\r\nWith our own eyes we saw what happened\r\nDevastation and bereavement, buildings and people obliterated in the bombings \r\nhow can we confess, “<em>al ḥet</em>” even as the nightmare continues in Gaza\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\r\nטַף וְנָשִׁים נִמְלָטִים בָּרָעָב וּבְצָמָא\r\nכְּבַחֲלוֹם בַּלָּהוֹת מְחַפְּשִׂים מִקְלָט מֵהַפְגָּזָה\r\nוְאֵיךְ נַזִּיל דְּמָעוֹת עַל ״שִׂיחַ שִׂפְתוֹתֵינוּ״ וְלֹא עַל רֶצַח עַם בְּעַזָּה.\r\n</div></td>\r\n\r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\r\nChildren, women fleeing famine and drought\r\nas in a nightmare seeking shelter from the attacks\r\nhow to weep over “wounding words” and not over the genocide in Gaza?\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\r\nנִרְגָּזִים וְנֶאֱנָחִים הָיִינוּ לְאַחַר אוֹתָהּ שִׂמְחַת תּוֹרָה\r\nבָּטַחְנוּ בַּאֲמִתַּת הַאִמְרוֹת שֶׁיֻּחְזְרוּ הַחֲטוּפִים כָּל דַּקָּה\r\nוְלֹא חָשַׁבְנוּ לְרֶגַע שֶׁיֻּפְקְרוּ בְּעַד כֹּחַ הַשִּׁלְטוֹן והֶמְשֵׁךְ הַלְּחִימָה. בְּעַזָּה\r\n</div></td>\r\n\r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\r\nWe were enraged, grieving after that Simḥat Torah\r\nwe trusted that the hostages would be returned at any moment\r\nNot for a minute did we think that they would be abandoned for the sake of war, power. In Gaza\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\r\nכִּבְנֵי בְּרִית בּוֹכִים אָנוּ מוֹרִידִים דִּמְעָה\r\nבֹּשְׁנוּ וְנִכְלַמְנוּ עַל אֲדִישׁוּתֵנוּ מוּל רֶצַח עַם וּמִשְׁפָּחָה\r\nלָכֵן בַּעַל הָרַחֲמִים רַק בְּךָ תְּלוּיָה הַתִּקְוָה בְּעַזָּה\r\n</div></td>\r\n\r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\r\nAs children of the Covenant we weep, we shed tears \r\nembarrassed, humiliated before the murder of a people, of kin\r\n<span class=\"divine-referent\">Master of Mercy</span>, hope depends only on you, in Gaza.\r\n</div></td></tr>\r\n</tbody></table>\r\n\r\n&nbsp;"
 }

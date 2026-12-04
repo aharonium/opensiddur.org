@@ -8,25 +8,28 @@
             "bio": "The Mesorah (Heb: <span class=\"hebrew\">מָסוֹרָה</span>) a/k/a, the Masoretic text is the authoritative Hebrew and Aramaic text of the TaNaKh for Karaite and Rabbinic Judaism. It was primarily copied, edited and distributed by a group of Jews known as the Masoretes between the 7th and 10th centuries CE. The Masoretic Text defines the Jewish canon and its precise letter-text, with its vocalization and accentuation known as the Masorah.",
             "website": "https://en.wikipedia.org/wiki/Masoretic_Text",
             "avatar": "https://opensiddur.org/wp-content/uploads/2020/02/masoretic-text-96x96.jpg",
-            "profile_link": "https://opensiddur.org/profile/mesorah"
+            "profile_link": "https://opensiddur.org/profile/mesorah",
+            "id": 470
         },
         {
             "name": "David ben Yishai (traditional attribution)",
             "bio": "David ben Yishai was the second king of the United Kingdom of Israel and Judah, reigning ca. 1010–970 BCE. While almost half of the Psalms are headed \"l'David\" and tradition identifies several with specific events in David’s life (e.g., Psalms № 3, 7, 18, 34, 51, 52, 54, 56, 57, 59, 60, 63 and 142), most scholars consider these headings to be late additions and that no psalm can be attributed to David with certainty. 1 Samuel 16:15-18 describes David as a skillful harp (lyre) player and \"the sweet psalmist of Israel.\"",
             "website": "https://en.wikipedia.org/wiki/David",
             "avatar": "https://opensiddur.org/wp-content/uploads/2014/11/Keith-Evans-Green-Tree-Yellow-Field-CC-BY-SA-250x250.jpg",
-            "profile_link": "https://opensiddur.org/profile/david-ben-yishai"
+            "profile_link": "https://opensiddur.org/profile/david-ben-yishai",
+            "id": 344
         },
         {
             "name": "Isaac Gantwerk Mayer (translation)",
             "bio": "From a family of musicians, Isaac Gantwerk Mayer believes that creative art is one of the most powerful ways to get in touch with the divine. He composes music and poetry in Hebrew and English.  (He also <a href=\"/index.php?user_ID=2240\">authors</a> his own original works and <a href=\"/index.php?user_ID=820\">transcribes</a> Hebrew and Aramaic text, adding niqqud and t'amim as needed.) Isaac runs a Jewish music transcription service, which will transcribe and set any Jewish music in any language, recorded or written. Contact his service on <a href=\"https://www.facebook.com/pg/isaacgmayerjewishtranscription/\">Facebook</a> or via <a href=\"https://igmjewishcreativeworks.com/contact\">his music blog</a>.",
             "website": "https://igmjewishcreativeworks.com",
             "avatar": "https://opensiddur.org/wp-content/uploads/2021/12/isaac-gantwerk-mayer-2021-e1674561264977-96x96.jpg",
-            "profile_link": "https://opensiddur.org/profile/isaac-gantwerk-mayer-translation"
+            "profile_link": "https://opensiddur.org/profile/isaac-gantwerk-mayer-translation",
+            "id": 342
         }
     ],
     "date": "2022-06-06",
-    "last_updated": "2026-11-20",
+    "last_updated": "2026-12-03",
     "excerpt": "Psalms 133, translated into English by Isaac Gantwerk Mayer.",
     "content": "<div class=\"english\" lang=\"eng-Latn\" style=\"font-size: 1.2em;\">\nNote: “The CAUSE” is used to translate the Divine Name YHVH, based on the philosophical idea of God as the Prime Mover and on the interpretation of the Name as a causative form of the copula – “causes to be.”\n</div>\n<hr />\n<table style=\"margin-left: auto; margin-right: auto;\" class=\"draggable toggleable-table\">\n<thead>\n<tr>\n<th id=\"x\" style=\"text-align: right;\">Source (Hebrew)</th>\n<th style=\"text-align: left;\">Translation (English)</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\nשִׁ֥יר הַֽמַּעֲל֗וֹת לְדָ֫וִ֥ד\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\n<sup>1</sup> A song of ascents, of David.\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\nהִנֵּ֣ה מַה־טּ֭וֹב וּמַה־נָּעִ֑ים<br />\nשֶׁ֖בֶת אַחִ֣ים גַּם־יָֽחַד׃\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\nBehold, how good and how sweet<br />\nfor brothers to dwell as one!\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\nכַּשֶּׁ֤מֶן הַטּ֨וֹב ׀ עַל־הָרֹ֗אשׁ<br />\nיֹרֵ֗ד עַֽל־הַזָּקָ֥ן זְקַֽן־אַהֲרֹ֑ן<br />\nשֶׁ֝יֹּרֵ֗ד עַל־פִּ֥י מִדּוֹתָֽיו׃\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\n<sup>2</sup> Like good oil on the head,<br />\ndescending down the beard, Aharon’s beard,<br />\ndescending the opening of his garbs.\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\nכְּטַל־חֶרְמ֗וֹן שֶׁיֹּרֵד֮ עַל־הַרְרֵ֢י צִ֫יּ֥וֹן<br />\nכִּ֤י שָׁ֨ם ׀ צִוָּ֣ה יהוה אֶת־הַבְּרָכָ֑ה<br />\nחַ֝יִּ֗ים עַד־הָעוֹלָֽם׃\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\n<sup>3</sup> Like the dew of Hermon, descending on the mountains of Ẓion,<br />\nfor there the CAUSE commanded blessing,<br />\nlife forevermore.\n</div>\n</td>\n</tr>\n</tbody>\n</table>\n<p>&nbsp;</p>\n",
     "categories": [
@@ -67,5 +70,27 @@
     },
     "source_link": "https://opensiddur.org/?p=44861",
     "permalink": "https://opensiddur.org/readings-and-sourcetexts/mekorot/tanakh/ketuvim/sifrei-emet/tehilim/book-five/psalms-133-translated-by-isaac-gantwerk-mayer/",
-    "slug": "psalms-133-translated-by-isaac-gantwerk-mayer"
+    "slug": "psalms-133-translated-by-isaac-gantwerk-mayer",
+    "author_id": 470,
+    "category_terms": [
+        {
+            "id": 3015,
+            "name": "Tehilim Book 5 (Psalms 107–150)"
+        }
+    ],
+    "tag_terms": [
+        {
+            "id": 3381,
+            "name": "Aharon"
+        },
+        {
+            "id": 5157,
+            "name": "Psalms 133"
+        },
+        {
+            "id": 3806,
+            "name": "שיר המעלות Shir haMa'alot"
+        }
+    ],
+    "content_raw": "<div class=\"english\" lang=\"eng-Latn\" style=\"font-size: 1.2em;\">\r\nNote: “The CAUSE” is used to translate the Divine Name YHVH, based on the philosophical idea of God as the Prime Mover and on the interpretation of the Name as a causative form of the copula – “causes to be.”\r\n</div>\r\n\r\n<hr />\r\n\r\n\r\n<table style=\"margin-left: auto; margin-right: auto;\" class=\"draggable toggleable-table\">\r\n<thead><tr><th id=\"x\" style=\"text-align: right;\">Source (Hebrew)</th><th style=\"text-align: left;\">Translation (English)</th></tr></thead>\r\n<tbody>\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\r\nשִׁ֥יר הַֽמַּעֲל֗וֹת לְדָ֫וִ֥ד\r\n</div></td>\r\n\r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\r\n<sup>1</sup> A song of ascents, of David. \r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\r\nהִנֵּ֣ה מַה־טּ֭וֹב וּמַה־נָּעִ֑ים\r\nשֶׁ֖בֶת אַחִ֣ים גַּם־יָֽחַד׃\r\n</div></td>\r\n\r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\r\nBehold, how good and how sweet \r\nfor brothers to dwell as one!\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\r\nכַּשֶּׁ֤מֶן הַטּ֨וֹב ׀ עַל־הָרֹ֗אשׁ\r\nיֹרֵ֗ד עַֽל־הַזָּקָ֥ן זְקַֽן־אַהֲרֹ֑ן\r\nשֶׁ֝יֹּרֵ֗ד עַל־פִּ֥י מִדּוֹתָֽיו׃\r\n</div></td>\r\n\r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\r\n<sup>2</sup> Like good oil on the head, \r\ndescending down the beard, Aharon’s beard, \r\ndescending the opening of his garbs.\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\r\nכְּטַל־חֶרְמ֗וֹן שֶׁיֹּרֵד֮ עַל־הַרְרֵ֢י צִ֫יּ֥וֹן\r\nכִּ֤י שָׁ֨ם ׀ צִוָּ֣ה יהוה אֶת־הַבְּרָכָ֑ה\r\nחַ֝יִּ֗ים עַד־הָעוֹלָֽם׃\r\n</div></td>\r\n\r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\r\n<sup>3</sup> Like the dew of Hermon, descending on the mountains of Ẓion, \r\nfor there the CAUSE commanded blessing, \r\nlife forevermore.\r\n</div></td></tr>\r\n</tbody></table>\r\n\r\n&nbsp;"
 }

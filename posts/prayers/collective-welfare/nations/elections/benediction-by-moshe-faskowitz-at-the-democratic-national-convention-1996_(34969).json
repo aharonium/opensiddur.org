@@ -8,18 +8,20 @@
             "bio": "Rabbi Moshe Faskowitz is rosh yeshivah of Yeshiva Madreigas HaAdam in Flushing Meadows, New York.",
             "website": "https://www.ymhad.org/rabbeim",
             "avatar": "https://opensiddur.org/wp-content/uploads/2021/01/moshe-faskowitz-96x96.png",
-            "profile_link": "https://opensiddur.org/profile/moshe-faskowitz"
+            "profile_link": "https://opensiddur.org/profile/moshe-faskowitz",
+            "id": 1235
         },
         {
             "name": "Aharon N. Varady (transcription)",
             "bio": "Aharon Varady (M.A.J.Ed./JTSA Davidson) is a volunteer transcriber for the Open Siddur Project. If you find any mistakes in his transcriptions, please <a href=\"/contact/\">let him know</a>. <em>Shgiyot mi yavin; Ministarot naqeni</em> <span lang=\"he\" class=\"scribe\">שְׁגִיאוֹת מִי־יָבִין; מִנִּסְתָּרוֹת נַקֵּנִי</span> \"Who can know all one's flaws? From hidden errors, correct me\" (Psalms 19:13). If you'd like to directly support his work, please consider donating via his <a href=\"https://www.patreon.com/aharonium\">Patreon account</a>. (Varady also <a href=\"/profile/aharon-varady-translation/\">translates prayers</a> and <a href=\"/profile/aharon-varady/\">contributes his own original work</a> besides serving as the primary <em>shammes</em> of the Open Siddur Project and its website, opensiddur.org.)",
             "website": "https://aharon.varady.net",
             "avatar": "https://opensiddur.org/wp-content/uploads/2013/12/Aharon-Varady-2002.jpg",
-            "profile_link": "https://opensiddur.org/profile/aharon-varady-transcription"
+            "profile_link": "https://opensiddur.org/profile/aharon-varady-transcription",
+            "id": 131
         }
     ],
     "date": "2021-01-03",
-    "last_updated": "2026-11-20",
+    "last_updated": "2026-12-03",
     "excerpt": "The full text of Rabbi Moshe Faskowitz’s invocation offered at the Democratic National Convention, August 27th, 1996.",
     "content": "<div class=\"english\" lang=\"eng-Latn\" style=\"font-size: 1.2em;\">\n<blockquote><p>Distinguished ladies and gentlemen of this convention, it is my honor and privilege tonight to both bless you and remind you of the sacred responsibility that you carry as bearers of the noble heritage of the Democratic Party, the party of Thomas Jefferson, author of our beloved Declaration of Independence, which defines the lofty goals and holy mission of this great and wonderful country. </p>\n<p>Jefferson&#8217;s immortal and inspired phrases, that all men are created equal and that they are endowed by their creator with certain inalienable rights laws, are actually the political restatement of the most fundamental concept in the Book of Genesis. We believe as an article of faith that all men and women in this world are created equally in the Divine image and that the highest mission of humanity is to respect, to nurture, and to protect that Divine spark that lives within us all.</p>\n<p>The fact is that we live in a world that has yet to embrace this eclectic principle universally. Too much suffering too much pain too much war and too much despair. We live in a world in which our most cherished spiritual and intellectual values are frequently disparaged and adherence to faith and humane values are too often mocked and dismissed. We live in a world in which policies and programs for the benefit of humanity are proclaimed, but the people themselves are apt to be forgotten. It is imperative that we bear in mind that the Democratic party has always reminded this country of the better angels of our nature, of our responsibility to protect the less fortunate, the poor, of the sick, the aged, and the disadvantaged, and to guarantee them the opportunity to enjoy the God-given blessings of this country. The Democratic party has always recognized that the greatness of our country lies in appreciating the right of each of its people to life, liberty, and the pursuit of happiness, no matter what their race or gender, their ethnic backgrounds or religious beliefs. Now standing on the threshold of the 21st century as an entire world turns to us for inspiration and leadership, the United States faces the challenge of translating these ancient and historic visions into a contemporary reality. Let us then pray.</p></blockquote>\n</div>\n<table style=\"margin-left: auto; margin-right: auto;\" class=\"draggable toggleable-table\">\n<thead>\n<tr>\n<th id=\"x\" style=\"text-align: right;\"><a href=\"/translate/\" target=\"_blank\" rel=\"noopener\">Contribute&nbsp;a&nbsp;translation</a></th>\n<th style=\"text-align: left;\">Source (English)</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\nAvinu shebaShamayim &#8212; our father in Heaven<br />\nbless these dedicated people<br />\nthis noble Democratic party,<br />\nits leaders &#8212; the leaders of our glorious country &#8212;<br />\nwith the wisdom, courage, and compassion<br />\nto spread throughout the land<br />\nthis principle of the infinite worth of man.<br />\nBestow upon them a sincere desire<br />\nto dedicate our country&#8217;s wealth and knowledge<br />\nand our bountiful natural and human resources<br />\nto creating a latter-day Garden of Eden<br />\nfor all of its citizens<br />\nin peace,<br />\nin freedom,<br />\nand in love for our fellow human beings<br />\nwith the universal respect<br />\nfor that Divine spark<br />\nthat lives within us all.<br />\nAnd may we thus show the way<br />\nfor the salvation of all of mankind.<br />\n<em>Amen</em>.\n</div>\n</td>\n</tr>\n</tbody>\n</table>\n<hr />\n<p>This is the full text of Rabbi Moshe Faskowitz’s benediction offered at the Democratic National Convention, August 27th, 1996, corrected from the closed-caption feed <a href=\"https://www.c-span.org/video/?c4899574/rabbi-moshe-faskowitz-1996-democratic-convention\">offered by C-SPAN</a>.</p>\n<h3>Source(s)</h3>\n<p><iframe width=530 height=312 src='https://www.c-span.org/video/standalone/?c4899574/rabbi-moshe-faskowitz-1996-democratic-convention' allowfullscreen='allowfullscreen' frameborder=0></iframe><span class=\"\" style=\"display:block;clear:both;height: 0px;margin-top: ;border-top-width:0px;border-bottom-width:0px;\"></span></p>\n<p>&nbsp;</p>\n",
     "categories": [
@@ -67,5 +69,55 @@
     },
     "source_link": "https://opensiddur.org/?p=34969",
     "permalink": "https://opensiddur.org/prayers/collective-welfare/nations/elections/benediction-by-moshe-faskowitz-at-the-democratic-national-convention-1996/",
-    "slug": "benediction-by-moshe-faskowitz-at-the-democratic-national-convention-1996"
+    "slug": "benediction-by-moshe-faskowitz-at-the-democratic-national-convention-1996",
+    "author_id": 1235,
+    "category_terms": [
+        {
+            "id": 2686,
+            "name": "&#x1f1fa;&#x1f1f8; United States of America"
+        },
+        {
+            "id": 775,
+            "name": "Elections &amp; Voting"
+        }
+    ],
+    "tag_terms": [
+        {
+            "id": 153,
+            "name": "20th century C.E."
+        },
+        {
+            "id": 1688,
+            "name": "58th century A.M."
+        },
+        {
+            "id": 1560,
+            "name": "Benediction"
+        },
+        {
+            "id": 4663,
+            "name": "Democratic National Convention 1996"
+        },
+        {
+            "id": 4496,
+            "name": "Democratic National Conventions"
+        },
+        {
+            "id": 2051,
+            "name": "English vernacular prayer"
+        },
+        {
+            "id": 350,
+            "name": "United States"
+        },
+        {
+            "id": 4662,
+            "name": "United States General Election 1996"
+        },
+        {
+            "id": 1642,
+            "name": "תחינות teḥinot"
+        }
+    ],
+    "content_raw": "<div class=\"english\" lang=\"eng-Latn\" style=\"font-size: 1.2em;\">\r\n<blockquote>Distinguished ladies and gentlemen of this convention, it is my honor and privilege tonight to both bless you and remind you of the sacred responsibility that you carry as bearers of the noble heritage of the Democratic Party, the party of Thomas Jefferson, author of our beloved Declaration of Independence, which defines the lofty goals and holy mission of this great and wonderful country. \r\n\r\nJefferson's immortal and inspired phrases, that all men are created equal and that they are endowed by their creator with certain inalienable rights laws, are actually the political restatement of the most fundamental concept in the Book of Genesis. We believe as an article of faith that all men and women in this world are created equally in the Divine image and that the highest mission of humanity is to respect, to nurture, and to protect that Divine spark that lives within us all.\r\n\r\nThe fact is that we live in a world that has yet to embrace this eclectic principle universally. Too much suffering too much pain too much war and too much despair. We live in a world in which our most cherished spiritual and intellectual values are frequently disparaged and adherence to faith and humane values are too often mocked and dismissed. We live in a world in which policies and programs for the benefit of humanity are proclaimed, but the people themselves are apt to be forgotten. It is imperative that we bear in mind that the Democratic party has always reminded this country of the better angels of our nature, of our responsibility to protect the less fortunate, the poor, of the sick, the aged, and the disadvantaged, and to guarantee them the opportunity to enjoy the God-given blessings of this country. The Democratic party has always recognized that the greatness of our country lies in appreciating the right of each of its people to life, liberty, and the pursuit of happiness, no matter what their race or gender, their ethnic backgrounds or religious beliefs. Now standing on the threshold of the 21st century as an entire world turns to us for inspiration and leadership, the United States faces the challenge of translating these ancient and historic visions into a contemporary reality. Let us then pray.</blockquote>\r\n</div>\r\n\r\n<table style=\"margin-left: auto; margin-right: auto;\" class=\"draggable toggleable-table\">\r\n<thead><tr><th id=\"x\" style=\"text-align: right;\"><a href=\"/translate/\" target=\"_blank\" rel=\"noopener\">Contribute&nbsp;a&nbsp;translation</a></th><th style=\"text-align: left;\">Source (English)</th></tr></thead>\r\n<tbody>\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\n\r\n</div></td>\r\n \r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\nAvinu shebaShamayim -- our father in Heaven \r\nbless these dedicated people \r\nthis noble Democratic party, \r\nits leaders -- the leaders of our glorious country --\r\nwith the wisdom, courage, and compassion \r\nto spread throughout the land \r\nthis principle of the infinite worth of man.\r\nBestow upon them a sincere desire \r\nto dedicate our country's wealth and knowledge \r\nand our bountiful natural and human resources \r\nto creating a latter-day Garden of Eden \r\nfor all of its citizens \r\nin peace, \r\nin freedom, \r\nand in love for our fellow human beings \r\nwith the universal respect \r\nfor that Divine spark \r\nthat lives within us all. \r\nAnd may we thus show the way \r\nfor the salvation of all of mankind. \r\n<em>Amen</em>.\r\n</div></td></tr>\r\n</tbody></table>\r\n\r\n<hr />\r\n\r\nThis is the full text of Rabbi Moshe Faskowitz’s benediction offered at the Democratic National Convention, August 27th, 1996, corrected from the closed-caption feed <a href=\"https://www.c-span.org/video/?c4899574/rabbi-moshe-faskowitz-1996-democratic-convention\">offered by C-SPAN</a>.\r\n\r\n\r\n<h3>Source(s)</h3>\r\n\r\n<iframe width=530 height=312 src='https://www.c-span.org/video/standalone/?c4899574/rabbi-moshe-faskowitz-1996-democratic-convention' allowfullscreen='allowfullscreen' frameborder=0></iframe>[spacer]\r\n\r\n&nbsp;"
 }

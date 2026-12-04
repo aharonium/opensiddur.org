@@ -8,25 +8,28 @@
             "bio": "Rabbi Arthur Waskow (1933-2025) was the director of <a href=\"http://www.theshalomcenter.org\">The Shalom Center</a>. In 2013, Rabbi Waskow received T’ruah’s first Lifetime Achievement Award as a “Human Rights Hero.” His chapter, “Jewish Environmental Ethics: Adam and Adamah,” appears in Oxford Handbook of Jewish Ethics and Morality (Dorff &amp; Crane, eds.; Oxford Univ. Press, 2013). Rabbi Waskow is the author of 22 books including <em>Godwrestling</em>, <em>Seasons of Our Joy</em> (JPS, 2012), and <em>Down-to-Earth Judaism: Food, Money, Sex, and the Rest of Life</em>. With Sister Joan Chittister and Murshid Saadi Shakur Chisht he co-authored <em>The Tent of Abraham: Stories of Hope and Peace for Jews, Christians, and Muslims</em>, and with with Rabbi Phyllis Berman wrote <em>Freedom Journeys: Exodus &amp; Wilderness Across Millennia</em> (Jewish Lts, 2011). He edited <em>Torah of the Earth</em> (two volumes, eco-Jewish thought from earliest Torah to our own generation).  These pioneering books on eco-Judaism are available at discount from “<a href=\"https://salsa.democracyinaction.org/o/602/t/4180/shop/shop.jsp?storefront_KEY=698\">Shouk Shalom</a>,” The Shalom center's online bookstore.",
             "website": "https://en.wikipedia.org/wiki/Arthur_Waskow",
             "avatar": "https://opensiddur.org/wp-content/uploads/2013/07/arthur-waskow-96x96.jpg",
-            "profile_link": "https://opensiddur.org/profile/arthur-waskow"
+            "profile_link": "https://opensiddur.org/profile/arthur-waskow",
+            "id": 41
         },
         {
             "name": "the Mesorah (TaNaKh)",
             "bio": "The Mesorah (Heb: <span class=\"hebrew\">מָסוֹרָה</span>) a/k/a, the Masoretic text is the authoritative Hebrew and Aramaic text of the TaNaKh for Karaite and Rabbinic Judaism. It was primarily copied, edited and distributed by a group of Jews known as the Masoretes between the 7th and 10th centuries CE. The Masoretic Text defines the Jewish canon and its precise letter-text, with its vocalization and accentuation known as the Masorah.",
             "website": "https://en.wikipedia.org/wiki/Masoretic_Text",
             "avatar": "https://opensiddur.org/wp-content/uploads/2020/02/masoretic-text-96x96.jpg",
-            "profile_link": "https://opensiddur.org/profile/mesorah"
+            "profile_link": "https://opensiddur.org/profile/mesorah",
+            "id": 470
         },
         {
             "name": "Unknown",
             "bio": "Sometimes the best we can do in attributing a historical work is to indicate the period and place it was written, the first prayer book it may have been printed in, or the archival collection in which the manuscript was found. We invite the public to help to attribute all works to their original composers. If you know something not mentioned in the commentary offered, please leave a comment or <a href=\"/contact/\">contact us</a>.",
             "website": "",
             "avatar": "https://opensiddur.org/wp-content/uploads/2014/11/Keith-Evans-Green-Tree-Yellow-Field-CC-BY-SA-250x250.jpg",
-            "profile_link": "https://opensiddur.org/profile/unknown"
+            "profile_link": "https://opensiddur.org/profile/unknown",
+            "id": 295
         }
     ],
     "date": "2021-07-16",
-    "last_updated": "2026-11-20",
+    "last_updated": "2026-12-03",
     "excerpt": "Psalms 148 in Hebrew with an interpretive translation in English by Arthur Waskow. ",
     "content": "<table style=\"margin-left: auto; margin-right: auto;\" class=\"draggable toggleable-table\">\n<thead>\n<tr>\n<th id=\"x\" style=\"text-align: right;\">Source (Hebrew)</th>\n<th style=\"text-align: left;\">Translation (English)</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\nהַ֥לְלוּ יָ֨הּ ׀ הַֽלְל֣וּ אֶת־יְ֭הוָה מִן־הַשָּׁמַ֑יִם<br />\nהַֽ֝לְל֗וּהוּ בַּמְּרוֹמִֽים׃<br />\nהַֽלְל֥וּהוּ כָל־מַלְאָכָ֑יו<br />\nהַֽ֝לְל֗וּהוּ כָּל־צבאו [צְבָאָֽיו]׃<br />\nהַֽ֭לְלוּהוּ שֶׁ֣מֶשׁ וְיָרֵ֑חַ<br />\nהַ֝לְל֗וּהוּ כָּל־כּ֥וֹכְבֵי אֽוֹר׃<br />\nהַֽ֭לְלוּהוּ שְׁמֵ֣י הַשָּׁמָ֑יִם<br />\nוְ֝הַמַּ֗יִם אֲשֶׁ֤ר ׀ מֵעַ֬ל הַשָּׁמָֽיִם׃<br />\nיְֽ֭הַֽלְלוּ אֶת־שֵׁ֣ם יְהוָ֑ה<br />\nכִּ֤י ה֭וּא צִוָּ֣ה וְנִבְרָֽאוּ׃<br />\nוַיַּעֲמִידֵ֣ם לָעַ֣ד לְעוֹלָ֑ם<br />\nחָק־נָ֝תַ֗ן וְלֹ֣א יַעֲבֽוֹר׃\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\nPraise Yahh the Breath of Life from the heavens,<br />\nPraise Yah in the heights,<br />\nPraise Yah, you messengers;<br />\nPraise Yah, you multitudes!<br />\nPraise Yah, sun and moon<br />\nAnd praise, all you light-filled stars!<br />\nPraise Yah, Heavens beyond the heavens.<br />\nPraise Yah, waters beneath the heavens.<br />\nPraise the Name of YHVH/ Yahh Breath of Life,<br />\nFor through Its intertwining all comes to Be,<br />\nEach finds its place in the dance of All:<br />\nYHVH/ Yahh carves them a role that no one can erase.\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\nהַֽלְל֣וּ אֶת־יְ֭הוָה מִן־הָאָ֑רֶץ<br />\nתַּ֝נִּינִ֗ים וְכָל־תְּהֹמֽוֹת׃<br />\nאֵ֣שׁ וּ֭בָרָד שֶׁ֣לֶג וְקִיט֑וֹר<br />\nר֥וּחַ סְ֝עָרָ֗ה עֹשָׂ֥ה דְבָרֽוֹ׃<br />\nהֶהָרִ֥ים וְכָל־גְּבָע֑וֹת<br />\nעֵ֥ץ פְּ֝רִ֗י וְכָל־אֲרָזִֽים׃<br />\nהַֽחַיָּ֥ה וְכָל־בְּהֵמָ֑ה<br />\nרֶ֝֗מֶשׂ וְצִפּ֥וֹר כָּנָֽף׃<br />\nמַלְכֵי־אֶ֭רֶץ וְכָל־לְאֻמִּ֑ים<br />\nשָׂ֝רִ֗ים וְכָל־שֹׁ֥פְטֵי אָֽרֶץ׃<br />\nבַּחוּרִ֥ים וְגַם־בְּתוּל֑וֹת<br />\nזְ֝קֵנִ֗ים עִם־נְעָרִֽים׃\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\nSo sing praise, all that is earthy and grounded,<br />\nAll that flows in the deeps like the great sea-monsters,<br />\nFire and hail, snow and fog,<br />\nStorm-winds blowing from the Mouth of God.<br />\nLofty mountains, gentle hills,<br />\nFruit trees and evergreens,<br />\nRoaring beasts and lowing herds,<br />\nCrawly bugs and soaring birds,<br />\nPowerful rulers and empowered peoples,<br />\nProsecutors and public defenders,<br />\nMen and women sprouting promise,<br />\nBearded elders bent by life and beardless youth not yet on path,\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\nיְהַלְל֤וּ ׀ אֶת־שֵׁ֬ם יְהוָ֗ה<br />\nכִּֽי־נִשְׂגָּ֣ב שְׁמ֣וֹ לְבַדּ֑וֹ<br />\nה֝וֹד֗וֹ עַל־אֶ֥רֶץ וְשָׁמָֽיִם׃<br />\nוַיָּ֤רֶם קֶ֨רֶן׀ לְעַמּ֡וֹ<br />\nתְּהִלָּ֤ה לְֽכָל־חֲסִידָ֗יו<br />\nלִבְנֵ֣י יִ֭שְׂרָאֵל עַֽם־קְרֹב֗וֹ<br />\nהַֽלְלוּ־יָֽהּ׃\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\nAll sing praise to the Breath of Life —<br />\nFor Yahh stands alone in radiance,<br />\nFilling with splendor earth and sky,<br />\nMaking all peoples a horn of plenty.<br />\nFor the sake of all who love Yahh<br />\nOr who come near through Wrestling God,<br />\nLet us praise the Breath of Life — Hallelu-YAH!\n</div>\n</td>\n</tr>\n</tbody>\n</table>\n<hr />\n<p>Rabbi Arthur Waskow&#8217;s translation of Psalms 148 is shared from his &#8220;<a href=\"https://opensiddur.org/?p=8984\">Eikhah &#8212; Lamentation for the Earth</a>&#8221; service. I have set his translation side-by-side with the Masoretic text of the psalm. &#8211;Aharon Varady</p>\n<p>&nbsp;</p>\n",
     "categories": [
@@ -71,5 +74,43 @@
     },
     "source_link": "https://opensiddur.org/?p=38178",
     "permalink": "https://opensiddur.org/readings-and-sourcetexts/mekorot/tanakh/ketuvim/sifrei-emet/tehilim/book-five/psalms-148-hallelu-yah-translation-by-arthur-waskow/",
-    "slug": "psalms-148-hallelu-yah-translation-by-arthur-waskow"
+    "slug": "psalms-148-hallelu-yah-translation-by-arthur-waskow",
+    "author_id": 41,
+    "category_terms": [
+        {
+            "id": 6697,
+            "name": "Psalms 148"
+        },
+        {
+            "id": 3015,
+            "name": "Tehilim Book 5 (Psalms 107–150)"
+        }
+    ],
+    "tag_terms": [
+        {
+            "id": 2882,
+            "name": "devotional interpretation"
+        },
+        {
+            "id": 1227,
+            "name": "hymns of creation"
+        },
+        {
+            "id": 264,
+            "name": "interpretive translation"
+        },
+        {
+            "id": 2889,
+            "name": "Psalms 148"
+        },
+        {
+            "id": 2885,
+            "name": "הללו־יה hallelu-yah"
+        },
+        {
+            "id": 2884,
+            "name": "פסוקי דזמרה pesuqei dezimrah"
+        }
+    ],
+    "content_raw": "<table style=\"margin-left: auto; margin-right: auto;\" class=\"draggable toggleable-table\">\r\n<thead><tr><th id=\"x\" style=\"text-align: right;\">Source (Hebrew)</th><th style=\"text-align: left;\">Translation (English)</th></tr></thead>\r\n<tbody>\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\nהַ֥לְלוּ יָ֨הּ ׀ הַֽלְל֣וּ אֶת־יְ֭הוָה מִן־הַשָּׁמַ֑יִם \r\nהַֽ֝לְל֗וּהוּ בַּמְּרוֹמִֽים׃\r\nהַֽלְל֥וּהוּ כָל־מַלְאָכָ֑יו \r\nהַֽ֝לְל֗וּהוּ כָּל־צבאו [צְבָאָֽיו]׃\r\nהַֽ֭לְלוּהוּ שֶׁ֣מֶשׁ וְיָרֵ֑חַ \r\nהַ֝לְל֗וּהוּ כָּל־כּ֥וֹכְבֵי אֽוֹר׃\r\nהַֽ֭לְלוּהוּ שְׁמֵ֣י הַשָּׁמָ֑יִם \r\nוְ֝הַמַּ֗יִם אֲשֶׁ֤ר ׀ מֵעַ֬ל הַשָּׁמָֽיִם׃\r\nיְֽ֭הַֽלְלוּ אֶת־שֵׁ֣ם יְהוָ֑ה \r\nכִּ֤י ה֭וּא צִוָּ֣ה וְנִבְרָֽאוּ׃\r\nוַיַּעֲמִידֵ֣ם לָעַ֣ד לְעוֹלָ֑ם \r\nחָק־נָ֝תַ֗ן וְלֹ֣א יַעֲבֽוֹר׃\r\n</div></td>\r\n\r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\nPraise Yahh the Breath of Life from the heavens,\r\nPraise Yah in the heights,\r\nPraise Yah, you messengers; \r\nPraise Yah, you multitudes!\r\nPraise Yah, sun and moon\r\nAnd praise, all you light-filled stars!\r\nPraise Yah, Heavens beyond the heavens.\r\nPraise Yah, waters beneath the heavens.\r\nPraise the Name of YHVH/ Yahh Breath of Life,\r\nFor through Its intertwining all comes to Be,\r\nEach finds its place in the dance of All:\r\nYHVH/ Yahh carves them a role that no one can erase.\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\nהַֽלְל֣וּ אֶת־יְ֭הוָה מִן־הָאָ֑רֶץ \r\nתַּ֝נִּינִ֗ים וְכָל־תְּהֹמֽוֹת׃\r\nאֵ֣שׁ וּ֭בָרָד שֶׁ֣לֶג וְקִיט֑וֹר \r\nר֥וּחַ סְ֝עָרָ֗ה עֹשָׂ֥ה דְבָרֽוֹ׃\r\nהֶהָרִ֥ים וְכָל־גְּבָע֑וֹת \r\nעֵ֥ץ פְּ֝רִ֗י וְכָל־אֲרָזִֽים׃\r\nהַֽחַיָּ֥ה וְכָל־בְּהֵמָ֑ה \r\nרֶ֝֗מֶשׂ וְצִפּ֥וֹר כָּנָֽף׃\r\nמַלְכֵי־אֶ֭רֶץ וְכָל־לְאֻמִּ֑ים \r\nשָׂ֝רִ֗ים וְכָל־שֹׁ֥פְטֵי אָֽרֶץ׃\r\nבַּחוּרִ֥ים וְגַם־בְּתוּל֑וֹת \r\nזְ֝קֵנִ֗ים עִם־נְעָרִֽים׃\r\n</div></td>\r\n\r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\nSo sing praise, all that is earthy and grounded,\r\nAll that flows in the deeps like the great sea-monsters,\r\nFire and hail, snow and fog,\r\nStorm-winds blowing from the Mouth of God.\r\nLofty mountains, gentle hills,\r\nFruit trees and evergreens,\r\nRoaring beasts and lowing herds,\r\nCrawly bugs and soaring birds,\r\nPowerful rulers and empowered peoples,\r\nProsecutors and public defenders,\r\nMen and women sprouting promise,\r\nBearded elders bent by life and beardless youth not yet on path,\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\nיְהַלְל֤וּ ׀ אֶת־שֵׁ֬ם יְהוָ֗ה \r\nכִּֽי־נִשְׂגָּ֣ב שְׁמ֣וֹ לְבַדּ֑וֹ \r\nה֝וֹד֗וֹ עַל־אֶ֥רֶץ וְשָׁמָֽיִם׃\r\nוַיָּ֤רֶם קֶ֨רֶן׀ לְעַמּ֡וֹ \r\nתְּהִלָּ֤ה לְֽכָל־חֲסִידָ֗יו \r\nלִבְנֵ֣י יִ֭שְׂרָאֵל עַֽם־קְרֹב֗וֹ \r\nהַֽלְלוּ־יָֽהּ׃\r\n</div></td>\r\n\r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\nAll sing praise to the Breath of Life —\r\nFor Yahh stands alone in radiance,\r\nFilling with splendor earth and sky,\r\nMaking all peoples a horn of plenty.\r\nFor the sake of all who love Yahh\r\nOr who come near through Wrestling God,\r\nLet us praise the Breath of Life — Hallelu-YAH!\r\n</div></td></tr>\r\n</tbody></table>\r\n\r\n<hr />\r\n\r\nRabbi Arthur Waskow's translation of Psalms 148 is shared from his \"<a href=\"https://opensiddur.org/?p=8984\">Eikhah -- Lamentation for the Earth</a>\" service. I have set his translation side-by-side with the Masoretic text of the psalm. --Aharon Varady\r\n\r\n&nbsp;\r\n"
 }

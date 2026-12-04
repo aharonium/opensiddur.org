@@ -8,18 +8,20 @@
             "bio": "Joshua Boettiger is the rabbi and spiritual leader of Temple Emek Shalom in Ashland, Oregon. Prior to this, he served as the rabbi of Congregation Beth El in Bennington, Vermont. He is a graduate of the Reconstructionist Rabbinical College in Philadelphia, and is a Rabbis Without Borders Fellow. He has served on the Boards of Rabbis for Human Rights North America, Vermont Interfaith Power and Light, and was the Vermont coordinator of the Jewish Justice Initiative. Rabbi Boettiger teaches Jewish meditation on a weekly basis and leads twice yearly silent retreats with his wife, Rabbi Vanessa Boettiger. He has taught at Williams College, Southern Vermont College, and been a scholar in residence at different locations around the country, teaching on topics ranging from modern Jewish thought to biblical Hebrew to the history of Jewish poetry. Rabbi Boettiger has an abiding interest in sacred spaces and continues to work as a builder of ritual structures – from sukkahs and chuppahs to prayer/meditation spaces. He has published articles in <em>Parabola</em>, <em>Zeek</em> and other online magazines.",
             "website": "http://emekshalom.org/about-us/clergy/",
             "avatar": "https://opensiddur.org/wp-content/uploads/2013/07/joshua-boettiger-96x96.jpg",
-            "profile_link": "https://opensiddur.org/profile/joshua-boettiger"
+            "profile_link": "https://opensiddur.org/profile/joshua-boettiger",
+            "id": 39
         },
         {
             "name": "T'ruah: The Rabbinic Call for Human Rights",
             "bio": "Founded 2002, <a href=\"http://truah.org\">T'ruah: The Rabbinic Call for Human Rights</a>, (formerly Rabbis for Human Rights - North America) is a multi-denominational rabbinical organization dedicated to giving voice to the tradition of human rights in Judaism.",
             "website": "http://truah.org",
             "avatar": "https://opensiddur.org/wp-content/uploads/2013/07/Truah-96x96.png",
-            "profile_link": "https://opensiddur.org/profile/truah"
+            "profile_link": "https://opensiddur.org/profile/truah",
+            "id": 215
         }
     ],
     "date": "2011-04-11",
-    "last_updated": "2026-11-20",
+    "last_updated": "2026-12-03",
     "excerpt": "We are grateful to Rabbi Joshua Boettinger and Rabbis for Human Rights--North America (RHR-NA) for sharing the following petitionary prayer, A Misheberakh for Victims of Slavery. Originally published by RHR-NA on <a href=\"http://www.rhr-na.org/resource/misheberach-for-victims-of-slavery\">their website</a> in 2009, the prayer attends to the desperate need to eradicate all forms of <a href=\"rhr-na.org/pesach\">slavery that persist today</a>, especially in advance of the holiday celebrating our <em>Z'man Cheruteinu</em>, the season of our freedom, every Spring, every Pesaḥ.",
     "content": "<table style=\"margin-left: auto; margin-right: auto;\" class=\"draggable toggleable-table\">\n<thead>\n<tr>\n<th id=\"x\" style=\"text-align: right;\">Source (Hebrew)</th>\n<th style=\"text-align: left;\">Translation (English)</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\nמי שברך אבותינו ואמותינו<br />\nוהוציאנו ממצרים<br />\nופדנו מבית עבדים׃<br />\n הוא יברך וירפא את הסובלים בעבדות<br />\n ויוציאם לדרך חרות,<br />\nחמדה טובה ורחבה.‏\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\nMay the One who blessed our ancestors,<br />\nwho brought us out of the land of Egypt<br />\nand freed us from being at home in slavery,<br />\nbless and heal those who are now suffering in slavery<br />\nand bring them on the path to freedom,<br />\nbeautiful, bountiful, and expansive.\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\nיי יחזקם ויחון אותם באומץ לב ואמונה<br />\nלמען יחיו.<br />\n כן יחון אותנו בחיזוק, אומץ לב ואמונה<br />\nכדי שנרדוף צדק למען חרותם של כל יושבי תבל.‏\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\nMay <em>Adonai</em> give them strength, courage, and faith<br />\nin order that they may live,<br />\nand may <em>Adonai</em> give us strength, courage and faith<br />\nto pursue justice for the sake of the freedom of all humanity.\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\nולא ידע אף אדם את בושתה והשפלתה של העבדות<br />\n וכדי שנוכל כולנו לעבוד את יי כפי שנבראנו על ידיו &#8212;<br />\n כבני חורין<br />\nונאמר אמן.‏\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\nMay no one again know the shame and humiliation of slavery<br />\nand may we – all of us – be able to serve <em>Adonai</em> as we were created &#8212;<br />\nas free men, women, and children.<br />\nAnd let us say: <em>Amen</em>.\n</td>\n</tr>\n</tbody>\n</table>\n<hr />\n<p>We are grateful to Rabbi Joshua Boettiger and Rabbis for Human Rights&#8211;North America (RHR-NA) for sharing the following petitionary prayer, A Mi Sheberakh for Victims of Slavery. Originally published by RHR-NA on <a href=\"http://web.archive.org/web/20111104105809/http://www.rhr-na.org/documents/Misheberach-for-victims-slavery.pdf\">their website</a> in 2009, the prayer attends to the desperate need to eradicate all forms of <a href=\"http://web.archive.org/web/20120104154440/http://www.rhr-na.org/resources/holidays/passover.html\">slavery that persist today</a>, especially in advance of the holiday celebrating our <em>Z&#8217;man Cheruteinu</em>, the season of our freedom, every Spring, every Pesaḥ.</p>\n",
     "categories": [
@@ -66,5 +68,51 @@
     },
     "source_link": "https://opensiddur.org/?p=3079",
     "permalink": "https://opensiddur.org/prayers/collective-welfare/trouble/captivity/mi-sheberakh-for-victims-of-slavery-by-joshua-boettiger/",
-    "slug": "mi-sheberakh-for-victims-of-slavery-by-joshua-boettiger"
+    "slug": "mi-sheberakh-for-victims-of-slavery-by-joshua-boettiger",
+    "author_id": 39,
+    "category_terms": [
+        {
+            "id": 5162,
+            "name": "After the Aliyot"
+        },
+        {
+            "id": 3725,
+            "name": "Pesaḥ Yamei Ḥag"
+        },
+        {
+            "id": 1106,
+            "name": "Slavery &amp; Captivity"
+        }
+    ],
+    "tag_terms": [
+        {
+            "id": 1663,
+            "name": "21st century C.E."
+        },
+        {
+            "id": 1688,
+            "name": "58th century A.M."
+        },
+        {
+            "id": 1083,
+            "name": "human trafficking"
+        },
+        {
+            "id": 493,
+            "name": "North America"
+        },
+        {
+            "id": 255,
+            "name": "slavery"
+        },
+        {
+            "id": 1104,
+            "name": "מי שברך mi sheberakh"
+        },
+        {
+            "id": 1437,
+            "name": "Needing Vocalization"
+        }
+    ],
+    "content_raw": "<table style=\"margin-left: auto; margin-right: auto;\" class=\"draggable toggleable-table\">\r\n<thead><tr><th id=\"x\" style=\"text-align: right;\">Source (Hebrew)</th><th style=\"text-align: left;\">Translation (English)</th></tr></thead>\r\n<tbody>\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\nמי שברך אבותינו ואמותינו \r\nוהוציאנו ממצרים \r\nופדנו מבית עבדים׃\r\n הוא יברך וירפא את הסובלים בעבדות\r\n ויוציאם לדרך חרות, \r\nחמדה טובה ורחבה.‏\r\n</div></td>\r\n \r\n<td style=\"vertical-align:top;\"><div class=\"english\" lang=\"eng-Latn\">\r\nMay the One who blessed our ancestors, \r\nwho brought us out of the land of Egypt \r\nand freed us from being at home in slavery, \r\nbless and heal those who are now suffering in slavery \r\nand bring them on the path to freedom, \r\nbeautiful, bountiful, and expansive.\r\n</td>\r\n</tr>\r\n<tr>\r\n<td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\nיי יחזקם ויחון אותם באומץ לב ואמונה \r\nלמען יחיו.\r\n כן יחון אותנו בחיזוק, אומץ לב ואמונה \r\nכדי שנרדוף צדק למען חרותם של כל יושבי תבל.‏\r\n</div></td>\r\n \r\n<td style=\"vertical-align:top;\"><div class=\"english\" lang=\"eng-Latn\">\r\nMay <em>Adonai</em> give them strength, courage, and faith \r\nin order that they may live, \r\nand may <em>Adonai</em> give us strength, courage and faith \r\nto pursue justice for the sake of the freedom of all humanity.\r\n</td>\r\n</tr>\r\n<tr>\r\n<td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\nולא ידע אף אדם את בושתה והשפלתה של העבדות\r\n וכדי שנוכל כולנו לעבוד את יי כפי שנבראנו על ידיו --\r\n כבני חורין \r\nונאמר אמן.‏\r\n</div></td>\r\n \r\n<td style=\"vertical-align:top;\"><div class=\"english\" lang=\"eng-Latn\">\r\nMay no one again know the shame and humiliation of slavery \r\nand may we – all of us – be able to serve <em>Adonai</em> as we were created --\r\nas free men, women, and children. \r\nAnd let us say: <em>Amen</em>.\r\n</td>\r\n</tr>\r\n</tbody></table>\r\n\r\n<hr />\r\n\r\nWe are grateful to Rabbi Joshua Boettiger and Rabbis for Human Rights--North America (RHR-NA) for sharing the following petitionary prayer, A Mi Sheberakh for Victims of Slavery. Originally published by RHR-NA on <a href=\"http://web.archive.org/web/20111104105809/http://www.rhr-na.org/documents/Misheberach-for-victims-slavery.pdf\">their website</a> in 2009, the prayer attends to the desperate need to eradicate all forms of <a href=\"http://web.archive.org/web/20120104154440/http://www.rhr-na.org/resources/holidays/passover.html\">slavery that persist today</a>, especially in advance of the holiday celebrating our <em>Z'man Cheruteinu</em>, the season of our freedom, every Spring, every Pesaḥ."
 }

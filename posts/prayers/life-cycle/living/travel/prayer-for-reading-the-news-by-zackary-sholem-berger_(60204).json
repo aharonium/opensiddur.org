@@ -8,11 +8,12 @@
             "bio": "Zackary Sholem Berger is a poet in English, Yiddish, and Hebrew living in Baltimore, where he is a member of Beth Am and Hinenu.",
             "website": "https://linktr.ee/zackarysholemberger",
             "avatar": "https://opensiddur.org/wp-content/uploads/2019/07/zackary-sholem-berger-e1674562149154-96x96.jpg",
-            "profile_link": "https://opensiddur.org/profile/zackary-sholem-berger"
+            "profile_link": "https://opensiddur.org/profile/zackary-sholem-berger",
+            "id": 661
         }
     ],
     "date": "2025-02-23",
-    "last_updated": "2026-11-20",
+    "last_updated": "2026-12-03",
     "excerpt": "This is a prayer for reading the news, composed at the request of Rabbi Ariana Katz of <a href=\"https://www.hinenubaltimore.org/\">Hinenu</a> (Baltimore, Maryland). It is written in Hebrew, English, and Yiddish.",
     "content": "<div class=\"english\" lang=\"eng-Latn\" style=\"font-size: 1.2em;\">\nThis is a prayer for reading the news, composed at the request of Rabbi Ariana Katz of <a href=\"https://www.hinenubaltimore.org/\">Hinenu</a> (Baltimore, Maryland). It is written in Hebrew, English, and Yiddish.\n</div>\n<hr />\n<table style=\"margin-left: auto;margin-right: auto;\" class=\"draggable toggleable-table\">\n<thead>\n<tr>\n<th id=\"x\" style=\"text-align: right;\">Source (Hebrew)</th>\n<th style=\"text-align: left;\">Source (English)</th>\n<th style=\"text-align: right;\">Source (Yiddish)</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\n&nbsp;<br />\nמִי יִתֶּן לִּי אֵבֶר כַּיּוֹנָה<br />\nוְאֶתְעוֹפֵף לְעוֹלָם חָדָשׁ<br />\nוְאֶקְרָא אֶת הַחֲדָשׁוֹת<br />\nוְאֶקְרַע אֶת לִבִּי<br />\nוְאֶתְבּוֹדֵד.<br />\nוְאַתָּה כְּבָר חִדַּשְׁתָּ אֶת עוֹלָם שֶׁל מָחָר –<br />\nאֲנִי אֶתְחַדֵּשׁ.<br />\nאֲנַחְנוּ הַיָּשָׁן וְהֶחָדָשׁ<br />\nבְּמִילָה שֶׁעוֹד לֹא קָרְאֵנוּ<br />\nבָּעוֹלָם שֶׁיָּעוּף לְשִׂיא אַחֵר.\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\n&nbsp;<br />\nLike a dove<br />\nLet me fly to a new world<br />\nWhere I will read the news<br />\nTear open my heart<br />\nAnd be alone.<br />\nTomorrow’s world you have renewed.<br />\nI will be renewed.<br />\nWe are the old and new<br />\nIn a word we have not yet read<br />\nIn a world soaring to another peak.\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"yiddish\" lang=\"yid-Hebr\" style=\"text-align: right;\">\nװער װעט מיר געבן<br />\nאַ פֿליגל פֿון אַ טױב<br />\nאַװעקצופֿליִען צו אַ פֿרישער װעלט<br />\nװוּ איך װעל לײענען די נײַעס<br />\nצערײַסן מײַן האַרץ<br />\nאון זײַן אַלײן.<br />\nדי מאָרגנדיקע װעלט האָסט שױן באַנײַט.<br />\nאיך װעל איך אַלײן באַנײַען..<br />\nאַלט מיט נײַ זײַנען מיר<br />\nאין אַ װאָרט נאָך נישט געלײענט<br />\nאין אַ װעלט װאָס פֿליִט ביז אַן אַנדערן שפּיץ.\n</div>\n</td>\n</tr>\n</tbody>\n</table>\n<p>&nbsp;</p>\n",
     "categories": [
@@ -56,5 +57,39 @@
     },
     "source_link": "https://opensiddur.org/?p=60204",
     "permalink": "https://opensiddur.org/prayers/life-cycle/living/travel/prayer-for-reading-the-news-by-zackary-sholem-berger/",
-    "slug": "prayer-for-reading-the-news-by-zackary-sholem-berger"
+    "slug": "prayer-for-reading-the-news-by-zackary-sholem-berger",
+    "author_id": 661,
+    "category_terms": [
+        {
+            "id": 802,
+            "name": "Learning, Study, and School"
+        },
+        {
+            "id": 799,
+            "name": "Travel"
+        }
+    ],
+    "tag_terms": [
+        {
+            "id": 1663,
+            "name": "21st century C.E."
+        },
+        {
+            "id": 1688,
+            "name": "58th century A.M."
+        },
+        {
+            "id": 2018,
+            "name": "Prayers as poems"
+        },
+        {
+            "id": 3310,
+            "name": "לב נשבר lev nishbar"
+        },
+        {
+            "id": 3992,
+            "name": "עדות witnessing"
+        }
+    ],
+    "content_raw": "<div class=\"english\" lang=\"eng-Latn\" style=\"font-size: 1.2em;\">\r\nThis is a prayer for reading the news, composed at the request of Rabbi Ariana Katz of <a href=\"https://www.hinenubaltimore.org/\">Hinenu</a> (Baltimore, Maryland). It is written in Hebrew, English, and Yiddish.\r\n</div>\r\n\r\n<hr />\r\n\r\n<table style=\"margin-left: auto;margin-right: auto;\" class=\"draggable toggleable-table\">\r\n<thead><tr><th id=\"x\" style=\"text-align: right;\">Source (Hebrew)</th><th style=\"text-align: left;\">Source (English)</th><th style=\"text-align: right;\">Source (Yiddish)</th></tr></thead>\r\n<tbody>\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\r\n&nbsp;\r\nמִי יִתֶּן לִּי אֵבֶר כַּיּוֹנָה\r\nוְאֶתְעוֹפֵף לְעוֹלָם חָדָשׁ\r\nוְאֶקְרָא אֶת הַחֲדָשׁוֹת\r\nוְאֶקְרַע אֶת לִבִּי\r\nוְאֶתְבּוֹדֵד. \r\nוְאַתָּה כְּבָר חִדַּשְׁתָּ אֶת עוֹלָם שֶׁל מָחָר –\r\nאֲנִי אֶתְחַדֵּשׁ.\r\nאֲנַחְנוּ הַיָּשָׁן וְהֶחָדָשׁ\r\nבְּמִילָה שֶׁעוֹד לֹא קָרְאֵנוּ\r\nבָּעוֹלָם שֶׁיָּעוּף לְשִׂיא אַחֵר.\r\n</div></td>\r\n\r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\r\n&nbsp;\r\nLike a dove\r\nLet me fly to a new world\r\nWhere I will read the news\r\nTear open my heart\r\nAnd be alone.\r\nTomorrow’s world you have renewed.\r\nI will be renewed.\r\nWe are the old and new\r\nIn a word we have not yet read\r\nIn a world soaring to another peak. \r\n</div></td>\r\n\r\n<td style=\"vertical-align:top;\">\r\n<div class=\"yiddish\" lang=\"yid-Hebr\" style=\"text-align: right;\">\r\nװער װעט מיר געבן\r\nאַ פֿליגל פֿון אַ טױב\r\nאַװעקצופֿליִען צו אַ פֿרישער װעלט\r\nװוּ איך װעל לײענען די נײַעס\r\nצערײַסן מײַן האַרץ\r\nאון זײַן אַלײן.\r\nדי מאָרגנדיקע װעלט האָסט שױן באַנײַט.\r\nאיך װעל איך אַלײן באַנײַען..\r\nאַלט מיט נײַ זײַנען מיר\r\nאין אַ װאָרט נאָך נישט געלײענט\r\nאין אַ װעלט װאָס פֿליִט ביז אַן אַנדערן שפּיץ. \r\n</div></td></tr>\r\n</tbody></table>\r\n\r\n&nbsp;"
 }

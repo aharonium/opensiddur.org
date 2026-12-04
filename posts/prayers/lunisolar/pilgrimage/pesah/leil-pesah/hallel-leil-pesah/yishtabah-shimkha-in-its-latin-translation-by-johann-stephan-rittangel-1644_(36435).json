@@ -8,32 +8,36 @@
             "bio": "Johann Stephan Rittangel (Latin: Rittangelius) (b.1606 Forscheim near Bamberg – d. 1652 Königsberg ) was a Christian Hebraist. Born Jewish, he later converted to Catholicism, and later to Calvinism and Lutheranism. In 1640, Rittangel was  appointed professor of Oriental languages at the University of Königsberg (Prussia). In 1641, Rittangel visited a community of Karaite Jews in Trakai, before traveling to London and then to the Dutch Republic where, in Amsterdam, he taught Hebrew and possibly identified, for a time, as a Jew. In July 1642 he left the Low Countries to go to Königsberg, where he spent the rest of his life until his death in 1652. He obtained a Hebrew manuscript of the Sefer Yezirah through the Mennonite merchant Gerebrand Anslo, for a translation into Latin in 1642 (<em> Liber Jezirah qui Abrahamo Patriarchae adscribitur</em>). In 1644, he published his Latin translation of the Passover Haggadah. He made one of the earliest translations of Jewish prayers, under the title <em>Hochfeyerliche Sollennitaeten, Gebethe und Collecten Anstatt der Opfer, Nebst Andern Ceremonien so von der Jüdischen Kirchen am Ersten Neuen-Jahrs-Tag Gebetet und Abgehandelt Werden Müssen</em>, Königsberg, 1652. His posthumous work <em>Bilibra Veritatis</em> was written to substantiate the claim that the Targums prove the doctrine of the Trinity. This is also the subject of his <em>Veritas Religionis Christianæ</em> (Franeker, 1699).",
             "website": "https://en.wikipedia.org/wiki/Johann_Stephan_Rittangel",
             "avatar": "https://opensiddur.org/wp-content/uploads/2014/11/Keith-Evans-Green-Tree-Yellow-Field-CC-BY-SA-250x250.jpg",
-            "profile_link": "https://opensiddur.org/profile/johann-stephan-rittangel"
+            "profile_link": "https://opensiddur.org/profile/johann-stephan-rittangel",
+            "id": 416
         },
         {
             "name": "Unknown",
             "bio": "Sometimes the best we can do in attributing a historical work is to indicate the period and place it was written, the first prayer book it may have been printed in, or the archival collection in which the manuscript was found. We invite the public to help to attribute all works to their original composers. If you know something not mentioned in the commentary offered, please leave a comment or <a href=\"/contact/\">contact us</a>.",
             "website": "",
             "avatar": "https://opensiddur.org/wp-content/uploads/2014/11/Keith-Evans-Green-Tree-Yellow-Field-CC-BY-SA-250x250.jpg",
-            "profile_link": "https://opensiddur.org/profile/unknown"
+            "profile_link": "https://opensiddur.org/profile/unknown",
+            "id": 295
         },
         {
             "name": "Aharon N. Varady (transcription)",
             "bio": "Aharon Varady (M.A.J.Ed./JTSA Davidson) is a volunteer transcriber for the Open Siddur Project. If you find any mistakes in his transcriptions, please <a href=\"/contact/\">let him know</a>. <em>Shgiyot mi yavin; Ministarot naqeni</em> <span lang=\"he\" class=\"scribe\">שְׁגִיאוֹת מִי־יָבִין; מִנִּסְתָּרוֹת נַקֵּנִי</span> \"Who can know all one's flaws? From hidden errors, correct me\" (Psalms 19:13). If you'd like to directly support his work, please consider donating via his <a href=\"https://www.patreon.com/aharonium\">Patreon account</a>. (Varady also <a href=\"/profile/aharon-varady-translation/\">translates prayers</a> and <a href=\"/profile/aharon-varady/\">contributes his own original work</a> besides serving as the primary <em>shammes</em> of the Open Siddur Project and its website, opensiddur.org.)",
             "website": "https://aharon.varady.net",
             "avatar": "https://opensiddur.org/wp-content/uploads/2013/12/Aharon-Varady-2002.jpg",
-            "profile_link": "https://opensiddur.org/profile/aharon-varady-transcription"
+            "profile_link": "https://opensiddur.org/profile/aharon-varady-transcription",
+            "id": 131
         },
         {
             "name": "Isaac Gantwerk Mayer (translation)",
             "bio": "From a family of musicians, Isaac Gantwerk Mayer believes that creative art is one of the most powerful ways to get in touch with the divine. He composes music and poetry in Hebrew and English.  (He also <a href=\"/index.php?user_ID=2240\">authors</a> his own original works and <a href=\"/index.php?user_ID=820\">transcribes</a> Hebrew and Aramaic text, adding niqqud and t'amim as needed.) Isaac runs a Jewish music transcription service, which will transcribe and set any Jewish music in any language, recorded or written. Contact his service on <a href=\"https://www.facebook.com/pg/isaacgmayerjewishtranscription/\">Facebook</a> or via <a href=\"https://igmjewishcreativeworks.com/contact\">his music blog</a>.",
             "website": "https://igmjewishcreativeworks.com",
             "avatar": "https://opensiddur.org/wp-content/uploads/2021/12/isaac-gantwerk-mayer-2021-e1674561264977-96x96.jpg",
-            "profile_link": "https://opensiddur.org/profile/isaac-gantwerk-mayer-translation"
+            "profile_link": "https://opensiddur.org/profile/isaac-gantwerk-mayer-translation",
+            "id": 342
         }
     ],
     "date": "2021-03-21",
-    "last_updated": "2026-11-20",
+    "last_updated": "2026-12-03",
     "excerpt": "The text of the prayer Yishtabaḥ Shimkha, in Hebrew with a Latin translation",
     "content": "<table style=\"margin-left: auto; margin-right: auto;\" class=\"draggable toggleable-table\">\n<thead>\n<tr>\n<th id=\"x\" style=\"text-align: right;\">Source (Hebrew)</th>\n<th style=\"text-align: left;\">Translation (Latin)</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\nיִשְׁתַּבַּח שִׁמְךָ לָעַד מַלְכֵּנוּ.<br />\nהָאֵל הַמֶּלֶךְ הַגָּדוֹל וְהַקָּדוֹשׁ<br />\nבַּשָּׁמַיִם וּבָאָרֶץ.<br />\nכִּי לְךָ נָאֶה יְהֹוָה<br />\nאֱלֹהֵינוּ וֵאלֹהֵי אֲבוֹתֵינוּ׃\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"latin\" lang=\"lat-Latn\">\nCelebretur nomen tuum in æternum Rex noster,<br />\nDeus tortis, Rex magne &#038; sancte<br />\nin cœlis &#038; in terra,<br />\nquoniam te decet, Domine,<br />\nDeus noster, &#038; Deus patrum\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\nשִׁיר וּשְׁבָחָה.<br />\nהַלֵּל וְזִמְרָה.<br />\nעוֹז וּמֶמְשָׁלָה.<br />\nנֶצַח גְּדוּלָּה וּגְבוּרָה.<br />\nתְּהִלָּה וְתִפְאֶרֶת.<br />\nקְדֻשָּׁה וּמַלְכוּת׃<br />\nבְּרָכוֹת וְהוֹדָאוֹת<br />\nמֵעַתָּה וְעַד עוֹלָם׃\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"latin\" lang=\"lat-Latn\">\nnostrorum canticum &#038; celebratio,<br />\nlaus &#038; psalmus,<br />\nrobur &#038; imperium,<br />\ntriumphus, magnificentia &#038; fortitudo,<br />\nlaus &#038; pulchritudo,<br />\nsanctitas &#038; regnum,<br />\nbenedictiones &#038; confessiones<br />\nex nunc &#038; usque in seculum:\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\nבָּרוּךְ אַתָּה יְהֹוָה.<br />\nאֵל מֶלֶךְ גָּדוֹל בַּתִּשְׁבָּחוֹת.<br />\nאֵל הַהוֹדָאוֹת.<br />\nאֲדוֹן הַנִּפְלָאוֹת.<br />\nהַבּוֹחֵר בְּשִׁירֵי זִמְרָה.<br />\nמֶלֶךְ אֵל חֵי הָעוֹלָמִים׃\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"latin\" lang=\"lat-Latn\">\nBenedictis sis tu, Domine,<br />\nDeus fortis, Rex magne celebrationibus,<br />\nDeus confessionum,<br />\nDomine mirabilium,<br />\neligens in canticis celebrationum;<br />\nRex, Deus vivens in secula.\n</div>\n</td>\n</tr>\n</tbody>\n</table>\n<hr />\n<p>This is the prayer, Yishtabaḥ, in its Latin translation by Johann Stephan Rittangel as found in his translation of the Pesaḥ seder haggadah, <em><a href=\"/?p=19649\">Liber Rituum Paschalium</a></em> (1644). </p>\n<p>Transcription of the Latin by Isaac Gantwerk Mayer, and of the Hebrew by Aharon Varady. Unfortunately, my Latin is not sufficient for completing a secondary translation. If you can make one, please <a href=\"/contact/\">contact us</a>.</p>\n<h3>Source(s)</h3>\n<style>\n       .errordiv { padding:10px; margin:10px; border: 1px solid #555555;color: #000000;background-color: #f8f8f8; width:500px; }#advanced_iframe {visibility:visible;opacity:1;vertical-align:top;}.ai-info-bottom-iframe { position: fixed; z-index: 10000; bottom:0; left: 0; margin: 0px; text-align: center; width: 100%; background-color: #ff9999; padding-left: 5px;padding-bottom: 5px; border-top: 1px solid #aaa } a.ai-bold {font-weight: bold;}#ai-layer-div-advanced_iframe p {height:100%;margin:0;padding:0}#ai-div-container-advanced_iframe\n       {\n           position: relative;\n           width: 100%; max-width: 100%;}\n       #ai-div-loader-advanced_iframe\n       {\n          position: absolute;\n          z-index:1000;\n          margin-left:-33px;\n          left: 50%;   top: 150px;\n         }}\n       #ai-div-loader-advanced_iframe img\n       {\n          border: none;\n       }\n\t.ai-fullscreen {\n\t  position:fixed;\n\t  z-index:99999 !important;\n\t  top:0px !important;\n\t  left:0px !important;\n\t  margin:0px !important;\n\t  width:100% !important;\n\t  height:100% !important;\n\t}\n\t.ai-fullscreen-wrapper {\n\t  height: 100vh;\n\t}\n\t.ai-fullscreen-display-none {\n\t    display: none !important;\n\t}\n\t</style><script type=\"text/javascript\">var ai_iframe_width_advanced_iframe = 0;var ai_iframe_height_advanced_iframe = 0;function aiReceiveMessageadvanced_iframe(event) {if (event.origin !== 'https://archive.org') {return;}  aiProcessMessage(event,\"advanced_iframe\", \"true\",\"\",\"false\",\"false\");}if (window.addEventListener) {  window.addEventListener(\"message\", aiReceiveMessageadvanced_iframe);} else if (el.attachEvent)  {  el.attachEvent(\"message\", aiReceiveMessageadvanced_iframe);}var aiOnloadScrollTop=\"true\";var aiShowDebug=false;\n\t\tif (typeof aiReadyCallbacks === 'undefined') {\n\t\t\tvar aiReadyCallbacks = [];\n\t\t} else if (!(aiReadyCallbacks instanceof Array)) {\n\t\t\tvar aiReadyCallbacks = [];\n\t\t}    function aiShowIframeId(id_iframe) { jQuery(\"#\"+id_iframe).css(\"visibility\", \"visible\");        jQuery(\"#wrapper-div-\"+id_iframe).css(\"visibility\", \"visible\");    }    function aiResizeIframeHeight(height) { aiResizeIframeHeight(height,advanced_iframe); }    function aiResizeIframeHeightId(height,width,id) {aiResizeIframeHeightById(id,height);}</script><div id=\"ai-div-container-advanced_iframe\"><div id=\"ai-div-loader-advanced_iframe\"><img decoding=\"async\" class=\"img-loader-icon\" src=\"https://opensiddur.org/wp-content/plugins/advanced-iframe-pro/img/loader.gif\" title=\"Loading\" alt=\"Loading\" /></div><div id=\"wrapper-div-advanced_iframe\" class=\"ai-wrapper-div\" style=\"position:relative;width:100%\"><style>#wrapper-div-element-advanced_iframe-0 {position:absolute;z-index:auto;right:30px;top:10px;width:32px;height:32px;background-color:transparent;}</style><div id=\"wrapper-div-element-advanced_iframe-0\"><style>\r\nimg.ai-fullscreen-open {\r\n  width:32px;\r\n  height:32px;\r\n  cursor: pointer;\r\n  outline:3px solid gray;\r\n}\r\n\r\nimg.ai-fullscreen-open:hover { \r\n  transform: scale(1.2); \r\n}\r\n\r\nimg.ai-fullscreen-close { \r\n  /* z-index:100005; */\r\n  position:fixed;\r\n  cursor:pointer;\r\n  display:none; \r\n  outline:3px solid gray; \r\n    top: 16px !important;\r\n    right: 16px !important;\r\n    left: auto !important;\r\n    bottom: auto !important;\r\n    z-index: 2147483647 !important;  \r\n}\r\n\r\nbody.admin-bar img.ai-fullscreen-close {\r\n    top: 42px !important;\r\n}\r\n\r\n/*\r\nimg.ai-fullscreen-close-advanced_iframe { \r\n {location}:10px;\r\n  right:{right}px;\r\n}\r\n*/\r\n\r\nimg.ai-fullscreen-close:hover { \r\n  transform: scale(1.2); \r\n}\r\n</style>\r\n<img decoding=\"async\" src=\"https://opensiddur.org/wp-content/plugins/advanced-iframe-custom/img/fullscreen_open-orange.png\" data-id=\"advanced_iframe\" class=\"ai-fullscreen-open ai-fullscreen-open\" title=\"Enter fullscreen\" alt=\"Enter fullscreen\"></img>\r\n<img decoding=\"async\" src=\"https://opensiddur.org/wp-content/plugins/advanced-iframe-custom/img/fullscreen_close-orange.png\" class=\"ai-fullscreen-close ai-fullscreen-close-advanced_iframe\" title=\"Exit fullscreen\" alt=\"Exit fullscreen\"></img></div><iframe id=\"advanced_iframe\"  name=\"advanced_iframe\"  src=\"https://archive.org/stream/LibraVeritatisEtDePaschateTractatus/Libra%20veritatis%20et%20de%20Paschate%20tractatus%20%28Johann%20Stephan%20Rittangel%29#page/n417/mode/2up\"  width=\"100%\"  height=\"900\"  frameborder=\"0\"  border=\"0\"  allowtransparency=\"true\"  loading=\"lazy\"  style=\";border-width: 0px;;border: none;;width:100%;;height:900px;;width:1px;min-width:100%;max-width:100%;\"  allowfullscreen  onload='jQuery(&quot;#ai-div-loader-advanced_iframe&quot;).hide();;jQuery(&quot;#ai-div-loader-global&quot;).hide()' ></iframe></div></div><script type=\"text/javascript\">var ifrm_advanced_iframe = document.getElementById(\"advanced_iframe\");var hiddenTabsDoneadvanced_iframe = false;\nfunction resizeCallbackadvanced_iframe() {}var recalculateIframeResizeadvanced_iframe = 0;\n        var recalculateIframeOrientationchangeadvanced_iframe = 0;\n        var aiWindowWidth = 0;\n\t\tfunction recalculateIframeadvanced_iframe() {\n          clearTimeout(recalculateIframeResizeadvanced_iframe);\n          clearTimeout(recalculateIframeOrientationchangeadvanced_iframe);}\n        function initResponsiveIframeadvanced_iframe() {\n          jQuery(window).resize(function() {\n\t\t\t recalculateIframeResizeadvanced_iframe = window.setTimeout(\"recalculateIframeadvanced_iframe()\",100);\n          });\n          if (window.addEventListener) {\n            window.addEventListener(\"orientationchange\", function() {\n               recalculateIframeOrientationchangeadvanced_iframe = window.setTimeout(\"recalculateIframeadvanced_iframe()\",100);\n            }, false);\n          }\n        }\n        aiReadyCallbacks.push(initResponsiveIframeadvanced_iframe);</script><style>#advanced_iframe {width: 1px !important;min-width:100% !important;max-width:100% !important;}</style><script type=\"text/javascript\"></script>\n<p>&nbsp;</p>\n<hr />\n<p>&nbsp;</p>\n",
     "categories": [
@@ -80,5 +84,51 @@
     },
     "source_link": "https://opensiddur.org/?p=36435",
     "permalink": "https://opensiddur.org/prayers/lunisolar/pilgrimage/pesah/leil-pesah/hallel-leil-pesah/yishtabah-shimkha-in-its-latin-translation-by-johann-stephan-rittangel-1644/",
-    "slug": "yishtabah-shimkha-in-its-latin-translation-by-johann-stephan-rittangel-1644"
+    "slug": "yishtabah-shimkha-in-its-latin-translation-by-johann-stephan-rittangel-1644",
+    "author_id": 416,
+    "category_terms": [
+        {
+            "id": 6701,
+            "name": "Yishtabaḥ Shimkha"
+        },
+        {
+            "id": 4846,
+            "name": "Hallel"
+        }
+    ],
+    "tag_terms": [
+        {
+            "id": 2865,
+            "name": "Closing Prayers"
+        },
+        {
+            "id": 2882,
+            "name": "devotional interpretation"
+        },
+        {
+            "id": 264,
+            "name": "interpretive translation"
+        },
+        {
+            "id": 2866,
+            "name": "חתימות ḥatimot (concluding prayers)"
+        },
+        {
+            "id": 2902,
+            "name": "ישתבח Yishtabaḥ"
+        },
+        {
+            "id": 1137,
+            "name": "פיוטים piyyuṭim"
+        },
+        {
+            "id": 2884,
+            "name": "פסוקי דזמרה pesuqei dezimrah"
+        },
+        {
+            "id": 4708,
+            "name": "שבח praise"
+        }
+    ],
+    "content_raw": "<table style=\"margin-left: auto; margin-right: auto;\" class=\"draggable toggleable-table\">\r\n<thead><tr><th id=\"x\" style=\"text-align: right;\">Source (Hebrew)</th><th style=\"text-align: left;\">Translation (Latin)</th></tr></thead>\r\n<tbody>\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\nיִשְׁתַּבַּח שִׁמְךָ לָעַד מַלְכֵּנוּ.\r\nהָאֵל הַמֶּלֶךְ הַגָּדוֹל וְהַקָּדוֹשׁ \r\nבַּשָּׁמַיִם וּבָאָרֶץ.\r\nכִּי לְךָ נָאֶה יְהֹוָה\r\nאֱלֹהֵינוּ וֵאלֹהֵי אֲבוֹתֵינוּ׃\r\n</div></td>\r\n \r\n<td style=\"vertical-align:top;\">\r\n<div class=\"latin\" lang=\"lat-Latn\">\r\nCelebretur nomen tuum in æternum Rex noster, \r\nDeus tortis, Rex magne & sancte \r\nin cœlis & in terra, \r\nquoniam te decet, Domine, \r\nDeus noster, & Deus patrum \r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\nשִׁיר וּשְׁבָחָה.\r\nהַלֵּל וְזִמְרָה.\r\nעוֹז וּמֶמְשָׁלָה.\r\nנֶצַח גְּדוּלָּה וּגְבוּרָה.\r\nתְּהִלָּה וְתִפְאֶרֶת.\r\nקְדֻשָּׁה וּמַלְכוּת׃\r\nבְּרָכוֹת וְהוֹדָאוֹת\r\nמֵעַתָּה וְעַד עוֹלָם׃\r\n</div></td>\r\n \r\n<td style=\"vertical-align:top;\">\r\n<div class=\"latin\" lang=\"lat-Latn\">\r\nnostrorum canticum & celebratio, \r\nlaus & psalmus, \r\nrobur & imperium, \r\ntriumphus, magnificentia & fortitudo, \r\nlaus & pulchritudo, \r\nsanctitas & regnum, \r\nbenedictiones & confessiones \r\nex nunc & usque in seculum: \r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\nבָּרוּךְ אַתָּה יְהֹוָה.\r\nאֵל מֶלֶךְ גָּדוֹל בַּתִּשְׁבָּחוֹת.\r\nאֵל הַהוֹדָאוֹת.\r\nאֲדוֹן הַנִּפְלָאוֹת.\r\nהַבּוֹחֵר בְּשִׁירֵי זִמְרָה.\r\nמֶלֶךְ אֵל חֵי הָעוֹלָמִים׃\r\n</div></td>\r\n \r\n<td style=\"vertical-align:top;\">\r\n<div class=\"latin\" lang=\"lat-Latn\">\r\nBenedictis sis tu, Domine, \r\nDeus fortis, Rex magne celebrationibus, \r\nDeus confessionum, \r\nDomine mirabilium, \r\neligens in canticis celebrationum; \r\nRex, Deus vivens in secula.\r\n</div></td></tr>\r\n</tbody></table>\r\n\r\n<hr />\r\n\r\nThis is the prayer, Yishtabaḥ, in its Latin translation by Johann Stephan Rittangel as found in his translation of the Pesaḥ seder haggadah, <em><a href=\"/?p=19649\">Liber Rituum Paschalium</a></em> (1644). \r\n\r\nTranscription of the Latin by Isaac Gantwerk Mayer, and of the Hebrew by Aharon Varady. Unfortunately, my Latin is not sufficient for completing a secondary translation. If you can make one, please <a href=\"/contact/\">contact us</a>.\r\n\r\n\r\n<h3>Source(s)</h3>\r\n\r\n[advanced_iframe securitykey=\"be1d939e6a1b36109171c7d5503b34cf9147aa7b\" enable_external_height_workaround=\"true\" src=\"https://archive.org/stream/LibraVeritatisEtDePaschateTractatus/Libra%20veritatis%20et%20de%20Paschate%20tractatus%20%28Johann%20Stephan%20Rittangel%29#page/n417/mode/2up\"]\r\n\r\n&nbsp;\r\n\r\n<hr />\r\n\r\n&nbsp;"
 }

@@ -8,18 +8,20 @@
             "bio": "Rabbi Eliyahu ben Shlomo Zalman (Hebrew: ר' אליהו בן שלמה זלמן‎) known as the Vilna Gaon or by his Hebrew acronym HaGra (\"HaGaon Rabbenu Eliyahu\": \"The sage, our teacher, Elijah\") (Sialiec, April 23, 1720 – Vilnius October 9, 1797), was a Talmudist, halakhist, kabbalist, and the foremost leader of misnagdic (non-hasidic) Jewry of the past few centuries. He is commonly referred to in Hebrew as ha-Gaon he-Chasid mi-Vilna, \"the pious genius from Vilnius\".",
             "website": "https://en.wikipedia.org/wiki/Vilna_Gaon",
             "avatar": "https://opensiddur.org/wp-content/uploads/2020/06/Eliyahu-ben-Shlomo-Zalman-96x96.jpg",
-            "profile_link": "https://opensiddur.org/profile/eliyahu-ben-shlomo-zalman"
+            "profile_link": "https://opensiddur.org/profile/eliyahu-ben-shlomo-zalman",
+            "id": 976
         },
         {
             "name": "Isaac Gantwerk Mayer",
             "bio": "From a family of musicians, Isaac Gantwerk Mayer believes that creative art is one of the most powerful ways to get in touch with the divine. He composes music and poetry in Hebrew and English. (He also <a href=\"/index.php?user_ID=342\">translates</a> and <a href=\"/index.php?user_ID=820\">transcribes</a> Hebrew and Aramaic texts, adding <em>niqqud</em> and <em>t'amim</em> as needed.) Isaac runs a Jewish music transcription service, which will transcribe and set any Jewish music in any language, recorded or written. Contact his service on <a href=\"https://www.facebook.com/pg/isaacgmayerjewishtranscription/\">Facebook</a> or via <a href=\"https://igmjewishcreativeworks.com/contact\">his music blog</a>.",
             "website": "https://igmjewishcreativeworks.com",
             "avatar": "https://opensiddur.org/wp-content/uploads/2021/12/isaac-gantwerk-mayer-2021-e1674561264977-96x96.jpg",
-            "profile_link": "https://opensiddur.org/profile/isaac-gantwerk-mayer"
+            "profile_link": "https://opensiddur.org/profile/isaac-gantwerk-mayer",
+            "id": 2240
         }
     ],
     "date": "2024-09-26",
-    "last_updated": "2026-11-20",
+    "last_updated": "2026-12-03",
     "excerpt": "The schedule for holiday psalm readings according to the Vilna Gaon, as recorded in the Siddur Al Pi Nusaḥ haGra published by Mossad haRav Kook. The Vilna Gaon was very stringent in reciting only one psalm per day, and as a result his practice is very complex, with different psalms being said on the same holiday depending on the day of the week.",
     "content": "<div class=\"english\" lang=\"eng-Latn\" style=\"font-size: 1.2em;\">\nThe schedule for holiday psalm readings according to the Vilna Gaon, as recorded in the Siddur Al Pi Nusaḥ haGra published by Mossad haRav Kook. The Vilna Gaon was very stringent in reciting only one psalm per day, and as a result his practice is very complex, with different psalms being said on the same holiday depending on the day of the week.\n</div>\n<div id=\"attachment_58012\" style=\"width: 260px\" class=\"wp-caption alignnone\"><a href=\"https://opensiddur.org/wp-content/uploads/2024/09/Schedule-for-the-Reading-of-Psalms-corresponding-to-Festivals-and-Commemorative-Days-according-to-the-Vilna-Gaon-Isaac-Gantwerk-Mayer-2024.pdf\"><img loading=\"lazy\" decoding=\"async\" aria-describedby=\"caption-attachment-58012\" src=\"https://opensiddur.org/wp-content/uploads/2024/09/schedule-for-the-reading-of-psalms-corresponding-to-festivals-and-commemorative-days-according-to-the-vilna-gaon-isaac-gantwerk-mayer-2024-250x250.png\" alt=\"\" width=\"250\" height=\"250\" class=\"size-thumbnail wp-image-58012\" /></a><p id=\"caption-attachment-58012\" class=\"wp-caption-text\">Schedule for the Reading of Psalms corresponding to Festivals and Commemorative Days, according to the Vilna Gaon (Isaac Gantwerk Mayer 2024)</p></div>\n<p><a href=\"https://opensiddur.org/wp-content/uploads/2024/09/Schedule-for-the-Reading-of-Psalms-corresponding-to-Festivals-and-Commemorative-Days-according-to-the-Vilna-Gaon-Isaac-Gantwerk-Mayer-2024.pdf\">Schedule for the Reading of Psalms corresponding to Festivals and Commemorative Days, according to the Vilna Gaon (Isaac Gantwerk Mayer 2024)</a></p>\n",
     "categories": [
@@ -64,5 +66,43 @@
     },
     "source_link": "https://opensiddur.org/?p=58008",
     "permalink": "https://opensiddur.org/readings-and-sourcetexts/mekorot/tanakh/ketuvim/sifrei-emet/tehilim/schedule-for-the-reading-of-psalms-corresponding-to-festivals-and-commemorative-days-according-to-the-vilna-gaon/",
-    "slug": "schedule-for-the-reading-of-psalms-corresponding-to-festivals-and-commemorative-days-according-to-the-vilna-gaon"
+    "slug": "schedule-for-the-reading-of-psalms-corresponding-to-festivals-and-commemorative-days-according-to-the-vilna-gaon",
+    "author_id": 2240,
+    "category_terms": [
+        {
+            "id": 1625,
+            "name": "Tehilim (Psalms)"
+        },
+        {
+            "id": 3220,
+            "name": "Reading Schedules"
+        }
+    ],
+    "tag_terms": [
+        {
+            "id": 4605,
+            "name": "geonic period"
+        },
+        {
+            "id": 957,
+            "name": "Masekhet Soferim"
+        },
+        {
+            "id": 2116,
+            "name": "Minhag Vilna Gaon"
+        },
+        {
+            "id": 2461,
+            "name": "Nusaḥ Ashkenaz"
+        },
+        {
+            "id": 2854,
+            "name": "לוח lu'aḥ"
+        },
+        {
+            "id": 314,
+            "name": "תהלים Psalms"
+        }
+    ],
+    "content_raw": "<div class=\"english\" lang=\"eng-Latn\" style=\"font-size: 1.2em;\">\r\nThe schedule for holiday psalm readings according to the Vilna Gaon, as recorded in the Siddur Al Pi Nusaḥ haGra published by Mossad haRav Kook. The Vilna Gaon was very stringent in reciting only one psalm per day, and as a result his practice is very complex, with different psalms being said on the same holiday depending on the day of the week.\r\n</div>\r\n\r\n[caption id=\"attachment_58012\" align=\"alignnone\" width=\"250\"]<a href=\"https://opensiddur.org/wp-content/uploads/2024/09/Schedule-for-the-Reading-of-Psalms-corresponding-to-Festivals-and-Commemorative-Days-according-to-the-Vilna-Gaon-Isaac-Gantwerk-Mayer-2024.pdf\"><img src=\"https://opensiddur.org/wp-content/uploads/2024/09/schedule-for-the-reading-of-psalms-corresponding-to-festivals-and-commemorative-days-according-to-the-vilna-gaon-isaac-gantwerk-mayer-2024-250x250.png\" alt=\"\" width=\"250\" height=\"250\" class=\"size-thumbnail wp-image-58012\" /></a> Schedule for the Reading of Psalms corresponding to Festivals and Commemorative Days, according to the Vilna Gaon (Isaac Gantwerk Mayer 2024)[/caption]\r\n\r\n<a href=\"https://opensiddur.org/wp-content/uploads/2024/09/Schedule-for-the-Reading-of-Psalms-corresponding-to-Festivals-and-Commemorative-Days-according-to-the-Vilna-Gaon-Isaac-Gantwerk-Mayer-2024.pdf\">Schedule for the Reading of Psalms corresponding to Festivals and Commemorative Days, according to the Vilna Gaon (Isaac Gantwerk Mayer 2024)</a>"
 }

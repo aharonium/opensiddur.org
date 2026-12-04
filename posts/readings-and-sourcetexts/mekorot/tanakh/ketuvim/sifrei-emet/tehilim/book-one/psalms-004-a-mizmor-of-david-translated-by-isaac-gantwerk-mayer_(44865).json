@@ -8,25 +8,28 @@
             "bio": "The Mesorah (Heb: <span class=\"hebrew\">מָסוֹרָה</span>) a/k/a, the Masoretic text is the authoritative Hebrew and Aramaic text of the TaNaKh for Karaite and Rabbinic Judaism. It was primarily copied, edited and distributed by a group of Jews known as the Masoretes between the 7th and 10th centuries CE. The Masoretic Text defines the Jewish canon and its precise letter-text, with its vocalization and accentuation known as the Masorah.",
             "website": "https://en.wikipedia.org/wiki/Masoretic_Text",
             "avatar": "https://opensiddur.org/wp-content/uploads/2020/02/masoretic-text-96x96.jpg",
-            "profile_link": "https://opensiddur.org/profile/mesorah"
+            "profile_link": "https://opensiddur.org/profile/mesorah",
+            "id": 470
         },
         {
             "name": "David ben Yishai (traditional attribution)",
             "bio": "David ben Yishai was the second king of the United Kingdom of Israel and Judah, reigning ca. 1010–970 BCE. While almost half of the Psalms are headed \"l'David\" and tradition identifies several with specific events in David’s life (e.g., Psalms № 3, 7, 18, 34, 51, 52, 54, 56, 57, 59, 60, 63 and 142), most scholars consider these headings to be late additions and that no psalm can be attributed to David with certainty. 1 Samuel 16:15-18 describes David as a skillful harp (lyre) player and \"the sweet psalmist of Israel.\"",
             "website": "https://en.wikipedia.org/wiki/David",
             "avatar": "https://opensiddur.org/wp-content/uploads/2014/11/Keith-Evans-Green-Tree-Yellow-Field-CC-BY-SA-250x250.jpg",
-            "profile_link": "https://opensiddur.org/profile/david-ben-yishai"
+            "profile_link": "https://opensiddur.org/profile/david-ben-yishai",
+            "id": 344
         },
         {
             "name": "Isaac Gantwerk Mayer (translation)",
             "bio": "From a family of musicians, Isaac Gantwerk Mayer believes that creative art is one of the most powerful ways to get in touch with the divine. He composes music and poetry in Hebrew and English.  (He also <a href=\"/index.php?user_ID=2240\">authors</a> his own original works and <a href=\"/index.php?user_ID=820\">transcribes</a> Hebrew and Aramaic text, adding niqqud and t'amim as needed.) Isaac runs a Jewish music transcription service, which will transcribe and set any Jewish music in any language, recorded or written. Contact his service on <a href=\"https://www.facebook.com/pg/isaacgmayerjewishtranscription/\">Facebook</a> or via <a href=\"https://igmjewishcreativeworks.com/contact\">his music blog</a>.",
             "website": "https://igmjewishcreativeworks.com",
             "avatar": "https://opensiddur.org/wp-content/uploads/2021/12/isaac-gantwerk-mayer-2021-e1674561264977-96x96.jpg",
-            "profile_link": "https://opensiddur.org/profile/isaac-gantwerk-mayer-translation"
+            "profile_link": "https://opensiddur.org/profile/isaac-gantwerk-mayer-translation",
+            "id": 342
         }
     ],
     "date": "2022-06-06",
-    "last_updated": "2026-11-20",
+    "last_updated": "2026-12-03",
     "excerpt": "The 4th psalm of the book of Psalms in Masoretic Hebrew accompanied by an English translation.",
     "content": "<div class=\"english\" lang=\"eng-Latn\" style=\"font-size: 1.2em;\">\nNote: “The CAUSE” is used to translate the Divine Name YHVH, based on the philosophical idea of God as the Prime Mover and on the interpretation of the Name as a causative form of the copula – “causes to be.”\n</div>\n<hr />\n<table style=\"margin-left: auto; margin-right: auto;\" class=\"draggable toggleable-table\">\n<thead>\n<tr>\n<th id=\"x\" style=\"text-align: right;\">Source (Hebrew)</th>\n<th style=\"text-align: left;\">Translation (English)</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\nלַמְנַצֵּ֥חַ<br />\nבִּנְגִינ֗וֹת<br />\nמִזְמ֥וֹר<br />\nלְדָוִֽד׃\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\n<sup>1</sup> For the leader,<br />\nwith music;<br />\na psalm<br />\nof David.\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\nבְּקׇרְאִ֡י עֲנֵ֤נִי ׀<br />\nאֱלֹ֘הֵ֤י צִדְקִ֗י<br />\nבַּ֭צָּר הִרְחַ֣בְתָּ לִּ֑י<br />\nחׇ֝נֵּ֗נִי וּשְׁמַ֥ע תְּפִלָּתִֽי׃<br />\nבְּנֵ֥י אִ֡ישׁ<br />\nעַד־מֶ֬ה כְבוֹדִ֣י לִ֭כְלִמָּה<br />\nתֶּאֱהָב֣וּן רִ֑יק<br />\nתְּבַקְשׁ֖וּ כָזָ֣ב סֶֽלָה׃<br />\nוּדְע֗וּ כִּֽי־הִפְלָ֣ה יהוה<br />\nחָסִ֣יד ל֑וֹ<br />\nיהוה יִ֝שְׁמַ֗ע<br />\nבְּקׇרְאִ֥י אֵלָֽיו׃<br />\nרִגְז֗וּ וְֽאַל־תֶּ֫חֱטָ֥אוּ<br />\nאִמְר֣וּ בִ֭לְבַבְכֶם<br />\nעַֽל־מִשְׁכַּבְכֶ֗ם<br />\nוְדֹ֣מּוּ סֶֽלָה׃<br />\nזִבְח֥וּ זִבְחֵי־צֶ֑דֶק\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\n<sup>2</sup> When I call, answer me,<br />\nGod of my rightoeusness!<br />\nIn stress You released me;<br />\nhave mercy and hear my prayer!<br />\n<sup>3</sup> Mortal men,<br />\nhow long will My glory be mocked;<br />\nwill you love nothingness,<br />\nseek out deceit? Selah.<br />\n<sup>4</sup> And know that the CAUSE distinguishes<br />\nthe faithful to THEM,<br />\nthe CAUSE will hear<br />\nwhen I call THEM.<br />\n<sup>5</sup> Tremble, and do not sin;<br />\nsay it in your hearts<br />\non your bed,<br />\nand be silent. Selah.<br />\n<sup>6</sup> Offer righteous sacrifices\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\nוּ֝בִטְח֗וּ אֶל־יהוה׃<br />\nרַבִּ֥ים אֹמְרִים֮<br />\nמִֽי־יַרְאֵ֢נ֫וּ־ט֥וֹב<br />\nנְֽסָה־עָ֭לֵינוּ א֨וֹר פָּנֶ֬יךָ<br />\nיהוה׃<br />\nנָתַ֣תָּה שִׂמְחָ֣ה בְלִבִּ֑י\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\n and trust in the CAUSE.<br />\n<sup>7</sup> Many say,<br />\n‘Who will see us good?’<br />\nLift upon us the light of Your Face,<br />\nthe CAUSE.<br />\n<sup>8</sup> You put joy in my heart,\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\nמֵעֵ֬ת דְּגָנָ֖ם וְתִירוֹשָׁ֣ם רָֽבּוּ׃<br />\nבְּשָׁל֣וֹם יַחְדָּו֮<br />\nאֶשְׁכְּבָ֢ה וְאִ֫ישָׁ֥ן<br />\nכִּֽי־אַתָּ֣ה יהוה לְבָדָ֑ד<br />\nלָ֝בֶ֗טַח תּֽוֹשִׁיבֵֽנִי׃\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\nwhen their grain and their wine increase.<br />\n<sup>9</sup> In peace, as one,<br />\nlet me lay down that I may sleep;<br />\nfor you the CAUSE alone<br />\nlet me dwell securely!\n</div>\n</td>\n</tr>\n</tbody>\n</table>\n<p>&nbsp;</p>\n",
     "categories": [
@@ -67,5 +70,27 @@
     },
     "source_link": "https://opensiddur.org/?p=44865",
     "permalink": "https://opensiddur.org/readings-and-sourcetexts/mekorot/tanakh/ketuvim/sifrei-emet/tehilim/book-one/psalms-004-a-mizmor-of-david-translated-by-isaac-gantwerk-mayer/",
-    "slug": "psalms-004-a-mizmor-of-david-translated-by-isaac-gantwerk-mayer"
+    "slug": "psalms-004-a-mizmor-of-david-translated-by-isaac-gantwerk-mayer",
+    "author_id": 470,
+    "category_terms": [
+        {
+            "id": 3011,
+            "name": "Tehilim Book 1 (Psalms 1–41)"
+        }
+    ],
+    "tag_terms": [
+        {
+            "id": 1712,
+            "name": "Psalms 4"
+        },
+        {
+            "id": 1851,
+            "name": "למנציח Lamnatse'aḥ"
+        },
+        {
+            "id": 1809,
+            "name": "מזמור Mizmor"
+        }
+    ],
+    "content_raw": "<div class=\"english\" lang=\"eng-Latn\" style=\"font-size: 1.2em;\">\r\nNote: “The CAUSE” is used to translate the Divine Name YHVH, based on the philosophical idea of God as the Prime Mover and on the interpretation of the Name as a causative form of the copula – “causes to be.”\r\n</div>\r\n\r\n<hr />\r\n\r\n<table style=\"margin-left: auto; margin-right: auto;\" class=\"draggable toggleable-table\">\r\n<thead><tr><th id=\"x\" style=\"text-align: right;\">Source (Hebrew)</th><th style=\"text-align: left;\">Translation (English)</th></tr></thead>\r\n<tbody>\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\r\nלַמְנַצֵּ֥חַ \r\nבִּנְגִינ֗וֹת \r\nמִזְמ֥וֹר \r\nלְדָוִֽד׃\r\n</div></td>\r\n\r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\r\n<sup>1</sup> For the leader, \r\nwith music; \r\na psalm \r\nof David.\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\r\nבְּקׇרְאִ֡י עֲנֵ֤נִי ׀ \r\nאֱלֹ֘הֵ֤י צִדְקִ֗י\r\nבַּ֭צָּר הִרְחַ֣בְתָּ לִּ֑י\r\nחׇ֝נֵּ֗נִי וּשְׁמַ֥ע תְּפִלָּתִֽי׃\r\nבְּנֵ֥י אִ֡ישׁ \r\nעַד־מֶ֬ה כְבוֹדִ֣י לִ֭כְלִמָּה\r\nתֶּאֱהָב֣וּן רִ֑יק\r\nתְּבַקְשׁ֖וּ כָזָ֣ב סֶֽלָה׃\r\nוּדְע֗וּ כִּֽי־הִפְלָ֣ה יהוה\r\nחָסִ֣יד ל֑וֹ\r\nיהוה יִ֝שְׁמַ֗ע\r\nבְּקׇרְאִ֥י אֵלָֽיו׃\r\nרִגְז֗וּ וְֽאַל־תֶּ֫חֱטָ֥אוּ\r\nאִמְר֣וּ בִ֭לְבַבְכֶם\r\nעַֽל־מִשְׁכַּבְכֶ֗ם\r\nוְדֹ֣מּוּ סֶֽלָה׃\r\nזִבְח֥וּ זִבְחֵי־צֶ֑דֶק\r\n</div></td>\r\n\r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\r\n<sup>2</sup> When I call, answer me, \r\nGod of my rightoeusness! \r\nIn stress You released me; \r\nhave mercy and hear my prayer!\r\n<sup>3</sup> Mortal men, \r\nhow long will My glory be mocked; \r\nwill you love nothingness, \r\nseek out deceit? Selah.\r\n<sup>4</sup> And know that the CAUSE distinguishes \r\nthe faithful to THEM, \r\nthe CAUSE will hear \r\nwhen I call THEM.\r\n<sup>5</sup> Tremble, and do not sin; \r\nsay it in your hearts \r\non your bed, \r\nand be silent. Selah.\r\n<sup>6</sup> Offer righteous sacrifices\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\r\nוּ֝בִטְח֗וּ אֶל־יהוה׃\r\nרַבִּ֥ים אֹמְרִים֮\r\nמִֽי־יַרְאֵ֢נ֫וּ־ט֥וֹב\r\nנְֽסָה־עָ֭לֵינוּ א֨וֹר פָּנֶ֬יךָ\r\nיהוה׃\r\nנָתַ֣תָּה שִׂמְחָ֣ה בְלִבִּ֑י\r\n</div></td>\r\n\r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\r\n and trust in the CAUSE. \r\n<sup>7</sup> Many say, \r\n‘Who will see us good?’ \r\nLift upon us the light of Your Face, \r\nthe CAUSE.\r\n<sup>8</sup> You put joy in my heart,\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\r\nמֵעֵ֬ת דְּגָנָ֖ם וְתִירוֹשָׁ֣ם רָֽבּוּ׃\r\nבְּשָׁל֣וֹם יַחְדָּו֮\r\nאֶשְׁכְּבָ֢ה וְאִ֫ישָׁ֥ן \r\nכִּֽי־אַתָּ֣ה יהוה לְבָדָ֑ד\r\nלָ֝בֶ֗טַח תּֽוֹשִׁיבֵֽנִי׃\r\n</div></td>\r\n\r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\r\nwhen their grain and their wine increase. \r\n<sup>9</sup> In peace, as one, \r\nlet me lay down that I may sleep; \r\nfor you the CAUSE alone \r\nlet me dwell securely!\r\n</div></td></tr>\r\n</tbody></table>\r\n\r\n&nbsp;\r\n"
 }

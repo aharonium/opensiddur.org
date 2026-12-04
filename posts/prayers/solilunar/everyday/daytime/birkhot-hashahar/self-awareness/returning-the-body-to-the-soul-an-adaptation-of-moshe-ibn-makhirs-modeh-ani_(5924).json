@@ -8,25 +8,28 @@
             "bio": "Ya'qub Ibn Yusuf is the proprietor of <a href=\"http://olamqatan.com\">Olam Qatan</a> bookstore in South Jerusalem. A really wonderful story of his personal journey can be found on youtube, <a href=\"https://www.youtube.com/watch?v=DVX5aFu4gq0\">here</a>.",
             "website": "http://www.olamqatan.com",
             "avatar": "https://opensiddur.org/wp-content/uploads/2016/02/yaqub-ibn-yusuf-96x96.png",
-            "profile_link": "https://opensiddur.org/profile/yaqub-ibn-yusuf"
+            "profile_link": "https://opensiddur.org/profile/yaqub-ibn-yusuf",
+            "id": 92
         },
         {
             "name": "Mosheh ben Yehudah ibn Makhir",
             "bio": "Rabbi Moshe ben Yehudah ibn Makhir was a kabbalist who flourished among the luminaries in 16th century Tsfat. He is best known for the author of the waking prayer \"Modeh Ani\" and for his work Seder HaYom, printed for the first time in Venice in 1599. He also founded a yeshiva in the village of Ein Zeitoun (near Tsfat).",
             "website": "https://en.wikipedia.org/wiki/Moshe_ben_Machir",
             "avatar": "https://opensiddur.org/wp-content/uploads/2014/11/Keith-Evans-Green-Tree-Yellow-Field-CC-BY-SA-250x250.jpg",
-            "profile_link": "https://opensiddur.org/profile/mosheh-ibn-makhir"
+            "profile_link": "https://opensiddur.org/profile/mosheh-ibn-makhir",
+            "id": 575
         },
         {
             "name": "Aharon N. Varady (translation)",
             "bio": "Aharon Varady (M.A.J.Ed./JTSA Davidson) is a volunteer translator for the Open Siddur Project. If you find any mistakes in his translations, please <a href=\"/contact/\">let him know</a>. <em>Shgiyot mi yavin; Ministarot Naqeni</em> <span lang=\"he\" class=\"scribe\">שְׁגִיאוֹת מִי־יָבִין; מִנִּסְתָּרוֹת נַקֵּנִי</span> \"Who can know all one's flaws? From hidden errors, correct me\" (Psalms 19:13). If you'd like to directly support his work, please consider donating via his <a href=\"https://www.patreon.com/aharonium\">Patreon account</a>. (Varady also <a href=\"/profile/aharon-varady-transcription/\">transcribes prayers</a> and <a href=\"/profile/aharon-varady/\">contributes his own original work</a> besides serving as the primary <em>shammes</em> for the Open Siddur Project and its website, opensiddur.org.)",
             "website": "https://aharon.varady.net",
             "avatar": "https://opensiddur.org/wp-content/uploads/2013/12/Aharon-Varady-2002.jpg",
-            "profile_link": "https://opensiddur.org/profile/aharon-varady-translation"
+            "profile_link": "https://opensiddur.org/profile/aharon-varady-translation",
+            "id": 347
         }
     ],
     "date": "2013-02-10",
-    "last_updated": "2026-11-20",
+    "last_updated": "2026-12-03",
     "excerpt": "<em>Modeh Ani</em> first appeared as an addendum in <em>Seder ha-Yom</em> (1599) by Moshe ibn Makhir of Safed. A slightly different formula offers a deep insight into who and what has returned to one's self upon waking.",
     "content": "<div class=\"english\" lang=\"eng-Latn\" style=\"font-size: 1.2em;\">\nI have difficulty with the idea of thanking God for &#8220;returning my soul to me&#8221; <em>sheheḥezarta bi nishmati</em> when I’m getting up with an awareness of trying to stay in touch with my dreams. It’s not my soul that’s been missing through the night; I’m returning to experience my body. So I much prefer what I heard someone suggest, that instead of saying <em>nishmati</em> (my soul), to say instead <em>ha-</em>[hitgalmut shel] <em>nishmati</em> (the embodiment of my soul). I thank God for returning me to my body &#8212; my soul was never missing! In the words of my Sufi teacher Murat Yagan, “I am a soul, and I have a body.&#8221; &#8211;Ya&#8217;qub ibn Yusuf\n</div>\n<hr />\n<table style=\"margin-left: auto; margin-right: auto;\" class=\"draggable toggleable-table\">\n<thead>\n<tr>\n<th id=\"x\" style=\"text-align: right;\">Source (Hebrew)</th>\n<th style=\"text-align: left;\">Translation (English)</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\nמוֹדָה|מוֹדֶה אֲנִי לְפָנֶיךָ<br />\nמֶֽלֶךְ חַי וְקַיָּם<br />\nשֶׁהֶחֱזַרְתָּ בִּי<br />\nהַהִתְגַּלְּמוּת שֶׁל נִשְׁמָתִי<br />\nבְּחֶמְלָה<br />\nרַבָּה אֱמוּנָתֶךָ‏׃\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\nSo thankful am I before you,<br />\n<span class=\"divine-referent\">Living and enduring Majesty</span>,<br />\nfor you have returned to me<br />\nthe embodiment of my soul<br />\nwith compassion.<br />\nSo great is your faith!\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\n<span class=\"instruction\"><a href=\"/?p=58975\">Proceed to hand washing</a></span>\n</div>\n</td>\n</tr>\n</tbody>\n</table>\n<hr />\n<p><em>Modeh Ani</em> first appeared as an addendum in <em>Seder ha-Yom</em> (1599) by Moshe ibn Makhir of Safed. Around February 2012, I was sitting with Ya&#8217;qub ibn Yusuf in his bookstore, <em><a href=\"http://www.olamqatan.com\">Olam Qatan</a></em> (then at 54 Emek Refaim in South Jerusalem), asking if he might share some useful practice that I might share through the Open Siddur Project. He offered this thought which he had heard from someone else. (Unfortunately, Ya&#8217;qub could not remember who taught this insight. If you know its origin, please <a href=\"/contact/\">contact us</a> or share in the comments.) The Hebrew adaptation and translation I&#8217;ve offered is based upon Ya&#8217;qub&#8217;s teaching. Read more on Modeh Ani from Shmuel Gonzales at <a href=\"https://hardcoremesorah.wordpress.com/2011/08/20/modeh-ani-i-give-thanks-before-you/\">Hardcore Mesorah</a>. &#8211;Aharon Varady</p>\n<p>&nbsp;</p>\n",
     "categories": [
@@ -70,5 +73,51 @@
     },
     "source_link": "https://opensiddur.org/?p=5924",
     "permalink": "https://opensiddur.org/prayers/solilunar/everyday/daytime/birkhot-hashahar/self-awareness/returning-the-body-to-the-soul-an-adaptation-of-moshe-ibn-makhirs-modeh-ani/",
-    "slug": "returning-the-body-to-the-soul-an-adaptation-of-moshe-ibn-makhirs-modeh-ani"
+    "slug": "returning-the-body-to-the-soul-an-adaptation-of-moshe-ibn-makhirs-modeh-ani",
+    "author_id": 92,
+    "category_terms": [
+        {
+            "id": 6685,
+            "name": "Attaining consciousness"
+        }
+    ],
+    "tag_terms": [
+        {
+            "id": 1663,
+            "name": "21st century C.E."
+        },
+        {
+            "id": 1688,
+            "name": "58th century A.M."
+        },
+        {
+            "id": 340,
+            "name": "Gratitude"
+        },
+        {
+            "id": 496,
+            "name": "thankfulness"
+        },
+        {
+            "id": 339,
+            "name": "Wakefulness"
+        },
+        {
+            "id": 546,
+            "name": "waking"
+        },
+        {
+            "id": 4095,
+            "name": "מודה אני Modeh Ani"
+        },
+        {
+            "id": 4992,
+            "name": "רשויות reshuyot"
+        },
+        {
+            "id": 489,
+            "name": "מודים Modim"
+        }
+    ],
+    "content_raw": "<div class=\"english\" lang=\"eng-Latn\" style=\"font-size: 1.2em;\">\r\nI have difficulty with the idea of thanking God for \"returning my soul to me\" <em>sheheḥezarta bi nishmati</em> when I’m getting up with an awareness of trying to stay in touch with my dreams. It’s not my soul that’s been missing through the night; I’m returning to experience my body. So I much prefer what I heard someone suggest, that instead of saying <em>nishmati</em> (my soul), to say instead <em>ha-</em>[hitgalmut shel] <em>nishmati</em> (the embodiment of my soul). I thank God for returning me to my body -- my soul was never missing! In the words of my Sufi teacher Murat Yagan, “I am a soul, and I have a body.\" --Ya'qub ibn Yusuf\r\n</div>\r\n\r\n<hr />\r\n\r\n<table style=\"margin-left: auto; margin-right: auto;\" class=\"draggable toggleable-table\">\r\n<thead><tr><th id=\"x\" style=\"text-align: right;\">Source (Hebrew)</th><th style=\"text-align: left;\">Translation (English)</th></tr></thead>\r\n<tbody>\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\nמוֹדָה|מוֹדֶה אֲנִי לְפָנֶיךָ\r\nמֶֽלֶךְ חַי וְקַיָּם\r\nשֶׁהֶחֱזַרְתָּ בִּי\r\nהַהִתְגַּלְּמוּת שֶׁל נִשְׁמָתִי \r\nבְּחֶמְלָה\r\nרַבָּה אֱמוּנָתֶךָ‏׃\r\n</div></td>\r\n \r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\nSo thankful am I before you,\r\n<span class=\"divine-referent\">Living and enduring Majesty</span>,\r\nfor you have returned to me \r\nthe embodiment of my soul\r\nwith compassion.\r\nSo great is your faith!\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\n\r\n</div></td>\r\n \r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\n<span class=\"instruction\"><a href=\"/?p=58975\">Proceed to hand washing</a></span>\r\n</div></td></tr>\r\n</tbody></table>\r\n\r\n<hr />\r\n\r\n<em>Modeh Ani</em> first appeared as an addendum in <em>Seder ha-Yom</em> (1599) by Moshe ibn Makhir of Safed. Around February 2012, I was sitting with Ya'qub ibn Yusuf in his bookstore, <em><a href=\"http://www.olamqatan.com\">Olam Qatan</a></em> (then at 54 Emek Refaim in South Jerusalem), asking if he might share some useful practice that I might share through the Open Siddur Project. He offered this thought which he had heard from someone else. (Unfortunately, Ya'qub could not remember who taught this insight. If you know its origin, please <a href=\"/contact/\">contact us</a> or share in the comments.) The Hebrew adaptation and translation I've offered is based upon Ya'qub's teaching. Read more on Modeh Ani from Shmuel Gonzales at <a href=\"https://hardcoremesorah.wordpress.com/2011/08/20/modeh-ani-i-give-thanks-before-you/\">Hardcore Mesorah</a>. --Aharon Varady\r\n\r\n&nbsp;"
 }

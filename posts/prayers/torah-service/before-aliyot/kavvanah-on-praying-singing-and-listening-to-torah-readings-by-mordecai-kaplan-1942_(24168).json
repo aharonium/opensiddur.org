@@ -8,25 +8,28 @@
             "bio": "Mel Scult, professor emeritus of Jewish thought at Brooklyn College, received his M.A. from Harvard University and his Ph.D. from Brandeis University. He has taught at Brandeis, Vassar College and the New School for Social Research. Scult is the author of a biography of Mordecai Kaplan, <em>Judaism Faces the Twentieth Century</em>, <em>The Radical American Judaism of Mordecai Kaplan</em> and <em>Communings of the Spirit-The Journals of Mordecai M. Kaplan Vol II, 1934-1941</em>. He has co-edited, with Emmanuel Goldsmith, <em>Dynamic Judaism: The Essential Writings of Mordecai Kaplan</em> and <em>The American Judaism of Mordecai Kaplan</em>.",
             "website": "https://jwa.org/encyclopedia/author/scult-mel",
             "avatar": "https://opensiddur.org/wp-content/uploads/2019/03/mel-scult-96x96.jpg",
-            "profile_link": "https://opensiddur.org/profile/mel-scult"
+            "profile_link": "https://opensiddur.org/profile/mel-scult",
+            "id": 569
         },
         {
             "name": "Mordecai Kaplan",
             "bio": "Mordecai Menahem Kaplan (June 11, 1881 – November 8, 1983), was a rabbi, essayist and Jewish educator and the co-founder of Reconstructionist Judaism along with his son-in-law Ira Eisenstein.",
             "website": "https://en.wikipedia.org/wiki/Mordecai_Kaplan",
             "avatar": "https://opensiddur.org/wp-content/uploads/2017/09/mordecai-kaplan-96x96.jpg",
-            "profile_link": "https://opensiddur.org/profile/mordecai-kaplan"
+            "profile_link": "https://opensiddur.org/profile/mordecai-kaplan",
+            "id": 367
         },
         {
             "name": "Aharon N. Varady (transcription)",
             "bio": "Aharon Varady (M.A.J.Ed./JTSA Davidson) is a volunteer transcriber for the Open Siddur Project. If you find any mistakes in his transcriptions, please <a href=\"/contact/\">let him know</a>. <em>Shgiyot mi yavin; Ministarot naqeni</em> <span lang=\"he\" class=\"scribe\">שְׁגִיאוֹת מִי־יָבִין; מִנִּסְתָּרוֹת נַקֵּנִי</span> \"Who can know all one's flaws? From hidden errors, correct me\" (Psalms 19:13). If you'd like to directly support his work, please consider donating via his <a href=\"https://www.patreon.com/aharonium\">Patreon account</a>. (Varady also <a href=\"/profile/aharon-varady-translation/\">translates prayers</a> and <a href=\"/profile/aharon-varady/\">contributes his own original work</a> besides serving as the primary <em>shammes</em> of the Open Siddur Project and its website, opensiddur.org.)",
             "website": "https://aharon.varady.net",
             "avatar": "https://opensiddur.org/wp-content/uploads/2013/12/Aharon-Varady-2002.jpg",
-            "profile_link": "https://opensiddur.org/profile/aharon-varady-transcription"
+            "profile_link": "https://opensiddur.org/profile/aharon-varady-transcription",
+            "id": 131
         }
     ],
     "date": "2019-03-11",
-    "last_updated": "2026-11-20",
+    "last_updated": "2026-12-03",
     "excerpt": "A prayer on praying, singing, and Torah learning by Rabbi Mordecai Kaplan.",
     "content": "<table style=\"margin-left: auto; margin-right: auto;\" class=\"draggable toggleable-table\">\n<thead>\n<tr>\n<th id=\"x\" style=\"text-align: right;\">Source (Hebrew)</th>\n<th style=\"text-align: left;\">Translation (English)</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\nLet every prayer we recite,<br />\nevery song we sing,<br />\nevery teaching we listen to<br />\nset the current of Israel&#8217;s life<br />\ncoursing through our whole being,<br />\nchallenge us to test the ever living truth<br />\nof what Israel has learned concerning man&#8217;s task on earth,<br />\nand reveal to us <span class=\"divine-referent\">the God</span> who always stands at the door of our heart<br />\nwaiting as it were to be admitted.\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\nIn this spirit let us pray:<br />\n&#8220;May the words of my mouth<br />\nand the meditations of my heart<br />\nbe acceptable to Thee O <span class=\"divine-referent\">God</span>,<br />\n<span class=\"divine-referent\">my strength</span> and <span class=\"divine-referent\">my redeemer</span>.” <span class=\"citation\">(Psalms 19:15)</span>\n</div>\n</td>\n</tr>\n</tbody>\n</table>\n<hr />\n<p>From the <a href=\"http://garfield.jtsa.edu:1801/view/action/singleViewer.do?dvs=1552328780094~44&#038;locale=en_US&#038;VIEWER_URL=/view/action/singleViewer.do?&#038;DELIVERY_RULE_ID=10&#038;frameId=1&#038;usePid1=true&#038;usePid2=true\">Kaplan Diaries</a>, October 4th 1942. Thank you to Dr. Mel Scult for informing us of this prayer.</p>\n<h3>Sources</h3>\n<p><a href=\"https://opensiddur.org/wp-content/uploads/2019/03/Mordecai-Kaplan-Diaries-End-of-4-October-1942.png\"><img loading=\"lazy\" decoding=\"async\" src=\"https://opensiddur.org/wp-content/uploads/2019/03/Mordecai-Kaplan-Diaries-End-of-4-October-1942-300x217.png\" alt=\"\" width=\"300\" height=\"217\" class=\"alignnone size-medium wp-image-24171\" srcset=\"https://opensiddur.org/wp-content/uploads/2019/03/Mordecai-Kaplan-Diaries-End-of-4-October-1942-300x217.png 300w, https://opensiddur.org/wp-content/uploads/2019/03/Mordecai-Kaplan-Diaries-End-of-4-October-1942.png 949w\" sizes=\"auto, (max-width: 300px) 100vw, 300px\" /></a></p>\n<p>&nbsp;</p>\n",
     "categories": [
@@ -69,5 +72,35 @@
     },
     "source_link": "https://opensiddur.org/?p=24168",
     "permalink": "https://opensiddur.org/prayers/torah-service/before-aliyot/kavvanah-on-praying-singing-and-listening-to-torah-readings-by-mordecai-kaplan-1942/",
-    "slug": "kavvanah-on-praying-singing-and-listening-to-torah-readings-by-mordecai-kaplan-1942"
+    "slug": "kavvanah-on-praying-singing-and-listening-to-torah-readings-by-mordecai-kaplan-1942",
+    "author_id": 569,
+    "category_terms": [
+        {
+            "id": 5161,
+            "name": "Before the Aliyot"
+        }
+    ],
+    "tag_terms": [
+        {
+            "id": 153,
+            "name": "20th century C.E."
+        },
+        {
+            "id": 1688,
+            "name": "58th century A.M."
+        },
+        {
+            "id": 2051,
+            "name": "English vernacular prayer"
+        },
+        {
+            "id": 1677,
+            "name": "Openers"
+        },
+        {
+            "id": 1767,
+            "name": "Prayers for Praying"
+        }
+    ],
+    "content_raw": "<table style=\"margin-left: auto; margin-right: auto;\" class=\"draggable toggleable-table\">\r\n<thead><tr><th id=\"x\" style=\"text-align: right;\">Source (Hebrew)</th><th style=\"text-align: left;\">Translation (English)</th></tr></thead>\r\n<tbody>\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\n\r\n</div></td>\r\n \r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\nLet every prayer we recite, \r\nevery song we sing, \r\nevery teaching we listen to \r\nset the current of Israel's life \r\ncoursing through our whole being, \r\nchallenge us to test the ever living truth \r\nof what Israel has learned concerning man's task on earth, \r\nand reveal to us <span class=\"divine-referent\">the God</span> who always stands at the door of our heart \r\nwaiting as it were to be admitted. \r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\n\r\n</div></td>\r\n \r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\nIn this spirit let us pray: \r\n\"May the words of my mouth\r\nand the meditations of my heart \r\nbe acceptable to Thee O <span class=\"divine-referent\">God</span>, \r\n<span class=\"divine-referent\">my strength</span> and <span class=\"divine-referent\">my redeemer</span>.” <span class=\"citation\">(Psalms 19:15)</span>\r\n</div></td></tr>\r\n</tbody></table>\r\n\r\n<hr />\r\n \r\nFrom the <a href=\"http://garfield.jtsa.edu:1801/view/action/singleViewer.do?dvs=1552328780094~44&locale=en_US&VIEWER_URL=/view/action/singleViewer.do?&DELIVERY_RULE_ID=10&frameId=1&usePid1=true&usePid2=true\">Kaplan Diaries</a>, October 4th 1942. Thank you to Dr. Mel Scult for informing us of this prayer.\r\n\r\n<h3>Sources</h3>\r\n\r\n<a href=\"https://opensiddur.org/wp-content/uploads/2019/03/Mordecai-Kaplan-Diaries-End-of-4-October-1942.png\"><img src=\"https://opensiddur.org/wp-content/uploads/2019/03/Mordecai-Kaplan-Diaries-End-of-4-October-1942-300x217.png\" alt=\"\" width=\"300\" height=\"217\" class=\"alignnone size-medium wp-image-24171\" /></a>\r\n\r\n&nbsp;"
 }

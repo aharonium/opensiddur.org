@@ -8,11 +8,12 @@
             "bio": "A <em>hierophant</em> is a person who invites participants in a sacred exercise into the presence of that which is deemed holy. The title, hierophant, originated in Ancient Greece and combines the words <span lang=\"el\">φαίνω</span> (<em>phainein</em>, \"to show\") and <span lang=\"el\">‏τα ειρα</span> (<em>ta hiera</em>, \"the holy\"); hierophants served as interpreters of sacred mysteries and arcane principles. For the Open Siddur Project, the Hierophant welcomes new contributors and explains <a href=\"http://opensiddur.org/development/mission\">our mission</a>: ensuring creatively inspired work intended for communal use is shared freely for creative reuse and redistribution.",
             "website": "http://gravatar.com/opensiddur",
             "avatar": "https://opensiddur.org/wp-content/uploads/2013/12/be25ccf9c669f14f3bbf2c8b0b04cd8a-96x96.jpeg",
-            "profile_link": "https://opensiddur.org/profile/hierophant"
+            "profile_link": "https://opensiddur.org/profile/hierophant",
+            "id": 310
         }
     ],
     "date": "2009-12-02",
-    "last_updated": "2026-11-20",
+    "last_updated": "2026-12-03",
     "excerpt": "We're honored to have our project the focus of an <a href=\"http://www.tabletmag.com/life-and-religion/21498/prayer-unbound/\">article in Tablet</a>.",
     "content": "<p>In 2009, we were honored to have our project the focus of an <a href=\"http://www.tabletmag.com/life-and-religion/21498/prayer-unbound/\">article in Tablet Magazine</a>.</p>\n",
     "categories": [
@@ -42,5 +43,19 @@
     },
     "source_link": "https://opensiddur.org/?p=235",
     "permalink": "https://opensiddur.org/miscellanea/meta-topics/the-open-siddur-project/press-and-research-articles/how-you-can-help-us/",
-    "slug": "how-you-can-help-us"
+    "slug": "how-you-can-help-us",
+    "author_id": 310,
+    "category_terms": [
+        {
+            "id": 1179,
+            "name": "Press &amp; Research Articles"
+        }
+    ],
+    "tag_terms": [
+        {
+            "id": 1176,
+            "name": "Tablet"
+        }
+    ],
+    "content_raw": "In 2009, we were honored to have our project the focus of an <a href=\"http://www.tabletmag.com/life-and-religion/21498/prayer-unbound/\">article in Tablet Magazine</a>."
 }

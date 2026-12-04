@@ -8,32 +8,36 @@
             "bio": "The Mesorah (Heb: <span class=\"hebrew\">מָסוֹרָה</span>) a/k/a, the Masoretic text is the authoritative Hebrew and Aramaic text of the TaNaKh for Karaite and Rabbinic Judaism. It was primarily copied, edited and distributed by a group of Jews known as the Masoretes between the 7th and 10th centuries CE. The Masoretic Text defines the Jewish canon and its precise letter-text, with its vocalization and accentuation known as the Masorah.",
             "website": "https://en.wikipedia.org/wiki/Masoretic_Text",
             "avatar": "https://opensiddur.org/wp-content/uploads/2020/02/masoretic-text-96x96.jpg",
-            "profile_link": "https://opensiddur.org/profile/mesorah"
+            "profile_link": "https://opensiddur.org/profile/mesorah",
+            "id": 470
         },
         {
             "name": "Unknown",
             "bio": "Sometimes the best we can do in attributing a historical work is to indicate the period and place it was written, the first prayer book it may have been printed in, or the archival collection in which the manuscript was found. We invite the public to help to attribute all works to their original composers. If you know something not mentioned in the commentary offered, please leave a comment or <a href=\"/contact/\">contact us</a>.",
             "website": "",
             "avatar": "https://opensiddur.org/wp-content/uploads/2014/11/Keith-Evans-Green-Tree-Yellow-Field-CC-BY-SA-250x250.jpg",
-            "profile_link": "https://opensiddur.org/profile/unknown"
+            "profile_link": "https://opensiddur.org/profile/unknown",
+            "id": 295
         },
         {
             "name": "David ben Yishai (traditional attribution)",
             "bio": "David ben Yishai was the second king of the United Kingdom of Israel and Judah, reigning ca. 1010–970 BCE. While almost half of the Psalms are headed \"l'David\" and tradition identifies several with specific events in David’s life (e.g., Psalms № 3, 7, 18, 34, 51, 52, 54, 56, 57, 59, 60, 63 and 142), most scholars consider these headings to be late additions and that no psalm can be attributed to David with certainty. 1 Samuel 16:15-18 describes David as a skillful harp (lyre) player and \"the sweet psalmist of Israel.\"",
             "website": "https://en.wikipedia.org/wiki/David",
             "avatar": "https://opensiddur.org/wp-content/uploads/2014/11/Keith-Evans-Green-Tree-Yellow-Field-CC-BY-SA-250x250.jpg",
-            "profile_link": "https://opensiddur.org/profile/david-ben-yishai"
+            "profile_link": "https://opensiddur.org/profile/david-ben-yishai",
+            "id": 344
         },
         {
             "name": "Isaac Gantwerk Mayer (translation)",
             "bio": "From a family of musicians, Isaac Gantwerk Mayer believes that creative art is one of the most powerful ways to get in touch with the divine. He composes music and poetry in Hebrew and English.  (He also <a href=\"/index.php?user_ID=2240\">authors</a> his own original works and <a href=\"/index.php?user_ID=820\">transcribes</a> Hebrew and Aramaic text, adding niqqud and t'amim as needed.) Isaac runs a Jewish music transcription service, which will transcribe and set any Jewish music in any language, recorded or written. Contact his service on <a href=\"https://www.facebook.com/pg/isaacgmayerjewishtranscription/\">Facebook</a> or via <a href=\"https://igmjewishcreativeworks.com/contact\">his music blog</a>.",
             "website": "https://igmjewishcreativeworks.com",
             "avatar": "https://opensiddur.org/wp-content/uploads/2021/12/isaac-gantwerk-mayer-2021-e1674561264977-96x96.jpg",
-            "profile_link": "https://opensiddur.org/profile/isaac-gantwerk-mayer-translation"
+            "profile_link": "https://opensiddur.org/profile/isaac-gantwerk-mayer-translation",
+            "id": 342
         }
     ],
     "date": "2019-03-27",
-    "last_updated": "2026-11-20",
+    "last_updated": "2026-12-03",
     "excerpt": "An English translation of Psalms 92 set side-by-side with the Masoretic text.",
     "content": "<table style=\"margin-left: auto; margin-right: auto;\" class=\"draggable toggleable-table\">\n<thead>\n<tr>\n<th id=\"x\" style=\"text-align: right;\">Source (Hebrew)</th>\n<th style=\"text-align: left;\">Translation (English)</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\nמִזְמ֥וֹר שִׁ֗יר לְי֣וֹם הַשַּׁבָּֽת׃\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\nA psalm, a song for the Day of Shabbat.\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\nט֗וֹב לְהֹד֥וֹת לַיהֹוָ֑ה<br />\nוּלְזַמֵּ֖ר לְשִׁמְךָ֣ עֶלְיֽוֹן׃<br />\nלְהַגִּ֣יד בַּבֹּ֣קֶר חַסְדֶּ֑ךָ<br />\nוֶ֝אֱמ֥וּנָתְךָ֗ בַּלֵּילֽוֹת׃\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\nIt is good to thank the <span style=\"text-transform: uppercase;\">Cause</span>,<br />\nand to hymn to Your Name, Highest!<br />\nTo tell of Your mercy in the morning,<br />\nand Your trust in the nights!\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\nעֲֽלֵי־עָ֭שׂוֹר וַעֲלֵי־נָ֑בֶל<br />\nעֲלֵ֖י הִגָּי֣וֹן בְּכִנּֽוֹר׃\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\nUpon the ten-string and upon the jar-lute<br />\nand upon the pipe and the lyre!\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\nכִּ֤י שִׂמַּחְתַּ֣נִי יְהֹוָ֣ה בְּפׇעֳלֶ֑ך<br />\nבְּֽמַעֲשֵׂ֖י יָדֶ֣יךָ אֲרַנֵּֽן׃<br />\nמַה־גָּדְל֣וּ מַעֲשֶׂ֣יךָ יְהֹוָ֑ה<br />\nמְ֝אֹ֗ד עָמְק֥וּ מַחְשְׁבֹתֶֽיךָ׃\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\nFor You gladden me, <span style=\"text-transform: uppercase;\">Cause</span>, with Your deeds,<br />\nand the work of Your hands I praise.<br />\nHow great are Your works, <span style=\"text-transform: uppercase;\">Cause</span>,<br />\nhow greatly profound Your designs!\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\nאִֽישׁ־בַּ֭עַר לֹ֣א יֵדָ֑ע<br />\nוּ֝כְסִ֗יל לֹא־יָבִ֥ין אֶת־זֹֽאת׃<br />\nבִּפְרֹ֤חַ רְשָׁעִ֨ים  ׀ כְּמ֥וֹ עֵ֗שֶׂב<br />\nוַ֭יָּצִיצוּ כׇּל־פֹּ֣עֲלֵי אָ֑וֶן<br />\nלְהִשָּׁמְדָ֥ם עֲדֵי־עַֽד׃\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\nA brute of a man does not know,<br />\na fool does not understand this:<br />\nThe wicked flourish like grass<br />\nand all doers of evil blossom<br />\nto be destroyed forevermore.\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\nוְאַתָּ֥ה מָר֗וֹם לְעֹלָ֥ם יְהֹוָֽה׃<br />\nכִּ֤י הִנֵּ֪ה אֹיְבֶ֡יךָ  ׀  יְֽהֹוָ֗ה<br />\nכִּֽי־הִנֵּ֣ה אֹיְבֶ֣יךָ יֹאבֵ֑דוּ<br />\nיִ֝תְפָּרְד֗וּ כׇּל־פֹּ֥עֲלֵי אָֽוֶן׃\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\nBut You are on High forever, <span style=\"text-transform: uppercase;\">Cause</span>!<br />\nFor behold Your enemies, <span style=\"text-transform: uppercase;\">Cause</span>;<br />\nbehold Your enemies, lost;<br />\nscattered about all doers of evil.\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\nוַתָּ֣רֶם כִּרְאֵ֣ים קַרְנִ֑י<br />\nבַּ֝לֹּתִ֗י בְּשֶׁ֣מֶן רַעֲנָֽן׃<br />\nוַתַּבֵּ֥ט עֵינִ֗י בְּשׁ֫וּרָ֥י<br />\nבַּקָּמִ֖ים עָלַ֥י מְרֵעִ֗ים<br />\nתִּשְׁמַ֥עְנָה אׇזְנָֽי׃\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\nBut You raise my horn like the aurochs,<br />\nYou douse me in healthy oil.<br />\nMy eyes behold those watching me,<br />\nas the evil ones rise against me,<br />\nmy ears hear!\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\nצַ֭דִּיק כַּתָּמָ֣ר יִפְרָ֑ח<br />\nכְּאֶ֖רֶז בַּלְּבָנ֣וֹן יִשְׂגֶּֽה׃<br />\nשְׁ֭תוּלִים בְּבֵ֣ית יְהֹוָ֑ה<br />\nבְּחַצְר֖וֹת אֱלֹהֵ֣ינוּ יַפְרִֽיחוּ׃<br />\nע֭וֹד יְנוּב֣וּן בְּשֵׂיבָ֑ה<br />\nדְּשֵׁנִ֖ים וְֽרַעֲנַנִּ֣ים יִהְיֽוּ׃<br />\nלְ֭הַגִּיד כִּֽי־יָשָׁ֣ר יְהֹוָ֑ה<br />\nצ֝וּרִ֗י וְֽלֹא־עַוְלָ֥תָה עלתה בּֽוֹ׃\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\nThe righteous flourish like a palm,<br />\nthrive like a Lebanon cedar.<br />\nPlanted in the house of the <span style=\"text-transform: uppercase;\">Cause</span>,<br />\nin the courts of our God they flourish.<br />\nThey will yet bear fruit in old age,<br />\nvigorous and healthy are they!<br />\nTo tell that the <span style=\"text-transform: uppercase;\">Cause</span> is upright,<br />\nmy Rock, in Whom there is no flaw!\n</div>\n</td>\n</tr>\n</tbody>\n</table>\n<hr />\n<p>In the translation above, “the <span style=\"text-transform: uppercase;\">Cause</span>” is used in place of the Divine Name YHVH, based on the philosophical idea of God as the Prime Mover and on the interpretation of the Name as a causative form of the copula – “causes to be.”</p>\n",
     "categories": [
@@ -76,5 +80,47 @@
     },
     "source_link": "https://opensiddur.org/?p=24347",
     "permalink": "https://opensiddur.org/prayers/solilunar/shabbat/qabbalat-shabbat/psalms-092-translated-by-isaac-gantwerk-mayer/",
-    "slug": "psalms-092-translated-by-isaac-gantwerk-mayer"
+    "slug": "psalms-092-translated-by-isaac-gantwerk-mayer",
+    "author_id": 470,
+    "category_terms": [
+        {
+            "id": 657,
+            "name": "Ḳabbalat Shabbat"
+        },
+        {
+            "id": 3014,
+            "name": "Tehilim Book 4 (Psalms 90–106)"
+        },
+        {
+            "id": 6106,
+            "name": "Psuqei d'Zimrah/Zemirot l'Shabbat ul'Yom Tov"
+        },
+        {
+            "id": 3040,
+            "name": "Saturday"
+        },
+        {
+            "id": 3039,
+            "name": "Psalm of the Day"
+        }
+    ],
+    "tag_terms": [
+        {
+            "id": 3498,
+            "name": "Psalms 92"
+        },
+        {
+            "id": 1809,
+            "name": "מזמור Mizmor"
+        },
+        {
+            "id": 191,
+            "name": "שבת shabbat"
+        },
+        {
+            "id": 1850,
+            "name": "שיר Shir"
+        }
+    ],
+    "content_raw": "<table style=\"margin-left: auto; margin-right: auto;\" class=\"draggable toggleable-table\">\r\n<thead><tr><th id=\"x\" style=\"text-align: right;\">Source (Hebrew)</th><th style=\"text-align: left;\">Translation (English)</th></tr></thead>\r\n<tbody>\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\nמִזְמ֥וֹר שִׁ֗יר לְי֣וֹם הַשַּׁבָּֽת׃ \r\n</div></td>\r\n \r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\nA psalm, a song for the Day of Shabbat.\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\nט֗וֹב לְהֹד֥וֹת לַיהֹוָ֑ה\r\nוּלְזַמֵּ֖ר לְשִׁמְךָ֣ עֶלְיֽוֹן׃ \r\nלְהַגִּ֣יד בַּבֹּ֣קֶר חַסְדֶּ֑ךָ\r\nוֶ֝אֱמ֥וּנָתְךָ֗ בַּלֵּילֽוֹת׃ \r\n</div></td>\r\n \r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\nIt is good to thank the <span style=\"text-transform: uppercase;\">Cause</span>,\r\nand to hymn to Your Name, Highest!\r\nTo tell of Your mercy in the morning,\r\nand Your trust in the nights!\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\nעֲֽלֵי־עָ֭שׂוֹר וַעֲלֵי־נָ֑בֶל\r\nעֲלֵ֖י הִגָּי֣וֹן בְּכִנּֽוֹר׃ \r\n</div></td>\r\n \r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\nUpon the ten-string and upon the jar-lute\r\nand upon the pipe and the lyre!\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\nכִּ֤י שִׂמַּחְתַּ֣נִי יְהֹוָ֣ה בְּפׇעֳלֶ֑ך\r\nבְּֽמַעֲשֵׂ֖י יָדֶ֣יךָ אֲרַנֵּֽן׃ \r\nמַה־גָּדְל֣וּ מַעֲשֶׂ֣יךָ יְהֹוָ֑ה\r\nמְ֝אֹ֗ד עָמְק֥וּ מַחְשְׁבֹתֶֽיךָ׃ \r\n</div></td>\r\n \r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\nFor You gladden me, <span style=\"text-transform: uppercase;\">Cause</span>, with Your deeds,\r\nand the work of Your hands I praise.\r\nHow great are Your works, <span style=\"text-transform: uppercase;\">Cause</span>, \r\nhow greatly profound Your designs!\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\nאִֽישׁ־בַּ֭עַר לֹ֣א יֵדָ֑ע\r\nוּ֝כְסִ֗יל לֹא־יָבִ֥ין אֶת־זֹֽאת׃ \r\nבִּפְרֹ֤חַ רְשָׁעִ֨ים  ׀ כְּמ֥וֹ עֵ֗שֶׂב\r\nוַ֭יָּצִיצוּ כׇּל־פֹּ֣עֲלֵי אָ֑וֶן\r\nלְהִשָּׁמְדָ֥ם עֲדֵי־עַֽד׃ \r\n</div></td>\r\n \r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\nA brute of a man does not know,\r\na fool does not understand this:\r\nThe wicked flourish like grass\r\nand all doers of evil blossom\r\nto be destroyed forevermore.\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\nוְאַתָּ֥ה מָר֗וֹם לְעֹלָ֥ם יְהֹוָֽה׃ \r\nכִּ֤י הִנֵּ֪ה אֹיְבֶ֡יךָ  ׀  יְֽהֹוָ֗ה\r\nכִּֽי־הִנֵּ֣ה אֹיְבֶ֣יךָ יֹאבֵ֑דוּ\r\nיִ֝תְפָּרְד֗וּ כׇּל־פֹּ֥עֲלֵי אָֽוֶן׃ \r\n</div></td>\r\n \r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\nBut You are on High forever, <span style=\"text-transform: uppercase;\">Cause</span>!\r\nFor behold Your enemies, <span style=\"text-transform: uppercase;\">Cause</span>;\r\nbehold Your enemies, lost;\r\nscattered about all doers of evil. \r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\nוַתָּ֣רֶם כִּרְאֵ֣ים קַרְנִ֑י\r\nבַּ֝לֹּתִ֗י בְּשֶׁ֣מֶן רַעֲנָֽן׃ \r\nוַתַּבֵּ֥ט עֵינִ֗י בְּשׁ֫וּרָ֥י\r\nבַּקָּמִ֖ים עָלַ֥י מְרֵעִ֗ים\r\nתִּשְׁמַ֥עְנָה אׇזְנָֽי׃ \r\n</div></td>\r\n \r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\nBut You raise my horn like the aurochs,\r\nYou douse me in healthy oil.\r\nMy eyes behold those watching me,\r\nas the evil ones rise against me,\r\nmy ears hear!\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\nצַ֭דִּיק כַּתָּמָ֣ר יִפְרָ֑ח\r\nכְּאֶ֖רֶז בַּלְּבָנ֣וֹן יִשְׂגֶּֽה׃ \r\nשְׁ֭תוּלִים בְּבֵ֣ית יְהֹוָ֑ה\r\nבְּחַצְר֖וֹת אֱלֹהֵ֣ינוּ יַפְרִֽיחוּ׃ \r\nע֭וֹד יְנוּב֣וּן בְּשֵׂיבָ֑ה\r\nדְּשֵׁנִ֖ים וְֽרַעֲנַנִּ֣ים יִהְיֽוּ׃ \r\nלְ֭הַגִּיד כִּֽי־יָשָׁ֣ר יְהֹוָ֑ה\r\nצ֝וּרִ֗י וְֽלֹא־עַוְלָ֥תָה עלתה בּֽוֹ׃\r\n</div></td>\r\n \r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\nThe righteous flourish like a palm,\r\nthrive like a Lebanon cedar.\r\nPlanted in the house of the <span style=\"text-transform: uppercase;\">Cause</span>,\r\nin the courts of our God they flourish.\r\nThey will yet bear fruit in old age,\r\nvigorous and healthy are they!\r\nTo tell that the <span style=\"text-transform: uppercase;\">Cause</span> is upright, \r\nmy Rock, in Whom there is no flaw!\r\n</div></td></tr>\r\n</tbody></table>\r\n\r\n<hr />\r\n\r\nIn the translation above, “the <span style=\"text-transform: uppercase;\">Cause</span>” is used in place of the Divine Name YHVH, based on the philosophical idea of God as the Prime Mover and on the interpretation of the Name as a causative form of the copula – “causes to be.”\r\n\r\n"
 }

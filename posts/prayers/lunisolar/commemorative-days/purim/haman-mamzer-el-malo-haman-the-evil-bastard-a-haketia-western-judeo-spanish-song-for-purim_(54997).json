@@ -8,25 +8,28 @@
             "bio": "Sometimes the best we can do in attributing a historical work is to indicate the period and place it was written, the first prayer book it may have been printed in, or the archival collection in which the manuscript was found. We invite the public to help to attribute all works to their original composers. If you know something not mentioned in the commentary offered, please leave a comment or <a href=\"/contact/\">contact us</a>.",
             "website": "",
             "avatar": "https://opensiddur.org/wp-content/uploads/2014/11/Keith-Evans-Green-Tree-Yellow-Field-CC-BY-SA-250x250.jpg",
-            "profile_link": "https://opensiddur.org/profile/unknown"
+            "profile_link": "https://opensiddur.org/profile/unknown",
+            "id": 295
         },
         {
             "name": "Isaac Gantwerk Mayer (transcription &amp; naqdanut)",
             "bio": "From a family of musicians, Isaac Gantwerk Mayer believes that creative art is one of the most powerful ways to get in touch with the divine. He composes music and poetry in Hebrew and English. (He also <a href=\"/index.php?user_ID=342\">translates</a> and <a href=\"/index.php?user_ID=2240\">authors</a> his own original works.) Isaac runs a Jewish music transcription service, which will transcribe and set any Jewish music in any language, recorded or written. Contact his service on <a href=\"https://www.facebook.com/pg/isaacgmayerjewishtranscription/\">Facebook</a> or via <a href=\"https://igmjewishcreativeworks.com/contact\">his music blog</a>.",
             "website": "https://igmjewishcreativeworks.com",
             "avatar": "https://opensiddur.org/wp-content/uploads/2021/12/isaac-gantwerk-mayer-2021-e1674561264977-96x96.jpg",
-            "profile_link": "https://opensiddur.org/profile/isaac-gantwerk-mayer-transcription"
+            "profile_link": "https://opensiddur.org/profile/isaac-gantwerk-mayer-transcription",
+            "id": 820
         },
         {
             "name": "Isaac Gantwerk Mayer (translation)",
             "bio": "From a family of musicians, Isaac Gantwerk Mayer believes that creative art is one of the most powerful ways to get in touch with the divine. He composes music and poetry in Hebrew and English.  (He also <a href=\"/index.php?user_ID=2240\">authors</a> his own original works and <a href=\"/index.php?user_ID=820\">transcribes</a> Hebrew and Aramaic text, adding niqqud and t'amim as needed.) Isaac runs a Jewish music transcription service, which will transcribe and set any Jewish music in any language, recorded or written. Contact his service on <a href=\"https://www.facebook.com/pg/isaacgmayerjewishtranscription/\">Facebook</a> or via <a href=\"https://igmjewishcreativeworks.com/contact\">his music blog</a>.",
             "website": "https://igmjewishcreativeworks.com",
             "avatar": "https://opensiddur.org/wp-content/uploads/2021/12/isaac-gantwerk-mayer-2021-e1674561264977-96x96.jpg",
-            "profile_link": "https://opensiddur.org/profile/isaac-gantwerk-mayer-translation"
+            "profile_link": "https://opensiddur.org/profile/isaac-gantwerk-mayer-translation",
+            "id": 342
         }
     ],
     "date": "2024-03-23",
-    "last_updated": "2026-11-20",
+    "last_updated": "2026-12-03",
     "excerpt": "This somewhat crude Purim song is sung in many variants in the Moroccan and Gibraltar Sephardic communities, often to the tune of the popular Purim hymn “Akh Ze Hayom Kiviti.\"\r\n",
     "content": "<div class=\"english\" lang=\"eng-Latn\" style=\"font-size:1.2em;\">\nThis somewhat crude Purim song is sung in many variants in the Moroccan and Gibraltar Sephardic communities, often to the tune of the popular Purim hymn “Akh Ze Hayom Kiviti.&#8221;\n</div>\n<hr />\n<table style=\"margin-left: auto;margin-right: auto;\" class=\"draggable toggleable-table\">\n<thead>\n<tr>\n<th id=\"x\" style=\"text-align: right;\">Source (Haketía)</th>\n<th style=\"text-align: left;\">Transliteration (Romanized Haketía)</th>\n<th style=\"text-align: left;\">Translation (English)</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"ladino\" lang=\"lad-015\" style=\"text-align: right;\">\nהמן ממזר איל מאלו<br />\nטראטו די אניקילאר<br />\nאה ישראל איל בואינו<br />\nאיל קאטורסי די אדר\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"romanized-transliteration\" lang=\"lad-015-Latn\" style=\"text-align: left;\">\nHaman mamzer el malo<br />\ntrató de anikilar<br />\na Yisrael el bueno<br />\nel catorse de Adar.\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\nHaman, the evil bastard,<br />\ntried to annihilate<br />\ngood Israel<br />\non the fourteenth of Adar.\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"ladino\" lang=\"lad-015\" style=\"text-align: right;\">\n<span class=\"instruction\">פיזמון —</span><br />\nקומאמוס, ביבﬞאמוס,<br />\nאי טאמביאן מוס אימבורראגﬞימוס<br />\nאי אליגריס איסטימוס<br />\nדיל בואינו דישראל\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"romanized-transliteration\" lang=\"lad-015-Latn\" style=\"text-align: left;\">\n<span class=\"instruction\">Pizmon:</span><br />\nComamos, bevamos<br />\nY tambien mos emborrachemos.<br />\nY alegres estemos,<br />\nDel bueno d&#8217;Israel!\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\n<span class=\"instruction\">Chorus:</span><br />\nLet’s eat, let’s drink,<br />\nand let’s also get ourselves drunk.<br />\nAnd let’s be happy,<br />\nfor the good of Israel!\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"ladino\" lang=\"lad-015\" style=\"text-align: right;\">\nאחשﬞורושﬞ פיוטינטי<br />\nסי מיטיו אין אונה פﬞואינטי<br />\nאי בﬞינו לה סירפיינטי<br />\nאי סי קומיו סו דיינטי<br />\nקומאמוס, ביבﬞאמוס…\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"romanized-transliteration\" lang=\"lad-015-Latn\" style=\"text-align: left;\">\nAhashverosh peotente<br />\nSe metió en una fuente<br />\nY vino la sirpiente<br />\nY se comió su diente<br />\nComamos, bevamos…\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\nAḥashverosh the mighty<br />\nGot into a fountain,<br />\nAnd the serpent came1<br />\nAnd bit his tooth!<br />\nLet’s eat, let’s drink…\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"ladino\" lang=\"lad-015\" style=\"text-align: right;\">\nאורדינארון דיסאיונוס<br />\nקי דיבימוס האסיר<br />\nגראנדיס גﬞיקוס אי בﬞאיאדוס<br />\nטודﬞו ל פואיבﬞלו דישראל<br />\nקומאמוס, ביבﬞאמוס…\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"romanized-transliteration\" lang=\"lad-015-Latn\" style=\"text-align: left;\">\nOrdenaron desayunos<br />\nKe debemos haser<br />\nGrandes, chicos y vayados<br />\nTodo &#8216;l puevlo d&#8217;Israel.<br />\nComamos, bevamos…\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\nThey ordered a breaking-the-fast,<br />\nthat we should make —<br />\nGreat, small, and walled-in ones,<br />\nAll the people of Israel!<br />\nLet’s eat, let’s drink…\n</div>\n</td>\n</tr>\n</tbody>\n</table>\n<p>&nbsp;</p>\n",
     "categories": [
@@ -69,5 +72,35 @@
     },
     "source_link": "https://opensiddur.org/?p=54997",
     "permalink": "https://opensiddur.org/prayers/lunisolar/commemorative-days/purim/haman-mamzer-el-malo-haman-the-evil-bastard-a-haketia-western-judeo-spanish-song-for-purim/",
-    "slug": "haman-mamzer-el-malo-haman-the-evil-bastard-a-haketia-western-judeo-spanish-song-for-purim"
+    "slug": "haman-mamzer-el-malo-haman-the-evil-bastard-a-haketia-western-judeo-spanish-song-for-purim",
+    "author_id": 295,
+    "category_terms": [
+        {
+            "id": 212,
+            "name": "Purim"
+        }
+    ],
+    "tag_terms": [
+        {
+            "id": 6344,
+            "name": "Haketía"
+        },
+        {
+            "id": 3548,
+            "name": "Judeo-Spanish"
+        },
+        {
+            "id": 4141,
+            "name": "Ladino vernacular prayer"
+        },
+        {
+            "id": 4145,
+            "name": "Morocco"
+        },
+        {
+            "id": 365,
+            "name": "זמירות zemirot"
+        }
+    ],
+    "content_raw": "<div class=\"english\" lang=\"eng-Latn\" style=\"font-size:1.2em;\">\r\nThis somewhat crude Purim song is sung in many variants in the Moroccan and Gibraltar Sephardic communities, often to the tune of the popular Purim hymn “Akh Ze Hayom Kiviti.\"\r\n</div>\r\n\r\n<hr />\r\n\r\n<table style=\"margin-left: auto;margin-right: auto;\" class=\"draggable toggleable-table\">\r\n<thead><tr><th id=\"x\" style=\"text-align: right;\">Source (Haketía)</th><th style=\"text-align: left;\">Transliteration (Romanized Haketía)</th><th style=\"text-align: left;\">Translation (English)</th></tr></thead>\r\n<tbody>\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"ladino\" lang=\"lad-015\" style=\"text-align: right;\">\r\nהמן ממזר איל מאלו\r\nטראטו די אניקילאר\r\nאה ישראל איל בואינו\r\nאיל קאטורסי די אדר\r\n</div></td>\r\n\r\n<td style=\"vertical-align:top;\">\r\n<div class=\"romanized-transliteration\" lang=\"lad-015-Latn\" style=\"text-align: left;\">\r\nHaman mamzer el malo\r\ntrató de anikilar\r\na Yisrael el bueno\r\nel catorse de Adar.\r\n</div></td>\r\n\r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\r\nHaman, the evil bastard,\r\ntried to annihilate\r\ngood Israel \r\non the fourteenth of Adar.\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"ladino\" lang=\"lad-015\" style=\"text-align: right;\">\r\n<span class=\"instruction\">פיזמון —</span>\r\nקומאמוס, ביבﬞאמוס,\r\nאי טאמביאן מוס אימבורראגﬞימוס\r\nאי אליגריס איסטימוס\r\nדיל בואינו דישראל\r\n</div></td>\r\n\r\n<td style=\"vertical-align:top;\">\r\n<div class=\"romanized-transliteration\" lang=\"lad-015-Latn\" style=\"text-align: left;\">\r\n<span class=\"instruction\">Pizmon:</span>\r\nComamos, bevamos\r\nY tambien mos emborrachemos.\r\nY alegres estemos,\r\nDel bueno d'Israel!\r\n</div></td>\r\n\r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\r\n<span class=\"instruction\">Chorus:</span>\r\nLet’s eat, let’s drink,\r\nand let’s also get ourselves drunk.\r\nAnd let’s be happy,\r\nfor the good of Israel!\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"ladino\" lang=\"lad-015\" style=\"text-align: right;\">\r\nאחשﬞורושﬞ פיוטינטי  \r\nסי מיטיו אין אונה פﬞואינטי\r\nאי בﬞינו לה סירפיינטי \r\nאי סי קומיו סו דיינטי\r\nקומאמוס, ביבﬞאמוס…\r\n</div></td>\r\n\r\n<td style=\"vertical-align:top;\">\r\n<div class=\"romanized-transliteration\" lang=\"lad-015-Latn\" style=\"text-align: left;\">\r\nAhashverosh peotente\r\nSe metió en una fuente\r\nY vino la sirpiente\r\nY se comió su diente\r\nComamos, bevamos…\r\n</div></td>\r\n\r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\r\nAḥashverosh the mighty\r\nGot into a fountain,\r\nAnd the serpent came1\r\nAnd bit his tooth!\r\nLet’s eat, let’s drink…\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"ladino\" lang=\"lad-015\" style=\"text-align: right;\">\r\nאורדינארון דיסאיונוס\r\nקי דיבימוס האסיר\r\nגראנדיס גﬞיקוס אי בﬞאיאדוס\r\nטודﬞו ל פואיבﬞלו דישראל\r\nקומאמוס, ביבﬞאמוס…\r\n</div></td>\r\n\r\n<td style=\"vertical-align:top;\">\r\n<div class=\"romanized-transliteration\" lang=\"lad-015-Latn\" style=\"text-align: left;\">\r\nOrdenaron desayunos\r\nKe debemos haser\r\nGrandes, chicos y vayados\r\nTodo 'l puevlo d'Israel.\r\nComamos, bevamos…\r\n</div></td>\r\n\r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\r\nThey ordered a breaking-the-fast,\r\nthat we should make —\r\nGreat, small, and walled-in ones,\r\nAll the people of Israel!\r\nLet’s eat, let’s drink…\r\n</div></td></tr>\r\n</tbody></table>\r\n\r\n&nbsp;"
 }

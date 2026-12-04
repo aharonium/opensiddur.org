@@ -8,18 +8,20 @@
             "bio": "The Mesorah (Heb: <span class=\"hebrew\">מָסוֹרָה</span>) a/k/a, the Masoretic text is the authoritative Hebrew and Aramaic text of the TaNaKh for Karaite and Rabbinic Judaism. It was primarily copied, edited and distributed by a group of Jews known as the Masoretes between the 7th and 10th centuries CE. The Masoretic Text defines the Jewish canon and its precise letter-text, with its vocalization and accentuation known as the Masorah.",
             "website": "https://en.wikipedia.org/wiki/Masoretic_Text",
             "avatar": "https://opensiddur.org/wp-content/uploads/2020/02/masoretic-text-96x96.jpg",
-            "profile_link": "https://opensiddur.org/profile/mesorah"
+            "profile_link": "https://opensiddur.org/profile/mesorah",
+            "id": 470
         },
         {
             "name": "Isaac Gantwerk Mayer (translation)",
             "bio": "From a family of musicians, Isaac Gantwerk Mayer believes that creative art is one of the most powerful ways to get in touch with the divine. He composes music and poetry in Hebrew and English.  (He also <a href=\"/index.php?user_ID=2240\">authors</a> his own original works and <a href=\"/index.php?user_ID=820\">transcribes</a> Hebrew and Aramaic text, adding niqqud and t'amim as needed.) Isaac runs a Jewish music transcription service, which will transcribe and set any Jewish music in any language, recorded or written. Contact his service on <a href=\"https://www.facebook.com/pg/isaacgmayerjewishtranscription/\">Facebook</a> or via <a href=\"https://igmjewishcreativeworks.com/contact\">his music blog</a>.",
             "website": "https://igmjewishcreativeworks.com",
             "avatar": "https://opensiddur.org/wp-content/uploads/2021/12/isaac-gantwerk-mayer-2021-e1674561264977-96x96.jpg",
-            "profile_link": "https://opensiddur.org/profile/isaac-gantwerk-mayer-translation"
+            "profile_link": "https://opensiddur.org/profile/isaac-gantwerk-mayer-translation",
+            "id": 342
         }
     ],
     "date": "2019-06-09",
-    "last_updated": "2026-11-20",
+    "last_updated": "2026-12-03",
     "excerpt": "Psalms 150 in Hebrew with English translation.",
     "content": "<table style=\"margin-left: auto; margin-right: auto;\" class=\"draggable toggleable-table\">\n<thead>\n<tr>\n<th id=\"x\" style=\"text-align: right;\">Source (Hebrew)</th>\n<th style=\"text-align: left;\">Translation (English)</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\nהַ֥לְלוּ יָ֨הּ ׀<br />\nהַֽלְלוּ־אֵ֥ל בְּקׇדְשׁ֑וֹ<br />\nהַֽ֝לְל֗וּהוּ בִּרְקִ֥יעַ עֻזּֽוֹ׃<br />\nהַלְל֥וּהוּ בִגְבוּרֹתָ֑יו<br />\nהַ֝לְל֗וּהוּ כְּרֹ֣ב גֻּדְלֽוֹ׃\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\nPraise <span class=\"divine-referent\">the SOURCE</span>!<br />\nPraise <span class=\"divine-referent\">the CAUSE</span> in holiness,<br />\npraise <span class=\"divine-referent\">God</span> in the firmament.<br />\nPraise <span class=\"divine-referent\">God</span> in acts of glory,<br />\npraise <span class=\"divine-referent\">God</span> for manifold greatness.\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\nהַ֭לְלוּהוּ בְּתֵ֣קַע שׁוֹפָ֑ר<br />\nהַ֝לְל֗וּהוּ בְּנֵ֣בֶל וְכִנּֽוֹר׃<br />\nהַ֭לְלוּהוּ בְּתֹ֣ף וּמָח֑וֹל<br />\nהַֽ֝לְל֗וּהוּ בְּמִנִּ֥ים וְעֻגָֽב׃<br />\nהַלְל֥וּהוּ בְצִלְצְלֵי־שָׁ֑מַע<br />\nהַֽ֝לְל֗וּהוּ בְּֽצִלְצְלֵ֥י תְרוּעָֽה׃\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\nPraise <span class=\"divine-referent\">God</span> with blast of the shofar,<br />\npraise <span class=\"divine-referent\">God</span> with lute and lyre,<br />\nPraise <span class=\"divine-referent\">God</span> with drum and dance,<br />\npraise <span class=\"divine-referent\">God</span> with harp and pipe.<br />\nPraise <span class=\"divine-referent\">God</span> with cymbals sounding,<br />\npraise <span class=\"divine-referent\">God</span> with cymbals resounding.\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\nכֹּ֣ל הַ֭נְּשָׁמָה תְּהַלֵּ֥ל יָ֗הּ<br />\nהַֽלְלוּ־יָֽהּ׃<br />\nכֹּ֣ל הַ֭נְּשָׁמָה תְּהַלֵּ֥ל יָ֗הּ<br />\nהַֽלְלוּ־יָֽהּ׃\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\nLet all with breath praise <span class=\"divine-referent\">the SOURCE</span>,<br />\npraise <span class=\"divine-referent\">the SOURCE</span>!<br />\nLet all with breath praise <span class=\"divine-referent\">the SOURCE</span>,<br />\npraise <span class=\"divine-referent\">the SOURCE</span>!\n</div>\n</td>\n</tr>\n</tbody>\n</table>\n",
     "categories": [
@@ -54,5 +56,31 @@
     "featured_image": [],
     "source_link": "https://opensiddur.org/?p=25633",
     "permalink": "https://opensiddur.org/readings-and-sourcetexts/mekorot/tanakh/ketuvim/sifrei-emet/tehilim/book-five/psalms-150-translated-by-isaac-gantwerk-mayer/",
-    "slug": "psalms-150-translated-by-isaac-gantwerk-mayer"
+    "slug": "psalms-150-translated-by-isaac-gantwerk-mayer",
+    "author_id": 470,
+    "category_terms": [
+        {
+            "id": 3015,
+            "name": "Tehilim Book 5 (Psalms 107–150)"
+        },
+        {
+            "id": 6699,
+            "name": "Psalms 150"
+        }
+    ],
+    "tag_terms": [
+        {
+            "id": 2907,
+            "name": "Daily Hallel"
+        },
+        {
+            "id": 2065,
+            "name": "Psalms 150"
+        },
+        {
+            "id": 2885,
+            "name": "הללו־יה hallelu-yah"
+        }
+    ],
+    "content_raw": "<table style=\"margin-left: auto; margin-right: auto;\" class=\"draggable toggleable-table\">\r\n<thead><tr><th id=\"x\" style=\"text-align: right;\">Source (Hebrew)</th><th style=\"text-align: left;\">Translation (English)</th></tr></thead>\r\n<tbody>\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\nהַ֥לְלוּ יָ֨הּ ׀ \r\nהַֽלְלוּ־אֵ֥ל בְּקׇדְשׁ֑וֹ \r\nהַֽ֝לְל֗וּהוּ בִּרְקִ֥יעַ עֻזּֽוֹ׃\r\nהַלְל֥וּהוּ בִגְבוּרֹתָ֑יו \r\nהַ֝לְל֗וּהוּ כְּרֹ֣ב גֻּדְלֽוֹ׃\r\n</div></td>\r\n \r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\nPraise <span class=\"divine-referent\">the SOURCE</span>! \r\nPraise <span class=\"divine-referent\">the CAUSE</span> in holiness,\r\npraise <span class=\"divine-referent\">God</span> in the firmament.\r\nPraise <span class=\"divine-referent\">God</span> in acts of glory,\r\npraise <span class=\"divine-referent\">God</span> for manifold greatness.\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\nהַ֭לְלוּהוּ בְּתֵ֣קַע שׁוֹפָ֑ר\r\nהַ֝לְל֗וּהוּ בְּנֵ֣בֶל וְכִנּֽוֹר׃\r\nהַ֭לְלוּהוּ בְּתֹ֣ף וּמָח֑וֹל\r\nהַֽ֝לְל֗וּהוּ בְּמִנִּ֥ים וְעֻגָֽב׃\r\nהַלְל֥וּהוּ בְצִלְצְלֵי־שָׁ֑מַע \r\nהַֽ֝לְל֗וּהוּ בְּֽצִלְצְלֵ֥י תְרוּעָֽה׃ \r\n</div></td>\r\n \r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\nPraise <span class=\"divine-referent\">God</span> with blast of the shofar,\r\npraise <span class=\"divine-referent\">God</span> with lute and lyre,\r\nPraise <span class=\"divine-referent\">God</span> with drum and dance,\t\r\npraise <span class=\"divine-referent\">God</span> with harp and pipe.\r\nPraise <span class=\"divine-referent\">God</span> with cymbals sounding,\r\npraise <span class=\"divine-referent\">God</span> with cymbals resounding.\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\nכֹּ֣ל הַ֭נְּשָׁמָה תְּהַלֵּ֥ל יָ֗הּ \r\nהַֽלְלוּ־יָֽהּ׃\r\nכֹּ֣ל הַ֭נְּשָׁמָה תְּהַלֵּ֥ל יָ֗הּ \r\nהַֽלְלוּ־יָֽהּ׃\r\n</div></td>\r\n \r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\nLet all with breath praise <span class=\"divine-referent\">the SOURCE</span>,\r\npraise <span class=\"divine-referent\">the SOURCE</span>!\r\nLet all with breath praise <span class=\"divine-referent\">the SOURCE</span>,\r\npraise <span class=\"divine-referent\">the SOURCE</span>!\r\n</div></td></tr>\r\n</tbody></table>"
 }

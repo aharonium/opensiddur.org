@@ -8,7 +8,8 @@
             "bio": "A <em>hierophant</em> is a person who invites participants in a sacred exercise into the presence of that which is deemed holy. The title, hierophant, originated in Ancient Greece and combines the words <span lang=\"el\">φαίνω</span> (<em>phainein</em>, \"to show\") and <span lang=\"el\">‏τα ειρα</span> (<em>ta hiera</em>, \"the holy\"); hierophants served as interpreters of sacred mysteries and arcane principles. For the Open Siddur Project, the Hierophant welcomes new contributors and explains <a href=\"http://opensiddur.org/development/mission\">our mission</a>: ensuring creatively inspired work intended for communal use is shared freely for creative reuse and redistribution.",
             "website": "http://gravatar.com/opensiddur",
             "avatar": "https://opensiddur.org/wp-content/uploads/2013/12/be25ccf9c669f14f3bbf2c8b0b04cd8a-96x96.jpeg",
-            "profile_link": "https://opensiddur.org/profile/hierophant"
+            "profile_link": "https://opensiddur.org/profile/hierophant",
+            "id": 310
         }
     ],
     "date": "2026-07-04",
@@ -29,5 +30,9 @@
     },
     "source_link": "https://opensiddur.org/?p=68187",
     "permalink": "https://opensiddur.org/about-this-project/policies/security-policy/",
-    "slug": "security-policy"
+    "slug": "security-policy",
+    "author_id": 310,
+    "category_terms": [],
+    "tag_terms": [],
+    "content_raw": "Please report vulnerabilities privately via our <a href=\"/contact/\">contact form</a>. Let us know whether you prefer public acknowledgment or whether you'd like to remain anonymous.\r\n\r\nDo not publicly disclose security issues until we have had a reasonable opportunity to investigate and remediate them. \r\n\r\nThank you! "
 }

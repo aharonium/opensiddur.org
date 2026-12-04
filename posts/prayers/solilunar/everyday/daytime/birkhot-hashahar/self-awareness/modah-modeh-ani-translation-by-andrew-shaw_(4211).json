@@ -8,18 +8,20 @@
             "bio": "Andrew Shaw is a Jewish spiritual seeker. He currently lives in Raleigh, NC.",
             "website": "",
             "avatar": "https://opensiddur.org/wp-content/uploads/2014/11/Keith-Evans-Green-Tree-Yellow-Field-CC-BY-SA-250x250.jpg",
-            "profile_link": "https://opensiddur.org/profile/andrew-shaw"
+            "profile_link": "https://opensiddur.org/profile/andrew-shaw",
+            "id": 64
         },
         {
             "name": "Mosheh ben Yehudah ibn Makhir",
             "bio": "Rabbi Moshe ben Yehudah ibn Makhir was a kabbalist who flourished among the luminaries in 16th century Tsfat. He is best known for the author of the waking prayer \"Modeh Ani\" and for his work Seder HaYom, printed for the first time in Venice in 1599. He also founded a yeshiva in the village of Ein Zeitoun (near Tsfat).",
             "website": "https://en.wikipedia.org/wiki/Moshe_ben_Machir",
             "avatar": "https://opensiddur.org/wp-content/uploads/2014/11/Keith-Evans-Green-Tree-Yellow-Field-CC-BY-SA-250x250.jpg",
-            "profile_link": "https://opensiddur.org/profile/mosheh-ibn-makhir"
+            "profile_link": "https://opensiddur.org/profile/mosheh-ibn-makhir",
+            "id": 575
         }
     ],
     "date": "2011-12-14",
-    "last_updated": "2026-11-20",
+    "last_updated": "2026-12-03",
     "excerpt": "The formulation for giving thanks for entering wakefulness innovated by Moshe ibn Makhir, as translated by Andrew Shaw.",
     "content": "<table style=\"margin-left: auto; margin-right: auto;\" class=\"draggable toggleable-table\">\n<thead>\n<tr>\n<th id=\"x\" style=\"text-align: right;\">Source (Hebrew)</th>\n<th style=\"text-align: left;\">Translation (English)</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\nמוֹדָה|מוֹדֶה אֲנִי לְפָנֶיךָ<br />\nרוּחַ חַי וְקַיָּם<br />\nשֶׁהֶחֱזַרְתָּ בִּי נִשְׁמָתִי<br />\nבְּחֶמְלָה<br />\nרַבָּה אֱמוּנָתֶךָ‏׃\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\nThankful am I in your Presence,<br />\nSpirit who lives and endures,<br />\nfor You&#8217;ve returned to me my soul<br />\nwith compassion.<br />\nAbundant is your faith!\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\n<span class=\"instruction\"><a href=\"/?p=58975\">Proceed to hand washing</a></span>\n</div>\n</td>\n</tr>\n</tbody>\n</table>\n<hr />\n<p><em>Modeh Ani</em> first appeared as an addendum in <em>Seder ha-Yom</em> by Rav Moshe Ibn Machir of Tzfat, published in 1599. In this 20th century variation, <em>melekh</em> (king) has been replaced by <em>ruaḥ</em> (spirit). Read more on &#8220;Modeh Ani&#8221; at <a href=\"https://hardcoremesorah.wordpress.com/2011/08/20/modeh-ani-i-give-thanks-before-you/\">Hardcore Mesorah</a>.</p>\n",
     "categories": [
@@ -65,5 +67,59 @@
     },
     "source_link": "https://opensiddur.org/?p=4211",
     "permalink": "https://opensiddur.org/prayers/solilunar/everyday/daytime/birkhot-hashahar/self-awareness/modah-modeh-ani-translation-by-andrew-shaw/",
-    "slug": "modah-modeh-ani-translation-by-andrew-shaw"
+    "slug": "modah-modeh-ani-translation-by-andrew-shaw",
+    "author_id": 64,
+    "category_terms": [
+        {
+            "id": 6685,
+            "name": "Attaining consciousness"
+        }
+    ],
+    "tag_terms": [
+        {
+            "id": 1663,
+            "name": "21st century C.E."
+        },
+        {
+            "id": 1688,
+            "name": "58th century A.M."
+        },
+        {
+            "id": 346,
+            "name": "Alive"
+        },
+        {
+            "id": 2051,
+            "name": "English vernacular prayer"
+        },
+        {
+            "id": 340,
+            "name": "Gratitude"
+        },
+        {
+            "id": 209,
+            "name": "shaḥarit"
+        },
+        {
+            "id": 345,
+            "name": "Spirit"
+        },
+        {
+            "id": 338,
+            "name": "Sunrise"
+        },
+        {
+            "id": 339,
+            "name": "Wakefulness"
+        },
+        {
+            "id": 4095,
+            "name": "מודה אני Modeh Ani"
+        },
+        {
+            "id": 4992,
+            "name": "רשויות reshuyot"
+        }
+    ],
+    "content_raw": "<table style=\"margin-left: auto; margin-right: auto;\" class=\"draggable toggleable-table\">\r\n<thead><tr><th id=\"x\" style=\"text-align: right;\">Source (Hebrew)</th><th style=\"text-align: left;\">Translation (English)</th></tr></thead>\r\n<tbody>\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\nמוֹדָה|מוֹדֶה אֲנִי לְפָנֶיךָ\r\nרוּחַ חַי וְקַיָּם\r\nשֶׁהֶחֱזַרְתָּ בִּי נִשְׁמָתִי \r\nבְּחֶמְלָה\r\nרַבָּה אֱמוּנָתֶךָ‏׃\r\n</div></td>\r\n \r\n<td style=\"vertical-align:top;\"><div class=\"english\" lang=\"eng-Latn\">\r\nThankful am I in your Presence,\r\nSpirit who lives and endures,\r\nfor You've returned to me my soul \r\nwith compassion.\r\nAbundant is your faith!\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\n\r\n</div></td>\r\n \r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\n<span class=\"instruction\"><a href=\"/?p=58975\">Proceed to hand washing</a></span>\r\n</div></td></tr>\r\n</tbody></table>\r\n\r\n<hr />\r\n\r\n<em>Modeh Ani</em> first appeared as an addendum in <em>Seder ha-Yom</em> by Rav Moshe Ibn Machir of Tzfat, published in 1599. In this 20th century variation, <em>melekh</em> (king) has been replaced by <em>ruaḥ</em> (spirit). Read more on \"Modeh Ani\" at <a href=\"https://hardcoremesorah.wordpress.com/2011/08/20/modeh-ani-i-give-thanks-before-you/\">Hardcore Mesorah</a>."
 }

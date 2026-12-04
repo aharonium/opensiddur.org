@@ -8,18 +8,20 @@
             "bio": "Aharon Varady (M.A.J.Ed./JTSA Davidson) is a volunteer transcriber for the Open Siddur Project. If you find any mistakes in his transcriptions, please <a href=\"/contact/\">let him know</a>. <em>Shgiyot mi yavin; Ministarot naqeni</em> <span lang=\"he\" class=\"scribe\">שְׁגִיאוֹת מִי־יָבִין; מִנִּסְתָּרוֹת נַקֵּנִי</span> \"Who can know all one's flaws? From hidden errors, correct me\" (Psalms 19:13). If you'd like to directly support his work, please consider donating via his <a href=\"https://www.patreon.com/aharonium\">Patreon account</a>. (Varady also <a href=\"/profile/aharon-varady-translation/\">translates prayers</a> and <a href=\"/profile/aharon-varady/\">contributes his own original work</a> besides serving as the primary <em>shammes</em> of the Open Siddur Project and its website, opensiddur.org.)",
             "website": "https://aharon.varady.net",
             "avatar": "https://opensiddur.org/wp-content/uploads/2013/12/Aharon-Varady-2002.jpg",
-            "profile_link": "https://opensiddur.org/profile/aharon-varady-transcription"
+            "profile_link": "https://opensiddur.org/profile/aharon-varady-transcription",
+            "id": 131
         },
         {
             "name": "Jacob Voorsanger",
             "bio": "Rabbi Jacob Voorsanger (1852-1908), born in Amsterdam, was a prominent Reform movement rabbi and scholar in the United States. He was educated at the Jewish Theological Seminary of Amsterdam, and received the degree of D.D. from Hebrew Union College in Cincinnati. He officiated as rabbi at Philadelphia (1873-76), Washington, DC (1876-77), Providence, Rhode Island (1877-78), Houston, Texas (1878-86), and Sand Francisco, California (1886-1908). From 1881 to 1883 Voorsanger was editor of <em>The Jewish South</em> (Houston), and from 1883 to 1886 of the <em>Sabbath Visitor</em> (Cincinnati). Starting 1886, he began serving as rabbi at the Temple Emanu-El, San Francisco, California. In 1894 he was appointed professor of Semitic languages and literature at the University of California. He also officiated as chaplain and special lecturer at the Leland Stanford, Jr., University. In 1895 he founded the paper <em>Emanu-El</em>.",
             "website": "https://www.jewishencyclopedia.com/articles/14733-voorsanger-jacob",
             "avatar": "https://opensiddur.org/wp-content/uploads/2026/04/jacob-voorsanger-96x96.jpg",
-            "profile_link": "https://opensiddur.org/profile/jacob-voorsanger"
+            "profile_link": "https://opensiddur.org/profile/jacob-voorsanger",
+            "id": 2398
         }
     ],
     "date": "2026-04-30",
-    "last_updated": "2026-11-20",
+    "last_updated": "2026-12-03",
     "excerpt": "This is a fragment of a prayer offered before the United States Senate on 30 June 1898 by Rabbi Jacob Voorsanger, rabbi of Temple Emanuel and professor of Semitic Languages at the University of California, San Francisco.",
     "content": "<table style=\"margin-left: auto; margin-right: auto;\" class=\"draggable toggleable-table\">\n<thead>\n<tr>\n<th id=\"x\" style=\"text-align: right;\"><a href=\"/translate/\" target=\"_blank\">Contribute&nbsp;a&nbsp;translation</a></th>\n<th style=\"text-align: left;\">Source (English)</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\n[&#8230;]<br />\nall elements which may come<br />\nfrom these sacred walls<br />\nbe extended<br />\nin the form of <span class=\"divine-referent\">God</span>’s blessing<br />\nto all humanity,<br />\nand that the flag under which we live,<br />\nthat for which our fathers fought,<br />\nbe forever the sacred emblem of liberty<br />\nuntil time shall be no more.<br />\n[&#8230;]\n</div>\n</td>\n</tr>\n</tbody>\n</table>\n<hr />\n<p>This is a fragment of a prayer offered before the United States Senate on 30 June 1898 by Rabbi Jacob Voorsanger, rabbi of Temple Emanuel and professor of Semitic Languages at the University of California, San Francisco. Before 1904, prayers offered by guest chaplains were rarely recorded. Full records of these prayers in both Jewish newspapers and newspaper for a wide audience is spotty. Hopefully, a full record of the entire prayer by Rabbi Voorsanger survives&#8230; somewhere. If you have seen a more complete record of the prayer, please leave a comment or <a href=\"/contact/\">contact us</a>. </p>\n<p>The prayer was offered by Rabbi Voorsanger as part of his travels centered on his attendance at the Central Conference American Rabbis the following week. In a dispatch in the <em>Emanu-El</em> (v.6, n.9, 15 July 1898) on July 4th, he included this anecdote on the heat of the capitol that day in the Sentate: &#8220;Last Thursday morning, sitting in the Senate of the United States with Governor Perkins, I saw that august body mopping its august brow, and quaffing ice water in a temperature that would never stop rising, and I felt some gratitude that I could rush out, whilst the Governor was compelled to stay to listen to Bate of Tennessee 1 Senator Perkins is a hero.&#8221;</p>\n<h3>Source(s)</h3>\n<div id=\"attachment_67428\" style=\"width: 260px\" class=\"wp-caption alignnone\"><a href=\"https://opensiddur.org/wp-content/uploads/2026/04/rabbi-voorsangers-prayer-ny-times-1-july-1898-p--4.png\"><img loading=\"lazy\" decoding=\"async\" aria-describedby=\"caption-attachment-67428\" src=\"https://opensiddur.org/wp-content/uploads/2026/04/rabbi-voorsangers-prayer-ny-times-1-july-1898-p--4-250x250.png\" alt=\"\" width=\"250\" height=\"250\" class=\"size-thumbnail wp-image-67428\" /></a><p id=\"caption-attachment-67428\" class=\"wp-caption-text\">Rabbi Jacob Voorsanger&#8217;s Prayer before the US Senate (NY Times, 1 July 1898), p. 4</p></div>\n<p>&nbsp;</p>\n",
     "categories": [
@@ -65,5 +67,47 @@
     },
     "source_link": "https://opensiddur.org/?p=67427",
     "permalink": "https://opensiddur.org/prayers/collective-welfare/nations/opening-prayers-for-legislative-bodies/prayer-of-the-guest-chaplain-of-the-us-senate-jacob-voorsanger-on-30-june-1898-fragment/",
-    "slug": "prayer-of-the-guest-chaplain-of-the-us-senate-jacob-voorsanger-on-30-june-1898-fragment"
+    "slug": "prayer-of-the-guest-chaplain-of-the-us-senate-jacob-voorsanger-on-30-june-1898-fragment",
+    "author_id": 131,
+    "category_terms": [
+        {
+            "id": 2686,
+            "name": "&#x1f1fa;&#x1f1f8; United States of America"
+        },
+        {
+            "id": 2685,
+            "name": "Opening Prayers for Legislative Bodies"
+        }
+    ],
+    "tag_terms": [
+        {
+            "id": 151,
+            "name": "19th century C.E."
+        },
+        {
+            "id": 6446,
+            "name": "56th Congress"
+        },
+        {
+            "id": 1687,
+            "name": "57th century A.M."
+        },
+        {
+            "id": 2051,
+            "name": "English vernacular prayer"
+        },
+        {
+            "id": 2689,
+            "name": "Prayers of Guest Chaplains"
+        },
+        {
+            "id": 5640,
+            "name": "Spanish–American War"
+        },
+        {
+            "id": 2691,
+            "name": "U.S. Senate"
+        }
+    ],
+    "content_raw": "<table style=\"margin-left: auto; margin-right: auto;\" class=\"draggable toggleable-table\">\r\n<thead><tr><th id=\"x\" style=\"text-align: right;\"><a href=\"/translate/\" target=\"_blank\">Contribute&nbsp;a&nbsp;translation</a></th><th style=\"text-align: left;\">Source (English)</th></tr></thead>\r\n<tbody>\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\r\n\r\n</div></td>\r\n\r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\r\n[...]\r\nall elements which may come \r\nfrom these sacred walls \r\nbe extended \r\nin the form of <span class=\"divine-referent\">God</span>’s blessing \r\nto all humanity, \r\nand that the flag under which we live, \r\nthat for which our fathers fought, \r\nbe forever the sacred emblem of liberty \r\nuntil time shall be no more.\r\n[...]\r\n</div></td></tr>\r\n</tbody></table>\r\n\r\n<hr />\r\n\r\nThis is a fragment of a prayer offered before the United States Senate on 30 June 1898 by Rabbi Jacob Voorsanger, rabbi of Temple Emanuel and professor of Semitic Languages at the University of California, San Francisco. Before 1904, prayers offered by guest chaplains were rarely recorded. Full records of these prayers in both Jewish newspapers and newspaper for a wide audience is spotty. Hopefully, a full record of the entire prayer by Rabbi Voorsanger survives... somewhere. If you have seen a more complete record of the prayer, please leave a comment or <a href=\"/contact/\">contact us</a>. \r\n\r\nThe prayer was offered by Rabbi Voorsanger as part of his travels centered on his attendance at the Central Conference American Rabbis the following week. In a dispatch in the <em>Emanu-El</em> (v.6, n.9, 15 July 1898) on July 4th, he included this anecdote on the heat of the capitol that day in the Sentate: \"Last Thursday morning, sitting in the Senate of the United States with Governor Perkins, I saw that august body mopping its august brow, and quaffing ice water in a temperature that would never stop rising, and I felt some gratitude that I could rush out, whilst the Governor was compelled to stay to listen to Bate of Tennessee 1 Senator Perkins is a hero.\"\r\n\r\n<h3>Source(s)</h3>\r\n\r\n[caption id=\"attachment_67428\" align=\"alignnone\" width=\"250\"]<a href=\"https://opensiddur.org/wp-content/uploads/2026/04/rabbi-voorsangers-prayer-ny-times-1-july-1898-p--4.png\"><img src=\"https://opensiddur.org/wp-content/uploads/2026/04/rabbi-voorsangers-prayer-ny-times-1-july-1898-p--4-250x250.png\" alt=\"\" width=\"250\" height=\"250\" class=\"size-thumbnail wp-image-67428\" /></a> Rabbi Jacob Voorsanger's Prayer before the US Senate (NY Times, 1 July 1898), p. 4[/caption]\r\n\r\n&nbsp;"
 }

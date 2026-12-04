@@ -8,25 +8,28 @@
             "bio": "Andrew Meit has studied and researched in various areas: the imagination, Martin Buber, Judaism, prophets and prophecy, and Ephraim Moses Lilien. In 1984, Meit earned a Bachelor of Arts in Religious Studies with minors in Mathematics and Philosophy from Stetson University. As a lifelong creative, he is a type and graphics designer focusing on <a href=\"https://www.associationforjewishstudies.org/artists-on-their-art-andrew-meit\">Jewish art</a> and digitally repairing damaged art. \r\n\r\nMeit is legally deaf-blind, and has several learning problems stemming from contracting congenital Rubella. He is active in the Independent Living Movement; been on several CIL boards. Throughout his life Meit has striven to turn his disabilities into well-made art that inspires and celebrates beauty and truth.\r\n\r\nOff and on for 40 years, Meit has been involved in interfaith services and study groups. He has informally lectured on Buber. He enjoys writing prayers and creating worship presentations.\r\n\r\nAlthough mainly self-taught in calligraphy, drawing and design, Meit formally studied at the Cleveland Art Institute. With the font editor Fontographer, he recreated the well known font GoodCity Modern (a faithful recreation of the Gutenberg’s bible typeface). Over the decades, he produced a digital recreation of the first page of Genesis from the Gutenberg Bible. He artistically colored many of E.M. Lilien’s line art illustrations, created a font based on Buber's handwriting, and recently, he created a new logo for the Florida Orange City <a href=\"https://mosaicuuc.org\">Unitarian Universalist Congregation</a> and improved a logo for Applied Jewish Spirituality group.  \r\n\r\nMeit likes to help repair the world through his art; enjoys deep thoughts, playing with puzzles, and learning about Religion. He currently lives in Plantation, Florida.",
             "website": "https://www.facebook.com/MeitGarretGallery/",
             "avatar": "https://opensiddur.org/wp-content/uploads/2015/08/newset-2015-mug-96x96.jpg",
-            "profile_link": "https://opensiddur.org/profile/andrew-meit"
+            "profile_link": "https://opensiddur.org/profile/andrew-meit",
+            "id": 47
         },
         {
             "name": "Derbaremdiger Peretz",
             "bio": "Perle Derbaremdiger Peretz (estimated between 1711 and 1771) was the daughter of Malka Peretz and Rabbi Yisroel Peretz. She was the wife of the  ḥassidic rebbe, Levi Yitsḥak of Berdichev, z\"tl.",
             "website": "",
             "avatar": "https://opensiddur.org/wp-content/uploads/2014/11/Keith-Evans-Green-Tree-Yellow-Field-CC-BY-SA-250x250.jpg",
-            "profile_link": "https://opensiddur.org/profile/perle-derbaremdiger-peretz"
+            "profile_link": "https://opensiddur.org/profile/perle-derbaremdiger-peretz",
+            "id": 518
         },
         {
             "name": "Aharon N. Varady (transcription)",
             "bio": "Aharon Varady (M.A.J.Ed./JTSA Davidson) is a volunteer transcriber for the Open Siddur Project. If you find any mistakes in his transcriptions, please <a href=\"/contact/\">let him know</a>. <em>Shgiyot mi yavin; Ministarot naqeni</em> <span lang=\"he\" class=\"scribe\">שְׁגִיאוֹת מִי־יָבִין; מִנִּסְתָּרוֹת נַקֵּנִי</span> \"Who can know all one's flaws? From hidden errors, correct me\" (Psalms 19:13). If you'd like to directly support his work, please consider donating via his <a href=\"https://www.patreon.com/aharonium\">Patreon account</a>. (Varady also <a href=\"/profile/aharon-varady-translation/\">translates prayers</a> and <a href=\"/profile/aharon-varady/\">contributes his own original work</a> besides serving as the primary <em>shammes</em> of the Open Siddur Project and its website, opensiddur.org.)",
             "website": "https://aharon.varady.net",
             "avatar": "https://opensiddur.org/wp-content/uploads/2013/12/Aharon-Varady-2002.jpg",
-            "profile_link": "https://opensiddur.org/profile/aharon-varady-transcription"
+            "profile_link": "https://opensiddur.org/profile/aharon-varady-transcription",
+            "id": 131
         }
     ],
     "date": "2018-11-15",
-    "last_updated": "2026-11-20",
+    "last_updated": "2026-12-03",
     "excerpt": "A prayer upon preparing ḥallot for Shabbat.",
     "content": "<table style=\"margin-left: auto; margin-right: auto;\" class=\"draggable toggleable-table\">\n<thead>\n<tr>\n<th id=\"x\" style=\"text-align: left;\">Source (German)</th>\n<th style=\"text-align: left;\">Translation (English)</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"german\" lang=\"deu-Latn\">\n<span class=\"instruction\">Von Perle, der Frau des Berditschewers, ist ein Gebet überliefert.<br />\nWenn sie die Sabbatbrote knetete und buk, pflegte sie zu beten:</span>\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\n<span class=\"instruction\">A prayer has come down to us from Perle, the rebbe of Berditchev&#8217;s wife.<br />\nWhenever she kneaded and baked the loaves for Shabbat, she prayed:</span>\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"german\" lang=\"deu-Latn\">\nHerr der Welt,<br />\nich bitte dich, hilf mir,<br />\ndass mein Levi Jizchak,<br />\nwenn er am Sabbat über diese Brote den Segen spricht,<br />\ndasselbe im Sinn habe<br />\nwie ich<br />\nin dieser Stunde, da ich sie knete und backe!\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\nLord of the world,<br />\nI beg you to help me,<br />\nthat when my husband Levi Yitsḥak<br />\nsays the blessing upon these loaves on Shabbat,<br />\nhe may have in his mind<br />\nwhat I have in my mind<br />\nthis very hour that I knead them and bake them.\n</div>\n</td>\n</tr>\n</tbody>\n</table>\n<hr />\n<p>This prayer of Perle Derbaremdiger (Peretz), wife of the rebbe Levi Yitsḥak of Berditchev, is attested in Martin Buber&#8217;s <em>Die Erzählungen Der Chassidim</em> (Tales of the Ḥasidim), Manesse Bibliothek der Weltliteratur, Conzett und Huber, Zurich, first published in 1924, under the heading &#8220;Nas Gebet der Frau&#8221; (His Wife&#8217;s Prayer). The transcription here was made from page 343 of the 1949 edition. We lack an earlier source for this prayer, or the story of this prayer, which may have appeared in Yiddish. Our gratitude to Open Siddur Project contributor Andrew Meit for his help tracking down the original text of this prayer in Buber&#8217;s original German, for his translation, and for the source image of the text shared below.</p>\n<h3>Sources</h3>\n<div id=\"attachment_22627\" style=\"width: 650px\" class=\"wp-caption alignnone\"><a href=\"https://opensiddur.org/wp-content/uploads/2018/11/IMG-1387.jpg\"><img loading=\"lazy\" decoding=\"async\" aria-describedby=\"caption-attachment-22627\" src=\"https://opensiddur.org/wp-content/uploads/2018/11/IMG-1387-1024x862.jpg\" alt=\"\" width=\"640\" height=\"539\" class=\"size-large wp-image-22627\" srcset=\"https://opensiddur.org/wp-content/uploads/2018/11/IMG-1387-1024x862.jpg 1024w, https://opensiddur.org/wp-content/uploads/2018/11/IMG-1387-300x253.jpg 300w\" sizes=\"auto, (max-width: 640px) 100vw, 640px\" /></a><p id=\"caption-attachment-22627\" class=\"wp-caption-text\">&#8220;Nas Gebet der Frau&#8221; (His Wife&#8217;s Prayer) from Die Erzählungen Der Chassidim.</p></div>\n",
     "categories": [
@@ -72,5 +75,47 @@
     },
     "source_link": "https://opensiddur.org/?p=22626",
     "permalink": "https://opensiddur.org/prayers/solilunar/shabbat/erev-shabbat/prayer-on-kneading-and-baking-hallot-for-shabbat-by-perle-derbaremdiger-peretz/",
-    "slug": "prayer-on-kneading-and-baking-hallot-for-shabbat-by-perle-derbaremdiger-peretz"
+    "slug": "prayer-on-kneading-and-baking-hallot-for-shabbat-by-perle-derbaremdiger-peretz",
+    "author_id": 47,
+    "category_terms": [
+        {
+            "id": 749,
+            "name": "Erev Shabbat"
+        }
+    ],
+    "tag_terms": [
+        {
+            "id": 1729,
+            "name": "18th century C.E."
+        },
+        {
+            "id": 1691,
+            "name": "56th century A.M."
+        },
+        {
+            "id": 3216,
+            "name": "baking ḥallah"
+        },
+        {
+            "id": 367,
+            "name": "eros"
+        },
+        {
+            "id": 1797,
+            "name": "German vernacular prayer"
+        },
+        {
+            "id": 3214,
+            "name": "taking dough"
+        },
+        {
+            "id": 3217,
+            "name": "חלה challah ḥallah"
+        },
+        {
+            "id": 1642,
+            "name": "תחינות teḥinot"
+        }
+    ],
+    "content_raw": "<table style=\"margin-left: auto; margin-right: auto;\" class=\"draggable toggleable-table\">\r\n<thead><tr><th id=\"x\" style=\"text-align: left;\">Source (German)</th><th style=\"text-align: left;\">Translation (English)</th></tr></thead>\r\n<tbody>\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"german\" lang=\"deu-Latn\">\r\n<span class=\"instruction\">Von Perle, der Frau des Berditschewers, ist ein Gebet überliefert.\r\nWenn sie die Sabbatbrote knetete und buk, pflegte sie zu beten:</span> \r\n</div></td>\r\n \r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\n<span class=\"instruction\">A prayer has come down to us from Perle, the rebbe of Berditchev's wife. \r\nWhenever she kneaded and baked the loaves for Shabbat, she prayed:</span> \r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"german\" lang=\"deu-Latn\">\r\nHerr der Welt, \r\nich bitte dich, hilf mir, \r\ndass mein Levi Jizchak, \r\nwenn er am Sabbat über diese Brote den Segen spricht, \r\ndasselbe im Sinn habe \r\nwie ich \r\nin dieser Stunde, da ich sie knete und backe!\r\n</div></td>\r\n \r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\nLord of the world, \r\nI beg you to help me, \r\nthat when my husband Levi Yitsḥak \r\nsays the blessing upon these loaves on Shabbat, \r\nhe may have in his mind \r\nwhat I have in my mind \r\nthis very hour that I knead them and bake them.\r\n</div></td></tr>\r\n</tbody></table>\r\n\r\n<hr />\r\nThis prayer of Perle Derbaremdiger (Peretz), wife of the rebbe Levi Yitsḥak of Berditchev, is attested in Martin Buber's <em>Die Erzählungen Der Chassidim</em> (Tales of the Ḥasidim), Manesse Bibliothek der Weltliteratur, Conzett und Huber, Zurich, first published in 1924, under the heading \"Nas Gebet der Frau\" (His Wife's Prayer). The transcription here was made from page 343 of the 1949 edition. We lack an earlier source for this prayer, or the story of this prayer, which may have appeared in Yiddish. Our gratitude to Open Siddur Project contributor Andrew Meit for his help tracking down the original text of this prayer in Buber's original German, for his translation, and for the source image of the text shared below.\r\n\r\n<h3>Sources</h3>\r\n\r\n[caption id=\"attachment_22627\" align=\"alignnone\" width=\"640\"]<a href=\"https://opensiddur.org/wp-content/uploads/2018/11/IMG-1387.jpg\"><img src=\"https://opensiddur.org/wp-content/uploads/2018/11/IMG-1387-1024x862.jpg\" alt=\"\" width=\"640\" height=\"539\" class=\"size-large wp-image-22627\" /></a> \"Nas Gebet der Frau\" (His Wife's Prayer) from Die Erzählungen Der Chassidim.[/caption]"
 }

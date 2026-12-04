@@ -8,18 +8,20 @@
             "bio": "Dr. Avi Shmidman is a Senior Lecturer in the Hebrew Literature department at Bar-Ilan University, and the head of research and development at DICTA: The Israel Center for Text Analysis. His publications focus upon: liturgical piyyutim from the Cairo Genizah; the textual development of birkat ha-mazon; the writings of S. Y. Agnon; and algorithms for computational processing of Hebrew texts.",
             "website": "http://alhanisim.blogspot.com/",
             "avatar": "https://opensiddur.org/wp-content/uploads/2022/05/avi-shmidman-96x96.jpg",
-            "profile_link": "https://opensiddur.org/profile/avi-shmidman"
+            "profile_link": "https://opensiddur.org/profile/avi-shmidman",
+            "id": 91
         },
         {
             "name": "Ben-Tzion Spitz",
             "bio": "Rabbi Ben-Tzion Spitz (born 1969, Queens, New York) was the Chief Rabbi of Uruguay. In May 2013 he was appointed as Chief Rabbi of Uruguay, a position he held until October 2016.",
             "website": "https://en.wikipedia.org/wiki/Ben-Tzion_Spitz",
             "avatar": "https://opensiddur.org/wp-content/uploads/2021/04/ben-tziyon-spitz-96x96.jpg",
-            "profile_link": "https://opensiddur.org/profile/ben-tzion-spitz"
+            "profile_link": "https://opensiddur.org/profile/ben-tzion-spitz",
+            "id": 1352
         }
     ],
     "date": "2021-04-11",
-    "last_updated": "2026-11-20",
+    "last_updated": "2026-12-03",
     "excerpt": "An al-hanissim prayer for Yom ha-Atsma'ut.",
     "content": "<table style=\"margin-left: auto; margin-right: auto;\" class=\"draggable toggleable-table\">\n<thead>\n<tr>\n<th id=\"x\" style=\"text-align: right;\">Source (Hebrew)</th>\n<th style=\"text-align: left;\">Translation (English)</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\nבִּימֵי קִבּוּץ שְׂרִידֵי יִשְׂרָאֵל<br />\nמֵאַרְצוֹת חֹשֶׁךְ וְצַלְמָוֶת<br />\nלְחֶמְדַּת נַחֲלָתָם,<br />\nקָמוּ חֲלוּצֵי אֻמָּה,<br />\nהֵרִימוּ נֵס<br />\nוְחִבְּרוּ מְגִלָּה,<br />\nוְתָבְעוּ אֶת זְכוּת הָעָם<br />\nלַעֲמֹד בִּרְשׁוּת עַצְמוֹ,<br />\nכְּמַמְלָכָה יְהוּדִית בְּאֶרֶץ מוֹלַדְתּוֹ.\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\nIn the days of the ingathering of the remnant of Israel<br />\nfrom the lands of darkness and the shadow of death<br />\nto their beloved inheritance,<br />\npioneers of the nation arose,<br />\nraised the flag,<br />\ncomposed a declaration,<br />\nand claimed the right of the nation<br />\nto be established with its own consent,<br />\nas a Jewish government in the land of its birth.\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\nבְּתֻפִּים וּבִמְחוֹלוֹת רָקְדוּ בַּחוּצוֹת, טַף וְנָשִׁים, זְקֵנִים וּנְעָרִים, בְּקוֹלוֹת שִׂמְחָה וּבְצָהֳלָה.\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\nWith song and dance, women and children, the old and the young, celebrated on the streets with joy and rejoicing.\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\nבְּאוֹתָהּ שָׁעָה תְּקָפוּם בְּנֵי עַוְלָה,<br />\nלְהַכְחִיד מִן הָאָרֶץ שֵׁם וּשְׁאֵרִית,<br />\nוְלַיָּם לִזְרֹק כָּל שׁוֹמְרֵי אֱמוּנֶיהָ.<br />\nוְאַתָּה לְיֵשַׁע עַמְּךָ מִהַרְתָּ,<br />\nיְדֵי מְגִנֵּיהֶם חִזַּקְתָּ,<br />\nוּכְלֵי אוֹיְבֵיהֶם נִפַּצְתָּ.\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\nAt that same time, their enemies converged forthwith,<br />\nto eliminate all trace of Israel from the land,<br />\nand to push into the sea all the keepers of its faith.<br />\nBut You hurried forth to rescue your nation.<br />\nYou strengthened the hands of their defenders,<br />\nand destroyed the weapons of their enemies.\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\nתְּקוּמַת פְּאֵר עָשִׂיתָ<br />\nוּמְדִינַת הָדָר הֵקַמְתָּ,<br />\nרֵאשִׁית שְׁאִיפַת דּוֹרוֹתֶיךָ,<br />\nמַחְסֶה וּמָעוֹז לְכָל שְׁבוּת עַמֶּךָ.\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\nA revival of glory you made,<br />\na country of beauty you established,<br />\nthe beginning of the longing of the generations,<br />\na refuge and a fortress for the return of all Your people.\n</div>\n</td>\n</tr>\n</tbody>\n</table>\n<hr />\n<p>This Al haNissim for Yom ha-Atsma’ut by Dr. Avi Shmidman and Rabbi Ben-Tzion Spitz was first published in 2009, <a href=\"http://alhanisim.blogspot.com/2009/04/blog-post.html\">here</a>.</p>\n<p>&nbsp;</p>\n",
     "categories": [
@@ -63,5 +65,39 @@
     },
     "source_link": "https://opensiddur.org/?p=36637",
     "permalink": "https://opensiddur.org/prayers/civic-calendar/state-of-israel-civil-calendar/yom-haatsmaut/al-hanissim-for-yom-ha-atsmaut-by-avi-shmidman-and-rabbi-ben-tzion-spitz-2009/",
-    "slug": "al-hanissim-for-yom-ha-atsmaut-by-avi-shmidman-and-rabbi-ben-tzion-spitz-2009"
+    "slug": "al-hanissim-for-yom-ha-atsmaut-by-avi-shmidman-and-rabbi-ben-tzion-spitz-2009",
+    "author_id": 91,
+    "category_terms": [
+        {
+            "id": 1239,
+            "name": "&#x1f1ee;&#x1f1f1; Yom ha-Atsma'ut (5 Iyyar)"
+        }
+    ],
+    "tag_terms": [
+        {
+            "id": 1663,
+            "name": "21st century C.E."
+        },
+        {
+            "id": 1688,
+            "name": "58th century A.M."
+        },
+        {
+            "id": 429,
+            "name": "מדינת ישראל Medinat Yisrael"
+        },
+        {
+            "id": 2315,
+            "name": "נודה לך Nodeh L'kha"
+        },
+        {
+            "id": 491,
+            "name": "על הנסים al hanissim"
+        },
+        {
+            "id": 489,
+            "name": "מודים Modim"
+        }
+    ],
+    "content_raw": "<table style=\"margin-left: auto; margin-right: auto;\" class=\"draggable toggleable-table\">\r\n<thead><tr><th id=\"x\" style=\"text-align: right;\">Source (Hebrew)</th><th style=\"text-align: left;\">Translation (English)</th></tr></thead>\r\n<tbody>\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\r\nבִּימֵי קִבּוּץ שְׂרִידֵי יִשְׂרָאֵל \r\nמֵאַרְצוֹת חֹשֶׁךְ וְצַלְמָוֶת \r\nלְחֶמְדַּת נַחֲלָתָם, \r\nקָמוּ חֲלוּצֵי אֻמָּה, \r\nהֵרִימוּ נֵס\r\nוְחִבְּרוּ מְגִלָּה, \r\nוְתָבְעוּ אֶת זְכוּת הָעָם \r\nלַעֲמֹד בִּרְשׁוּת עַצְמוֹ, \r\nכְּמַמְלָכָה יְהוּדִית בְּאֶרֶץ מוֹלַדְתּוֹ. \r\n</div></td>\r\n \r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\r\nIn the days of the ingathering of the remnant of Israel \r\nfrom the lands of darkness and the shadow of death \r\nto their beloved inheritance, \r\npioneers of the nation arose, \r\nraised the flag, \r\ncomposed a declaration, \r\nand claimed the right of the nation \r\nto be established with its own consent, \r\nas a Jewish government in the land of its birth.\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\r\nבְּתֻפִּים וּבִמְחוֹלוֹת רָקְדוּ בַּחוּצוֹת, טַף וְנָשִׁים, זְקֵנִים וּנְעָרִים, בְּקוֹלוֹת שִׂמְחָה וּבְצָהֳלָה. \r\n</div></td>\r\n \r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\r\nWith song and dance, women and children, the old and the young, celebrated on the streets with joy and rejoicing. \r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\r\nבְּאוֹתָהּ שָׁעָה תְּקָפוּם בְּנֵי עַוְלָה, \r\nלְהַכְחִיד מִן הָאָרֶץ שֵׁם וּשְׁאֵרִית, \r\nוְלַיָּם לִזְרֹק כָּל שׁוֹמְרֵי אֱמוּנֶיהָ. \r\nוְאַתָּה לְיֵשַׁע עַמְּךָ מִהַרְתָּ, \r\nיְדֵי מְגִנֵּיהֶם חִזַּקְתָּ, \r\nוּכְלֵי אוֹיְבֵיהֶם נִפַּצְתָּ. \r\n</div></td>\r\n \r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\r\nAt that same time, their enemies converged forthwith, \r\nto eliminate all trace of Israel from the land, \r\nand to push into the sea all the keepers of its faith. \r\nBut You hurried forth to rescue your nation. \r\nYou strengthened the hands of their defenders, \r\nand destroyed the weapons of their enemies. \r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\" style=\"text-align: right;\">\r\nתְּקוּמַת פְּאֵר עָשִׂיתָ \r\nוּמְדִינַת הָדָר הֵקַמְתָּ, \r\nרֵאשִׁית שְׁאִיפַת דּוֹרוֹתֶיךָ, \r\nמַחְסֶה וּמָעוֹז לְכָל שְׁבוּת עַמֶּךָ.\r\n</div></td>\r\n \r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\" style=\"text-align: left;\">\r\nA revival of glory you made, \r\na country of beauty you established, \r\nthe beginning of the longing of the generations, \r\na refuge and a fortress for the return of all Your people.\r\n</div></td></tr>\r\n</tbody></table>\r\n\r\n<hr />\r\n\r\nThis Al haNissim for Yom ha-Atsma’ut by Dr. Avi Shmidman and Rabbi Ben-Tzion Spitz was first published in 2009, <a href=\"http://alhanisim.blogspot.com/2009/04/blog-post.html\">here</a>.\r\n\r\n&nbsp;"
 }

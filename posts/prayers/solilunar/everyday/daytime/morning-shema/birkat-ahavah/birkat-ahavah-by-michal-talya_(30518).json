@@ -8,18 +8,20 @@
             "bio": "Avraham Leader is an internationally acclaimed teacher of various schools of Kabbalah and a founder of Matzref – The School for the Study of the Prophetic Consciousness Teachings of Rabbi Avraham Abulafia.  Avraham has published new editions and translations of primary Kabbalistic texts. His students over the past thirty-five years include teachers, researchers, rabbis and beginners.",
             "website": "https://www.facebook.com/avraham.leader.teacher/",
             "avatar": "https://opensiddur.org/wp-content/uploads/2019/01/avraham-leader-96x96.jpg",
-            "profile_link": "https://opensiddur.org/profile/abraham-leader"
+            "profile_link": "https://opensiddur.org/profile/abraham-leader",
+            "id": 534
         },
         {
             "name": "Michal Talya",
             "bio": "Michal Talya (מיכל טל-יה) is a musical artist, psychologist, and liturgist living in Jerusalem.",
             "website": "http://michaltalya.bandcamp.com",
             "avatar": "https://opensiddur.org/wp-content/uploads/2018/11/michal-talya-96x96.jpg",
-            "profile_link": "https://opensiddur.org/profile/michal-talya"
+            "profile_link": "https://opensiddur.org/profile/michal-talya",
+            "id": 519
         }
     ],
     "date": "2020-03-07",
-    "last_updated": "2026-11-20",
+    "last_updated": "2026-12-03",
     "excerpt": "The blessing recited prior to the Shema, in the wording of Michal Talya.",
     "content": "<table style=\"margin-left: auto; margin-right: auto;\" class=\"draggable toggleable-table\">\n<thead>\n<tr>\n<th id=\"x\" style=\"text-align: right;\">Source (Hebrew)</th>\n<th style=\"text-align: left;\">Translation (English)</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\nאַהֲבָה רַבָּה אֲהַבְתָּנוּ יהוה אֱלֹהֵינוּ.<br />\nבְּאַהֲבָה נִבְרֵאנוּ וּבָאנוּ אֶל עוֹלָמְךָ,<br />\nוַתִּתֵּן לָנוּ חַיִּים וּבָהֶם יֹפִי,<br />\nחֶסֶד וֶאֱמֶת.\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\nYou have loved us with a great love, o YHVH our <em>elo&#8217;ah</em>.<br />\nWith love we were created, and with love we came into your world.<br />\nYou gave us life &#8211; a life of beauty,<br />\nkindness, and truth.\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\nוְהָאֵר עֵינֵנוּ לִרְאוֹת, וְלָשׁוּב וְלִרְאוֹת אֶת אֵלֶּה בְּעוֹלָמְךָ,<br />\nוְדַבֵּק לִבֵּנוּ בִּקְדֻשָּׁתָם שֶׁל חַיֵּינוּ<br />\nוְשֶׁל חַיֵּי כָּל הַבְּרוּאִים.\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\nEnlighten our eyes that we may see them in your world, every single day.<br />\nMay our hearts cling to the sanctity of our own lives<br />\nand to the sanctity of the lives of all created beings.\n</div>\n</td>\n</tr>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\nוְלֹא תִּקְהֶה בְּקִרְבֵּנוּ הַפְּלִיאָה<br />\nמִפֶּלֶא הַבְּרִיאָה<br />\nוְלֹא תֵּעָלֵם מִלִּבֵּנוּ הַיִּרְאָה לְנֹכַח קְדֻשָּׁתָהּ,<br />\nוְלֹא תִּרְפֶּה רוּחֵנוּ לַעֲמֹל וּלְכוֹנֵן<br />\nצֶדֶק, שָׁלוֹם וּרְפוּאָה<br />\nבְּכָל אֲשֶׁר נֵלֵךְ,<br />\nבְּשָׁכְבֵנוּ<br />\nוּבְקוּמֵנוּ<br />\nוּבְהוֹלְכֵנוּ בַּדֶּרֶךְ.<br />\nבָּרוּךְ אַתָּה יהוה<br />\nהַנּוֹתֵן חַיִּים בְּאַהֲבָה.\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\nMay the wonder within never fade,<br />\nthe wonder of creation<br />\nMay awe of its holiness never disappear from our hearts.<br />\nMay our spirit never tire of the struggle to establish<br />\njustice, peace, and healing<br />\nwherever we might wander<br />\nwhen we lie down<br />\nwhen we rise<br />\nand when we are on our way.<br />\nYou are blessed, YHVH,<br />\nYou who lovingly gives us life.\n</div>\n</td>\n</tr>\n</tbody>\n</table>\n",
     "categories": [
@@ -63,5 +65,39 @@
     },
     "source_link": "https://opensiddur.org/?p=30518",
     "permalink": "https://opensiddur.org/prayers/solilunar/everyday/daytime/morning-shema/birkat-ahavah/birkat-ahavah-by-michal-talya/",
-    "slug": "birkat-ahavah-by-michal-talya"
+    "slug": "birkat-ahavah-by-michal-talya",
+    "author_id": 534,
+    "category_terms": [
+        {
+            "id": 4246,
+            "name": "Birkat Ahavah"
+        }
+    ],
+    "tag_terms": [
+        {
+            "id": 1663,
+            "name": "21st century C.E."
+        },
+        {
+            "id": 1688,
+            "name": "58th century A.M."
+        },
+        {
+            "id": 2996,
+            "name": "blessings prior to the shema"
+        },
+        {
+            "id": 319,
+            "name": "love"
+        },
+        {
+            "id": 4717,
+            "name": "paraliturgical birkat ahavah"
+        },
+        {
+            "id": 4718,
+            "name": "אהבה רבה ahavah rabbah"
+        }
+    ],
+    "content_raw": "<table style=\"margin-left: auto; margin-right: auto;\" class=\"draggable toggleable-table\">\r\n<thead><tr><th id=\"x\" style=\"text-align: right;\">Source (Hebrew)</th><th style=\"text-align: left;\">Translation (English)</tr></thead>\r\n<tbody>\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\nאַהֲבָה רַבָּה אֲהַבְתָּנוּ יהוה אֱלֹהֵינוּ. \r\nבְּאַהֲבָה נִבְרֵאנוּ וּבָאנוּ אֶל עוֹלָמְךָ, \r\nוַתִּתֵּן לָנוּ חַיִּים וּבָהֶם יֹפִי, \r\nחֶסֶד וֶאֱמֶת. \r\n</div></td>\r\n \r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\nYou have loved us with a great love, o YHVH our <em>elo'ah</em>. \r\nWith love we were created, and with love we came into your world.\r\nYou gave us life - a life of beauty, \r\nkindness, and truth.\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\nוְהָאֵר עֵינֵנוּ לִרְאוֹת, וְלָשׁוּב וְלִרְאוֹת אֶת אֵלֶּה בְּעוֹלָמְךָ, \r\nוְדַבֵּק לִבֵּנוּ בִּקְדֻשָּׁתָם שֶׁל חַיֵּינוּ \r\nוְשֶׁל חַיֵּי כָּל הַבְּרוּאִים. \r\n</div></td>\r\n \r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\nEnlighten our eyes that we may see them in your world, every single day.\r\nMay our hearts cling to the sanctity of our own lives\r\nand to the sanctity of the lives of all created beings.\r\n</div></td></tr>\r\n\r\n\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\nוְלֹא תִּקְהֶה בְּקִרְבֵּנוּ הַפְּלִיאָה \r\nמִפֶּלֶא הַבְּרִיאָה \r\nוְלֹא תֵּעָלֵם מִלִּבֵּנוּ הַיִּרְאָה לְנֹכַח קְדֻשָּׁתָהּ, \r\nוְלֹא תִּרְפֶּה רוּחֵנוּ לַעֲמֹל וּלְכוֹנֵן \r\nצֶדֶק, שָׁלוֹם וּרְפוּאָה \r\nבְּכָל אֲשֶׁר נֵלֵךְ, \r\nבְּשָׁכְבֵנוּ \r\nוּבְקוּמֵנוּ \r\nוּבְהוֹלְכֵנוּ בַּדֶּרֶךְ.\r\nבָּרוּךְ אַתָּה יהוה \r\nהַנּוֹתֵן חַיִּים בְּאַהֲבָה.\r\n</div></td>\r\n \r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\nMay the wonder within never fade, \r\nthe wonder of creation\r\nMay awe of its holiness never disappear from our hearts.\r\nMay our spirit never tire of the struggle to establish \r\njustice, peace, and healing \r\nwherever we might wander\r\nwhen we lie down \r\nwhen we rise \r\nand when we are on our way.\r\nYou are blessed, YHVH,\r\nYou who lovingly gives us life.\r\n</div></td></tr>\r\n</tbody></table>"
 }

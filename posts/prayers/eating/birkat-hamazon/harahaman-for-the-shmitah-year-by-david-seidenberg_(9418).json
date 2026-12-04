@@ -8,18 +8,20 @@
             "bio": "Rabbi David Seidenberg, founder of <a href=\"http://neohasid.org\">NeoHasid.org</a>, teaches text and music, Jewish thought and spirituality, in their own right and in relation to ecology and the environment. With <em>smikhah</em> (ordination) from the Jewish Theological Seminary and from <a href=\"/profile/zalman-schachter-shalomi/\">Rabbi Zalman Schachter-Shalomi</a>, he has taught at over 100 synagogues, communities, retreats and conferences across North America (and a few in Europe and Israel). Rabbi Seidenberg's teaching empowers learners to become creators of Judaism through deep study and communion with texts and tradition. Areas of specialty include Kabbalah and Ḥasidut, Talmud, davenning, evolution and cosmology, sustainability, Maimonides, Buber, and more. Rabbi Seidenberg has <a href=\"http://neohasid.org/about/pub\">published widely</a> on ecology and Judaism and is the author of <em>Kabbalah and Ecology: God's Image in the More-Than-Human World</em> (Cambridge University Press, 2015).",
             "website": "https://neohasid.org",
             "avatar": "https://opensiddur.org/wp-content/uploads/2022/03/david-seidenberg-96x96.jpg",
-            "profile_link": "https://opensiddur.org/profile/david-seidenberg"
+            "profile_link": "https://opensiddur.org/profile/david-seidenberg",
+            "id": 22
         },
         {
             "name": "Neohasid·org",
             "bio": "NeoHasid.org, founded October 2005, was first created by Rabbi David Seidenberg to help folks integrate ḥasidic song, learning, and nusaḥ into their davenning and communities and to explore embodied Torah. It evolved to focus on eco-Torah and to share liturgy that honors our relationship with the Earth and/or expresses gender parity.",
             "website": "https://neohasid.org",
             "avatar": "https://opensiddur.org/wp-content/uploads/2018/03/neohasid.org_-96x96.jpg",
-            "profile_link": "https://opensiddur.org/profile/neohasid-org"
+            "profile_link": "https://opensiddur.org/profile/neohasid-org",
+            "id": 403
         }
     ],
     "date": "2014-09-24",
-    "last_updated": "2026-11-20",
+    "last_updated": "2026-12-03",
     "excerpt": "This <em>Haraḥaman</em> (prayer to the merciful or compassionate One) for the <em>Shmitah</em> or sabbatical year can be added to Birkat Hamazon (blessing after meals) during the whole Shmitah year, in order to remember and open our hearts to the sanctity of the land. Say it right before the Haraḥaman for Shabbat, since Shmitah is the grand shabbat, and right after the paragraph beginning with <em>Bamarom</em> (a/k/a, <em>Mimarom</em>).",
     "content": "<p>This <em>Haraḥaman</em> (prayer to the merciful or compassionate One) for the <em>Shmitah</em> or sabbatical year can be added to Birkat haMazon (blessing after meals) during the whole Shmitah year, in order to remember and open our hearts to the sanctity of the land. Say it right before the Haraḥaman for Shabbat, since Shmitah is the grand shabbat, and right after the paragraph beginning with <em>Bamarom</em> (a/k/a, <em>Mimarom</em>).</p>\n<hr />\n<table style=\"margin-left: auto; margin-right: auto;\" class=\"draggable toggleable-table\">\n<thead>\n<tr>\n<th id=\"x\" style=\"text-align: right;\">Source (Hebrew)</th>\n<th style=\"text-align: left;\">Translation (English)</th>\n<th style=\"text-align: left;\">Transliteration (Romanized Hebrew)</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\nהָרַחֲמָן הוּא יָשִׁיב לִבֵּינוּ אֶל הָאָרֶץ,<br />\n לְמַעַן נֵשַׁב יָחַד עִמָהּ,<br />\n בְּשָׁבְתָהּ,<br />\nכָּל שְׁנַת הַשְׁמִיטָה.‏\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\nMay the merciful One turn our hearts toward the land,<br />\nso that together we may dwell with her,<br />\nin her sabbath-resting<br />\nduring the whole year of the Shmitah.\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"romanized-transliteration\" lang=\"heb-Latn\">\nHaraḥaman hu yashiv libeinu el ha&#8217;arets<br />\nl&#8217;ma&#8217;an neishev yaḥad imah<br />\nb&#8217;shovtah<br />\nkol sh&#8217;nat hash&#8217;mitah\n</td>\n</tr>\n</tbody>\n</table>\n<hr />\n<p>For your festive meal, you can also print out <a href=\"http://neohasid.org/pdf/Shmita-Harachaman.pdf\">this PDF</a> and add the Haraḥaman prayer to your <em>birkon</em> (bentsher).</p>\n<h3>Recordings</h3>\n<p>Here&#8217;s a <em>niggun</em> (melody) by Nili Simḥai for the haraḥaman, sung by Rabbi David Seidenberg to the &#8220;Sosne Nigun&#8221; by Jonah Adels, <em>z&#8221;l</em>.<br />\n<audio class=\"wp-audio-shortcode\" id=\"audio-0-1\" preload=\"none\" style=\"width: 100%;\" controls=\"controls\"><source type=\"audio/mpeg\" src=\"https://opensiddur.org/wp-content/uploads/2014/09/David-Seidenberg-and-Nili-Simhai-Harachaman-for-the-Shmita-Year.mp3?_=1\" /><a href=\"https://opensiddur.org/wp-content/uploads/2014/09/David-Seidenberg-and-Nili-Simhai-Harachaman-for-the-Shmita-Year.mp3\">https://opensiddur.org/wp-content/uploads/2014/09/David-Seidenberg-and-Nili-Simhai-Harachaman-for-the-Shmita-Year.mp3</a></audio></p>\n<p>&nbsp;</p>\n",
     "categories": [
@@ -64,5 +66,43 @@
     },
     "source_link": "https://opensiddur.org/?p=9418",
     "permalink": "https://opensiddur.org/prayers/eating/birkat-hamazon/harahaman-for-the-shmitah-year-by-david-seidenberg/",
-    "slug": "harahaman-for-the-shmitah-year-by-david-seidenberg"
+    "slug": "harahaman-for-the-shmitah-year-by-david-seidenberg",
+    "author_id": 22,
+    "category_terms": [
+        {
+            "id": 789,
+            "name": "Blessings After Eating"
+        },
+        {
+            "id": 1127,
+            "name": "Earth, our Collective Home &amp; Life-Support System"
+        },
+        {
+            "id": 1061,
+            "name": "the Shmitah Year (Earth's Shabbat)"
+        }
+    ],
+    "tag_terms": [
+        {
+            "id": 1663,
+            "name": "21st century C.E."
+        },
+        {
+            "id": 1688,
+            "name": "58th century A.M."
+        },
+        {
+            "id": 192,
+            "name": "eco-conscious"
+        },
+        {
+            "id": 2089,
+            "name": "ecoḥasid"
+        },
+        {
+            "id": 1037,
+            "name": "HaRaḥaman"
+        }
+    ],
+    "content_raw": "This <em>Haraḥaman</em> (prayer to the merciful or compassionate One) for the <em>Shmitah</em> or sabbatical year can be added to Birkat haMazon (blessing after meals) during the whole Shmitah year, in order to remember and open our hearts to the sanctity of the land. Say it right before the Haraḥaman for Shabbat, since Shmitah is the grand shabbat, and right after the paragraph beginning with <em>Bamarom</em> (a/k/a, <em>Mimarom</em>).\r\n\r\n<hr />\r\n\r\n<table style=\"margin-left: auto; margin-right: auto;\" class=\"draggable toggleable-table\">\r\n<thead><tr><th id=\"x\" style=\"text-align: right;\">Source (Hebrew)</th><th style=\"text-align: left;\">Translation (English)</th><th style=\"text-align: left;\">Transliteration (Romanized Hebrew)</th></tr></thead>\r\n<tbody>\r\n<tr><td style=\"vertical-align:top;\">\r\n<div class=\"liturgy\" lang=\"heb-Hebr\">\r\nהָרַחֲמָן הוּא יָשִׁיב לִבֵּינוּ אֶל הָאָרֶץ,\r\n לְמַעַן נֵשַׁב יָחַד עִמָהּ,\r\n בְּשָׁבְתָהּ,\r\nכָּל שְׁנַת הַשְׁמִיטָה.‏\r\n</div></td>\r\n \r\n<td style=\"vertical-align:top;\">\r\n<div class=\"english\" lang=\"eng-Latn\">\r\nMay the merciful One turn our hearts toward the land, \r\nso that together we may dwell with her, \r\nin her sabbath-resting \r\nduring the whole year of the Shmitah.\r\n</div></td>\r\n \r\n<td style=\"vertical-align:top;\">\r\n<div class=\"romanized-transliteration\" lang=\"heb-Latn\">\r\nHaraḥaman hu yashiv libeinu el ha'arets \r\nl'ma'an neishev yaḥad imah\r\nb'shovtah \r\nkol sh'nat hash'mitah\r\n</td></tr>\r\n</tbody></table>\r\n\r\n<hr />\r\n\r\nFor your festive meal, you can also print out <a href=\"http://neohasid.org/pdf/Shmita-Harachaman.pdf\">this PDF</a> and add the Haraḥaman prayer to your <em>birkon</em> (bentsher).\r\n\r\n\r\n<h3>Recordings</h3>\r\n\r\nHere's a <em>niggun</em> (melody) by Nili Simḥai for the haraḥaman, sung by Rabbi David Seidenberg to the \"Sosne Nigun\" by Jonah Adels, <em>z\"l</em>.\r\nhttps://opensiddur.org/wp-content/uploads/2014/09/David-Seidenberg-and-Nili-Simhai-Harachaman-for-the-Shmita-Year.mp3\r\n\r\n&nbsp;\r\n\r\n\r\n"
 }
