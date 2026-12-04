@@ -542,6 +542,7 @@ function generate_posts_json() {
             'date_trans_start' => get_post_meta($post_id, 'date_trans_start', true),
             'date_trans_end' => get_post_meta($post_id, 'date_trans_end', true),
             'open_content_license' => get_post_meta($post_id, 'open_content_license', true),
+            'resource_type' => opensiddur_resource_type_export($post_id),
             // publication_year and publication_country (ACF) are left out until
             // those fields are finished; the country field's default is misleading.
             'languages' => $languages,

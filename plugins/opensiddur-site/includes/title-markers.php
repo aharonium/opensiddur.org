@@ -21,27 +21,20 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /**
  * The legend: code point => array( name, meaning ).
- * Keep in step with TITLE-MARKERS.md.
+ * The markers at the start of a title come from opensiddur_resource_types()
+ * (includes/resource-types.php), the one list in code; keep that list in step
+ * with TITLE-MARKERS.md.
  */
 function opensiddur_title_markers() {
-    return array(
-        // At the start of a title: what kind of resource this is
-        0x1F4AC => array( 'speech balloon', 'Canonical haftarot and megillot' ),
-        0x1F4C3 => array( 'page with curl', 'Non-canonical haftarot, megillot and other public readings' ),
-        0x1F4C4 => array( 'page facing up', 'A single source, or a dvar tefilah' ),
-        0x1F4D5 => array( 'closed book', 'A scholarly work about the Open Siddur Project' ),
-        0x1F4D6 => array( 'open book', 'A book we have from scans of a printed edition' ),
-        0x1F56E => array( 'book', 'A book published digitally, which we have as a Unicode text edition' ),
-        0x1F4DC => array( 'scroll', 'Torah readings (not haftarot)' ),
-        0x1F4F0 => array( 'newspaper', 'A newspaper or periodical article' ),
-        0x1F5CD => array( 'empty pages', 'A digital original made for print: a PDF booklet or handout meant for paper' ),
-        0x1F5CE => array( 'document', 'A digital original from the web, never formatted for print' ),
-        0x1F5D0 => array( 'pages', 'A sourcesheet: multiple sources' ),
-        0x261E  => array( 'white right pointing index', 'A site index page (for now)' ),
-        // Inside a title: national or global context
-        0x1F310 => array( 'globe with meridians', 'Global or international context' ),
-        // Country flags are pairs of regional indicator letters, U+1F1E6 to U+1F1FF (see below)
-    );
+    $markers = array();
+    // At the start of a title: what kind of resource this is
+    foreach ( opensiddur_resource_types() as $t ) {
+        $markers[ $t['cp'] ] = array( $t['name'], $t['meaning'] );
+    }
+    // Inside a title: national or global context
+    $markers[0x1F310] = array( 'globe with meridians', 'Global or international context' );
+    // Country flags are pairs of regional indicator letters, U+1F1E6 to U+1F1FF (see below)
+    return $markers;
 }
 
 /** Whether a code point is a title marker: in the legend, or half of a flag. */
