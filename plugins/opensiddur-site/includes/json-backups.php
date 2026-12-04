@@ -30,12 +30,18 @@ define( 'OPENSIDDUR_JSON_GITHUB_BRANCH', 'master' );
  * Same rule as scripts/export_json.py: the folders are the permalink's path
  * without its last part, the file name is the slug plus the post ID.
  */
-function opensiddur_json_backup_relpath( $post ) {
+function opensiddur_json_backup_relpath( $post, $permalink = null ) {
     $post = get_post( $post );
     if ( ! $post || ! in_array( $post->post_type, array( 'post', 'page' ), true ) ) {
         return '';
     }
-    $path  = (string) wp_parse_url( get_permalink( $post ), PHP_URL_PATH );
+    // The command passes the permalink from the post's export: under WP-CLI,
+    // get_permalink() can pick a different category (e.g. Yoast's primary
+    // category applies only in web requests).
+    if ( null === $permalink ) {
+        $permalink = get_permalink( $post );
+    }
+    $path  = (string) wp_parse_url( $permalink, PHP_URL_PATH );
     $parts = array_values( array_filter( explode( '/', trim( $path, '/' ) ), 'strlen' ) );
     array_pop( $parts );
     foreach ( $parts as $part ) {
@@ -205,6 +211,7 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
             // behaves as it does on the site. WP-CLI only compares and writes files.
             $content_diffs = array();
             $failed_ids = array();
+            $moved_list = array();
             $failures_in_a_row = 0;
 
             $count = array( 'written' => 0, 'new' => 0, 'moved' => 0, 'unchanged' => 0, 'removed' => 0, 'failed' => 0 );
@@ -212,11 +219,11 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 
             $progress = WP_CLI\Utils\make_progress_bar( 'Checking ' . count( $todo ) . ' posts and pages', count( $todo ) );
             foreach ( $todo as $i => $id ) {
-                $rel  = opensiddur_json_backup_relpath( $id );
-                $data = null;
-                $why  = 'no file path';
-                if ( $rel ) {
-                    list( $data, $why ) = $this->fetch_export( $id );
+                list( $data, $why ) = $this->fetch_export( $id );
+                $rel = $data ? opensiddur_json_backup_relpath( $id, (string) $data['permalink'] ) : '';
+                if ( $data && '' === $rel ) {
+                    $data = null;
+                    $why  = 'no file path from its permalink';
                 }
                 if ( $pause ) {
                     usleep( $pause );
@@ -280,6 +287,9 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
                         $count['new']++;
                     } elseif ( ! $in_place ) {
                         $count['moved']++;
+                        if ( count( $moved_list ) < 10 ) {
+                            $moved_list[] = implode( ', ', $old_paths ) . "\n    -> $rel";
+                        }
                     } else {
                         $count['written']++;
                     }
@@ -333,6 +343,12 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
                 WP_CLI::log( 'Fields that changed (besides last_updated):' );
                 foreach ( $field_changes as $f => $n ) {
                     WP_CLI::log( '  ' . str_pad( $f, 16 ) . $n );
+                }
+            }
+            if ( $moved_list ) {
+                WP_CLI::log( 'Some files that moved:' );
+                foreach ( $moved_list as $m ) {
+                    WP_CLI::log( '  ' . $m );
                 }
             }
             if ( $content_diffs ) {
