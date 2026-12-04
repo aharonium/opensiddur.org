@@ -10,9 +10,13 @@
 #      post from the site's export2json address like scripts/export_json.py:
 #      only posts modified since the last run on weekdays, every post on
 #      FULL_DAY (about 4,200 requests, one a second);
-#   3. copies in posts.json, categories.json, tags.json and
+#   3. writes Atahualpa's settings (theme/theme.txt) and the widgets
+#      (theme/widgets.wie) with "wp opensiddur export-settings";
+#   4. copies in posts.json, categories.json, tags.json and
 #      contributors_by_id.json, which WP-Cron already rebuilds every night;
-#   4. commits whatever changed and pushes it to GitHub.
+#   5. copies in the Hebrew Fonts page's data files (fonts.json,
+#      positioning-results.json, coverage-results.json);
+#   6. commits whatever changed and pushes it to GitHub.
 #
 # The push uses the server's GitHub deploy key (~/.ssh), which never goes
 # into the repository.
@@ -71,7 +75,15 @@ UPLOADS="$SITE/wp-content/uploads"
         exit 1
     fi
 
-    # 3. The site-wide JSON files
+    # 3. Settings backups: Atahualpa's settings (theme/theme.txt) and the
+    #    widgets (theme/widgets.wie). A failure here is logged; the post
+    #    backups still go up.
+    if ! "${NICE[@]}" "$PHP" "$WP" --path="$SITE" --url="$SITE_URL" opensiddur export-settings --dir="$REPO" >> "$LOG" 2>&1; then
+        echo "Warning: wp opensiddur export-settings failed; theme.txt and widgets.wie left as they were." >> "$LOG"
+        git checkout --quiet -- theme/theme.txt theme/widgets.wie 2>/dev/null
+    fi
+
+    # 4. The site-wide JSON files
     copy_if_changed() {
         if [ -f "$1" ] && ! cmp -s "$1" "$2"; then
             cp "$1" "$2"
@@ -82,8 +94,15 @@ UPLOADS="$SITE/wp-content/uploads"
     copy_if_changed "$UPLOADS/tags.json"               "categories and tags/tags.json"
     copy_if_changed "$UPLOADS/contributors_by_id.json" "contributors/contributors_by_id.json"
 
-    # 4. Commit and push
-    git add -A -- posts pages contributors "categories and tags"
+    # 5. The Hebrew Fonts page's data files
+    FONTDATA="$SITE/wp-content/plugins/custom-fonts-display/data"
+    for f in fonts.json positioning-results.json coverage-results.json; do
+        copy_if_changed "$FONTDATA/$f" "plugins/custom-fonts-display/data/$f"
+    done
+
+    # 6. Commit and push
+    git add -A -- posts pages contributors "categories and tags" \
+        theme/theme.txt theme/widgets.wie plugins/custom-fonts-display/data
     if git diff --cached --quiet; then
         echo "No changes to commit." >> "$LOG"
     else
