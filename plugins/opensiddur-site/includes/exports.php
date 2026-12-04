@@ -184,7 +184,8 @@ function opensiddur_post_export_data($post_id) {
         'author_id' => (int) $post->post_author,
         'category_terms' => $term_list('category'),
         'tag_terms' => $term_list('post_tag'),
-        'content_raw' => $post->post_content
+        'content_raw' => $post->post_content,
+        'resource_type' => function_exists('opensiddur_resource_type_export') ? opensiddur_resource_type_export($post_id) : null
     );
 }
 

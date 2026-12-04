@@ -8,24 +8,24 @@ The Open Siddur Site Functions plugin keeps it so:
 - **On save:** WordPress's editors turn an entity into the character when a post is saved, and the plugin turns it back.
 - **For existing titles:** `wp opensiddur normalize-title-markers` does the same for the whole catalog.
 
-The list below is also in code, as `opensiddur_title_markers()` in `includes/title-markers.php`. Keep the two in step.
+The list below is also in code, as `opensiddur_resource_types()` in `includes/resource-types.php`. Keep the two in step. A type's slug (the `resource_type` column) is stored in the database and the JSON backups, so a meaning or a marker can change but a slug should not.
 
 ## At the start of a title: the kind of resource
 
-| Marker | Entity | Meaning |
-|---|---|---|
-| 💬 | `&#x1F4AC;` | Canonical haftarot and megillot |
-| 📃 | `&#x1F4C3;` | Non-canonical haftarot, megillot and other public readings |
-| 📄 | `&#x1F4C4;` | A single source, or a dvar tefilah |
-| 📕 | `&#x1F4D5;` | A scholarly work about the Open Siddur Project |
-| 📖 | `&#x1F4D6;` | A book we have from scans of a printed edition |
-| 🕮 | `&#x1F56E;` | A book published digitally, which we have as a Unicode text edition |
-| 📜 | `&#x1F4DC;` | Torah readings (not haftarot) |
-| 📰 | `&#x1F4F0;` | A newspaper or periodical article |
-| 🗍 | `&#x1F5CD;` | A digital original made for print: a PDF booklet or handout meant for paper (haggadot, madrikhim, tiqunim, seder booklets) |
-| 🗎 | `&#x1F5CE;` | A digital original from the web, never formatted for print |
-| 🗐 | `&#x1F5D0;` | A sourcesheet: multiple sources |
-| ☞ | `&#x261E;` | A site index page (for now; how index pages are made and linked is to be rethought) |
+| Marker | Entity | `resource_type` | Meaning |
+|---|---|---|---|
+| 💬 | `&#x1F4AC;` | `canonical-haftarah-megillah` | Canonical haftarot and megillot |
+| 📃 | `&#x1F4C3;` | `noncanonical-reading` | Non-canonical haftarot, megillot and other public readings |
+| 📄 | `&#x1F4C4;` | `single-source` | A single source, or a dvar tefilah |
+| 📕 | `&#x1F4D5;` | `scholarly-work` | A scholarly work about the Open Siddur Project |
+| 📖 | `&#x1F4D6;` | `scanned-print-book` | A book we have from scans of a printed edition |
+| 🕮 | `&#x1F56E;` | `digital-book` | A book published digitally, which we have as a Unicode text edition |
+| 📜 | `&#x1F4DC;` | `torah-reading` | Torah readings (not haftarot) |
+| 📰 | `&#x1F4F0;` | `periodical-article` | A newspaper or periodical article |
+| 🗍 | `&#x1F5CD;` | `print-original` | A digital original made for print: a PDF booklet or handout meant for paper (haggadot, madrikhim, tiqunim, seder booklets) |
+| 🗎 | `&#x1F5CE;` | `web-original` | A digital original from the web, never formatted for print |
+| 🗐 | `&#x1F5D0;` | `sourcesheet` | A sourcesheet: multiple sources |
+| ☞ | `&#x261E;` | `index-page` | A site index page (for now; how index pages are made and linked is to be rethought) |
 
 A title has at most one of these, followed by a space.
 
@@ -62,6 +62,15 @@ Other symbols in titles are left exactly as they are, whether written as charact
 
 A variation selector right after a marker is kept, written as an entity: `&#xFE0E;` for text style, as on the 📕 posts, or `&#xFE0F;` for emoji style.
 
-## Next
+## The `resource_type` field
 
-The kind of resource is to be recorded in a custom field, with the title marker set from it automatically.
+The kind of resource is recorded in the post's **Resource type** field (meta key `resource_type`), a menu in the sidebar of the post and page editors. The field is the record; the marker in the title is set from it:
+
+- **Choosing a type** and saving puts that type's marker at the start of the title, replacing any other.
+- **None of these** removes the marker.
+- **Not yet classified** (empty) leaves the title alone. If the title starts with a marker, saving fills the field from it, so a marker typed into a title is recorded.
+- Once the field is set, it wins: a different marker typed into the title is replaced on save.
+
+`wp opensiddur backfill-resource-types` fills the field for existing posts from the markers already in their titles (run `wp opensiddur normalize-title-markers` first). The Posts and Pages lists have a **Type** column and a filter, including **Not yet classified**.
+
+`posts.json` and each post's JSON file have `resource_type`: `null` when not yet classified, otherwise `{"slug", "meaning", "marker"}` (`marker` is `null` for `none`).

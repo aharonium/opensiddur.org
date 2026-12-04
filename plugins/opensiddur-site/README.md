@@ -12,6 +12,7 @@ Other plugins can test for `defined( 'OPENSIDDUR_SITE_VERSION' )`.
 | `includes/helpers.php` | `extract_license_url()`, `custom_get_category_image()`, `get_category_image()`, `os_load_json()` | creative-commons-generator, custom-category-grid, the theme's postinfo |
 | `includes/exports.php` | Per-post JSON / XML / HTML / ODT exports and the all-IDs list via `admin-post.php`, restricted to logged-in editors or requests carrying `OPENSIDDUR_EXPORT_KEY` | `scripts/export_json.py` |
 | `includes/title-markers.php` | The title-marker legend in code (`opensiddur_title_markers()`), a save filter that keeps markers as uppercase hex entities, and `wp opensiddur normalize-title-markers`. The legend itself is [TITLE-MARKERS.md](TITLE-MARKERS.md). | — |
+| `includes/resource-types.php` | The **Resource type** field (`resource_type`, an ACF select registered in code), which sets each title's marker on save; the Type column and filter in the Posts and Pages lists; `wp opensiddur backfill-resource-types`. The list of types, `opensiddur_resource_types()`, is the one list of start-of-title markers in code. | `json-data.php`, `exports.php` |
 | `includes/json-backups.php` | `wp opensiddur export-json` (writes the per-post backup files into the server's copy of this repository; run nightly by `scripts/sync-json-to-github.sh`), and links from each post to its file on GitHub: a `<link rel="alternate">` in the head and the `%json-backup-link%` post-footer placeholder | `scripts/sync-json-to-github.sh`, the child theme's postinfo |
 | `includes/json-data.php` | Builds `categories.json`, `contributors_by_id.json`, `posts.json`, `tags.json` in `wp-content/uploads/` (daily cron + admin download pages) | author-contributions, contributor-activity-heatmap, creative-commons-generator, custom-contributors-index, custom-license-index, featured-contributors |
 | `includes/user-taxonomies.php` | User categories and user tags | |
@@ -62,7 +63,9 @@ version 1.1.0 each file also has `author_id`, `category_terms` and `tag_terms`
 (each `{"id", "name"}`), and an `id` for every coauthor, matching the IDs in
 `posts.json`, `tags.json`, `categories.json` and `contributors_by_id.json`.
 `content` is the post as rendered on the site (shortcodes and footnotes
-processed); `content_raw` is the post as stored in the database.
+processed); `content_raw` is the post as stored in the database. Since
+version 1.3.0 each file (and each entry in `posts.json`) also has
+`resource_type` (see [TITLE-MARKERS.md](TITLE-MARKERS.md)).
 
 A file is rewritten only when something besides `last_updated` changes, so
 `last_updated` is the date of the last change that reached the file.
