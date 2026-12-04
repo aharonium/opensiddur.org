@@ -80,13 +80,20 @@ function opensiddur_json_backup_url( $post, $kind = 'blob' ) {
     return 'https://github.com/' . OPENSIDDUR_JSON_GITHUB_REPO . '/blob/' . OPENSIDDUR_JSON_GITHUB_BRANCH . '/' . $encoded;
 }
 
-/** Link HTML for the post footer (the %json-backup-link% placeholder). */
+/**
+ * The post footer's "Data:" line (the %json-backup-link% placeholder): the whole
+ * line, styled like the footer's other lines, or nothing at all until the
+ * post's file is on GitHub.
+ */
 function opensiddur_json_backup_link_html( $post = null ) {
     $url = opensiddur_json_backup_url( $post, 'blob' );
     if ( '' === $url ) {
         return '';
     }
-    return '<a class="json-backup-link" href="' . esc_url( $url ) . '" rel="alternate" type="application/json" title="Opens the file in the Open Siddur Project&#8217;s GitHub repository">Download JSON file of the contents of this page and its metadata</a>';
+    return '<div style="padding: 0px 10px 10px 10px;">'
+        . '<span><strong>Data:</strong>&nbsp;&nbsp;&nbsp;</span>'
+        . '<span><a class="json-backup-link" href="' . esc_url( $url ) . '" rel="alternate" type="application/json" title="Opens the file in the Open Siddur Project&#8217;s GitHub repository">Download JSON file of the contents of this page and its metadata</a></span>'
+        . '</div>';
 }
 
 /** <link rel="alternate"> in the head of single posts and pages, for crawlers and agents. */
