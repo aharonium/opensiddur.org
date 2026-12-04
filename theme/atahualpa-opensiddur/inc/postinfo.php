@@ -937,6 +937,13 @@ if ( strpos($postinfo_string, '%trackback-rdf%') !== FALSE ) {
         $post_slug = (string) get_post_field('post_name', get_post());
         $postinfo  = str_replace("%post-slug%", $post_slug, $postinfo);
     }
+
+	// Link to this post's JSON backup file on GitHub (empty until the file is there).
+	// Provided by the Open Siddur Site Functions plugin (includes/json-backups.php).
+    if ( strpos($postinfo_string, '%json-backup-link%') !== FALSE ) {
+        $json_backup_link = function_exists('opensiddur_json_backup_link_html') ? opensiddur_json_backup_link_html( get_post() ) : '';
+        $postinfo = str_replace("%json-backup-link%", $json_backup_link, $postinfo);
+    }
 /*
 	if ( strpos($postinfo_string,'%post-slug%') !== FALSE ) {
 		ob_start(); 

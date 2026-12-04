@@ -542,8 +542,8 @@ function generate_posts_json() {
             'date_trans_start' => get_post_meta($post_id, 'date_trans_start', true),
             'date_trans_end' => get_post_meta($post_id, 'date_trans_end', true),
             'open_content_license' => get_post_meta($post_id, 'open_content_license', true),
-            'publication_year' => get_post_meta($post_id, 'publication_year', true),
-            'publication_country' => get_post_meta($post_id, 'publication_country', true),
+            // publication_year and publication_country (ACF) are left out until
+            // those fields are finished; the country field's default is misleading.
             'languages' => $languages,
             'scripts' => $scripts,
             'post_slug' => $post->post_name,
