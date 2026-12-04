@@ -127,6 +127,15 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
          * Files of posts that are no longer published, or that moved to another
          * category folder, are removed every run.
          *
+         * Guard against a damaged database (e.g. after a restore that turned
+         * 4-byte characters into "?"): if a post's title, excerpt or raw content
+         * would lose characters outside the Basic Multilingual Plane (cuneiform,
+         * Ugaritic, Old South Arabian, emoji...) or in the Private Use Area
+         * (Tengwar, pIqaD...), or most of its Hebrew, or gains garbled sequences
+         * like "×©" (UTF-8 read as Latin-1), its file is left as it was and the
+         * post is listed under "held". The nightly script still commits the
+         * other files.
+         *
          * ## OPTIONS
          *
          * --dir=<dir>
@@ -141,6 +150,11 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
          *
          * [--dry-run]
          * : Change nothing; report which files would change and which fields differ.
+         *
+         * [--allow-char-loss]
+         * : Write files even where characters outside the Basic Multilingual
+         * Plane or in the Private Use Area would disappear (see below). Use it
+         * with --ids after checking that the change in those posts is wanted.
          *
          * [--show-diffs=<n>]
          * : Print where the content of the first <n> changed posts starts to differ.
@@ -221,7 +235,8 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
             $moved_list = array();
             $failures_in_a_row = 0;
 
-            $count = array( 'written' => 0, 'new' => 0, 'moved' => 0, 'unchanged' => 0, 'removed' => 0, 'failed' => 0 );
+            $count = array( 'written' => 0, 'new' => 0, 'moved' => 0, 'unchanged' => 0, 'removed' => 0, 'held' => 0, 'failed' => 0 );
+            $held_ids = array();
             $field_changes = array();
 
             $progress = WP_CLI\Utils\make_progress_bar( 'Checking ' . count( $todo ) . ' posts and pages', count( $todo ) );
@@ -264,8 +279,14 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
                 $new_raw = opensiddur_post_export_encode( $compare );
                 $in_place = ( array( $rel ) === $old_paths );
 
+                $loss = ( is_array( $old ) && empty( $assoc['allow-char-loss'] ) ) ? $this->char_loss( $old, $data ) : '';
+
                 if ( $in_place && $new_raw === $old_raw ) {
                     $count['unchanged']++;
+                } elseif ( '' !== $loss ) {
+                    $count['held']++;
+                    $held_ids[] = $id;
+                    WP_CLI::warning( "Post $id held, file left as it was: $loss" );
                 } else {
                     if ( is_array( $old ) ) {
                         // Compare like with like: leave out the ID fields older files don't have yet
@@ -364,6 +385,9 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
                     WP_CLI::log( '  ' . $p );
                 }
             }
+            if ( $held_ids ) {
+                WP_CLI::warning( 'Held because characters would be lost (files left as they were): ' . implode( ', ', $held_ids ) . '. If the change is wanted, run again with --ids=<those IDs> --allow-char-loss.' );
+            }
             if ( $failed_ids ) {
                 WP_CLI::warning( 'Skipped (file left as it was): ' . implode( ', ', $failed_ids ) );
             }
@@ -372,6 +396,46 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
                 WP_CLI::error( $count['failed'] . ' of ' . count( $todo ) . ' posts failed.' );
             }
             WP_CLI::success( $dry ? 'Dry run: nothing changed.' : 'Done.' );
+        }
+
+        /**
+         * '' if nothing is lost, else a description: which fields of the new
+         * export have fewer characters outside the Basic Multilingual Plane, or
+         * in the Private Use Area, than the file on GitHub.
+         */
+        private function char_loss( $old, $new ) {
+            $lost = array();
+            foreach ( array( 'title', 'excerpt', 'content_raw' ) as $f ) {
+                if ( ! isset( $old[ $f ], $new[ $f ] ) || ! is_string( $old[ $f ] ) || ! is_string( $new[ $f ] ) ) {
+                    continue;
+                }
+                $kinds = array(
+                    'outside the BMP' => '/[\x{10000}-\x{10FFFF}]/u',
+                    'Private Use Area' => '/[\x{E000}-\x{F8FF}]/u',
+                );
+                foreach ( $kinds as $kind => $re ) {
+                    $a = (int) preg_match_all( $re, $old[ $f ] );
+                    $b = (int) preg_match_all( $re, $new[ $f ] );
+                    if ( $b < $a ) {
+                        $lost[] = "$f: " . ( $a - $b ) . " of $a characters $kind";
+                    }
+                }
+                // Hebrew lost in bulk (more than 20 letters and 10%), as when a
+                // character-set mix-up turns it into "×©×œ×•×" or "????"
+                $a = (int) preg_match_all( '/[\x{0590}-\x{05FF}\x{FB1D}-\x{FB4F}]/u', $old[ $f ] );
+                $b = (int) preg_match_all( '/[\x{0590}-\x{05FF}\x{FB1D}-\x{FB4F}]/u', $new[ $f ] );
+                if ( $a - $b > 20 && $b < 0.9 * $a ) {
+                    $lost[] = "$f: " . ( $a - $b ) . " of $a Hebrew characters";
+                }
+                // New mojibake: UTF-8 read as Latin-1 ("Ã©", "â€™", "×©")
+                $re = '/[\x{00C2}\x{00C3}\x{00D7}\x{00E2}][\x{0080}-\x{00BF}\x{0152}-\x{0178}\x{2013}-\x{203A}]/u';
+                $a = (int) preg_match_all( $re, $old[ $f ] );
+                $b = (int) preg_match_all( $re, $new[ $f ] );
+                if ( $b - $a > 5 ) {
+                    $lost[] = "$f: " . ( $b - $a ) . ' new garbled sequences like "Ã©" or "×©"';
+                }
+            }
+            return implode( '; ', $lost );
         }
 
         /** Show the first place two versions of a post's content differ. */
