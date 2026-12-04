@@ -388,6 +388,78 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
         }
 
         /**
+         * Write the site's settings backups into the repository copy.
+         *
+         * theme/theme.txt is Atahualpa's settings, as its "Export" button gives
+         * them (the bfa_ata4 option, JSON-encoded). theme/widgets.wie is the
+         * widgets, as Widget Importer & Exporter's "Export Widgets" gives them
+         * (made with that plugin's own code). A file is rewritten only when it
+         * changed.
+         *
+         * ## OPTIONS
+         *
+         * --dir=<dir>
+         * : The repository copy.
+         *
+         * [--dry-run]
+         * : Change nothing; report which files would change.
+         *
+         * ## EXAMPLES
+         *
+         *     wp opensiddur export-settings --dir=$HOME/opensiddur.org-repo --dry-run
+         *
+         * @subcommand export-settings
+         */
+        public function export_settings( $args, $assoc ) {
+            $dir = rtrim( (string) $assoc['dir'], '/' );
+            if ( ! is_dir( $dir . '/theme' ) ) {
+                WP_CLI::error( "$dir doesn't look like the repository copy (no theme/ folder)." );
+            }
+            $dry = ! empty( $assoc['dry-run'] );
+
+            // Atahualpa's settings (theme/atahualpa/download.php does the same)
+            $theme = get_option( 'bfa_ata4' );
+            if ( is_array( $theme ) && $theme ) {
+                $this->write_if_changed( $dir, 'theme/theme.txt', json_encode( $theme ), $dry );
+            } else {
+                WP_CLI::warning( 'theme/theme.txt: no Atahualpa settings (bfa_ata4) found; file left as it was.' );
+            }
+
+            // Widgets, with Widget Importer & Exporter's own export code
+            $wie = WP_PLUGIN_DIR . '/widget-importer-exporter/includes';
+            if ( ! function_exists( 'wie_generate_export_data' ) && file_exists( $wie . '/export.php' ) && file_exists( $wie . '/widgets.php' ) ) {
+                require_once $wie . '/widgets.php';
+                require_once $wie . '/export.php';
+            }
+            if ( function_exists( 'wie_generate_export_data' ) ) {
+                $widgets = wie_generate_export_data();
+                if ( is_string( $widgets ) && strlen( $widgets ) > 2 ) {
+                    $this->write_if_changed( $dir, 'theme/widgets.wie', $widgets, $dry );
+                } else {
+                    WP_CLI::warning( 'theme/widgets.wie: the export came out empty; file left as it was.' );
+                }
+            } else {
+                WP_CLI::warning( 'theme/widgets.wie: Widget Importer & Exporter not found; file left as it was.' );
+            }
+        }
+
+        private function write_if_changed( $dir, $rel, $contents, $dry ) {
+            $path = $dir . '/' . $rel;
+            if ( file_exists( $path ) && file_get_contents( $path ) === $contents ) {
+                WP_CLI::log( "$rel: unchanged" );
+                return;
+            }
+            if ( $dry ) {
+                WP_CLI::log( "$rel: would be updated" );
+                return;
+            }
+            if ( false === file_put_contents( $path, $contents ) ) {
+                WP_CLI::error( "Could not write $rel" );
+            }
+            WP_CLI::log( "$rel: updated" );
+        }
+
+        /**
          * One post's export from admin-post.php?action=export2json, decoded.
          * Returns array( data or null, reason ). Stops the run if access is refused.
          */
