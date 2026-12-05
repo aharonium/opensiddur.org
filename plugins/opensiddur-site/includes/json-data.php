@@ -348,6 +348,7 @@ function export_contributors_by_id_json() {
         $post_ids = get_all_user_post_ids($author_id);
         $avatar_url = get_avatar_url($author_id);
         $description = get_user_meta($author_id, 'description', true);
+        $birth_date = get_user_meta($author_id, 'birth_date', true);
         $death_date = get_user_meta($author_id, 'death_date', true);
         $website = $author->user_url;
         $author_slug = $author->user_nicename;
@@ -375,6 +376,7 @@ function export_contributors_by_id_json() {
             'post_ids' => $post_ids,
             'avatar_url' => $avatar_url,
             'description' => $description,
+            'birth_date' => $birth_date,
             'death_date' => $death_date,
             'website' => $website,
             'author_slug' => $author_slug,
