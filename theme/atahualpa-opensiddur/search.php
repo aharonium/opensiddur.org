@@ -17,7 +17,7 @@ if (have_posts()) : $bfa_ata_postcount = 0; /* Postcount needed for option "XX f
 	// Uses the following static code instead: ?>
 
 	<?php if (is_search() && isset($_GET['s'])) {
-        echo "<p><br><div style='padding-left: 60px;'><span style='font-size: x-large;'><strong>search results for: `".$_GET['s']."`</strong></span></div><p><br>";
+        echo "<p><br><div style='padding-left: 60px;'><span style='font-size: x-large;'><strong>search results for: `".esc_html( get_search_query( false ) )."`</strong></span></div><p><br>";
     } ?>
     <?php echo do_shortcode('[wpdreams_ajaxsearchpro id=3]'); ?>
     <?php echo "<p><br>"; ?>
@@ -97,10 +97,10 @@ else : /* If there are no posts: */ ?>
 
 <?php 
     echo '<span style="font-size: large;">&#x2937;</span>&nbsp;';
-    echo "You are here:&nbsp;&nbsp;  Search results for `".$_GET['s']."` &#x27B2; Nothing found, alas!<hr />"; 
+    echo "You are here:&nbsp;&nbsp;  Search results for `".esc_html( get_search_query( false ) )."` &#x27B2; Nothing found, alas!<hr />"; 
 ?>
 
-    <?php echo "<p><br><div style='padding-left: 60px;'><span style='font-size: x-large;'><strong>search results for: `".$_GET['s']."`</strong></span></div><p><br>"; ?>
+    <?php echo "<p><br><div style='padding-left: 60px;'><span style='font-size: x-large;'><strong>search results for: `".esc_html( get_search_query( false ) )."`</strong></span></div><p><br>"; ?>
     <p><?php _e("Nothing found, alas! Try again with another query","atahualpa"); ?></p>
     <?php echo do_shortcode('[wpdreams_ajaxsearchpro id=3]'); ?>
     <?php echo "<p><br>"; ?>
