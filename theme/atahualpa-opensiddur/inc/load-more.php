@@ -59,12 +59,41 @@ function atahualpa_opensiddur_loadmore_open() {
     }
     global $wp_query;
     printf(
-        '<div class="os-loadmore-list" data-total="%d" data-mode="%s" data-centuries="%d">',
+        '<div class="os-loadmore-list" data-total="%d" data-offset="%d" data-mode="%s" data-centuries="%d">',
         (int) $wp_query->found_posts,
+        atahualpa_opensiddur_loadmore_offset(),
         esc_attr( atahualpa_opensiddur_loadmore_mode() ),
         atahualpa_opensiddur_loadmore_by_source_date() ? 1 : 0
     );
     $GLOBALS['atahualpa_opensiddur_loadmore_is_open'] = true;
+}
+
+/** How many posts come before this page of the list (40 on page 3 of 20 a page). */
+function atahualpa_opensiddur_loadmore_offset() {
+    global $wp_query;
+    $paged    = max( 1, (int) get_query_var( 'paged' ) );
+    $per_page = (int) $wp_query->get( 'posts_per_page' );
+    return $per_page > 0 ? ( $paged - 1 ) * $per_page : 0;
+}
+
+/**
+ * Above the list. On the first page: nothing (further posts load below as
+ * the reader scrolls). On a later page, which a visitor reaches only from an
+ * old link or a search engine: a note with a link back to the beginning,
+ * keeping the same sort and filters, so the earlier posts aren't stranded.
+ */
+function atahualpa_opensiddur_loadmore_top_note() {
+    if ( is_singular() || ! is_paged() ) {
+        return;
+    }
+    global $wp_query;
+    $offset = atahualpa_opensiddur_loadmore_offset();
+    printf(
+        '<div class="os-loadmore-top" style="text-align:right;">Showing resources from no. %1$d of %2$d. <a href="%3$s">Start from no. 1</a></div>',
+        $offset + 1,
+        (int) $wp_query->found_posts,
+        esc_url( get_pagenum_link( 1 ) )
+    );
 }
 
 /** Closes the wrapper opened by atahualpa_opensiddur_loadmore_open(). */

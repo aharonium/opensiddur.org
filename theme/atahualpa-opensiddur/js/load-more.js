@@ -24,6 +24,7 @@
     var nextLink = pager && pager.querySelector('a.next');
 
     var total = parseInt(list.getAttribute('data-total'), 10) || 0;
+    var offset = parseInt(list.getAttribute('data-offset'), 10) || 0; // posts on earlier pages
     var mode = list.getAttribute('data-mode') || 'auto';
     var nextUrl = nextLink ? nextLink.href : null;
     var pagesLoaded = 1;
@@ -120,7 +121,7 @@
     function queueNotes() {
         if (!fadeQueued) {
             fadeQueued = true;
-            window.requestAnimationFrame(updateNotes);
+            (window.requestAnimationFrame || setTimeout)(updateNotes);
         }
     }
     window.addEventListener('scroll', queueNotes, { passive: true });
@@ -154,12 +155,17 @@
     }
     showRemaining();
 
+    // "1–40 of 213 shown" (or "41–80 of 213" for a visitor who began on page 3)
+    function shownText() {
+        var last = offset + posts().length;
+        return (offset ? (offset + 1) + '–' + last : last) + ' of ' + total + ' shown';
+    }
+
     function showRemaining() {
-        var n = posts().length;
-        var left = total ? total - n : 0;
-        button.textContent = 'Load more' + (total ? ' (' + n + ' of ' + total + ' shown)' : '');
+        var left = total ? total - offset - posts().length : 0;
+        button.textContent = 'Load more' + (total ? ' (' + shownText() + ')' : '');
         if (mode === 'auto') {
-            status.textContent = left > 0 ? n + ' of ' + total + ' shown · ' + left + ' more below' : '';
+            status.textContent = left > 0 ? shownText() + ' · ' + left + ' more below' : '';
         }
     }
 
@@ -169,7 +175,13 @@
             observer = null;
         }
         button.remove();
-        status.textContent = total ? 'All ' + total + ' shown.' : 'All shown.';
+        if (!total) {
+            status.textContent = 'All shown.';
+        } else if (offset) {
+            status.textContent = 'End of the list: ' + shownText() + '.';
+        } else {
+            status.textContent = 'All ' + total + ' shown.';
+        }
     }
 
     function fail() {
@@ -217,7 +229,7 @@
                     throw new Error('No list on next page');
                 }
                 var items = Array.prototype.slice.call(newList.children);
-                var from = posts().length + 1;
+                var from = offset + posts().length + 1;
                 var to = from + items.length - 1;
 
                 var previous = showCenturies ? lastCentury() : null;

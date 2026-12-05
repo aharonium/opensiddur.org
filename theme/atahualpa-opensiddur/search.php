@@ -31,9 +31,7 @@ if (have_posts()) : $bfa_ata_postcount = 0; /* Postcount needed for option "XX f
 
 	<?php 
 	if ($showpost) { 
-	    echo '<div align="right">';
-	    the_posts_pagination();
-	    echo '</div>';
+	    atahualpa_opensiddur_loadmore_top_note(); // replaces the page links above the list, see inc/load-more.php
 	    echo do_shortcode('[spacer height="20px"]');
 	}
 	?>

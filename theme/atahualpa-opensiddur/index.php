@@ -107,9 +107,7 @@ global $nopost;
 
     	// Pagination -->
 		    
-		echo '<div align="right">';
-		the_posts_pagination();
-		echo '</div>';
+		atahualpa_opensiddur_loadmore_top_note(); // replaces the page links above the list, see inc/load-more.php
 		// echo do_shortcode('[spacer height="20px"]');
 
 		bfa_next_previous_page_links('Top'); // For MULTI post pages if activated at ATO -> Next/Previous Navigation:
@@ -363,9 +361,7 @@ global $nopost;
 
 	    // Pagination -->
 		    
-		echo '<div align="right">';
-		the_posts_pagination();
-		echo '</div>';
+		atahualpa_opensiddur_loadmore_top_note(); // replaces the page links above the list, see inc/load-more.php
 		// echo do_shortcode('[spacer height="20px"]');
 
 		bfa_next_previous_page_links('Top'); // For MULTI post pages if activated at ATO -> Next/Previous Navigation:
