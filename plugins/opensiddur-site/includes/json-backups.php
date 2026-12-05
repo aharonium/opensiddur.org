@@ -118,6 +118,8 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
     class OpenSiddur_Export_JSON_Command {
 
         const LAST_RUN_OPTION = 'opensiddur_export_json_last_run';
+        // Posts a run stopped before checking (--max-minutes); the next run starts with them
+        const PENDING_OPTION  = 'opensiddur_export_json_pending';
 
         /**
          * Write the per-post JSON backup files into the repository copy.
@@ -165,6 +167,16 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
          * default: 1000
          * ---
          *
+         * [--max-minutes=<n>]
+         * : Stop after about this many minutes (0: no limit). The posts not yet
+         * checked are saved, and the next run checks them first. The nightly
+         * script uses this so that a long run (a weekly full pass, or many posts
+         * changed at once) is spread over several nights instead of being
+         * stopped by the host.
+         * ---
+         * default: 0
+         * ---
+         *
          * ## EXAMPLES
          *
          *     wp opensiddur export-json --dir=$HOME/opensiddur.org-repo --all --dry-run
@@ -179,7 +191,9 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
             }
             $dry   = ! empty( $assoc['dry-run'] );
             $pause = max( 0, (int) $assoc['pause'] ) * 1000;
+            $max_seconds = max( 0, (int) ( isset( $assoc['max-minutes'] ) ? $assoc['max-minutes'] : 0 ) ) * 60;
             $started_gmt = gmdate( 'Y-m-d H:i:s' );
+            $started_at  = microtime( true );
 
             // Every published post and page
             $published = array_map( 'intval', get_posts( array(
@@ -226,6 +240,19 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
                 $todo = array_values( array_unique( $todo ) );
             }
 
+            // Posts an earlier run stopped before checking go first
+            $pending = array();
+            if ( empty( $assoc['ids'] ) ) {
+                $pending = array_values( array_filter( array_map( 'intval', (array) get_option( self::PENDING_OPTION, array() ) ), function ( $id ) use ( $published_set ) {
+                    return isset( $published_set[ $id ] );
+                } ) );
+                if ( $pending ) {
+                    WP_CLI::log( count( $pending ) . ' posts left over from an earlier run are checked first.' );
+                    $todo = array_values( array_unique( array_merge( $pending, $todo ) ) );
+                }
+            }
+            $left_over = array();
+
             // Each post's data comes from the site's own export address
             // (admin-post.php?action=export2json), exactly as scripts/export_json.py
             // always fetched it: rendered in a normal web request, so every plugin
@@ -241,6 +268,10 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 
             $progress = WP_CLI\Utils\make_progress_bar( 'Checking ' . count( $todo ) . ' posts and pages', count( $todo ) );
             foreach ( $todo as $i => $id ) {
+                if ( $max_seconds && ( microtime( true ) - $started_at ) > $max_seconds ) {
+                    $left_over = array_slice( $todo, $i );
+                    break;
+                }
                 list( $data, $why ) = $this->fetch_export( $id );
                 $rel = $data ? opensiddur_json_backup_relpath( $id, (string) $data['permalink'] ) : '';
                 if ( $data && '' === $rel ) {
@@ -358,9 +389,19 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
                 }
             }
 
-            // Skipped posts are tried again on the next full (--all) run.
+            // Skipped posts are tried again on the next full (--all) run. Posts
+            // not reached before --max-minutes are saved for the next run.
             if ( ! $dry && empty( $assoc['ids'] ) ) {
                 update_option( self::LAST_RUN_OPTION, $started_gmt, false );
+                if ( $left_over ) {
+                    update_option( self::PENDING_OPTION, $left_over, false );
+                } else {
+                    delete_option( self::PENDING_OPTION );
+                }
+            }
+            $checked = count( $todo ) - count( $left_over );
+            if ( $left_over ) {
+                WP_CLI::log( sprintf( 'Stopped after %d minutes: %d of %d checked; %d left for the next run.', round( ( microtime( true ) - $started_at ) / 60 ), $checked, count( $todo ), count( $left_over ) ) );
             }
 
             foreach ( $count as $k => $v ) {
@@ -392,8 +433,8 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
                 WP_CLI::warning( 'Skipped (file left as it was): ' . implode( ', ', $failed_ids ) );
             }
             // Stop the nightly script from committing if something is badly wrong
-            if ( $todo && $count['failed'] > max( 10, 0.05 * count( $todo ) ) ) {
-                WP_CLI::error( $count['failed'] . ' of ' . count( $todo ) . ' posts failed.' );
+            if ( $checked && $count['failed'] > max( 10, 0.05 * $checked ) ) {
+                WP_CLI::error( $count['failed'] . ' of ' . $checked . ' posts failed.' );
             }
             WP_CLI::success( $dry ? 'Dry run: nothing changed.' : 'Done.' );
         }

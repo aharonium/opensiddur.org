@@ -9,7 +9,9 @@
 #      "wp opensiddur export-json" (opensiddur-site plugin), which fetches each
 #      post from the site's export2json address like scripts/export_json.py:
 #      only posts modified since the last run on weekdays, every post on
-#      FULL_DAY (about 4,200 requests, one a second);
+#      FULL_DAY (about 4,200 requests, one a second). Each run stops after
+#      MAX_MINUTES and the next run picks up where it stopped, so a long pass
+#      is spread over several nights instead of being killed by the host;
 #   3. writes Atahualpa's settings (theme/theme.txt) and the widgets
 #      (theme/widgets.wie) with "wp opensiddur export-settings";
 #   4. copies in posts.json, categories.json, tags.json and
@@ -32,6 +34,7 @@ LOCK="/home/.../tmp/json-sync.lock" #lock file, so two runs never overlap
 SITE_URL="https://opensiddur.org" #the site's address, so plugins that expect a web request know their host
 BRANCH="master"
 FULL_DAY="7" #day of the week for checking every post (1 = Monday ... 7 = Sunday)
+MAX_MINUTES="20" #stop the per-post export after this long; the next run continues it
 
 UPLOADS="$SITE/wp-content/uploads"
 
@@ -58,7 +61,7 @@ UPLOADS="$SITE/wp-content/uploads"
     fi
 
     # 2. Per-post JSON files
-    ARGS=(opensiddur export-json --dir="$REPO" --url="$SITE_URL")
+    ARGS=(opensiddur export-json --dir="$REPO" --url="$SITE_URL" --max-minutes="$MAX_MINUTES")
     if [ "$(date +%u)" = "$FULL_DAY" ]; then
         ARGS+=(--all)
     fi
@@ -67,8 +70,11 @@ UPLOADS="$SITE/wp-content/uploads"
         NICE+=(ionice -c 3)
     fi
 
-    if ! "${NICE[@]}" "$PHP" -d memory_limit=1024M "$WP" --path="$SITE" "${ARGS[@]}" >> "$LOG" 2>&1; then
-        echo "Result: FAILURE (wp opensiddur export-json; nothing committed)" >> "$LOG"
+    "${NICE[@]}" "$PHP" -d memory_limit=1024M "$WP" --path="$SITE" "${ARGS[@]}" >> "$LOG" 2>&1
+    STATUS=$?
+    if [ "$STATUS" -ne 0 ]; then
+        # 137 = killed by the host (e.g. for running too long or using too much memory)
+        echo "Result: FAILURE (wp opensiddur export-json, exit code $STATUS, after ${SECONDS}s; nothing committed)" >> "$LOG"
         echo >> "$LOG"
         git checkout --quiet -- posts pages 2>/dev/null
         git clean --quiet -fd -- posts pages 2>/dev/null
