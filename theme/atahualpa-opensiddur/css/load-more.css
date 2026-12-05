@@ -1,0 +1,37 @@
+/* "Load more" button under lists of posts. See inc/load-more.php.
+   Colors follow the surrounding text, so dark mode needs no extra rules. */
+
+.os-loadmore {
+    margin: 30px 0 40px;
+    text-align: center;
+}
+
+.os-loadmore-button {
+    font: inherit;
+    font-size: 1.1em;
+    color: inherit;
+    background: transparent;
+    border: 1px solid currentColor;
+    border-radius: 4px;
+    padding: 0.6em 1.6em;
+    cursor: pointer;
+}
+
+.os-loadmore-button:hover,
+.os-loadmore-button:focus-visible {
+    background: rgba(127, 127, 127, 0.15);
+}
+
+.os-loadmore-button:disabled {
+    cursor: progress;
+    opacity: 0.7;
+}
+
+.os-loadmore-status {
+    margin: 0.8em 0 0;
+    opacity: 0.8;
+}
+
+.os-loadmore-status:empty {
+    display: none;
+}
