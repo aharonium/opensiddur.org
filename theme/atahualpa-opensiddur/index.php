@@ -107,9 +107,7 @@ global $nopost;
 
     	// Pagination -->
 		    
-		echo '<div align="right">';
-		the_posts_pagination();
-		echo '</div>';
+		atahualpa_opensiddur_loadmore_top_note(); // replaces the page links above the list, see inc/load-more.php
 		// echo do_shortcode('[spacer height="20px"]');
 
 		bfa_next_previous_page_links('Top'); // For MULTI post pages if activated at ATO -> Next/Previous Navigation:
@@ -363,9 +361,7 @@ global $nopost;
 
 	    // Pagination -->
 		    
-		echo '<div align="right">';
-		the_posts_pagination();
-		echo '</div>';
+		atahualpa_opensiddur_loadmore_top_note(); // replaces the page links above the list, see inc/load-more.php
 		// echo do_shortcode('[spacer height="20px"]');
 
 		bfa_next_previous_page_links('Top'); // For MULTI post pages if activated at ATO -> Next/Previous Navigation:
@@ -401,6 +397,8 @@ global $nopost;
 } ?>
 	
 	
+<?php if ($showpost) atahualpa_opensiddur_loadmore_open(); // "Load more" list wrapper, see inc/load-more.php ?>
+
 <?php while (have_posts()) : the_post(); $bfa_ata_postcount++; ?>
 
 <?php // Deactivated since 3.6.5
@@ -418,7 +416,7 @@ global $nopost;
 
 		<?php if ($showpost) { ?>
 
-		    <div <?php if ( is_page() ) { post_class('post'); } else { post_class(); } ?> id="post-<?php the_ID(); ?>">
+		    <div <?php if ( is_page() ) { post_class('post'); } else { post_class(); } ?> id="post-<?php the_ID(); ?>"<?php echo atahualpa_opensiddur_loadmore_item_attrs(); ?>>
 
 		<?php } ?>
 
@@ -554,6 +552,8 @@ global $nopost;
 
 	<?php endwhile; ?>
 
+	<?php atahualpa_opensiddur_loadmore_close(); ?>
+
 	<?php // Deactivated since 3.6.5
 	# include 'bfa://content_below_loop'; 
 	// Uses the following static code instead: ?>
@@ -565,9 +565,7 @@ global $nopost;
 	
 	<?php if ($showpost) { 
 	    // bfa_next_previous_page_links('Bottom'); 
-	    echo '<center>';
-	    the_posts_pagination();
-	    echo '</center>';
+	    atahualpa_opensiddur_loadmore_pager('center'); // hidden by js/load-more.js, which loads further posts in its place
 	    echo do_shortcode('[spacer height="40px"]');
 	    
         if (is_category()) { 

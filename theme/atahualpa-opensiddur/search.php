@@ -17,7 +17,7 @@ if (have_posts()) : $bfa_ata_postcount = 0; /* Postcount needed for option "XX f
 	// Uses the following static code instead: ?>
 
 	<?php if (is_search() && isset($_GET['s'])) {
-        echo "<p><br><div style='padding-left: 60px;'><span style='font-size: x-large;'><strong>search results for: `".$_GET['s']."`</strong></span></div><p><br>";
+        echo "<p><br><div style='padding-left: 60px;'><span style='font-size: x-large;'><strong>search results for: `".esc_html( get_search_query( false ) )."`</strong></span></div><p><br>";
     } ?>
     <?php echo do_shortcode('[wpdreams_ajaxsearchpro id=3]'); ?>
     <?php echo "<p><br>"; ?>
@@ -31,12 +31,12 @@ if (have_posts()) : $bfa_ata_postcount = 0; /* Postcount needed for option "XX f
 
 	<?php 
 	if ($showpost) { 
-	    echo '<div align="right">';
-	    the_posts_pagination();
-	    echo '</div>';
+	    atahualpa_opensiddur_loadmore_top_note(); // replaces the page links above the list, see inc/load-more.php
 	    echo do_shortcode('[spacer height="20px"]');
 	}
 	?>
+
+	<?php if ($showpost) atahualpa_opensiddur_loadmore_open(); // "Load more" list wrapper, see inc/load-more.php ?>
 
 	<?php  while (have_posts()) : the_post(); $bfa_ata_postcount++; ?>
 
@@ -50,7 +50,7 @@ if (have_posts()) : $bfa_ata_postcount = 0; /* Postcount needed for option "XX f
 
 			<?php if ($showpost) { ?>
 
-				<div <?php if ( is_page() ) { post_class('post'); } else { post_class(); } ?> id="post-<?php the_ID(); ?>">
+				<div <?php if ( is_page() ) { post_class('post'); } else { post_class(); } ?> id="post-<?php the_ID(); ?>"<?php echo atahualpa_opensiddur_loadmore_item_attrs(); ?>>
 
 			<?php } ?>
 
@@ -71,6 +71,8 @@ if (have_posts()) : $bfa_ata_postcount = 0; /* Postcount needed for option "XX f
 		</div><!-- / Post -->	
 						
 	<?php endwhile; ?>
+
+	<?php atahualpa_opensiddur_loadmore_close(); ?>
 	
 	<?php // Deactivated since 3.6.5
 	# include 'bfa://content_below_loop'; 
@@ -78,9 +80,8 @@ if (have_posts()) : $bfa_ata_postcount = 0; /* Postcount needed for option "XX f
 
 	<?php bfa_get_comments(); // Load Comments template (on single post pages, and static pages, if set on options page): ?>
 	<?php if ($showpost) { 
-	    echo '<hr /><center>';
-	    the_posts_pagination();
-	    echo '</center>';
+	    echo '<hr />';
+	    atahualpa_opensiddur_loadmore_pager('center'); // hidden by js/load-more.js, which loads further posts in its place
 	} // Displayed on MULTI post pages if activated at ATO -> Next/Previous Navigation: ?>	
 			
 
@@ -97,10 +98,10 @@ else : /* If there are no posts: */ ?>
 
 <?php 
     echo '<span style="font-size: large;">&#x2937;</span>&nbsp;';
-    echo "You are here:&nbsp;&nbsp;  Search results for `".$_GET['s']."` &#x27B2; Nothing found, alas!<hr />"; 
+    echo "You are here:&nbsp;&nbsp;  Search results for `".esc_html( get_search_query( false ) )."` &#x27B2; Nothing found, alas!<hr />"; 
 ?>
 
-    <?php echo "<p><br><div style='padding-left: 60px;'><span style='font-size: x-large;'><strong>search results for: `".$_GET['s']."`</strong></span></div><p><br>"; ?>
+    <?php echo "<p><br><div style='padding-left: 60px;'><span style='font-size: x-large;'><strong>search results for: `".esc_html( get_search_query( false ) )."`</strong></span></div><p><br>"; ?>
     <p><?php _e("Nothing found, alas! Try again with another query","atahualpa"); ?></p>
     <?php echo do_shortcode('[wpdreams_ajaxsearchpro id=3]'); ?>
     <?php echo "<p><br>"; ?>
