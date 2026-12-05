@@ -36,13 +36,30 @@
     display: none;
 }
 
-/* Note heading each loaded group: "Resources 21–40 of 213 · entering the 19th century CE" */
+/* Note heading each loaded group: "Resources 21–40 of 213".
+   js/load-more.js sets --os-soften (0 → 1) as the note rises from 60% to 30%
+   of the window height, and --os-vanish (0 → 1) from 30% to the top:
+   bold and full color → normal weight and gray → faded out. */
 .os-loadmore-batch {
-    margin: 30px 0 20px;
-    padding-top: 10px;
-    border-top: 1px dashed currentColor;
-    font-size: 0.95em;
-    font-style: italic;
-    opacity: 0.75;
-    text-align: center;
+    margin: 40px 0 20px;
+    text-align: right;
+    font-weight: calc(700 - 300 * var(--os-soften, 0));
+    color: inherit;
+    color: color-mix(in srgb, currentColor calc(100% - 100% * var(--os-soften, 0)), #8a8a8a);
+    opacity: calc(1 - var(--os-vanish, 0));
+}
+
+/* Heading before the first post of a new Gregorian century: "19th century CE".
+   Right-aligned, large and thin, with a thin line above it (as wide as the
+   text) and space between the line and the text. */
+.os-loadmore-century {
+    display: table;          /* shrink to the text's width … */
+    margin: 50px 0 25px auto; /* … and sit at the right */
+    padding-top: 0.25em;
+    border-top: 1px solid currentColor;
+    font-family: system-ui, -apple-system, "Segoe UI Variable Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 2.4em;
+    font-weight: 200;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
 }

@@ -3,8 +3,9 @@
  *
  * Hides the pagination under a list. As the reader nears the end of the list,
  * the site's ordinary next page is fetched and its posts appended, each group
- * headed by a note ("Resources 21–40 of 213") that also says when the group
- * reaches a new Gregorian century of source date. If the reader opens a post
+ * headed by a note ("Resources 21–40 of 213") that fades as it scrolls up.
+ * On lists in source-date order, a heading ("19th century CE") marks each
+ * post that begins a new Gregorian century. If the reader opens a post
  * and comes back, the groups they had loaded are loaded again and the scroll
  * position is restored.
  */
@@ -12,20 +13,19 @@
     'use strict';
 
     var list = document.querySelector('.os-loadmore-list');
-    var pager = document.querySelector('.os-loadmore-pager');
-    if (!list || !pager || !window.fetch || !window.DOMParser) {
-        return; // keep the normal page links
+    if (!list) {
+        return;
     }
+    var showCenturies = list.getAttribute('data-centuries') === '1';
 
-    var nextLink = pager.querySelector('a.next');
-    if (!nextLink) {
-        return; // only one page
-    }
+    // Century headings go on every list in source-date order, even one page
+    // long; the loader below only starts if there is a next page.
+    var pager = document.querySelector('.os-loadmore-pager');
+    var nextLink = pager && pager.querySelector('a.next');
 
     var total = parseInt(list.getAttribute('data-total'), 10) || 0;
     var mode = list.getAttribute('data-mode') || 'auto';
-    var showCenturies = list.getAttribute('data-centuries') === '1';
-    var nextUrl = nextLink.href;
+    var nextUrl = nextLink ? nextLink.href : null;
     var pagesLoaded = 1;
     var loading = false;
     var observer = null;
@@ -60,7 +60,7 @@
 
     function posts() {
         return Array.prototype.filter.call(list.children, function (el) {
-            return !el.classList.contains('os-loadmore-batch');
+            return !isMarker(el);
         });
     }
 
@@ -76,41 +76,64 @@
         return null;
     }
 
-    // Centuries entered in this group: each change from the one before.
-    function newCenturies(items, previous) {
-        var entered = [];
+    function isMarker(el) {
+        return el.classList.contains('os-loadmore-batch') || el.classList.contains('os-loadmore-century');
+    }
+
+    // Puts a century heading before each post (of items) whose century differs
+    // from the last dated post before it. previous: century before the first.
+    function markCenturies(items, previous) {
         items.forEach(function (el) {
             var c = centuryOfItem(el);
             if (c === null) {
                 return;
             }
-            if (previous !== null && c !== previous && entered.indexOf(c) === -1) {
-                entered.push(c);
+            if (previous !== null && c !== previous) {
+                var heading = document.createElement('div');
+                heading.className = 'os-loadmore-century';
+                heading.setAttribute('role', 'heading');
+                heading.setAttribute('aria-level', '2');
+                heading.textContent = centuryLabel(c);
+                el.parentNode.insertBefore(heading, el);
             }
             previous = c;
         });
-        return entered;
     }
 
-    // "entering the 19th century CE"; "entering the 18th, then the 19th century CE";
-    // "from the 10th to the 21st century CE"; "from the 1st century BCE to the 2nd century CE"
-    function describeCenturies(entered) {
-        var first = entered[0];
-        var last = entered[entered.length - 1];
-        var sameEra = (first > 0) === (last > 0);
-        var era = last > 0 ? ' CE' : ' BCE';
-        if (entered.length === 1) {
-            return 'entering the ' + centuryLabel(first);
+    /* ---- Group notes fade as they scroll up --------------------------- */
+
+    // Bold and full color while in the lower part of the window; normal
+    // weight and gray by 30% from the top; gone by the time it leaves.
+    var fadeQueued = false;
+    function updateNotes() {
+        fadeQueued = false;
+        var vh = window.innerHeight || document.documentElement.clientHeight;
+        var notes = list.querySelectorAll('.os-loadmore-batch');
+        for (var i = 0; i < notes.length; i++) {
+            var top = notes[i].getBoundingClientRect().top;
+            var soften = Math.min(1, Math.max(0, (0.6 * vh - top) / (0.3 * vh)));
+            var vanish = Math.min(1, Math.max(0, (0.3 * vh - top) / (0.3 * vh)));
+            notes[i].style.setProperty('--os-soften', soften.toFixed(3));
+            notes[i].style.setProperty('--os-vanish', vanish.toFixed(3));
         }
-        if (entered.length === 2) {
-            return 'entering the ' + (sameEra ? ordinal(Math.abs(first)) : centuryLabel(first)) +
-                ', then the ' + centuryLabel(last);
-        }
-        return 'from the ' + (sameEra ? ordinal(Math.abs(first)) : centuryLabel(first)) +
-            ' to the ' + ordinal(Math.abs(last)) + ' century' + era;
     }
+    function queueNotes() {
+        if (!fadeQueued) {
+            fadeQueued = true;
+            window.requestAnimationFrame(updateNotes);
+        }
+    }
+    window.addEventListener('scroll', queueNotes, { passive: true });
+    window.addEventListener('resize', queueNotes);
 
     /* ---- Page furniture ----------------------------------------------- */
+
+    if (showCenturies) {
+        markCenturies(posts(), null);
+    }
+    if (!pager || !nextLink || !window.fetch || !window.DOMParser) {
+        return; // one page only, or keep the normal page links
+    }
 
     var box = document.createElement('div');
     box.className = 'os-loadmore';
@@ -197,22 +220,20 @@
                 var from = posts().length + 1;
                 var to = from + items.length - 1;
 
-                // Group note: "Resources 21–40 of 213 · entering the 19th century CE"
-                var text = 'Resources ' + from + '–' + to + (total ? ' of ' + total : '');
-                if (showCenturies) {
-                    var entered = newCenturies(items, lastCentury());
-                    if (entered.length) {
-                        text += ' · ' + describeCenturies(entered);
-                    }
-                }
-                var note = document.createElement('p');
+                var previous = showCenturies ? lastCentury() : null;
+
+                var note = document.createElement('div');
                 note.className = 'os-loadmore-batch';
-                note.textContent = text;
+                note.textContent = 'Resources ' + from + '–' + to + (total ? ' of ' + total : '');
                 list.appendChild(note);
 
                 items.forEach(function (el) {
                     list.appendChild(el);
                 });
+                if (showCenturies) {
+                    markCenturies(items, previous);
+                }
+                queueNotes();
 
                 var newNext = doc.querySelector('.os-loadmore-pager a.next');
                 nextUrl = newNext ? newNext.href : null;
