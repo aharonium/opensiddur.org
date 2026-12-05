@@ -2,8 +2,8 @@
 /*
 Plugin Name: Custom Contributor Fields
 Plugin URI:  https://github.com/aharonium/open-content-license-generator-plugin
-Description: Adds custom fields to user profile edit screens for data relevant to contributor/author record-keeping (e.g. death date, for Public Domain calculations). Built as a generic field registry so new fields can be added without duplicating render/save logic. Stores as standard WordPress user meta — no ACF dependency, works with ACF Free or no ACF at all.
-Version:     1.1.0
+Description: Adds custom fields to user profile edit screens for data relevant to contributor/author record-keeping (e.g. birth and death dates, for Public Domain calculations and dating works). Built as a generic field registry so new fields can be added without duplicating render/save logic. Stores as standard WordPress user meta — no ACF dependency, works with ACF Free or no ACF at all.
+Version:     1.2.0
 Author:      Aharon Varady (for the Open Siddur Project)
 Author URI:  http://aharon.varady.net/omphalos
 License:     LGPL3
@@ -12,7 +12,7 @@ License URI: https://www.gnu.org/licenses/lgpl-3.0.html
 
 /**
  * File: custom-contributor-fields.php
- * Version: 1.1.0
+ * Version: 1.2.0
  *
  * Renders and saves a set of fields on both the "edit your own
  * profile" screen (profile.php) and the "edit another user" screen
@@ -56,6 +56,12 @@ add_action( 'edit_user_profile_update', 'ccf_save_fields' );
  */
 function ccf_get_field_definitions() {
 	return array(
+		'birth_date' => array(
+			'label'       => __( 'Birth Date', 'ccg-domain' ),
+			'placeholder' => 'e.g. 1900-00-00',
+			'description' => __( 'Same YYYY-MM-DD format as Death Date. For an organization, the year it was founded. Used, with the death date, to bound the source dates of this contributor\'s works.', 'ccg-domain' ),
+			'pattern'     => '/^-?\d{1,4}-\d{2}-\d{2}$/',
+		),
 		'death_date' => array(
 			'label'       => __( 'Death Date', 'ccg-domain' ),
 			'placeholder' => 'e.g. 1972-00-00',
@@ -65,13 +71,7 @@ function ccf_get_field_definitions() {
 			// leading '-' for BCE, '00' allowed for unknown month/day.
 			'pattern'     => '/^-?\d{1,4}-\d{2}-\d{2}$/',
 		),
-		// Add future fields here, e.g.:
-		// 'birth_date' => array(
-		// 	'label'       => __( 'Birth Date', 'ccg-domain' ),
-		// 	'placeholder' => 'e.g. 1900-00-00',
-		// 	'description' => __( 'Same YYYY-MM-DD format as Death Date.', 'ccg-domain' ),
-		// 	'pattern'     => '/^-?\d{1,4}-\d{2}-\d{2}$/',
-		// ),
+		// Add future fields here.
 	);
 }
 
