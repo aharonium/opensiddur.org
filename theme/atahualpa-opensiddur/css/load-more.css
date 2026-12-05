@@ -63,3 +63,10 @@
     line-height: 1.2;
     letter-spacing: 0.01em;
 }
+
+/* No line between posts in a list. Atahualpa's "Style post containers"
+   setting gives every div.post a border-bottom; keep it on single posts
+   and pages, drop it in lists, where the spacing already separates them. */
+.os-loadmore-list > div.post {
+    border-bottom: 0;
+}
