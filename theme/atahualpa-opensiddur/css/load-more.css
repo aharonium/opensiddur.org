@@ -1,0 +1,65 @@
+/* "Load more" button under lists of posts. See inc/load-more.php.
+   Colors follow the surrounding text, so dark mode needs no extra rules. */
+
+.os-loadmore {
+    margin: 30px 0 40px;
+    text-align: center;
+}
+
+.os-loadmore-button {
+    font: inherit;
+    font-size: 1.1em;
+    color: inherit;
+    background: transparent;
+    border: 1px solid currentColor;
+    border-radius: 4px;
+    padding: 0.6em 1.6em;
+    cursor: pointer;
+}
+
+.os-loadmore-button:hover,
+.os-loadmore-button:focus-visible {
+    background: rgba(127, 127, 127, 0.15);
+}
+
+.os-loadmore-button:disabled {
+    cursor: progress;
+    opacity: 0.7;
+}
+
+.os-loadmore-status {
+    margin: 0.8em 0 0;
+    opacity: 0.8;
+}
+
+.os-loadmore-status:empty {
+    display: none;
+}
+
+/* Note heading each loaded group: "Resources 21–40 of 213".
+   js/load-more.js sets --os-soften (0 → 1) as the note rises from 60% to 30%
+   of the window height, and --os-vanish (0 → 1) from 30% to the top:
+   bold and full color → normal weight and gray → faded out. */
+.os-loadmore-batch {
+    margin: 40px 0 20px;
+    text-align: right;
+    font-weight: calc(700 - 300 * var(--os-soften, 0));
+    color: inherit;
+    color: color-mix(in srgb, currentColor calc(100% - 100% * var(--os-soften, 0)), #8a8a8a);
+    opacity: calc(1 - var(--os-vanish, 0));
+}
+
+/* Heading before the first post of a new Gregorian century: "19th century CE".
+   Right-aligned, large and thin, with a thin line above it (as wide as the
+   text) and space between the line and the text. */
+.os-loadmore-century {
+    display: table;          /* shrink to the text's width … */
+    margin: 50px 0 25px auto; /* … and sit at the right */
+    padding-top: 0.25em;
+    border-top: 1px solid currentColor;
+    font-family: system-ui, -apple-system, "Segoe UI Variable Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 2.4em;
+    font-weight: 200;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+}

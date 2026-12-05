@@ -334,7 +334,11 @@ $base_url = add_query_arg(array(
 
 <!-- Begin posts loop) -->
 
+<?php atahualpa_opensiddur_loadmore_open(); // "Load more" list wrapper, see inc/load-more.php ?>
+
 <?php while (have_posts()) : the_post(); ?>
+
+<div class="os-loadmore-item"<?php echo atahualpa_opensiddur_loadmore_item_attrs(); ?>>
 
 
 <div class="post-headline"><h2 style="margin=0;">
@@ -383,18 +387,20 @@ $base_url = add_query_arg(array(
 <div style="padding-left: 40px;"><?php the_excerpt(); ?></div>
 <hr />
 
+</div><!-- / .os-loadmore-item -->
+
 
 
 <?php endwhile; ?>
+
+<?php atahualpa_opensiddur_loadmore_close(); ?>
 
 <!-- End posts loop -->
 
 <?php 
     // Pagination for longer lists
     echo do_shortcode('[spacer height="20px"]');
-    echo '<div align="right">';    
-    the_posts_pagination();
-    echo '</div>';    
+    atahualpa_opensiddur_loadmore_pager('right'); // hidden by js/load-more.js, which loads further posts in its place
     echo do_shortcode('[social_sharing]');
 ?>
 
