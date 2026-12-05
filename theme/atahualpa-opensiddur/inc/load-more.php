@@ -5,9 +5,11 @@
  * How it works: the templates mark the list of posts with
  * atahualpa_opensiddur_loadmore_open() / _close(), and wrap the pagination
  * below the list with atahualpa_opensiddur_loadmore_pager(). js/load-more.js
- * then hides that pagination and shows a "Load more" button. Each click
+ * then hides that pagination; as the reader nears the end of the list it
  * fetches the ordinary next page (/page/2/, /page/3/ …, with the same
- * ?order=, ?taag=, ?col= … filters) and appends its posts to the list.
+ * ?order=, ?taag=, ?col= … filters) and appends its posts to the list,
+ * under a note giving their numbers ("Resources 21–40 of 213") and, on lists
+ * sorted by source date, any new Gregorian century they reach.
  *
  * Because it loads the real next page, every filter and sort that already
  * works through pre_get_posts keeps working, and visitors without
@@ -19,12 +21,35 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * How further pages load: 'button' (a "Load more" button each time) or
- * 'auto' (after the first click, the next page loads by itself as the reader
- * nears the end of the list). 'button' keeps the page footer reachable.
+ * How further pages load: 'auto' (by themselves as the reader nears the end
+ * of the list) or 'button' (a "Load more" button each time).
  */
 function atahualpa_opensiddur_loadmore_mode() {
-    return apply_filters( 'atahualpa_opensiddur_loadmore_mode', 'button' );
+    return apply_filters( 'atahualpa_opensiddur_loadmore_mode', 'auto' );
+}
+
+/**
+ * Whether this list is in source-date order, so century notes make sense.
+ * Category, tag and author pages are sorted by menu order, which is kept in
+ * order of source date; date archives and search results are not.
+ */
+function atahualpa_opensiddur_loadmore_by_source_date() {
+    return is_category() || is_tag() || is_author();
+}
+
+/**
+ * The data-src-year attribute for the current post in the loop: the year its
+ * source text dates from (negative = BCE), or nothing if it has none.
+ */
+function atahualpa_opensiddur_loadmore_item_attrs() {
+    if ( is_singular() ) {
+        return '';
+    }
+    $year = get_post_meta( get_the_ID(), 'date_src_start_year', true );
+    if ( '' === $year || null === $year || ! is_numeric( $year ) ) {
+        return '';
+    }
+    return ' data-src-year="' . (int) $year . '"';
 }
 
 /** Opens the wrapper around a list of posts. Does nothing on single posts and pages. */
@@ -34,9 +59,10 @@ function atahualpa_opensiddur_loadmore_open() {
     }
     global $wp_query;
     printf(
-        '<div class="os-loadmore-list" data-total="%d" data-mode="%s">',
+        '<div class="os-loadmore-list" data-total="%d" data-mode="%s" data-centuries="%d">',
         (int) $wp_query->found_posts,
-        esc_attr( atahualpa_opensiddur_loadmore_mode() )
+        esc_attr( atahualpa_opensiddur_loadmore_mode() ),
+        atahualpa_opensiddur_loadmore_by_source_date() ? 1 : 0
     );
     $GLOBALS['atahualpa_opensiddur_loadmore_is_open'] = true;
 }

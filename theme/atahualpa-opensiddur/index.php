@@ -420,7 +420,7 @@ global $nopost;
 
 		<?php if ($showpost) { ?>
 
-		    <div <?php if ( is_page() ) { post_class('post'); } else { post_class(); } ?> id="post-<?php the_ID(); ?>">
+		    <div <?php if ( is_page() ) { post_class('post'); } else { post_class(); } ?> id="post-<?php the_ID(); ?>"<?php echo atahualpa_opensiddur_loadmore_item_attrs(); ?>>
 
 		<?php } ?>
 
@@ -569,7 +569,7 @@ global $nopost;
 	
 	<?php if ($showpost) { 
 	    // bfa_next_previous_page_links('Bottom'); 
-	    atahualpa_opensiddur_loadmore_pager('center'); // becomes a "Load more" button, see inc/load-more.php
+	    atahualpa_opensiddur_loadmore_pager('center'); // hidden by js/load-more.js, which loads further posts in its place
 	    echo do_shortcode('[spacer height="40px"]');
 	    
         if (is_category()) { 

@@ -338,7 +338,7 @@ $base_url = add_query_arg(array(
 
 <?php while (have_posts()) : the_post(); ?>
 
-<div class="os-loadmore-item">
+<div class="os-loadmore-item"<?php echo atahualpa_opensiddur_loadmore_item_attrs(); ?>>
 
 
 <div class="post-headline"><h2 style="margin=0;">
@@ -400,7 +400,7 @@ $base_url = add_query_arg(array(
 <?php 
     // Pagination for longer lists
     echo do_shortcode('[spacer height="20px"]');
-    atahualpa_opensiddur_loadmore_pager('right'); // becomes a "Load more" button, see inc/load-more.php
+    atahualpa_opensiddur_loadmore_pager('right'); // hidden by js/load-more.js, which loads further posts in its place
     echo do_shortcode('[social_sharing]');
 ?>
 

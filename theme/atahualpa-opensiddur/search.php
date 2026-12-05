@@ -52,7 +52,7 @@ if (have_posts()) : $bfa_ata_postcount = 0; /* Postcount needed for option "XX f
 
 			<?php if ($showpost) { ?>
 
-				<div <?php if ( is_page() ) { post_class('post'); } else { post_class(); } ?> id="post-<?php the_ID(); ?>">
+				<div <?php if ( is_page() ) { post_class('post'); } else { post_class(); } ?> id="post-<?php the_ID(); ?>"<?php echo atahualpa_opensiddur_loadmore_item_attrs(); ?>>
 
 			<?php } ?>
 
@@ -83,7 +83,7 @@ if (have_posts()) : $bfa_ata_postcount = 0; /* Postcount needed for option "XX f
 	<?php bfa_get_comments(); // Load Comments template (on single post pages, and static pages, if set on options page): ?>
 	<?php if ($showpost) { 
 	    echo '<hr />';
-	    atahualpa_opensiddur_loadmore_pager('center'); // becomes a "Load more" button, see inc/load-more.php
+	    atahualpa_opensiddur_loadmore_pager('center'); // hidden by js/load-more.js, which loads further posts in its place
 	} // Displayed on MULTI post pages if activated at ATO -> Next/Previous Navigation: ?>	
 			
 

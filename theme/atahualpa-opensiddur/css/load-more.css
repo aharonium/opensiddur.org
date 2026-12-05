@@ -35,3 +35,14 @@
 .os-loadmore-status:empty {
     display: none;
 }
+
+/* Note heading each loaded group: "Resources 21–40 of 213 · entering the 19th century CE" */
+.os-loadmore-batch {
+    margin: 30px 0 20px;
+    padding-top: 10px;
+    border-top: 1px dashed currentColor;
+    font-size: 0.95em;
+    font-style: italic;
+    opacity: 0.75;
+    text-align: center;
+}
