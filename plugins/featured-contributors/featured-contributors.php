@@ -2,7 +2,7 @@
 /*
  * Plugin Name: Featured Contributors
  * Description: A plugin to showcase project contributors with contributor or author user roles with a minimum number of posts.
- * Version: 1.9
+ * Version: 1.10
  * Author: Aharon Varady
  * Author URI: https://github.com/aharonium/
  * Plugin URI: https://github.com/aharonium/opensiddur.org/plugins/featured-contributors
@@ -21,10 +21,10 @@
 
 // Enqueue plugin styles for avatars layout
 function fc_enqueue_styles() {
-    wp_register_style( 'fc-styles',  plugin_dir_url( __FILE__ ) . 'css/fc-styles.css', array(), '1.9' ); // version busts cached copies
+    wp_register_style( 'fc-styles',  plugin_dir_url( __FILE__ ) . 'css/fc-styles.css', array(), '1.10' ); // version busts cached copies
     wp_enqueue_style( 'fc-styles' );
     // Opens grouped thumbnails; enqueued only when a group is drawn.
-    wp_register_script( 'fc-groups', plugin_dir_url( __FILE__ ) . 'js/fc-groups.js', array(), '1.9', array( 'in_footer' => true, 'strategy' => 'defer' ) );
+    wp_register_script( 'fc-groups', plugin_dir_url( __FILE__ ) . 'js/fc-groups.js', array(), '1.10', array( 'in_footer' => true, 'strategy' => 'defer' ) );
 }
 add_action('wp_enqueue_scripts', 'fc_enqueue_styles');
 
@@ -269,16 +269,25 @@ function fc_render_contributor_group(array $members, array $args) {
     $output = '<div class="featured-contributor fc-group' . ($selected ? ' fc-selected' : '') . (!empty($args['item_extra']) ? ' fc-extra' : '') . '">';
     $args['item_extra'] = false; // the group as a whole is hidden or shown
 
-    $output .= '<div class="fc-group-face">';
-    $output .= '<button type="button" class="fc-group-toggle" aria-expanded="false" aria-controls="' . $panel_id . '" title="' . esc_attr($label) . '">'
+    // The face mirrors an ordinary thumbnail's markup (so names line up), with
+    // the picture as the button that opens the group and the name linked like
+    // the first account's.
+    $url = is_callable($args['link']) ? call_user_func($args['link'], $first) : ($first['profile_page_link'] ?? '');
+    $button = '<button type="button" class="fc-group-toggle" aria-expanded="false" aria-controls="' . $panel_id . '" title="' . esc_attr($label) . '">'
         . '<img src="' . esc_url($first['avatar_url'] ?? '') . '" width="' . $size . '" height="' . $size . '" alt="' . esc_attr($label) . '" loading="lazy" />'
         . '</button>';
+
+    $output .= '<div class="fc-group-face">' . $button;
     if ($args['show_names']) {
-        $output .= '<p>' . esc_html($name);
-        if ($total !== null && $args['show_counts']) {
-            $output .= ' <span class="fc-count">(' . esc_html(number_format_i18n($total)) . ')</span>';
+        if ($args['show_counts']) {
+            $output .= '<p><a href="' . esc_url($url) . '">' . esc_html($name) . '</a>';
+            if ($total !== null) {
+                $output .= ' <span class="fc-count">(' . esc_html(number_format_i18n($total)) . ')</span>';
+            }
+            $output .= '</p>';
+        } else {
+            $output .= '<br><a href="' . esc_url($url) . '"><p>' . esc_html($name) . '</p></a>';
         }
-        $output .= '</p>';
     }
     $output .= '</div>';
 

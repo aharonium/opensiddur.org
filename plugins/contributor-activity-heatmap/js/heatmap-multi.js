@@ -78,7 +78,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const daySize = 12;
         const leftOffset = 40;
         const rowGap = 40;
-        const topOffset = 40;
+        // Space above the first row of cells: just enough for the month labels
+        // (12px bold, drawn 8px above the cells), so the top of the labels is
+        // the top of the heatmap and lines up with what sits beside it.
+        const topOffset = 18;
 
         const weeksInRow = 18;
         const daysInWeek = 7;

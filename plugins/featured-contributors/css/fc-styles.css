@@ -93,7 +93,8 @@
 }
 
 .fc-group-toggle {
-    display: block;
+    display: inline-block; /* sits like the inline image of other thumbnails */
+    vertical-align: baseline;
     padding: 0;
     margin: 0;
     border: 0;
@@ -114,12 +115,6 @@
 .fc-group-toggle:focus-visible {
     outline: 2px solid currentColor;
     outline-offset: 6px;
-}
-
-.fc-group-face p {
-    margin: 4px 0 0;
-    font-size: 14px;
-    line-height: 1.3;
 }
 
 /* Opened: the ringed thumbnail gives way to the accounts, which join the row
