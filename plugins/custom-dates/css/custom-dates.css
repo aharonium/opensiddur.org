@@ -1,0 +1,221 @@
+/* Custom Dates: the header of date archive pages. Colours are inherited so
+   the dark mode plugin keeps working. */
+
+.cdates-header .datelink-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.cdates-header .previous-datelink,
+.cdates-header .next-datelink {
+    flex: 1;
+}
+
+.cdates-header .next-datelink {
+    text-align: right;
+}
+
+/* The title sits on its own line above this grid. In the grid the month
+   links or calendar and the progress figures under them (left) take only the
+   width they need, and the contributors (right) fill the rest; on narrow
+   screens the contributors drop below. */
+.cdates-body {
+    display: grid;
+    grid-template-columns: max-content minmax(280px, 1fr);
+    grid-template-areas: "nav panel";
+    justify-content: start;
+    align-items: start;
+    column-gap: 40px;
+}
+
+.cdates-body.no-panel {
+    grid-template-columns: max-content;
+    grid-template-areas: "nav";
+}
+
+/* More specific than the theme's .category-title { margin: 0 }, which
+   otherwise wins because the theme's stylesheet loads later. */
+.cdates-header h2.cdates-title {
+    margin: 0 0 40px;
+}
+
+.cdates-nav {
+    grid-area: nav;
+    min-width: 0;
+    max-width: 420px;
+}
+
+.cdates-panel {
+    grid-area: panel;
+    min-width: 0;
+    padding-left: 40px;
+    border-left: 1px solid rgba(128, 128, 128, 0.35);
+}
+
+.cdates-title a {
+    color: inherit;
+}
+
+/* Year pages: months */
+.year-month-links {
+    list-style: none;
+    margin: 10px 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+}
+
+.year-month-links li {
+    margin: 0;
+    padding: 0;
+}
+
+.cdates-count {
+    opacity: 0.65;
+    font-size: 0.9em;
+}
+
+/* Month and day pages: calendar */
+.month-calendar {
+    display: grid;
+    grid-template-columns: repeat(7, 2.6em);
+    gap: 5px;
+    margin-top: 10px;
+}
+
+.month-calendar > div {
+    text-align: center;
+}
+
+.month-calendar-weekday {
+    font-weight: bold;
+    font-size: 0.9em;
+}
+
+.month-calendar-day {
+    opacity: 0.35;
+}
+
+.month-calendar-day.has-posts {
+    opacity: 1;
+    font-weight: bold;
+}
+
+.month-calendar-day.is-current {
+    outline: 2px solid currentColor;
+    outline-offset: -2px;
+    border-radius: 3px;
+}
+
+/* Progress panel */
+.cdates-panel-heading {
+    font-size: 1.1rem;
+    margin: 0 0 10px;
+}
+
+.cdates-panel-heading + .cdates-stats {
+    margin-top: 0;
+}
+
+.cdates-stats {
+    margin: 0 0 10px;
+}
+
+.cdates-stat {
+    margin: 0 0 12px;
+}
+
+.cdates-stat dt {
+    font-weight: bold;
+}
+
+.cdates-stat dd {
+    margin: 0;
+}
+
+.cdates-figure {
+    font-size: 1.35em;
+    font-weight: bold;
+}
+
+.cdates-prev,
+.cdates-change {
+    opacity: 0.75;
+}
+
+.cdates-stat-total {
+    font-size: 0.95em;
+}
+
+.cdates-note,
+.cdates-more {
+    font-size: 0.85em;
+    opacity: 0.7;
+    margin: 0 0 20px;
+}
+
+.cdates-contributors {
+    margin-bottom: 8px;
+}
+
+/* Thumbnail size here too, so the panel looks right even while a cached
+   copy of the Featured Contributors stylesheet is still being served. */
+.cdates-panel .featured-contributors-container {
+    gap: 20px;
+    margin-bottom: 10px;
+}
+
+.cdates-panel .featured-contributors-container.fc-no-names {
+    gap: 8px;
+}
+
+.cdates-panel .featured-contributors-container .featured-contributor {
+    width: var(--fc-size, 100px);
+}
+
+.cdates-panel .featured-contributors-container .featured-contributor img {
+    width: var(--fc-size, 100px);
+    height: var(--fc-size, 100px);
+    object-fit: cover;
+    display: block;
+}
+
+.cdates-panel .featured-contributor p a {
+    color: inherit;
+}
+
+/* "Project progress" below the month links or calendar */
+.cdates-progress {
+    margin-top: 40px;
+}
+
+.cdates-filter-message {
+    margin-top: 30px;
+    font-size: 18px;
+}
+
+@media (max-width: 768px) {
+    .cdates-body,
+    .cdates-body.no-panel {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "nav"
+            "panel";
+        row-gap: 40px;
+    }
+
+    .cdates-nav {
+        max-width: none;
+    }
+
+    .cdates-panel {
+        width: 100%;
+        padding-left: 0;
+        border-left: 0;
+        padding-top: 40px;
+        border-top: 1px solid rgba(128, 128, 128, 0.35);
+    }
+}

@@ -50,58 +50,11 @@ global $nopost;
 
 <?php if (is_date()) {
 
-    if (is_month()) {
-        $datelinks = os_get_adjacent_month_links();
-    } elseif (is_year()) {
-        $datelinks = os_get_adjacent_year_links();
-    } elseif (is_day()) {
-        $datelinks = os_get_adjacent_day_links();
+    // Date page header: links to neighbouring dates, title, month/day links,
+    // progress figures and contributor thumbnails (Custom Dates plugin).
+    if (shortcode_exists('custom_dates')) {
+        echo do_shortcode('[custom_dates]');
     }
-
-    echo '<div class="datelink-row" style="display:flex; justify-content:space-between; margin-bottom:20px;">';
-
-    echo '<div class="previous-datelink">' . ($datelinks['previous'] ?? '') . '</div>';
-    echo '<div class="next-datelink">' . ($datelinks['next'] ?? '') . '</div>';
-
-    echo '</div>';
-    
-    echo do_shortcode('[spacer height="40px"]');
-    echo '<div class="category-description-container"><span class="category-title">';
-
-    if (is_month()) {
-        $year  = get_query_var('year');
-        $month = get_query_var('monthnum');
-
-        $label = date_i18n('F Y', mktime(0, 0, 0, $month, 1, $year));
-        echo '<strong>&#x1F4C5; Resources published in ' . esc_html($label) . '</strong>';
-
-    } elseif (is_year()) {
-        $year = get_query_var('year');
-
-        $label = (string) $year;
-        echo '<strong>&#x1F4C5; Resources published in ' . esc_html($label) . '</strong>';
-
-    } elseif (is_day()) {
-        $year  = get_query_var('year');
-        $month = get_query_var('monthnum');
-        $day   = get_query_var('day');
-
-        $label = date_i18n('j F Y', mktime(0, 0, 0, $month, $day, $year));
-        echo '<strong>&#x1F4C5; Resources published on ' . esc_html($label) . '</strong>';
-    }
-
-    echo '</span></div>';
-    
-    if (is_year()) {
-        echo do_shortcode('[spacer height="15px"]');
-        $year = get_query_var('year');
-        echo os_get_year_month_links($year);
-    } elseif (is_month()) {
-        echo do_shortcode('[spacer height="15px"]');
-        $year  = get_query_var('year');
-        $month = get_query_var('monthnum');
-        echo os_get_month_day_links($year, $month);
-    }    
     
     echo do_shortcode('[spacer height="40px"]');
 
