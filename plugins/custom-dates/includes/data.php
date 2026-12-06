@@ -12,13 +12,14 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-const CDATES_INDEX_TRANSIENT = 'cdates_index_v1';
+const CDATES_INDEX_TRANSIENT = 'cdates_index_v2';
 
 /**
  * The index of published posts.
  *
  * Returns:
- *   'posts' => list of [ 'd' => 'Y-m-d H:i:s' (post_date, site time),
+ *   'posts' => list of [ 'i' => post ID,
+ *                        'd' => 'Y-m-d H:i:s' (post_date, site time),
  *                        'b' => bytes of post_content,
  *                        'u' => contributing user IDs ], oldest first
  *   'first' => [ user ID => date of that user's first published post ]
@@ -107,6 +108,7 @@ function cdates_build_index() {
         }
 
         $posts[] = array(
+            'i' => $post_id,
             'd' => $row['post_date'],
             'b' => (int) $row['bytes'],
             'u' => $ids,
@@ -329,3 +331,56 @@ function cdates_period_figures( $p ) {
 
     return $f;
 }
+
+
+/* ------------------------------------------------------------------------
+ * Contributor filter: /2026/10/?col=123 lists only that user's resources
+ * --------------------------------------------------------------------- */
+
+/** The user ID in ?col=, or 0. */
+function cdates_filter_user_id() {
+    return isset( $_GET['col'] ) ? absint( $_GET['col'] ) : 0;
+}
+
+/** IDs of posts in a period credited to a user, in date order. */
+function cdates_user_post_ids( $p, $user_id ) {
+    $ids = array();
+    foreach ( cdates_get_index()['posts'] as $post ) {
+        if ( $post['d'] >= $p['end'] ) {
+            break;
+        }
+        if ( $post['d'] >= $p['start'] && in_array( $user_id, $post['u'], true ) ) {
+            $ids[] = $post['i'];
+        }
+    }
+    return $ids;
+}
+
+/** A date page's link filtered to one contributor. */
+function cdates_filter_link( $p, $user_id ) {
+    return add_query_arg( 'col', (int) $user_id, cdates_period_link( $p ) );
+}
+
+add_action( 'pre_get_posts', function ( $query ) {
+    if ( is_admin() || ! $query->is_main_query() || ! $query->is_date() ) {
+        return;
+    }
+    $user_id = cdates_filter_user_id();
+    if ( ! $user_id ) {
+        return;
+    }
+
+    $year  = (int) $query->get( 'year' );
+    $month = (int) $query->get( 'monthnum' );
+    $day   = (int) $query->get( 'day' );
+    if ( $query->is_day() ) {
+        $p = cdates_period( 'day', $year, $month, $day );
+    } elseif ( $query->is_month() ) {
+        $p = cdates_period( 'month', $year, $month );
+    } else {
+        $p = cdates_period( 'year', $year );
+    }
+
+    $ids = cdates_user_post_ids( $p, $user_id );
+    $query->set( 'post__in', $ids ? $ids : array( 0 ) );
+} );

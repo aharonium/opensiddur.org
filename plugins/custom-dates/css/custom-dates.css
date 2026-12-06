@@ -160,21 +160,40 @@
     margin-bottom: 8px;
 }
 
-/* Thumbnail size and spacing here too, so the panel looks right even while a
-   cached copy of the Featured Contributors stylesheet is still being served. */
+/* Thumbnail size here too, so the panel looks right even while a cached
+   copy of the Featured Contributors stylesheet is still being served. */
 .cdates-panel .featured-contributors-container {
+    gap: 20px;
+    margin-bottom: 10px;
+}
+
+.cdates-panel .featured-contributors-container.fc-no-names {
     gap: 8px;
 }
 
 .cdates-panel .featured-contributors-container .featured-contributor {
-    width: var(--fc-size, 56px);
+    width: var(--fc-size, 100px);
 }
 
 .cdates-panel .featured-contributors-container .featured-contributor img {
-    width: var(--fc-size, 56px);
-    height: var(--fc-size, 56px);
+    width: var(--fc-size, 100px);
+    height: var(--fc-size, 100px);
     object-fit: cover;
     display: block;
+}
+
+.cdates-panel .featured-contributor p a {
+    color: inherit;
+}
+
+/* "Project progress" below the contributors */
+.cdates-panel .cdates-panel-heading:not(:first-child) {
+    margin-top: 30px;
+}
+
+.cdates-filter-message {
+    margin-top: 30px;
+    font-size: 18px;
 }
 
 @media (max-width: 768px) {

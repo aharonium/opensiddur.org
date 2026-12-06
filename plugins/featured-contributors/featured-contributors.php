@@ -2,7 +2,7 @@
 /*
  * Plugin Name: Featured Contributors
  * Description: A plugin to showcase project contributors with contributor or author user roles with a minimum number of posts.
- * Version: 1.2
+ * Version: 1.3
  * Author: Aharon Varady
  * Author URI: https://github.com/aharonium/
  * Plugin URI: https://github.com/aharonium/opensiddur.org/plugins/featured-contributors
@@ -21,7 +21,7 @@
 
 // Enqueue plugin styles for avatars layout
 function fc_enqueue_styles() {
-    wp_register_style( 'fc-styles',  plugin_dir_url( __FILE__ ) . 'css/fc-styles.css', array(), '1.2' ); // version busts cached copies
+    wp_register_style( 'fc-styles',  plugin_dir_url( __FILE__ ) . 'css/fc-styles.css', array(), '1.3' ); // version busts cached copies
     wp_enqueue_style( 'fc-styles' );
 }
 add_action('wp_enqueue_scripts', 'fc_enqueue_styles');
@@ -78,43 +78,63 @@ function fc_get_contributor_records(array $ids) {
  * HTML for a row of contributor thumbnails.
  *
  * $args:
- *   size        thumbnail width and height in pixels (default 100)
- *   show_names  print each name under its thumbnail (default true)
- *   counts      [user ID => number of resources], added to each tooltip
- *   class       an extra class for the container
+ *   size         thumbnail width and height in pixels (default 100)
+ *   show_names   print each name under its thumbnail (default true)
+ *   counts       [user ID => number of resources], added to each tooltip
+ *   show_counts  print the count, unlinked, after the name: "Name (3)" (default false)
+ *   link         a callable taking a contributor record and returning the URL
+ *                for its thumbnail and name (default: the profile page)
+ *   selected     a user ID to mark as the current choice (class fc-selected)
+ *   class        an extra class for the container
  */
 function fc_render_contributors(array $contributors, array $args = []) {
     $args = array_merge([
         'size' => 100,
         'show_names' => true,
         'counts' => [],
+        'show_counts' => false,
+        'link' => null,
+        'selected' => 0,
         'class' => '',
     ], $args);
 
     wp_enqueue_style('fc-styles');
 
     $size = (int) $args['size'];
-    $classes = 'featured-contributors-container' . ($args['show_names'] ? '' : ' fc-no-names') . ($args['class'] ? ' ' . $args['class'] : '');
+    $classes = 'featured-contributors-container' . ($args['show_names'] ? '' : ' fc-no-names') . ($args['show_counts'] && $args['show_names'] ? ' fc-with-counts' : '') . ($args['class'] ? ' ' . $args['class'] : '');
     $style = $size !== 100 ? ' style="--fc-size: ' . $size . 'px;"' : '';
 
     $output = '<div class="' . esc_attr($classes) . '"' . $style . '>';
     foreach ($contributors as $contributor) {
         $id = (int) ($contributor['author_id'] ?? 0);
         $name = (string) ($contributor['display_name'] ?? '');
+        $url = is_callable($args['link']) ? call_user_func($args['link'], $contributor) : ($contributor['profile_page_link'] ?? '');
+        $count = isset($args['counts'][$id]) ? (int) $args['counts'][$id] : null;
         $tooltip = $name;
-        if (isset($args['counts'][$id])) {
-            $n = (int) $args['counts'][$id];
-            $tooltip .= ' — ' . sprintf(_n('%s resource', '%s resources', $n), number_format_i18n($n));
+        if ($count !== null) {
+            $tooltip .= ' — ' . sprintf(_n('%s resource', '%s resources', $count), number_format_i18n($count));
         }
 
         $avatar = '<img src="' . esc_url($contributor['avatar_url'] ?? '') . '" width="' . $size . '" height="' . $size . '" alt="' . esc_attr($name) . '" loading="lazy" />';
+        $item_class = 'featured-contributor' . ($args['selected'] && $id === (int) $args['selected'] ? ' fc-selected' : '');
 
-        $output .= '<div class="featured-contributor">';
-        $output .= '<a href="' . esc_url($contributor['profile_page_link'] ?? '') . '" title="' . esc_attr($tooltip) . '">' . $avatar;
-        if ($args['show_names']) {
-            $output .= '<br><p>' . esc_html($name) . '</p>';
+        $output .= '<div class="' . $item_class . '">';
+        if ($args['show_counts'] && $args['show_names']) {
+            // Thumbnail and name linked; the count after the name is plain text.
+            $output .= '<a href="' . esc_url($url) . '" title="' . esc_attr($tooltip) . '">' . $avatar . '</a>';
+            $output .= '<p><a href="' . esc_url($url) . '">' . esc_html($name) . '</a>';
+            if ($count !== null) {
+                $output .= ' <span class="fc-count">(' . esc_html(number_format_i18n($count)) . ')</span>';
+            }
+            $output .= '</p>';
+        } else {
+            $output .= '<a href="' . esc_url($url) . '" title="' . esc_attr($tooltip) . '">' . $avatar;
+            if ($args['show_names']) {
+                $output .= '<br><p>' . esc_html($name) . '</p>';
+            }
+            $output .= '</a>';
         }
-        $output .= '</a></div>';
+        $output .= '</div>';
     }
     $output .= '</div>';
 

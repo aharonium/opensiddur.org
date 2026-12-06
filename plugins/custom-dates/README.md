@@ -13,13 +13,15 @@ On the left:
 
 On the right (below, on screens 768px wide or less):
 
+- **Contributors** in the period: thumbnails with each name and number of resources,
+  alphabetical by last name. A thumbnail or name links to the same date page listing
+  only that contributor's resources (`?col=<user ID>`), with a "(clear filter)" link.
+  Drawn by `fc_render_contributors()` in the Featured Contributors plugin (1.3 or
+  later); without it the contributors are listed by name.
 - **Project progress** for the period: resources published, size of text published, and
   contributors (and how many published for the first time), each compared with the
   previous calendar period, plus the running total at the end of the period against the
   total before it
-- **Contributors** in the period: thumbnails, most resources first, through
-  `fc_render_contributors()` in the Featured Contributors plugin (1.2 or later). Without
-  that plugin the contributors are listed by name.
 
 ## Shortcode attributes
 
@@ -27,9 +29,9 @@ On the right (below, on screens 768px wide or less):
 |---|---|---|
 | `stats` | `true` | Show the progress figures |
 | `contributors` | `true` | Show the contributor thumbnails |
-| `thumb_size` | `56` | Thumbnail size in pixels |
-| `limit` | `48` | Most thumbnails shown ("and N more contributors" after); `0` shows all |
-| `show_names` | `false` | Print names under thumbnails (names are always in the tooltip and alt text) |
+| `thumb_size` | `100` | Thumbnail size in pixels |
+| `limit` | `48` | Most thumbnails shown; when there are more, those with the most resources are kept ("and N more contributors" after); `0` shows all |
+| `show_names` | `true` | Print names and counts under thumbnails |
 
 Outside a date archive the shortcode outputs nothing.
 

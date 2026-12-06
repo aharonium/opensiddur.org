@@ -18,9 +18,13 @@ add_shortcode( 'custom_dates', 'cdates_shortcode' );
  * Attributes:
  *   stats="true"            show the progress figures
  *   contributors="true"     show the contributor thumbnails
- *   thumb_size="56"         thumbnail width and height in pixels
- *   limit="48"              most thumbnails to show (0 = all)
- *   show_names="false"      print names under the thumbnails
+ *   thumb_size="100"        thumbnail width and height in pixels
+ *   limit="48"              most thumbnails to show (0 = all); when there are
+ *                           more, those with the most resources are shown
+ *   show_names="true"       print names and counts under the thumbnails
+ *
+ * A thumbnail or name links to the same page filtered to that contributor
+ * (?col=<user ID>); the filter itself is applied in includes/data.php.
  *
  * Outside a date archive it outputs nothing.
  */
@@ -28,9 +32,9 @@ function cdates_shortcode( $atts ) {
     $atts = shortcode_atts( array(
         'stats'        => 'true',
         'contributors' => 'true',
-        'thumb_size'   => 56,
+        'thumb_size'   => 100,
         'limit'        => 48,
-        'show_names'   => 'false',
+        'show_names'   => 'true',
     ), $atts, 'custom_dates' );
 
     $p = cdates_current_period();
@@ -61,9 +65,6 @@ function cdates_shortcode( $atts ) {
 
     if ( $figures ) {
         $out .= '<aside class="cdates-panel" aria-label="' . esc_attr( sprintf( 'Project progress in %s', cdates_period_label( $p ) ) ) . '">';
-        if ( $show_stats ) {
-            $out .= cdates_stats_html( $p, $figures );
-        }
         if ( $show_contributors ) {
             $out .= cdates_contributors_html( $p, $figures, array(
                 'size'       => max( 24, (int) $atts['thumb_size'] ),
@@ -71,11 +72,28 @@ function cdates_shortcode( $atts ) {
                 'show_names' => filter_var( $atts['show_names'], FILTER_VALIDATE_BOOLEAN ),
             ) );
         }
+        if ( $show_stats ) {
+            $out .= cdates_stats_html( $p, $figures );
+        }
         $out .= '</aside>';
     }
 
-    $out .= '</div></div>';
+    $out .= '</div>';
+    $out .= cdates_filter_message_html( $p );
+    $out .= '</div>';
     return $out;
+}
+
+/** "Resources filtered by CONTRIBUTOR: “Name” (clear filter)", when ?col= is set. */
+function cdates_filter_message_html( $p ) {
+    $user_id = cdates_filter_user_id();
+    if ( ! $user_id ) {
+        return '';
+    }
+    $user = get_userdata( $user_id );
+    $name = $user ? $user->display_name : '#' . $user_id;
+    return '<div class="filter-message cdates-filter-message">Resources filtered by CONTRIBUTOR: “'
+        . esc_html( $name ) . '” <a href="' . esc_url( cdates_period_link( $p ) ) . '">(clear filter)</a></div>';
 }
 
 
@@ -325,33 +343,42 @@ function cdates_contributors_html( $p, $f, $args ) {
         ? fc_get_contributor_records( $ids )
         : cdates_contributor_records_fallback( $ids );
 
-    // Most resources in this period first; ties by last name.
-    usort( $records, function ( $a, $b ) use ( $counts ) {
-        $diff = ( $counts[ $b['author_id'] ] ?? 0 ) <=> ( $counts[ $a['author_id'] ] ?? 0 );
-        return $diff ?: strcasecmp( (string) $a['last_name'], (string) $b['last_name'] );
-    } );
-
+    // When there are more than the limit, keep those with the most resources.
     $total  = count( $records );
     $hidden = 0;
     if ( $args['limit'] && $total > $args['limit'] ) {
+        usort( $records, function ( $a, $b ) use ( $counts ) {
+            return ( $counts[ $b['author_id'] ] ?? 0 ) <=> ( $counts[ $a['author_id'] ] ?? 0 );
+        } );
         $hidden  = $total - $args['limit'];
         $records = array_slice( $records, 0, $args['limit'] );
     }
+
+    // Then alphabetically by last name (display name for accounts without one).
+    usort( $records, function ( $a, $b ) {
+        return strcasecmp( cdates_sort_name( $a ), cdates_sort_name( $b ) );
+    } );
 
     $in  = 'day' === $p['type'] ? 'on' : 'in';
     $out = '<h3 class="cdates-panel-heading">Contributors ' . $in . ' ' . esc_html( cdates_period_label( $p ) ) . '</h3>';
 
     if ( function_exists( 'fc_render_contributors' ) ) {
         $out .= fc_render_contributors( $records, array(
-            'size'       => $args['size'],
-            'show_names' => $args['show_names'],
-            'counts'     => $counts,
-            'class'      => 'cdates-contributors',
+            'size'        => $args['size'],
+            'show_names'  => $args['show_names'],
+            'counts'      => $counts,
+            'show_counts' => true,
+            'link'        => function ( $r ) use ( $p ) {
+                return cdates_filter_link( $p, $r['author_id'] );
+            },
+            'selected'    => cdates_filter_user_id(),
+            'class'       => 'cdates-contributors',
         ) );
     } else {
         $links = array();
         foreach ( $records as $r ) {
-            $links[] = '<a href="' . esc_url( $r['profile_page_link'] ) . '">' . esc_html( $r['display_name'] ) . '</a>';
+            $links[] = '<a href="' . esc_url( cdates_filter_link( $p, $r['author_id'] ) ) . '">' . esc_html( $r['display_name'] ) . '</a> ('
+                . esc_html( number_format_i18n( $counts[ $r['author_id'] ] ?? 0 ) ) . ')';
         }
         $out .= '<p class="cdates-contributors">' . implode( ', ', $links ) . '</p>';
     }
@@ -361,6 +388,15 @@ function cdates_contributors_html( $p, $f, $args ) {
     }
 
     return $out;
+}
+
+/** Sort key: last name, then first name; display name when there is no last name. */
+function cdates_sort_name( $r ) {
+    $last = trim( (string) ( $r['last_name'] ?? '' ) );
+    if ( '' === $last ) {
+        return (string) ( $r['display_name'] ?? '' );
+    }
+    return $last . ' ' . trim( (string) ( $r['first_name'] ?? '' ) );
 }
 
 /** Minimal records when the Featured Contributors plugin is not active. */
@@ -374,6 +410,7 @@ function cdates_contributor_records_fallback( $ids ) {
         $records[] = array(
             'author_id'         => (int) $id,
             'display_name'      => $user->display_name,
+            'first_name'        => $user->first_name,
             'last_name'         => $user->last_name,
             'avatar_url'        => get_avatar_url( $id ),
             'profile_page_link' => home_url( '/profile/' . $user->user_nicename ),
