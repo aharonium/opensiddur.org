@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Custom Dates
  * Description: The header of opensiddur.org's date archive pages (year, month, day) as a [custom_dates] shortcode: links to neighbouring dates, month and day links, progress figures for the period, and thumbnails of its contributors.
- * Version: 1.5
+ * Version: 1.6
  * Author: Aharon Varady
  * Author URI: https://github.com/aharonium/
  * Plugin URI: https://github.com/aharonium/opensiddur.org/plugins/custom-dates
@@ -24,7 +24,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'CDATES_VERSION', '1.5' );
+define( 'CDATES_VERSION', '1.6' );
 define( 'CDATES_DIR', plugin_dir_path( __FILE__ ) );
 
 require_once CDATES_DIR . 'includes/data.php';

@@ -18,8 +18,9 @@
 }
 
 /* The title sits on its own line above this grid. In the grid the month
-   links or calendar (left) take only the width they need and the progress
-   panel (right) fills the rest; on narrow screens the panel drops below. */
+   links or calendar and the progress figures under them (left) take only the
+   width they need, and the contributors (right) fill the rest; on narrow
+   screens the contributors drop below. */
 .cdates-body {
     display: grid;
     grid-template-columns: max-content minmax(280px, 1fr);
@@ -186,9 +187,9 @@
     color: inherit;
 }
 
-/* "Project progress" below the contributors */
-.cdates-panel .cdates-panel-heading:not(:first-child) {
-    margin-top: 30px;
+/* "Project progress" below the month links or calendar */
+.cdates-progress {
+    margin-top: 40px;
 }
 
 .cdates-filter-message {

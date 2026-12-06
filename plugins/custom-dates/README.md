@@ -10,6 +10,10 @@ On the left:
 - the page title ("Resources published in March 2018"), with the year or month linked
 - on year pages, the months that have resources, with counts; on month and day pages,
   a calendar of the month with the days that have resources linked (the current day marked)
+- under those, **Project progress** for the period: resources published, size of text
+  published, and contributors (and how many published for the first time), each compared
+  with the previous calendar period, plus the running total at the end of the period
+  against the total before it
 
 On the right (below, on screens 768px wide or less):
 
@@ -18,10 +22,6 @@ On the right (below, on screens 768px wide or less):
   only that contributor's resources (`?col=<user ID>`), with a "(clear filter)" link.
   Drawn by `fc_render_contributors()` in the Featured Contributors plugin (1.3 or
   later); without it the contributors are listed by name.
-- **Project progress** for the period: resources published, size of text published, and
-  contributors (and how many published for the first time), each compared with the
-  previous calendar period, plus the running total at the end of the period against the
-  total before it
 
 ## Shortcode attributes
 

@@ -51,9 +51,19 @@ function cdates_shortcode( $atts ) {
     $out  = '<div class="cdates-header">';
     $out .= cdates_adjacent_links_html( $p );
     // The title on its own line, then a grid: the month links or calendar
-    // (left) beside the progress panel (right); one column on narrow screens.
+    // with the progress figures under them (left), beside the contributor
+    // thumbnails (right); one column on narrow screens.
+    $contributors_html = '';
+    if ( $show_contributors ) {
+        $contributors_html = cdates_contributors_html( $p, $figures, array(
+            'size'       => max( 24, (int) $atts['thumb_size'] ),
+            'limit'      => max( 0, (int) $atts['limit'] ),
+            'show_names' => filter_var( $atts['show_names'], FILTER_VALIDATE_BOOLEAN ),
+        ) );
+    }
+
     $out .= cdates_title_html( $p );
-    $out .= '<div class="cdates-body' . ( $figures ? '' : ' no-panel' ) . '">';
+    $out .= '<div class="cdates-body' . ( $contributors_html ? '' : ' no-panel' ) . '">';
 
     $out .= '<div class="cdates-nav">';
     if ( 'year' === $p['type'] ) {
@@ -61,20 +71,14 @@ function cdates_shortcode( $atts ) {
     } else {
         $out .= cdates_month_calendar_html( $p );
     }
+    if ( $show_stats ) {
+        $out .= '<section class="cdates-progress">' . cdates_stats_html( $p, $figures ) . '</section>';
+    }
     $out .= '</div>';
 
-    if ( $figures ) {
-        $out .= '<aside class="cdates-panel" aria-label="' . esc_attr( sprintf( 'Project progress in %s', cdates_period_label( $p ) ) ) . '">';
-        if ( $show_contributors ) {
-            $out .= cdates_contributors_html( $p, $figures, array(
-                'size'       => max( 24, (int) $atts['thumb_size'] ),
-                'limit'      => max( 0, (int) $atts['limit'] ),
-                'show_names' => filter_var( $atts['show_names'], FILTER_VALIDATE_BOOLEAN ),
-            ) );
-        }
-        if ( $show_stats ) {
-            $out .= cdates_stats_html( $p, $figures );
-        }
+    if ( $contributors_html ) {
+        $out .= '<aside class="cdates-panel" aria-label="' . esc_attr( sprintf( 'Contributors in %s', cdates_period_label( $p ) ) ) . '">';
+        $out .= $contributors_html;
         $out .= '</aside>';
     }
 
