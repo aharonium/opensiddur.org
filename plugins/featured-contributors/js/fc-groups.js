@@ -7,18 +7,23 @@
  * until the ringed thumbnail is opened; they then take its place in the row,
  * each with the yellow ring, and push the thumbnails after them along:
  *
- *   mouse     opens on hover, closes a moment after the pointer leaves the
- *             accounts (moving across the gaps between them keeps it open)
+ *   mouse     opens when the pointer rests on the ringed thumbnail for a
+ *             moment (HOVER_DELAY), so passing over the row moves nothing
  *   touch     the first tap opens it; a tap on an account follows its link;
  *             a tap elsewhere closes it
  *   keyboard  Enter or Space on the ringed thumbnail opens it and moves to the
  *             first account; Escape, or tabbing out, closes it
+ *
+ * Once open it stays open, so accounts pushed onto the next row can be
+ * reached. It closes on a click or tap anywhere outside its accounts, on
+ * Escape, or when another person's thumbnail is opened.
  *
  * Without this script the accounts simply show side by side.
  */
 (function () {
     'use strict';
 
+    var HOVER_DELAY = 350; // ms the pointer must rest before a group opens
     var openGroups = [];
 
     function init(group) {
@@ -27,14 +32,14 @@
         if (!button || !panel) {
             return;
         }
-        var closeTimer = null;
+        var hoverTimer = null;
 
         function isOpen() {
             return group.classList.contains('fc-open');
         }
 
         function open() {
-            clearTimeout(closeTimer);
+            clearTimeout(hoverTimer);
             if (isOpen()) {
                 return;
             }
@@ -45,7 +50,7 @@
         }
 
         function close() {
-            clearTimeout(closeTimer);
+            clearTimeout(hoverTimer);
             if (!isOpen()) {
                 return;
             }
@@ -55,17 +60,17 @@
         }
         group.fcClose = close;
 
-        // Mouse: hover. The first account opens under the pointer, in the
-        // ringed thumbnail's place, so opening does not count as leaving.
+        // Mouse: open after the pointer rests on the ringed thumbnail.
+        // Leaving does not close it (see above).
         group.addEventListener('pointerenter', function (e) {
-            if (e.pointerType === 'mouse') {
-                open();
+            if (e.pointerType === 'mouse' && !isOpen()) {
+                clearTimeout(hoverTimer);
+                hoverTimer = setTimeout(open, HOVER_DELAY);
             }
         });
         group.addEventListener('pointerleave', function (e) {
             if (e.pointerType === 'mouse') {
-                clearTimeout(closeTimer);
-                closeTimer = setTimeout(close, 250);
+                clearTimeout(hoverTimer); // only passing over: don't open
             }
         });
 
@@ -106,6 +111,13 @@
                 g.fcClose();
             }
         });
+    });
+
+    // Escape closes an open group even when focus is not inside it (mouse use).
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+            openGroups.slice().forEach(function (g) { g.fcClose(); });
+        }
     });
 
     function start() {

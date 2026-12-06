@@ -2,7 +2,7 @@
 /*
  * Plugin Name: Featured Contributors
  * Description: A plugin to showcase project contributors with contributor or author user roles with a minimum number of posts.
- * Version: 1.5
+ * Version: 1.6
  * Author: Aharon Varady
  * Author URI: https://github.com/aharonium/
  * Plugin URI: https://github.com/aharonium/opensiddur.org/plugins/featured-contributors
@@ -21,10 +21,10 @@
 
 // Enqueue plugin styles for avatars layout
 function fc_enqueue_styles() {
-    wp_register_style( 'fc-styles',  plugin_dir_url( __FILE__ ) . 'css/fc-styles.css', array(), '1.5' ); // version busts cached copies
+    wp_register_style( 'fc-styles',  plugin_dir_url( __FILE__ ) . 'css/fc-styles.css', array(), '1.6' ); // version busts cached copies
     wp_enqueue_style( 'fc-styles' );
     // Opens grouped thumbnails; enqueued only when a group is drawn.
-    wp_register_script( 'fc-groups', plugin_dir_url( __FILE__ ) . 'js/fc-groups.js', array(), '1.5', array( 'in_footer' => true, 'strategy' => 'defer' ) );
+    wp_register_script( 'fc-groups', plugin_dir_url( __FILE__ ) . 'js/fc-groups.js', array(), '1.6', array( 'in_footer' => true, 'strategy' => 'defer' ) );
 }
 add_action('wp_enqueue_scripts', 'fc_enqueue_styles');
 
