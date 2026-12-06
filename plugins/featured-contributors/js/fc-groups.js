@@ -3,10 +3,12 @@
  *
  * A person with several accounts (e.g. "Name" and "Name (translations)") is
  * drawn as one thumbnail with a yellow ring (.fc-group-face) followed by the
- * accounts' own thumbnails (.fc-group-members). This script turns the accounts
- * into a panel that opens over the ringed thumbnail:
+ * accounts' own thumbnails (.fc-group-members). This script hides the accounts
+ * until the ringed thumbnail is opened; they then take its place in the row,
+ * each with the yellow ring, and push the thumbnails after them along:
  *
- *   mouse     opens on hover, closes a moment after the pointer leaves
+ *   mouse     opens on hover, closes a moment after the pointer leaves the
+ *             accounts (moving across the gaps between them keeps it open)
  *   touch     the first tap opens it; a tap on an account follows its link;
  *             a tap elsewhere closes it
  *   keyboard  Enter or Space on the ringed thumbnail opens it and moves to the
@@ -18,16 +20,6 @@
     'use strict';
 
     var openGroups = [];
-
-    function pageBackground(el) {
-        for (; el && el.nodeType === 1; el = el.parentElement) {
-            var bg = getComputedStyle(el).backgroundColor;
-            if (bg && bg !== 'transparent' && !/rgba\(\s*0,\s*0,\s*0,\s*0\s*\)/.test(bg)) {
-                return bg;
-            }
-        }
-        return '#fff';
-    }
 
     function init(group) {
         var button = group.querySelector('.fc-group-toggle');
@@ -41,26 +33,14 @@
             return group.classList.contains('fc-open');
         }
 
-        function place() {
-            var container = group.closest('.featured-contributors-container') || group.parentElement;
-            var box = container.getBoundingClientRect();
-            group.classList.remove('fc-align-right');
-            panel.style.maxWidth = Math.max(box.width, 0) + 'px';
-            if (panel.getBoundingClientRect().right > box.right + 1) {
-                group.classList.add('fc-align-right');
-            }
-        }
-
         function open() {
             clearTimeout(closeTimer);
             if (isOpen()) {
                 return;
             }
             openGroups.slice().forEach(function (g) { g.fcClose(); });
-            panel.style.backgroundColor = pageBackground(group.parentElement); // follows dark mode
             group.classList.add('fc-open');
             button.setAttribute('aria-expanded', 'true');
-            place();
             openGroups.push(group);
         }
 
@@ -69,14 +49,14 @@
             if (!isOpen()) {
                 return;
             }
-            group.classList.remove('fc-open', 'fc-align-right');
+            group.classList.remove('fc-open');
             button.setAttribute('aria-expanded', 'false');
             openGroups = openGroups.filter(function (g) { return g !== group; });
         }
         group.fcClose = close;
 
-        // Mouse: hover. The panel is inside the group, so moving from the
-        // ringed thumbnail onto the panel does not count as leaving.
+        // Mouse: hover. The first account opens under the pointer, in the
+        // ringed thumbnail's place, so opening does not count as leaving.
         group.addEventListener('pointerenter', function (e) {
             if (e.pointerType === 'mouse') {
                 open();
@@ -90,27 +70,28 @@
         });
 
         // Touch and keyboard: the ringed thumbnail is a button.
+        // Opening hides the (focused) button; ignore the focus loss that
+        // causes until focus has moved to the first account.
+        var moving = false;
         button.addEventListener('click', function () {
-            if (isOpen()) {
-                close();
-                return;
-            }
+            moving = true;
             open();
             var first = panel.querySelector('a[href]');
             if (first) {
                 first.focus({ preventScroll: true });
             }
+            setTimeout(function () { moving = false; }, 0);
         });
 
         group.addEventListener('keydown', function (e) {
             if (e.key === 'Escape' && isOpen()) {
                 close();
-                button.focus();
+                button.focus(); // shown again once closed
             }
         });
 
         group.addEventListener('focusout', function (e) {
-            if (!group.contains(e.relatedTarget)) {
+            if (!moving && !group.contains(e.relatedTarget)) {
                 close();
             }
         });
@@ -125,10 +106,6 @@
                 g.fcClose();
             }
         });
-    });
-
-    window.addEventListener('resize', function () {
-        openGroups.slice().forEach(function (g) { g.fcClose(); });
     });
 
     function start() {

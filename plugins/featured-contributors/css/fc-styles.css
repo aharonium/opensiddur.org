@@ -87,10 +87,9 @@
     display: none;
 }
 
-/* With the script: the ringed thumbnail in the row, the accounts in a panel
-   that opens over it. */
-.fc-group.fc-ready {
-    position: relative;
+/* With the script: the ringed thumbnail in the row, the accounts hidden. */
+.fc-group.fc-ready > .fc-group-members {
+    display: none;
 }
 
 .fc-group-toggle {
@@ -103,7 +102,8 @@
     border-radius: 2px;
 }
 
-.fc-group-toggle img {
+.fc-group-toggle img,
+.fc-group.fc-open .fc-group-members img {
     display: block;
     width: var(--fc-size, 100px);
     height: var(--fc-size, 100px);
@@ -122,31 +122,14 @@
     line-height: 1.3;
 }
 
-.fc-group.fc-ready > .fc-group-members {
-    display: none;
-    position: absolute;
-    top: -10px;
-    left: -10px;
-    z-index: 50;
-    width: max-content;
-    flex-wrap: wrap;
-    gap: 20px;
-    padding: 10px;
-    border-radius: 6px;
-    background: #fff; /* replaced by the page's own background when opened */
-    box-shadow: 0 0 0 3px #f2c94c, 0 0 18px 6px rgba(242, 201, 76, 0.5);
-}
-
-.fc-no-names .fc-group.fc-ready > .fc-group-members {
-    gap: 8px;
-}
-
+/* Opened: the ringed thumbnail gives way to the accounts, which join the row
+   as ordinary thumbnails (each ringed) and push the ones after them along.
+   The first account takes the ringed thumbnail's exact place. */
+.fc-group.fc-ready.fc-open,
 .fc-group.fc-ready.fc-open > .fc-group-members {
-    display: flex;
+    display: contents;
 }
 
-/* Opened near the right edge: grow leftwards instead. */
-.fc-group.fc-ready.fc-align-right > .fc-group-members {
-    left: auto;
-    right: -10px;
+.fc-group.fc-ready.fc-open > .fc-group-face {
+    display: none;
 }
