@@ -2,7 +2,7 @@
 /*
  * Plugin Name: Featured Contributors
  * Description: A plugin to showcase project contributors with contributor or author user roles with a minimum number of posts.
- * Version: 1.7
+ * Version: 1.8
  * Author: Aharon Varady
  * Author URI: https://github.com/aharonium/
  * Plugin URI: https://github.com/aharonium/opensiddur.org/plugins/featured-contributors
@@ -21,10 +21,10 @@
 
 // Enqueue plugin styles for avatars layout
 function fc_enqueue_styles() {
-    wp_register_style( 'fc-styles',  plugin_dir_url( __FILE__ ) . 'css/fc-styles.css', array(), '1.7' ); // version busts cached copies
+    wp_register_style( 'fc-styles',  plugin_dir_url( __FILE__ ) . 'css/fc-styles.css', array(), '1.8' ); // version busts cached copies
     wp_enqueue_style( 'fc-styles' );
     // Opens grouped thumbnails; enqueued only when a group is drawn.
-    wp_register_script( 'fc-groups', plugin_dir_url( __FILE__ ) . 'js/fc-groups.js', array(), '1.7', array( 'in_footer' => true, 'strategy' => 'defer' ) );
+    wp_register_script( 'fc-groups', plugin_dir_url( __FILE__ ) . 'js/fc-groups.js', array(), '1.8', array( 'in_footer' => true, 'strategy' => 'defer' ) );
 }
 add_action('wp_enqueue_scripts', 'fc_enqueue_styles');
 
@@ -93,6 +93,10 @@ function fc_get_contributor_records(array $ids) {
  *                   account on hover, tap or Enter and then stays open
  *                   (js/fc-groups.js). Without
  *                   JavaScript the accounts show separately. (default false)
+ *   extra_ids       user IDs drawn but hidden until the container gets the class
+ *                   fc-show-all (a person's group is hidden only if all its
+ *                   accounts are); used for "and N more contributors"
+ *   id              an id for the container
  *   class           an extra class for the container
  */
 function fc_render_contributors(array $contributors, array $args = []) {
@@ -104,8 +108,11 @@ function fc_render_contributors(array $contributors, array $args = []) {
         'link' => null,
         'selected' => 0,
         'group_siblings' => false,
+        'extra_ids' => [],
+        'id' => '',
         'class' => '',
     ], $args);
+    $extra = array_fill_keys(array_map('intval', (array) $args['extra_ids']), true);
 
     wp_enqueue_style('fc-styles');
 
@@ -115,11 +122,19 @@ function fc_render_contributors(array $contributors, array $args = []) {
 
     $items = $args['group_siblings'] ? fc_group_siblings($contributors) : array_map(fn($c) => [$c], $contributors);
 
-    $output = '<div class="' . esc_attr($classes) . '"' . $style . '>';
+    $output = '<div' . ($args['id'] ? ' id="' . esc_attr($args['id']) . '"' : '') . ' class="' . esc_attr($classes) . '"' . $style . '>';
     foreach ($items as $members) {
+        $item_args = $args;
+        $item_args['item_extra'] = (bool) $extra;
+        foreach ($members as $m) {
+            if (!isset($extra[(int) ($m['author_id'] ?? 0)])) {
+                $item_args['item_extra'] = false;
+                break;
+            }
+        }
         $output .= count($members) > 1
-            ? fc_render_contributor_group($members, $args)
-            : fc_render_contributor_item($members[0], $args);
+            ? fc_render_contributor_group($members, $item_args)
+            : fc_render_contributor_item($members[0], $item_args);
     }
     $output .= '</div>';
 
@@ -198,7 +213,7 @@ function fc_render_contributor_item(array $contributor, array $args) {
     $tooltip = $name . ($count !== null ? ' — ' . fc_count_text($count) : '');
 
     $avatar = '<img src="' . esc_url($contributor['avatar_url'] ?? '') . '" width="' . $size . '" height="' . $size . '" alt="' . esc_attr($name) . '" loading="lazy" />';
-    $item_class = 'featured-contributor' . ($args['selected'] && $id === (int) $args['selected'] ? ' fc-selected' : '');
+    $item_class = 'featured-contributor' . ($args['selected'] && $id === (int) $args['selected'] ? ' fc-selected' : '') . (!empty($args['item_extra']) ? ' fc-extra' : '');
 
     $output = '<div class="' . $item_class . '">';
     if ($args['show_counts'] && $args['show_names']) {
@@ -251,7 +266,8 @@ function fc_render_contributor_group(array $members, array $args) {
 
     $label = sprintf('%s: %s accounts%s. Show them.', $name, number_format_i18n(count($members)), $total !== null ? ', ' . fc_count_text($total) : '');
 
-    $output = '<div class="featured-contributor fc-group' . ($selected ? ' fc-selected' : '') . '">';
+    $output = '<div class="featured-contributor fc-group' . ($selected ? ' fc-selected' : '') . (!empty($args['item_extra']) ? ' fc-extra' : '') . '">';
+    $args['item_extra'] = false; // the group as a whole is hidden or shown
 
     $output .= '<div class="fc-group-face">';
     $output .= '<button type="button" class="fc-group-toggle" aria-expanded="false" aria-controls="' . $panel_id . '" title="' . esc_attr($label) . '">'

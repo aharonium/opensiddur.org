@@ -19,7 +19,7 @@ add_shortcode( 'custom_dates', 'cdates_shortcode' );
  *   stats="true"            show the progress figures
  *   contributors="true"     show the contributor thumbnails
  *   thumb_size="100"        thumbnail width and height in pixels
- *   limit="48"              most thumbnails to show (0 = all); when there are
+ *   limit="49"              most thumbnails to show (0 = all); when there are
  *                           more, those with the most resources are shown
  *   show_names="true"       print names and counts under the thumbnails
  *
@@ -33,7 +33,7 @@ function cdates_shortcode( $atts ) {
         'stats'        => 'true',
         'contributors' => 'true',
         'thumb_size'   => 100,
-        'limit'        => 48,
+        'limit'        => 49,
         'show_names'   => 'true',
     ), $atts, 'custom_dates' );
 
@@ -347,16 +347,38 @@ function cdates_contributors_html( $p, $f, $args ) {
         ? fc_get_contributor_records( $ids )
         : cdates_contributor_records_fallback( $ids );
 
-    // When there are more than the limit, keep those with the most resources.
-    $total  = count( $records );
-    $hidden = 0;
-    if ( $args['limit'] && $total > $args['limit'] ) {
-        usort( $records, function ( $a, $b ) use ( $counts ) {
-            return ( $counts[ $b['author_id'] ] ?? 0 ) <=> ( $counts[ $a['author_id'] ] ?? 0 );
-        } );
-        $hidden  = $total - $args['limit'];
-        $records = array_slice( $records, 0, $args['limit'] );
+    // When there are more than the limit, the ones with the most resources
+    // show; the rest are drawn hidden, revealed by "and N more contributors"
+    // (or all shown when ?contributors=all, the link's no-JavaScript fallback).
+    $total     = count( $records );
+    $extra_ids = array();
+    $show_all  = isset( $_GET['contributors'] ) && 'all' === $_GET['contributors'];
+    $hidden    = 0;
+    if ( $args['limit'] && ! $show_all ) {
+        // Count thumbnails, not accounts: a person's accounts share one.
+        $items = function_exists( 'fc_group_siblings' ) ? fc_group_siblings( $records ) : array_map( function ( $r ) {
+            return array( $r );
+        }, $records );
+        if ( count( $items ) > $args['limit'] ) {
+            $item_total = function ( $members ) use ( $counts ) {
+                $n = 0;
+                foreach ( $members as $m ) {
+                    $n += $counts[ $m['author_id'] ] ?? 0;
+                }
+                return $n;
+            };
+            usort( $items, function ( $a, $b ) use ( $item_total ) {
+                return $item_total( $b ) <=> $item_total( $a );
+            } );
+            foreach ( array_slice( $items, $args['limit'] ) as $members ) {
+                $hidden++;
+                foreach ( $members as $m ) {
+                    $extra_ids[] = (int) $m['author_id'];
+                }
+            }
+        }
     }
+
 
     // Then alphabetically by last name (display name for accounts without one).
     usort( $records, function ( $a, $b ) {
@@ -379,6 +401,8 @@ function cdates_contributors_html( $p, $f, $args ) {
             // One ringed thumbnail per person with several accounts, opening
             // into the accounts (each with its role, count and filter link).
             'group_siblings' => true,
+            'extra_ids'   => $extra_ids,
+            'id'          => 'cdates-contributors',
             'class'       => 'cdates-contributors',
         ) );
     } else {
@@ -390,8 +414,11 @@ function cdates_contributors_html( $p, $f, $args ) {
         $out .= '<p class="cdates-contributors">' . implode( ', ', $links ) . '</p>';
     }
 
-    if ( $hidden ) {
-        $out .= '<p class="cdates-more">' . esc_html( sprintf( _n( 'and %s more contributor', 'and %s more contributors', $hidden ), number_format_i18n( $hidden ) ) ) . '</p>';
+    if ( $hidden && function_exists( 'fc_render_contributors' ) ) {
+        wp_enqueue_script( 'custom-dates' );
+        $all_url = add_query_arg( 'contributors', 'all', remove_query_arg( 'contributors' ) ) . '#cdates-contributors';
+        $out    .= '<p class="cdates-more"><a href="' . esc_url( $all_url ) . '" class="cdates-show-all" data-target="cdates-contributors">'
+            . esc_html( sprintf( _n( 'and %s more contributor', 'and %s more contributors', $hidden ), number_format_i18n( $hidden ) ) ) . '</a></p>';
     }
 
     return $out;

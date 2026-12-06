@@ -34,7 +34,7 @@ On the right (below, on screens 768px wide or less):
 | `stats` | `true` | Show the progress figures |
 | `contributors` | `true` | Show the contributor thumbnails |
 | `thumb_size` | `100` | Thumbnail size in pixels |
-| `limit` | `48` | Most thumbnails shown; when there are more, those with the most resources are kept ("and N more contributors" after); `0` shows all |
+| `limit` | `49` | Most thumbnails shown at first (a person's grouped accounts count as one); those with the most resources show, and "and N more contributors" reveals the rest in place (without JavaScript it reloads the page with `?contributors=all`); `0` shows all |
 | `show_names` | `true` | Print names and counts under thumbnails |
 
 Outside a date archive the shortcode outputs nothing.

@@ -133,3 +133,8 @@
 .fc-group.fc-ready.fc-open > .fc-group-face {
     display: none;
 }
+
+/* Thumbnails held back until "and N more contributors" is chosen */
+.featured-contributors-container:not(.fc-show-all) .fc-extra {
+    display: none !important;
+}
