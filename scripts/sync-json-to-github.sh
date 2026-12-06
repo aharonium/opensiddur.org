@@ -68,10 +68,12 @@ fi
     cd "$REPO" || { echo "Result: FAILURE (no repository at $REPO)" >> "$LOG"; exit 1; }
 
     # 1. Bring in anything committed on GitHub since the last run (an unpushed
-    #    commit from a failed run is replayed on top of it)
-    if ! git pull --rebase --quiet origin "$BRANCH" >> "$LOG" 2>&1; then
+    #    commit from a failed run is replayed on top of it). Files written but
+    #    not committed, e.g. by an export run by hand, are set aside and put
+    #    back afterwards (--autostash), so they go up with this run.
+    if ! git pull --rebase --autostash --quiet origin "$BRANCH" >> "$LOG" 2>&1; then
         git rebase --abort > /dev/null 2>&1
-        echo "Result: FAILURE (git pull; a change on GitHub conflicts with the server copy)" >> "$LOG"
+        echo "Result: FAILURE (git pull; see git's message above)" >> "$LOG"
         echo >> "$LOG"
         exit 1
     fi
