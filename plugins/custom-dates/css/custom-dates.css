@@ -17,31 +17,25 @@
     text-align: right;
 }
 
-/* Title across the top; below it the month links or calendar (left) and the
-   progress panel (right), each only as wide as it needs. On narrow screens
-   the panel drops below, as the details do on category and author pages. */
+/* The title sits on its own line above this grid. In the grid the month
+   links or calendar (left) and the progress panel (right) are each only as
+   wide as they need; on narrow screens the panel drops below the links. */
 .cdates-body {
     display: grid;
     grid-template-columns: max-content minmax(280px, 440px);
-    grid-template-areas:
-        "title title"
-        "nav   panel";
+    grid-template-areas: "nav panel";
     justify-content: start;
     align-items: start;
     column-gap: 50px;
-    row-gap: 15px;
 }
 
 .cdates-body.no-panel {
     grid-template-columns: max-content;
-    grid-template-areas:
-        "title"
-        "nav";
+    grid-template-areas: "nav";
 }
 
 .cdates-title {
-    grid-area: title;
-    margin: 0;
+    margin: 0 0 20px;
 }
 
 .cdates-nav {
@@ -186,7 +180,6 @@
     .cdates-body.no-panel {
         grid-template-columns: minmax(0, 1fr);
         grid-template-areas:
-            "title"
             "nav"
             "panel";
         row-gap: 30px;
