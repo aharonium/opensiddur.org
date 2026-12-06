@@ -62,6 +62,19 @@
         });
 
         group.classList.add('fc-ready');
+
+        // If a cache is still serving a stylesheet from before grouped
+        // thumbnails, the accounts would show inside the group box, stacked.
+        // Fall back to showing them side by side, as without this script.
+        if (getComputedStyle(panel).display !== 'none') {
+            group.classList.remove('fc-ready');
+            group.style.display = 'contents';
+            panel.style.display = 'contents';
+            var face = group.querySelector('.fc-group-face');
+            if (face) {
+                face.style.display = 'none';
+            }
+        }
     }
 
     function start() {
