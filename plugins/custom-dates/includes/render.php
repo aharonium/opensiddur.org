@@ -376,6 +376,9 @@ function cdates_contributors_html( $p, $f, $args ) {
                 return cdates_filter_link( $p, $r['author_id'] );
             },
             'selected'    => cdates_filter_user_id(),
+            // One ringed thumbnail per person with several accounts, opening
+            // into the accounts (each with its role, count and filter link).
+            'group_siblings' => true,
             'class'       => 'cdates-contributors',
         ) );
     } else {

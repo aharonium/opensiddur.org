@@ -65,7 +65,88 @@
 }
 
 /* The contributor currently filtered by */
-.featured-contributor.fc-selected img {
+.featured-contributor.fc-selected:not(.fc-group) img,
+.fc-group.fc-selected > .fc-group-face img {
     outline: 3px solid currentColor;
     outline-offset: 2px;
+}
+
+
+/* ------------------------------------------------------------------
+   Grouped thumbnails: one person with several accounts (js/fc-groups.js)
+   ------------------------------------------------------------------ */
+
+/* Before the script runs (or without it): the accounts sit in the row as
+   ordinary thumbnails and the ringed thumbnail is hidden. */
+.fc-group:not(.fc-ready),
+.fc-group:not(.fc-ready) > .fc-group-members {
+    display: contents;
+}
+
+.fc-group:not(.fc-ready) > .fc-group-face {
+    display: none;
+}
+
+/* With the script: the ringed thumbnail in the row, the accounts in a panel
+   that opens over it. */
+.fc-group.fc-ready {
+    position: relative;
+}
+
+.fc-group-toggle {
+    display: block;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    border-radius: 2px;
+}
+
+.fc-group-toggle img {
+    display: block;
+    width: var(--fc-size, 100px);
+    height: var(--fc-size, 100px);
+    object-fit: cover;
+    box-shadow: 0 0 0 3px #f2c94c, 0 0 14px 5px rgba(242, 201, 76, 0.55);
+}
+
+.fc-group-toggle:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 6px;
+}
+
+.fc-group-face p {
+    margin: 4px 0 0;
+    font-size: 14px;
+    line-height: 1.3;
+}
+
+.fc-group.fc-ready > .fc-group-members {
+    display: none;
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    z-index: 50;
+    width: max-content;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 10px;
+    border-radius: 6px;
+    background: #fff; /* replaced by the page's own background when opened */
+    box-shadow: 0 0 0 3px #f2c94c, 0 0 18px 6px rgba(242, 201, 76, 0.5);
+}
+
+.fc-no-names .fc-group.fc-ready > .fc-group-members {
+    gap: 8px;
+}
+
+.fc-group.fc-ready.fc-open > .fc-group-members {
+    display: flex;
+}
+
+/* Opened near the right edge: grow leftwards instead. */
+.fc-group.fc-ready.fc-align-right > .fc-group-members {
+    left: auto;
+    right: -10px;
 }
