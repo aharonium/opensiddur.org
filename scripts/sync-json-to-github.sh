@@ -9,7 +9,8 @@
 #      "wp opensiddur export-json" (opensiddur-site plugin), which fetches each
 #      post from the site's export2json address like scripts/export_json.py:
 #      only posts modified since the last run on weekdays, every post on
-#      FULL_DAY (about 4,200 requests, one a second). If MAX_MINUTES is set
+#      FULL_DAY or when run with --all (about 4,200 requests, roughly four
+#      hours). If MAX_MINUTES is set
 #      above 0, a run stops after that long and the next run picks up where it
 #      stopped (0 = no limit);
 #   3. writes Atahualpa's settings (theme/theme.txt) and the widgets
@@ -22,6 +23,13 @@
 #
 # The push uses the server's GitHub deploy key (~/.ssh), which never goes
 # into the repository.
+#
+# A full pass can also be started by hand, e.g. after a field is added to or
+# removed from the export, or after a batch change that re-saves many posts.
+# Run in the background, it carries on after the Terminal closes, and reports
+# to the log as usual:
+#
+#     nohup ~/bin/sync-json-to-github.sh --all > /dev/null 2>&1 &
 #
 # Written by Aharon Varady for the Open Siddur Project
 
@@ -38,6 +46,11 @@ MAX_MINUTES="0" #0 = no limit. Set it (e.g. 120) only if the host turns out to s
 
 UPLOADS="$SITE/wp-content/uploads"
 
+FORCE_ALL=""
+if [ "$1" = "--all" ]; then
+    FORCE_ALL="yes"
+fi
+
 (
     if ! flock -n 9; then
         echo "===== $(date) =====" >> "$LOG"
@@ -47,6 +60,9 @@ UPLOADS="$SITE/wp-content/uploads"
     fi
 
     echo "===== $(date) =====" >> "$LOG"
+    if [ -n "$FORCE_ALL" ]; then
+        echo "Full pass requested (--all)." >> "$LOG"
+    fi
     SECONDS=0
 
     cd "$REPO" || { echo "Result: FAILURE (no repository at $REPO)" >> "$LOG"; exit 1; }
@@ -62,7 +78,7 @@ UPLOADS="$SITE/wp-content/uploads"
 
     # 2. Per-post JSON files
     ARGS=(opensiddur export-json --dir="$REPO" --url="$SITE_URL" --max-minutes="$MAX_MINUTES")
-    if [ "$(date +%u)" = "$FULL_DAY" ]; then
+    if [ "$(date +%u)" = "$FULL_DAY" ] || [ -n "$FORCE_ALL" ]; then
         ARGS+=(--all)
     fi
     NICE=(nice -n 19)
