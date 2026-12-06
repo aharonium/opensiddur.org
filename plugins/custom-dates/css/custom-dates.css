@@ -26,7 +26,7 @@
     grid-template-areas: "nav panel";
     justify-content: start;
     align-items: start;
-    column-gap: 50px;
+    column-gap: 40px;
 }
 
 .cdates-body.no-panel {
@@ -35,7 +35,7 @@
 }
 
 .cdates-title {
-    margin: 0 0 20px;
+    margin: 0 0 40px;
 }
 
 .cdates-nav {
@@ -47,7 +47,7 @@
 .cdates-panel {
     grid-area: panel;
     min-width: 0;
-    padding-left: 30px;
+    padding-left: 40px;
     border-left: 1px solid rgba(128, 128, 128, 0.35);
 }
 
@@ -182,7 +182,7 @@
         grid-template-areas:
             "nav"
             "panel";
-        row-gap: 30px;
+        row-gap: 40px;
     }
 
     .cdates-nav {
@@ -193,7 +193,7 @@
         width: 100%;
         padding-left: 0;
         border-left: 0;
-        padding-top: 20px;
+        padding-top: 40px;
         border-top: 1px solid rgba(128, 128, 128, 0.35);
     }
 }
