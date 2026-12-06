@@ -17,28 +17,44 @@
     text-align: right;
 }
 
-/* Date links on the left, progress panel on the right; the panel drops
-   below on narrower screens, as the details do on category and author pages. */
+/* Title across the top; below it the month links or calendar (left) and the
+   progress panel (right), each only as wide as it needs. On narrow screens
+   the panel drops below, as the details do on category and author pages. */
 .cdates-body {
-    display: flex;
-    align-items: flex-start;
-    gap: 40px;
+    display: grid;
+    grid-template-columns: max-content minmax(280px, 440px);
+    grid-template-areas:
+        "title title"
+        "nav   panel";
+    justify-content: start;
+    align-items: start;
+    column-gap: 50px;
+    row-gap: 15px;
 }
 
-.cdates-nav {
-    flex: 1 1 0;
-    min-width: 0;
-}
-
-.cdates-panel {
-    flex: 0 1 440px;
-    min-width: 0;
-    padding-left: 30px;
-    border-left: 1px solid rgba(128, 128, 128, 0.35);
+.cdates-body.no-panel {
+    grid-template-columns: max-content;
+    grid-template-areas:
+        "title"
+        "nav";
 }
 
 .cdates-title {
-    margin: 0 0 15px;
+    grid-area: title;
+    margin: 0;
+}
+
+.cdates-nav {
+    grid-area: nav;
+    min-width: 0;
+    max-width: 420px;
+}
+
+.cdates-panel {
+    grid-area: panel;
+    min-width: 0;
+    padding-left: 30px;
+    border-left: 1px solid rgba(128, 128, 128, 0.35);
 }
 
 .cdates-title a {
@@ -68,10 +84,9 @@
 /* Month and day pages: calendar */
 .month-calendar {
     display: grid;
-    grid-template-columns: repeat(7, 1fr);
+    grid-template-columns: repeat(7, 2.6em);
     gap: 5px;
     margin-top: 10px;
-    max-width: 400px;
 }
 
 .month-calendar > div {
@@ -149,14 +164,39 @@
     margin-bottom: 8px;
 }
 
+/* Thumbnail size and spacing here too, so the panel looks right even while a
+   cached copy of the Featured Contributors stylesheet is still being served. */
+.cdates-panel .featured-contributors-container {
+    gap: 8px;
+}
+
+.cdates-panel .featured-contributors-container .featured-contributor {
+    width: var(--fc-size, 56px);
+}
+
+.cdates-panel .featured-contributors-container .featured-contributor img {
+    width: var(--fc-size, 56px);
+    height: var(--fc-size, 56px);
+    object-fit: cover;
+    display: block;
+}
+
 @media (max-width: 768px) {
-    .cdates-body {
-        flex-direction: column;
-        gap: 30px;
+    .cdates-body,
+    .cdates-body.no-panel {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "title"
+            "nav"
+            "panel";
+        row-gap: 30px;
+    }
+
+    .cdates-nav {
+        max-width: none;
     }
 
     .cdates-panel {
-        flex-basis: auto;
         width: 100%;
         padding-left: 0;
         border-left: 0;

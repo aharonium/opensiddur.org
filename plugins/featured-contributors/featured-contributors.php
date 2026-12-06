@@ -21,7 +21,7 @@
 
 // Enqueue plugin styles for avatars layout
 function fc_enqueue_styles() {
-    wp_register_style( 'fc-styles',  plugin_dir_url( __FILE__ ) . 'css/fc-styles.css' );
+    wp_register_style( 'fc-styles',  plugin_dir_url( __FILE__ ) . 'css/fc-styles.css', array(), '1.2' ); // version busts cached copies
     wp_enqueue_style( 'fc-styles' );
 }
 add_action('wp_enqueue_scripts', 'fc_enqueue_styles');

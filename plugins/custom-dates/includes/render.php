@@ -46,10 +46,12 @@ function cdates_shortcode( $atts ) {
 
     $out  = '<div class="cdates-header">';
     $out .= cdates_adjacent_links_html( $p );
-    $out .= '<div class="cdates-body">';
+    // A grid: the title across the top, then the month links or calendar
+    // (left) beside the progress panel (right); one column on narrow screens.
+    $out .= '<div class="cdates-body' . ( $figures ? '' : ' no-panel' ) . '">';
+    $out .= cdates_title_html( $p );
 
     $out .= '<div class="cdates-nav">';
-    $out .= cdates_title_html( $p );
     if ( 'year' === $p['type'] ) {
         $out .= cdates_year_months_html( $p );
     } else {
