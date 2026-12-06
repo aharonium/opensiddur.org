@@ -312,7 +312,6 @@ function cdates_stats_html( $p, $f ) {
         $out .= '</div>';
     }
     $out .= '</dl>';
-    $out .= '<p class="cdates-note">Figures count resources published now. Text is the size of their text, not counting images or attached files.</p>';
 
     return $out;
 }

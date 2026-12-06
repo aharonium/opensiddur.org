@@ -150,12 +150,6 @@
     font-size: 0.95em;
 }
 
-.cdates-note {
-    font-size: 0.85em;
-    opacity: 0.7;
-    margin: 0 0 20px;
-}
-
 /* "and N more contributors", in the row after the last thumbnail shown,
    centred on the thumbnails' height; it wraps to a row of its own if the
    row is full. */
