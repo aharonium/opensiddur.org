@@ -65,7 +65,71 @@
 }
 
 /* The contributor currently filtered by */
-.featured-contributor.fc-selected img {
+.featured-contributor.fc-selected:not(.fc-group) img,
+.fc-group.fc-selected > .fc-group-face img {
     outline: 3px solid currentColor;
     outline-offset: 2px;
+}
+
+
+/* ------------------------------------------------------------------
+   Grouped thumbnails: one person with several accounts (js/fc-groups.js)
+   ------------------------------------------------------------------ */
+
+/* Before the script runs (or without it): the accounts sit in the row as
+   ordinary thumbnails and the ringed thumbnail is hidden. */
+.fc-group:not(.fc-ready),
+.fc-group:not(.fc-ready) > .fc-group-members {
+    display: contents;
+}
+
+.fc-group:not(.fc-ready) > .fc-group-face {
+    display: none;
+}
+
+/* With the script: the ringed thumbnail in the row, the accounts hidden. */
+.fc-group.fc-ready > .fc-group-members {
+    display: none;
+}
+
+.fc-group-toggle {
+    display: inline-block; /* sits like the inline image of other thumbnails */
+    vertical-align: baseline;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    border-radius: 2px;
+}
+
+.fc-group-toggle img,
+.fc-group.fc-open .fc-group-members img {
+    display: block;
+    width: var(--fc-size, 100px);
+    height: var(--fc-size, 100px);
+    object-fit: cover;
+    box-shadow: 0 0 0 3px #f2c94c, 0 0 14px 5px rgba(242, 201, 76, 0.55);
+}
+
+.fc-group-toggle:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 6px;
+}
+
+/* Opened: the ringed thumbnail gives way to the accounts, which join the row
+   as ordinary thumbnails (each ringed) and push the ones after them along.
+   The first account takes the ringed thumbnail's exact place. */
+.fc-group.fc-ready.fc-open,
+.fc-group.fc-ready.fc-open > .fc-group-members {
+    display: contents;
+}
+
+.fc-group.fc-ready.fc-open > .fc-group-face {
+    display: none;
+}
+
+/* Thumbnails held back until "and N more contributors" is chosen */
+.featured-contributors-container:not(.fc-show-all) .fc-extra {
+    display: none !important;
 }

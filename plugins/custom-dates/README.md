@@ -20,7 +20,11 @@ On the right (below, on screens 768px wide or less):
 - **Contributors** in the period: thumbnails with each name and number of resources,
   alphabetical by last name. A thumbnail or name links to the same date page listing
   only that contributor's resources (`?col=<user ID>`), with a "(clear filter)" link.
-  Drawn by `fc_render_contributors()` in the Featured Contributors plugin (1.3 or
+  A person with several accounts (e.g. "Name" and "Name (translations)", linked by
+  `sibling_ids` in `contributors_by_id.json`) shows as one thumbnail with a yellow ring
+  and their combined count; hovering, tapping or pressing Enter opens it into a
+  thumbnail per account, each with its role, count and filter link.
+  Drawn by `fc_render_contributors()` in the Featured Contributors plugin (1.4 or
   later); without it the contributors are listed by name.
 
 ## Shortcode attributes
@@ -30,7 +34,7 @@ On the right (below, on screens 768px wide or less):
 | `stats` | `true` | Show the progress figures |
 | `contributors` | `true` | Show the contributor thumbnails |
 | `thumb_size` | `100` | Thumbnail size in pixels |
-| `limit` | `48` | Most thumbnails shown; when there are more, those with the most resources are kept ("and N more contributors" after); `0` shows all |
+| `limit` | `49` | Most thumbnails shown at first (a person's grouped accounts count as one); those with the most resources show, and "and N more contributors" reveals the rest in place (without JavaScript it reloads the page with `?contributors=all`); `0` shows all |
 | `show_names` | `true` | Print names and counts under thumbnails |
 
 Outside a date archive the shortcode outputs nothing.

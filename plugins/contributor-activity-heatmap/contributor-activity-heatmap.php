@@ -2,7 +2,7 @@
 /*
  * Plugin Name: Contributor Activity Heatmap
  * Description: Displays a GitHub-style SVG heatmap of post publishing activity.
- * Version: 1.2
+ * Version: 1.3
  * Author: Aharon Varady (for the Open Siddur Project)
  * Author URI: https://github.com/aharonium/
  * Plugin URI: https://github.com/aharonium/opensiddur.org/plugins/contributor-activity-heatmap
@@ -20,6 +20,8 @@
 */
 
 
+define('CONTRIBUTOR_HEATMAP_VERSION', '1.3');
+
 add_shortcode('contributor_activity_heatmap', 'contributor_activity_heatmap_shortcode');
 add_action('wp_enqueue_scripts', 'contributor_heatmap_enqueue_scripts');
 
@@ -29,7 +31,7 @@ function contributor_heatmap_enqueue_scripts() {
             'contributor-heatmap',
             plugin_dir_url(__FILE__) . 'js/heatmap-loader.js',
             [],
-            '1.1.3', // Updated version number for cache busting
+            CONTRIBUTOR_HEATMAP_VERSION, // version busts cached copies
             true // Load in footer
         );
 
@@ -37,7 +39,7 @@ function contributor_heatmap_enqueue_scripts() {
             'contributor-heatmap-style',
             plugin_dir_url(__FILE__) . 'css/heatmap.css',
             [],
-            '1.1.3' // Updated version number for cache busting
+            CONTRIBUTOR_HEATMAP_VERSION // version busts cached copies
         );
     }
 }
@@ -48,10 +50,12 @@ function contributor_activity_heatmap_shortcode() {
 
     $upload_dir = wp_upload_dir();
     $json_url = trailingslashit($upload_dir['baseurl']) . 'posts.json';
+    // The drawing script, loaded by js/heatmap-loader.js; versioned so caches pick up changes.
+    $script_url = add_query_arg('ver', CONTRIBUTOR_HEATMAP_VERSION, plugin_dir_url(__FILE__) . 'js/heatmap-multi.js');
 
     ob_start();
     ?>
-    <div id="contributor-activity-heatmap" class="contributor-activity-heatmap" data-json-url="<?php echo esc_url($json_url); ?>">
+    <div id="contributor-activity-heatmap" class="contributor-activity-heatmap" data-json-url="<?php echo esc_url($json_url); ?>" data-script-url="<?php echo esc_url($script_url); ?>">
         <div class="heatmap-container">
             <div class="heatmap-loading">Loading...</div>
         </div>
