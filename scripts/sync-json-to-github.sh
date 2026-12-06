@@ -9,9 +9,9 @@
 #      "wp opensiddur export-json" (opensiddur-site plugin), which fetches each
 #      post from the site's export2json address like scripts/export_json.py:
 #      only posts modified since the last run on weekdays, every post on
-#      FULL_DAY (about 4,200 requests, one a second). Each run stops after
-#      MAX_MINUTES and the next run picks up where it stopped, so a long pass
-#      is spread over several nights instead of being killed by the host;
+#      FULL_DAY (about 4,200 requests, one a second). If MAX_MINUTES is set
+#      above 0, a run stops after that long and the next run picks up where it
+#      stopped (0 = no limit);
 #   3. writes Atahualpa's settings (theme/theme.txt) and the widgets
 #      (theme/widgets.wie) with "wp opensiddur export-settings";
 #   4. copies in posts.json, categories.json, tags.json and
@@ -34,7 +34,7 @@ LOCK="/home/.../tmp/json-sync.lock" #lock file, so two runs never overlap
 SITE_URL="https://opensiddur.org" #the site's address, so plugins that expect a web request know their host
 BRANCH="master"
 FULL_DAY="7" #day of the week for checking every post (1 = Monday ... 7 = Sunday)
-MAX_MINUTES="20" #stop the per-post export after this long; the next run continues it
+MAX_MINUTES="0" #0 = no limit. Set it (e.g. 120) only if the host turns out to stop long runs: the export then stops after this long and the next run continues it
 
 UPLOADS="$SITE/wp-content/uploads"
 
