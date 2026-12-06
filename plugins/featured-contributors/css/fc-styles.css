@@ -31,3 +31,22 @@
 .featured-contributors-container {
     min-height: auto; /* Adjust based on typical layout on phones */
 }
+
+/* Thumbnail size set by fc_render_contributors() (e.g. on date pages) */
+.featured-contributors-container {
+    --fc-size: 100px;
+}
+
+.featured-contributors-container .featured-contributor {
+    width: var(--fc-size);
+}
+
+.featured-contributors-container .featured-contributor img {
+    width: var(--fc-size);
+    height: var(--fc-size);
+}
+
+/* Thumbnails without names sit closer together */
+.featured-contributors-container.fc-no-names {
+    gap: 8px;
+}

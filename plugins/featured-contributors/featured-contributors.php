@@ -2,7 +2,7 @@
 /*
  * Plugin Name: Featured Contributors
  * Description: A plugin to showcase project contributors with contributor or author user roles with a minimum number of posts.
- * Version: 1.1
+ * Version: 1.2
  * Author: Aharon Varady
  * Author URI: https://github.com/aharonium/
  * Plugin URI: https://github.com/aharonium/opensiddur.org/plugins/featured-contributors
@@ -27,15 +27,105 @@ function fc_enqueue_styles() {
 add_action('wp_enqueue_scripts', 'fc_enqueue_styles');
 
 
+// Contributor records from contributors_by_id.json, keyed by user ID (read once per request).
+function fc_load_contributors_json() {
+    static $data = null;
+    if ($data !== null) {
+        return $data;
+    }
+    $data = [];
+    $json_file = wp_upload_dir()['basedir'] . '/contributors_by_id.json';
+    if (file_exists($json_file)) {
+        $decoded = json_decode(file_get_contents($json_file), true);
+        if (is_array($decoded)) {
+            $data = $decoded;
+        }
+    }
+    return $data;
+}
+
+/**
+ * Records for the given user IDs, in the same shape as contributors_by_id.json.
+ * Users missing from the JSON file (e.g. new since its last nightly rebuild)
+ * get a record built from their WordPress profile. Used by the Custom Dates plugin.
+ */
+function fc_get_contributor_records(array $ids) {
+    $data = fc_load_contributors_json();
+    $records = [];
+    foreach ($ids as $id) {
+        $id = (int) $id;
+        if (isset($data[$id])) {
+            $records[] = $data[$id];
+            continue;
+        }
+        $user = get_userdata($id);
+        if (!$user) {
+            continue;
+        }
+        $records[] = [
+            'author_id' => $id,
+            'display_name' => $user->display_name,
+            'first_name' => $user->first_name,
+            'last_name' => $user->last_name,
+            'avatar_url' => get_avatar_url($id),
+            'profile_page_link' => home_url('/profile/' . $user->user_nicename),
+        ];
+    }
+    return $records;
+}
+
+/**
+ * HTML for a row of contributor thumbnails.
+ *
+ * $args:
+ *   size        thumbnail width and height in pixels (default 100)
+ *   show_names  print each name under its thumbnail (default true)
+ *   counts      [user ID => number of resources], added to each tooltip
+ *   class       an extra class for the container
+ */
+function fc_render_contributors(array $contributors, array $args = []) {
+    $args = array_merge([
+        'size' => 100,
+        'show_names' => true,
+        'counts' => [],
+        'class' => '',
+    ], $args);
+
+    wp_enqueue_style('fc-styles');
+
+    $size = (int) $args['size'];
+    $classes = 'featured-contributors-container' . ($args['show_names'] ? '' : ' fc-no-names') . ($args['class'] ? ' ' . $args['class'] : '');
+    $style = $size !== 100 ? ' style="--fc-size: ' . $size . 'px;"' : '';
+
+    $output = '<div class="' . esc_attr($classes) . '"' . $style . '>';
+    foreach ($contributors as $contributor) {
+        $id = (int) ($contributor['author_id'] ?? 0);
+        $name = (string) ($contributor['display_name'] ?? '');
+        $tooltip = $name;
+        if (isset($args['counts'][$id])) {
+            $n = (int) $args['counts'][$id];
+            $tooltip .= ' — ' . sprintf(_n('%s resource', '%s resources', $n), number_format_i18n($n));
+        }
+
+        $avatar = '<img src="' . esc_url($contributor['avatar_url'] ?? '') . '" width="' . $size . '" height="' . $size . '" alt="' . esc_attr($name) . '" loading="lazy" />';
+
+        $output .= '<div class="featured-contributor">';
+        $output .= '<a href="' . esc_url($contributor['profile_page_link'] ?? '') . '" title="' . esc_attr($tooltip) . '">' . $avatar;
+        if ($args['show_names']) {
+            $output .= '<br><p>' . esc_html($name) . '</p>';
+        }
+        $output .= '</a></div>';
+    }
+    $output .= '</div>';
+
+    return $output;
+}
+
+
 // Function to read and filter contributors from the JSON file
 function get_featured_contributors($status, $min_posts, $weeks = 0, $limit = 10, $omit = '', $shuffle = false) {
-    $json_file = wp_upload_dir()['basedir'] . '/contributors_by_id.json'; 
-    if (!file_exists($json_file)) {
-        return [];
-    }
-
-    $contributors_data = json_decode(file_get_contents($json_file), true);
-    if (!$contributors_data || !is_array($contributors_data)) {
+    $contributors_data = fc_load_contributors_json();
+    if (!$contributors_data) {
         return [];
     }
 
@@ -113,21 +203,7 @@ function fc_display_contributors($atts) {
         return '<p>No contributors found.</p>';
     }
 
-    // Build output HTML
-    $output = '<div class="featured-contributors-container">';
-    foreach ($contributors as $contributor) {
-        $avatar = '<img src="' . esc_url($contributor['avatar_url']) . '" width="100" height="100" alt="' . esc_attr($contributor['display_name']) . '" loading="lazy" />';
-        $name = esc_html($contributor['display_name']);
-        $profile_url = esc_url($contributor['profile_page_link']);
-
-        $output .= '<div class="featured-contributor">';
-        $output .= '<a href="' . $profile_url . '">' . $avatar . '<br>';
-        $output .= '<p>' . $name . '</p>';
-        $output .= '</a></div>';
-    }
-    $output .= '</div>';
-
-    return $output;
+    return fc_render_contributors($contributors);
 }
 
 add_shortcode('featured_contributors', 'fc_display_contributors');
