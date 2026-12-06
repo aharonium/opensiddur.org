@@ -18,11 +18,11 @@
 }
 
 /* The title sits on its own line above this grid. In the grid the month
-   links or calendar (left) and the progress panel (right) are each only as
-   wide as they need; on narrow screens the panel drops below the links. */
+   links or calendar (left) take only the width they need and the progress
+   panel (right) fills the rest; on narrow screens the panel drops below. */
 .cdates-body {
     display: grid;
-    grid-template-columns: max-content minmax(280px, 440px);
+    grid-template-columns: max-content minmax(280px, 1fr);
     grid-template-areas: "nav panel";
     justify-content: start;
     align-items: start;
@@ -34,7 +34,9 @@
     grid-template-areas: "nav";
 }
 
-.cdates-title {
+/* More specific than the theme's .category-title { margin: 0 }, which
+   otherwise wins because the theme's stylesheet loads later. */
+.cdates-header h2.cdates-title {
     margin: 0 0 40px;
 }
 
