@@ -391,7 +391,7 @@ global $nopost;
         $is_new = ($created_to_today && $created_to_today->days < 31);
             
         if ($is_new) {
-            $newemoji = '&#x1F195; ';
+            $newemoji = atahualpa_opensiddur_new_emoji();
         } else { 
             $newemoji = '';
         } 
@@ -402,7 +402,7 @@ global $nopost;
         echo '<div class="post-headline" style="display: flex; align-items: flex-start; justify-content: space-between;">';
 
         // Output the headline
-        echo '<h1 style="margin: 0;"><a style="text-decoration: none; color: inherit;" href="/?p=' . $current_id . '">' . $newemoji . get_the_title() . '</a></h1>';
+        echo '<h1 style="margin: 0;"><a style="text-decoration: none; color: inherit;" href="/?p=' . $current_id . '">' . $newemoji . atahualpa_opensiddur_title_html() . '</a></h1>';
 
         // Show the Favorites button only on single post views
         if ( is_single() ) {

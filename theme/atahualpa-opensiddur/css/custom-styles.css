@@ -1155,3 +1155,12 @@ body #wp_access_helper_container button.aicon_link img {
 #layout div#menu1 {
 	border-width: 0;
 }
+
+/* A post title's resource-type marker (📖 🗐 💬 …) and the 🆕 before new posts:
+   not bold. SimpleCLM has no bold face, so browsers fake one by thickening the
+   regular glyphs, which smears these detailed symbols. The spans come from
+   atahualpa_opensiddur_title_html() and atahualpa_opensiddur_new_emoji()
+   (inc/template-helpers.php). */
+.os-title-marker {
+	font-weight: normal;
+}

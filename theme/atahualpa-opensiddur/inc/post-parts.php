@@ -22,10 +22,10 @@ function bfa_post_headline($before = '<div class="post-headline">', $after = '</
 		/* ?><h<?php echo $bfa_ata['h_posttitle']; ?>><?php echo $newemoji; ?><?php */
 			if ( is_single() OR is_page() ) {
 				/* the_title(); ?></h<?php echo $bfa_ata['h_posttitle']; ?>><?php */
-				the_title(); ?><?php
+				echo atahualpa_opensiddur_title_html(); ?><?php
 			} else { ?>
 				<a href="<?php the_permalink() ?>" rel="bookmark" title="<?php _e('Permanent Link to ','atahualpa') . the_title_attribute('echo=1') ?>">
-				<?php the_title(); ?></a></h<?php echo $bfa_ata['h_posttitle']; ?>><?php
+				<?php echo atahualpa_opensiddur_title_html(); ?></a></h<?php echo $bfa_ata['h_posttitle']; ?>><?php
 			}
 		echo $after;
 		return;
@@ -67,7 +67,7 @@ function bfa_post_headline($before = '<div class="post-headline">', $after = '</
 				echo htmlentities($bfa_ata_body_title_multi,ENT_QUOTES,'UTF-8');  
 				$bfa_toss = the_title('','',false);
 			} else 
-				echo $bfa_temp_title; 
+				echo atahualpa_opensiddur_title_html( $bfa_temp_title ); 
 		}
 
 		if ( !is_single() AND !is_page() ) { ?></a><?php } ?></h<?php echo $bfa_ata['h_posttitle']; ?>>

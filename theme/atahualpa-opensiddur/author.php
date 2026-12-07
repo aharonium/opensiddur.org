@@ -340,7 +340,7 @@ $base_url = add_query_arg(array(
 
 
 <div class="post-headline"><h2 style="margin=0;">
-  <a href="<?php the_permalink(); ?>" rel="bookmark" title="Permanent Link: <?php the_title(); ?>">
+  <a href="<?php the_permalink(); ?>" rel="bookmark" title="Permanent Link: <?php the_title_attribute(); ?>">
     <?php
       // Show "NEW" emoji if post was created within the last 31 days
       // $created = new DateTime(get_the_date('Y-m-d H:i:s', $current_id));
@@ -348,10 +348,10 @@ $base_url = add_query_arg(array(
       $current = new DateTime(current_time('mysql'));
       $is_new = $created->diff($current)->days < 31;
       if ($is_new) {
-        echo '&#x1F195; ';
+        echo atahualpa_opensiddur_new_emoji();
       }
     ?>
-    <?php the_title(); ?>
+    <?php echo atahualpa_opensiddur_title_html(); ?>
   </a>
 </h2></div>
 

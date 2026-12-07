@@ -117,7 +117,7 @@ $page_title = $language_code ? "Resources in $language_name (language)" : ($scri
         // Loop Through Posts
         while ($query->have_posts()) : $query->the_post(); ?>
             <div class="post">
-                <h3><a href="<?php the_permalink() ?>" rel="bookmark" title="Permanent Link: <?php the_title(); ?>"><?php the_title(); ?></a></h3>
+                <h3><a href="<?php the_permalink() ?>" rel="bookmark" title="Permanent Link: <?php the_title_attribute(); ?>"><?php echo atahualpa_opensiddur_title_html(); ?></a></h3>
                 <div><?php the_excerpt(); ?></div>
             </div>
         <?php endwhile; 
