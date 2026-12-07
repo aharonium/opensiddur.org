@@ -1164,3 +1164,11 @@ body #wp_access_helper_container button.aicon_link img {
 .os-title-marker {
 	font-weight: normal;
 }
+
+/* Under a post's title: the invitation to help date a work more precisely
+   (Open Siddur Site Functions, includes/post-dates.php) */
+.date-precision-invite {
+    font-size: 0.9em;
+    opacity: 0.8;
+    white-space: nowrap;
+}
