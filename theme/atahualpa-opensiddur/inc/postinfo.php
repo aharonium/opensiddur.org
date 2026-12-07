@@ -938,6 +938,26 @@ if ( strpos($postinfo_string, '%trackback-rdf%') !== FALSE ) {
         $postinfo  = str_replace("%post-slug%", $post_slug, $postinfo);
     }
 
+	// Source and translation date rows for the byline ("Source date:", "Translated:"),
+	// empty rows left out. %dates-rows% adds, on a date spanning more than one year,
+	// an invitation to help date it more precisely; %dates-rows-brief% (for lists) doesn't.
+	// Provided by the Open Siddur Site Functions plugin (includes/post-dates.php).
+    if ( strpos($postinfo_string, '%dates-rows%') !== FALSE ) {
+        $dates_rows = function_exists('opensiddur_dates_rows_html') ? opensiddur_dates_rows_html( get_post(), is_singular() ) : '';
+        $postinfo = str_replace("%dates-rows%", $dates_rows, $postinfo);
+    }
+    if ( strpos($postinfo_string, '%dates-rows-brief%') !== FALSE ) {
+        $dates_rows = function_exists('opensiddur_dates_rows_html') ? opensiddur_dates_rows_html( get_post(), false ) : '';
+        $postinfo = str_replace("%dates-rows-brief%", $dates_rows, $postinfo);
+    }
+
+	// The footer's "Last revised:" line: when the post's text last changed, or
+	// nothing when that isn't known or isn't later than the date it was shared.
+    if ( strpos($postinfo_string, '%content-modified-line%') !== FALSE ) {
+        $content_modified = function_exists('opensiddur_content_modified_line_html') ? opensiddur_content_modified_line_html( get_post() ) : '';
+        $postinfo = str_replace("%content-modified-line%", $content_modified, $postinfo);
+    }
+
 	// Link to this post's JSON backup file on GitHub (empty until the file is there).
 	// Provided by the Open Siddur Site Functions plugin (includes/json-backups.php).
     if ( strpos($postinfo_string, '%json-backup-link%') !== FALSE ) {
