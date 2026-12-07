@@ -13,7 +13,7 @@
         }
     ],
     "date": "2009-12-02",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-05",
     "excerpt": "We're honored to have our project the focus of an <a href=\"http://www.tabletmag.com/life-and-religion/21498/prayer-unbound/\">article in Tablet</a>.",
     "content": "<p>In 2009, we were honored to have our project the focus of an <a href=\"http://www.tabletmag.com/life-and-religion/21498/prayer-unbound/\">article in Tablet Magazine</a>.</p>\n",
     "categories": [
@@ -57,5 +57,10 @@
             "name": "Tablet"
         }
     ],
-    "content_raw": "In 2009, we were honored to have our project the focus of an <a href=\"http://www.tabletmag.com/life-and-religion/21498/prayer-unbound/\">article in Tablet Magazine</a>."
+    "content_raw": "In 2009, we were honored to have our project the focus of an <a href=\"http://www.tabletmag.com/life-and-religion/21498/prayer-unbound/\">article in Tablet Magazine</a>.",
+    "resource_type": {
+        "slug": "periodical-article",
+        "meaning": "A newspaper or periodical article",
+        "marker": "&#x1F4F0;"
+    }
 }

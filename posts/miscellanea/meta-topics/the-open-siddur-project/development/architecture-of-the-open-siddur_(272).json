@@ -13,7 +13,7 @@
         }
     ],
     "date": "2009-12-18",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-05",
     "excerpt": "Lead developer, Efraim Feinstein, recently contributed this helpful diagram of Open Siddur's architecture.",
     "content": "<p>Lead developer, Efraim Feinstein, recently contributed this helpful diagram of Open Siddur&#8217;s architecture on <a href=\"https://github.com/opensiddur/opensiddur/wiki/Architecture\">our wiki</a>.</p>\n<p><a href=\"https://github.com/opensiddur/opensiddur/wiki/Architecture\"><div id=\"attachment_48605\" style=\"width: 310px\" class=\"wp-caption alignnone\"><a href=\"https://opensiddur.org/wp-content/uploads/2009/12/An-Open-Siddur-Summary-Diagram-Efraim-Feinstein-2009.png\"><img loading=\"lazy\" decoding=\"async\" aria-describedby=\"caption-attachment-48605\" src=\"https://opensiddur.org/wp-content/uploads/2009/12/An-Open-Siddur-Summary-Diagram-Efraim-Feinstein-2009.png\" alt=\"\" width=\"226\" height=\"300\" class=\"size-medium wp-image-48605\" srcset=\"https://opensiddur.org/wp-content/uploads/2009/12/An-Open-Siddur-Summary-Diagram-Efraim-Feinstein-2009.png 1562w, https://opensiddur.org/wp-content/uploads/2009/12/An-Open-Siddur-Summary-Diagram-Efraim-Feinstein-2009-226x300.png 226w\" sizes=\"auto, (max-width: 226px) 100vw, 226px\" /></a><p id=\"caption-attachment-48605\" class=\"wp-caption-text\">An Open Siddur &#8211; Summary Diagram (Efraim Feinstein 2009)</p></div></a></p>\n",
     "categories": [
@@ -62,5 +62,6 @@
             "name": "flowchart"
         }
     ],
-    "content_raw": "Lead developer, Efraim Feinstein, recently contributed this helpful diagram of Open Siddur's architecture on <a href=\"https://github.com/opensiddur/opensiddur/wiki/Architecture\">our wiki</a>.\r\n\r\n<a href=\"https://github.com/opensiddur/opensiddur/wiki/Architecture\">[caption id=\"attachment_48605\" align=\"alignnone\" width=\"300\"]<a href=\"https://opensiddur.org/wp-content/uploads/2009/12/An-Open-Siddur-Summary-Diagram-Efraim-Feinstein-2009.png\"><img src=\"https://opensiddur.org/wp-content/uploads/2009/12/An-Open-Siddur-Summary-Diagram-Efraim-Feinstein-2009.png\" alt=\"\" width=\"226\" height=\"300\" class=\"size-medium wp-image-48605\" /></a> An Open Siddur - Summary Diagram (Efraim Feinstein 2009)[/caption]</a>"
+    "content_raw": "Lead developer, Efraim Feinstein, recently contributed this helpful diagram of Open Siddur's architecture on <a href=\"https://github.com/opensiddur/opensiddur/wiki/Architecture\">our wiki</a>.\r\n\r\n<a href=\"https://github.com/opensiddur/opensiddur/wiki/Architecture\">[caption id=\"attachment_48605\" align=\"alignnone\" width=\"300\"]<a href=\"https://opensiddur.org/wp-content/uploads/2009/12/An-Open-Siddur-Summary-Diagram-Efraim-Feinstein-2009.png\"><img src=\"https://opensiddur.org/wp-content/uploads/2009/12/An-Open-Siddur-Summary-Diagram-Efraim-Feinstein-2009.png\" alt=\"\" width=\"226\" height=\"300\" class=\"size-medium wp-image-48605\" /></a> An Open Siddur - Summary Diagram (Efraim Feinstein 2009)[/caption]</a>",
+    "resource_type": null
 }

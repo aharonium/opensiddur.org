@@ -13,7 +13,7 @@
         }
     ],
     "date": "2013-08-11",
-    "last_updated": "2026-12-03",
+    "last_updated": "2026-12-05",
     "excerpt": "A poem with perspective by Eli Steier.",
     "content": "<table style=\"margin-left: auto; margin-right: auto;\" class=\"draggable toggleable-table\">\n<thead>\n<tr>\n<th id=\"x\" style=\"text-align: right;\"><a href=\"/translate/\" target=\"_blank\" rel=\"noopener\">Contribute&nbsp;a&nbsp;translation</a></th>\n<th style=\"text-align: left;\">Source (English)</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\n</div>\n</td>\n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\nCold facts.<br />\nColder realities.<br />\nThe preacher who lost his way<br />\nThe librarian who empties the shelves<br />\nThe cook without a spoon<br />\nThe child masking as a king<br />\nThe king masking as a child.<br />\nThe mapmaker studies them all<br />\nFurrowing his brow tightly<br />\nCrafting lines delicately.<br />\nCharges<br />\nNothing<br />\nAnd<br />\nChanges<br />\nEverything\n</div>\n</td>\n</tr>\n</tbody>\n</table>\n",
     "categories": [
@@ -83,5 +83,6 @@
             "name": "psalms 19"
         }
     ],
-    "content_raw": "<table style=\"margin-left: auto; margin-right: auto;\" class=\"draggable toggleable-table\">\n<thead><tr><th id=\"x\" style=\"text-align: right;\"><a href=\"/translate/\" target=\"_blank\" rel=\"noopener\">Contribute&nbsp;a&nbsp;translation</a></th><th style=\"text-align: left;\">Source (English)</th></tr></thead>\n<tbody>\n<tr><td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\n\n</div></td>\n \n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\nCold facts.\nColder realities.\nThe preacher who lost his way\nThe librarian who empties the shelves\nThe cook without a spoon\nThe child masking as a king\nThe king masking as a child.\nThe mapmaker studies them all\nFurrowing his brow tightly\nCrafting lines delicately.\nCharges\nNothing\nAnd\nChanges\nEverything\n</div></td></tr>\n</tbody></table>"
+    "content_raw": "<table style=\"margin-left: auto; margin-right: auto;\" class=\"draggable toggleable-table\">\n<thead><tr><th id=\"x\" style=\"text-align: right;\"><a href=\"/translate/\" target=\"_blank\" rel=\"noopener\">Contribute&nbsp;a&nbsp;translation</a></th><th style=\"text-align: left;\">Source (English)</th></tr></thead>\n<tbody>\n<tr><td style=\"vertical-align:top;\">\n<div class=\"liturgy\" lang=\"heb-Hebr\">\n\n</div></td>\n \n<td style=\"vertical-align:top;\">\n<div class=\"english\" lang=\"eng-Latn\">\nCold facts.\nColder realities.\nThe preacher who lost his way\nThe librarian who empties the shelves\nThe cook without a spoon\nThe child masking as a king\nThe king masking as a child.\nThe mapmaker studies them all\nFurrowing his brow tightly\nCrafting lines delicately.\nCharges\nNothing\nAnd\nChanges\nEverything\n</div></td></tr>\n</tbody></table>",
+    "resource_type": null
 }
