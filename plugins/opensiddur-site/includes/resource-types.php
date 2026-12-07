@@ -143,6 +143,25 @@ function opensiddur_apply_resource_type_to_title( $title, $slug ) {
 }
 
 
+/**
+ * A title for display in HTML with its leading resource-type marker wrapped in
+ * <span class="os-title-marker">, so the theme can keep the marker out of bold
+ * headings (a faux-bold SimpleCLM symbol is hard to read). Titles without a
+ * marker are returned unchanged. For HTML output only: not for attributes,
+ * feeds or plain text.
+ */
+function opensiddur_title_marker_html( $title ) {
+    if ( ! is_string( $title ) || '' === $title ) {
+        return $title;
+    }
+    list( $slug, $found, $rest ) = opensiddur_split_title_marker( $title );
+    if ( '' === $slug ) {
+        return $title;
+    }
+    return '<span class="os-title-marker">' . $found . '</span> ' . $rest;
+}
+
+
 /* ---------------------------------------------------------------------------
  * The editor field (ACF)
  * ------------------------------------------------------------------------- */

@@ -129,13 +129,31 @@ function generate_siblinks($current_category_id) {
 
 
 
+/**
+ * The current post's title for a heading, with its resource-type marker (and
+ * nothing else) wrapped in <span class="os-title-marker"> so css/custom-styles.css
+ * can keep it out of bold. Needs the Open Siddur Site Functions plugin; without
+ * it the title is returned as is. HTML output only, never inside an attribute.
+ */
+function atahualpa_opensiddur_title_html( $title = null ) {
+    if ( null === $title ) {
+        $title = get_the_title();
+    }
+    return function_exists( 'opensiddur_title_marker_html' ) ? opensiddur_title_marker_html( $title ) : $title;
+}
+
+/** The 🆕 shown before the titles of posts less than 31 days old, kept out of bold the same way. */
+function atahualpa_opensiddur_new_emoji() {
+    return '<span class="os-title-marker">&#x1F195;</span> ';
+}
+
 // Enqueue custom styles
 function enqueue_custom_styles() {
     wp_enqueue_style(
         'custom-styles', 
         get_stylesheet_directory_uri() . '/css/custom-styles.css', 
         array(), 
-        '1.0.0' // Version number for cache-busting
+        '1.1.0' // Version number for cache-busting: raise it when the file changes
     );
 }
 add_action('wp_enqueue_scripts', 'enqueue_custom_styles');
