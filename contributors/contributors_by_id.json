@@ -9540,7 +9540,7 @@
         "first_name": "Aharon N.",
         "last_name": "Varady",
         "base_name": "aharon n. varady",
-        "post_count": 247,
+        "post_count": 248,
         "post_ids": [
             66227,
             63062,
@@ -9585,6 +9585,7 @@
             54163,
             54439,
             65501,
+            69817,
             31146,
             44602,
             32100,
@@ -9799,7 +9800,7 @@
         "author_id": 347,
         "profile_page_link": "https:\/\/opensiddur.org\/profile\/aharon-varady-translation",
         "status": "active",
-        "last_active": "2026-09-10 14:48:54",
+        "last_active": "2026-11-12 18:24:51",
         "role_label": "translation",
         "sibling_ids": [
             455,
@@ -12437,12 +12438,11 @@
         "first_name": "Aharon N.",
         "last_name": "Varady",
         "base_name": "aharon n. varady",
-        "post_count": 59,
+        "post_count": 58,
         "post_ids": [
             68930,
             34690,
             59908,
-            53593,
             51331,
             45513,
             44362,
@@ -41655,6 +41655,50 @@
         "profile_page_link": "https:\/\/opensiddur.org\/profile\/united-states-congressional-globe",
         "status": "inactive",
         "last_active": "2024-06-11 18:34:44",
+        "role_label": null,
+        "sibling_ids": []
+    },
+    "2467": {
+        "display_name": "Steven Bernstein (translation)",
+        "first_name": "Steven",
+        "last_name": "Bernstein",
+        "base_name": "steven bernstein",
+        "post_count": 1,
+        "post_ids": [
+            53593
+        ],
+        "avatar_url": "https:\/\/opensiddur.org\/wp-content\/uploads\/2026\/12\/steven-bernstein-96x96.jpg",
+        "description": "Steven Bernstein is an Associate Librarian for Cataloging &amp; Metadata at Central Connecticut State University.",
+        "birth_date": "",
+        "death_date": "",
+        "website": "",
+        "author_slug": "steven-bernstein",
+        "author_id": 2467,
+        "profile_page_link": "https:\/\/opensiddur.org\/profile\/steven-bernstein",
+        "status": "active",
+        "last_active": "2023-12-10 18:57:31",
+        "role_label": "translation",
+        "sibling_ids": []
+    },
+    "2468": {
+        "display_name": "Dana Perel",
+        "first_name": "Dana",
+        "last_name": "Perel",
+        "base_name": "dana perel",
+        "post_count": 1,
+        "post_ids": [
+            53593
+        ],
+        "avatar_url": "https:\/\/opensiddur.org\/wp-content\/uploads\/2026\/12\/dana-perel-96x96.jpg",
+        "description": "Dana Perel is a poet and singer in Israel.",
+        "birth_date": "",
+        "death_date": "",
+        "website": "https:\/\/www.youtube.com\/@danaperel3718",
+        "author_slug": "dana-perel",
+        "author_id": 2468,
+        "profile_page_link": "https:\/\/opensiddur.org\/profile\/dana-perel",
+        "status": "active",
+        "last_active": "2023-12-10 18:57:31",
         "role_label": null,
         "sibling_ids": []
     }
