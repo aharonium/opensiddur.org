@@ -3,11 +3,15 @@
  * Open Siddur Site Functions: dates shown with a post
  *
  * - Source and translation dates (the date_src_* and date_trans_* fields) as
- *   readable text, for the rows under a post's title: "1766",
+ *   readable text, for the row under a post's title: "1766",
  *   "30 November 1687", "between 1552 and 1731", "between 625 and 550 BCE",
  *   "between 200 BCE and 400 CE". Each date is shown to the precision it was
  *   entered with (-00-00 = year only, -MM-00 = month).
- * - On single posts, a range spanning more than one year carries an
+ * - Translation dates follow in parentheses: "(translated: 1 December 2026)",
+ *   or, where the start and end differ, "(translations: 1917 to 2021)": they
+ *   are the dates of the earliest and latest translations included, not a
+ *   range of uncertainty.
+ * - On single posts, a source date spanning more than one year carries an
  *   invitation to help date the work more precisely, linking to the contact
  *   form (whose hidden referer-page field records which post it came from).
  * - "Last revised": when the post's text (its body) last changed. WordPress's
@@ -92,33 +96,58 @@ function opensiddur_date_range_text( $start_value, $end_value ) {
 }
 
 /**
- * The date rows for a post's byline: "Source date:" and, when there is one,
- * "Translated:", in the byline's label/content layout. Empty rows are left
- * out. With $invite, a source date spanning more than one year carries a
- * link to the contact form.
+ * Translation dates as text: "translated: 1 December 2026", or, where the
+ * start and end differ, "translations: 1917 to 2021" (the earliest and the
+ * latest translation included). '' when there are none.
+ */
+function opensiddur_translation_text( $start_value, $end_value ) {
+    $start = opensiddur_parse_date_field( $start_value );
+    $end   = opensiddur_parse_date_field( $end_value );
+    if ( ! $start && ! $end ) {
+        return '';
+    }
+    $era = function ( $d ) {
+        return $d['year'] < 0 ? 'BCE' : '';
+    };
+    if ( ! $start || ! $end || $start === $end ) {
+        $d = $start ? $start : $end;
+        return 'translated: ' . opensiddur_date_text( $d, $era( $d ) );
+    }
+    return 'translations: ' . opensiddur_date_text( $start, $era( $start ) ) . ' to ' . opensiddur_date_text( $end, $era( $end ) );
+}
+
+/**
+ * The date row for a post's byline, in the byline's label/content layout:
+ * "Source date: 1766 (translated: 2021)". Without a source date, the
+ * translation dates get the row ("Translated: 2021"); with neither, nothing.
+ * With $invite, a source date spanning more than one year carries a link to
+ * the contact form.
  */
 function opensiddur_dates_rows_html( $post = null, $invite = true ) {
     $post = get_post( $post );
     if ( ! $post ) {
         return '';
     }
-    $html = '';
+    $source      = opensiddur_date_range_text( get_post_meta( $post->ID, 'date_src_start', true ), get_post_meta( $post->ID, 'date_src_end', true ) );
+    $translation = opensiddur_translation_text( get_post_meta( $post->ID, 'date_trans_start', true ), get_post_meta( $post->ID, 'date_trans_end', true ) );
 
-    $source = opensiddur_date_range_text( get_post_meta( $post->ID, 'date_src_start', true ), get_post_meta( $post->ID, 'date_src_end', true ) );
-    if ( '' !== $source['text'] ) {
-        $content = esc_html( $source['text'] );
-        if ( $invite && $source['range'] ) {
-            $content .= ' <span class="date-precision-invite">· <a href="' . esc_url( home_url( '/contact/' ) ) . '" title="Tell us what you know about when this was written, and we will update its date">Know a more precise date? Let us know</a></span>';
+    if ( '' === $source['text'] ) {
+        if ( '' === $translation ) {
+            return '';
         }
-        $html .= '<div class="byline-label">Source date:</div><div class="byline-content">' . $content . '</div>';
+        // No source date: the translation dates get the row
+        list( $label, $text ) = explode( ': ', $translation, 2 );
+        return '<div class="byline-label">' . esc_html( ucfirst( $label ) ) . ':</div><div class="byline-content">' . esc_html( $text ) . '</div>';
     }
 
-    $translation = opensiddur_date_range_text( get_post_meta( $post->ID, 'date_trans_start', true ), get_post_meta( $post->ID, 'date_trans_end', true ) );
-    if ( '' !== $translation['text'] ) {
-        $html .= '<div class="byline-label">Translated:</div><div class="byline-content">' . esc_html( $translation['text'] ) . '</div>';
+    $content = esc_html( $source['text'] );
+    if ( '' !== $translation ) {
+        $content .= ' (' . esc_html( $translation ) . ')';
     }
-
-    return $html;
+    if ( $invite && $source['range'] ) {
+        $content .= ' <span class="date-precision-invite">· <a href="' . esc_url( home_url( '/contact/' ) ) . '" title="Tell us what you know about when this was written, and we will update its date">Know a more precise date? Let us know</a></span>';
+    }
+    return '<div class="byline-label">Source date:</div><div class="byline-content">' . $content . '</div>';
 }
 
 /* ---------------------------------------------------------------------------

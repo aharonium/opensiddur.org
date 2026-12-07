@@ -938,8 +938,7 @@ if ( strpos($postinfo_string, '%trackback-rdf%') !== FALSE ) {
         $postinfo  = str_replace("%post-slug%", $post_slug, $postinfo);
     }
 
-	// Source and translation date rows for the byline ("Source date:", "Translated:"),
-	// empty rows left out. %dates-rows% adds, on a date spanning more than one year,
+	// The byline's date row: "Source date: 1766 (translated: 2021)", or nothing. %dates-rows% adds, on a date spanning more than one year,
 	// an invitation to help date it more precisely; %dates-rows-brief% (for lists) doesn't.
 	// Provided by the Open Siddur Site Functions plugin (includes/post-dates.php).
     if ( strpos($postinfo_string, '%dates-rows%') !== FALSE ) {
