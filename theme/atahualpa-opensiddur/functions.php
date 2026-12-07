@@ -21,6 +21,7 @@ require_once ATAHUALPA_OPENSIDDUR_DIR . 'inc/postinfo.php';
 require_once ATAHUALPA_OPENSIDDUR_DIR . 'inc/menu.php';
 require_once ATAHUALPA_OPENSIDDUR_DIR . 'inc/footer.php';
 require_once ATAHUALPA_OPENSIDDUR_DIR . 'inc/load-more.php';
+require_once ATAHUALPA_OPENSIDDUR_DIR . 'inc/template-parts.php'; // shared by archive.php, singular.php, index.php
 
 // The template helpers add stylesheet hooks. Load them once the parent theme
 // has registered its own hooks, so stylesheets keep the order they had when
