@@ -2,7 +2,7 @@
 /*
  * Plugin Name: Featured Contributors
  * Description: A plugin to showcase project contributors with contributor or author user roles with a minimum number of posts.
- * Version: 1.10
+ * Version: 1.11
  * Author: Aharon Varady
  * Author URI: https://github.com/aharonium/
  * Plugin URI: https://github.com/aharonium/opensiddur.org/plugins/featured-contributors
@@ -21,10 +21,10 @@
 
 // Enqueue plugin styles for avatars layout
 function fc_enqueue_styles() {
-    wp_register_style( 'fc-styles',  plugin_dir_url( __FILE__ ) . 'css/fc-styles.css', array(), '1.10' ); // version busts cached copies
+    wp_register_style( 'fc-styles',  plugin_dir_url( __FILE__ ) . 'css/fc-styles.css', array(), '1.11' ); // version busts cached copies
     wp_enqueue_style( 'fc-styles' );
     // Opens grouped thumbnails; enqueued only when a group is drawn.
-    wp_register_script( 'fc-groups', plugin_dir_url( __FILE__ ) . 'js/fc-groups.js', array(), '1.10', array( 'in_footer' => true, 'strategy' => 'defer' ) );
+    wp_register_script( 'fc-groups', plugin_dir_url( __FILE__ ) . 'js/fc-groups.js', array(), '1.11', array( 'in_footer' => true, 'strategy' => 'defer' ) );
 }
 add_action('wp_enqueue_scripts', 'fc_enqueue_styles');
 
@@ -97,6 +97,7 @@ function fc_get_contributor_records(array $ids) {
  *                   fc-show-all (a person's group is hidden only if all its
  *                   accounts are); used for "and N more contributors"
  *   id              an id for the container
+ *   after           HTML added inside the container after the thumbnails
  *   class           an extra class for the container
  */
 function fc_render_contributors(array $contributors, array $args = []) {
@@ -110,6 +111,7 @@ function fc_render_contributors(array $contributors, array $args = []) {
         'group_siblings' => false,
         'extra_ids' => [],
         'id' => '',
+        'after' => '',
         'class' => '',
     ], $args);
     $extra = array_fill_keys(array_map('intval', (array) $args['extra_ids']), true);
@@ -136,6 +138,7 @@ function fc_render_contributors(array $contributors, array $args = []) {
             ? fc_render_contributor_group($members, $item_args)
             : fc_render_contributor_item($members[0], $item_args);
     }
+    $output .= $args['after'];
     $output .= '</div>';
 
     return $output;

@@ -312,7 +312,6 @@ function cdates_stats_html( $p, $f ) {
         $out .= '</div>';
     }
     $out .= '</dl>';
-    $out .= '<p class="cdates-note">Figures count resources published now. Text is the size of their text, not counting images or attached files.</p>';
 
     return $out;
 }
@@ -388,6 +387,16 @@ function cdates_contributors_html( $p, $f, $args ) {
     $in  = 'day' === $p['type'] ? 'on' : 'in';
     $out = '<h3 class="cdates-panel-heading">Contributors ' . $in . ' ' . esc_html( cdates_period_label( $p ) ) . '</h3>';
 
+    // "and N more contributors": the last item in the row of thumbnails, so it
+    // sits beside the last one shown (or starts a row of its own if need be).
+    $more = '';
+    if ( $hidden && function_exists( 'fc_render_contributors' ) ) {
+        wp_enqueue_script( 'custom-dates' );
+        $all_url = add_query_arg( 'contributors', 'all', remove_query_arg( 'contributors' ) ) . '#cdates-contributors';
+        $more    = '<div class="cdates-more"><a href="' . esc_url( $all_url ) . '" class="cdates-show-all" data-target="cdates-contributors">'
+            . esc_html( sprintf( _n( 'and %s more contributor', 'and %s more contributors', $hidden ), number_format_i18n( $hidden ) ) ) . '</a></div>';
+    }
+
     if ( function_exists( 'fc_render_contributors' ) ) {
         $out .= fc_render_contributors( $records, array(
             'size'        => $args['size'],
@@ -404,6 +413,7 @@ function cdates_contributors_html( $p, $f, $args ) {
             'extra_ids'   => $extra_ids,
             'id'          => 'cdates-contributors',
             'class'       => 'cdates-contributors',
+            'after'       => $more,
         ) );
     } else {
         $links = array();
@@ -412,13 +422,6 @@ function cdates_contributors_html( $p, $f, $args ) {
                 . esc_html( number_format_i18n( $counts[ $r['author_id'] ] ?? 0 ) ) . ')';
         }
         $out .= '<p class="cdates-contributors">' . implode( ', ', $links ) . '</p>';
-    }
-
-    if ( $hidden && function_exists( 'fc_render_contributors' ) ) {
-        wp_enqueue_script( 'custom-dates' );
-        $all_url = add_query_arg( 'contributors', 'all', remove_query_arg( 'contributors' ) ) . '#cdates-contributors';
-        $out    .= '<p class="cdates-more"><a href="' . esc_url( $all_url ) . '" class="cdates-show-all" data-target="cdates-contributors">'
-            . esc_html( sprintf( _n( 'and %s more contributor', 'and %s more contributors', $hidden ), number_format_i18n( $hidden ) ) ) . '</a></p>';
     }
 
     return $out;
