@@ -27094,14 +27094,13 @@
         "first_name": "Angie Irma",
         "last_name": "Cohon",
         "base_name": "angie irma cohon",
-        "post_count": 6,
+        "post_count": 5,
         "post_ids": [
             45226,
             45262,
             45231,
             45266,
-            45219,
-            15093
+            45219
         ],
         "avatar_url": "https:\/\/opensiddur.org\/wp-content\/uploads\/2022\/06\/angie-irma-cohon-96x96.jpg",
         "description": "Angie Irma Cohon (née Reinhart, 1890-1991) was a Jewish author, poet, translator, and educator. Born to parents J.F. and Amelia (Marks) Reinhart in 1890, Cohon lived in Portland, Oregon until moving to Ohio at 19 to attend Hebrew Union College. She transferred to the University of Cincinnati, earning a bachelors degree in 1912. On June 12 of the same year she graduated, Cohon married Rabbi Samuel S. Cohon. In Chicago, they ran Temple Mizpah, with A. Irma Cohon organizing the sisterhood (Women of Mizpah) and the synagogue's religious school. A prayer pamphlet she prepared, <em>A Brief Jewish Ritual<\/em>, was published by Women of Mizpah in 1921. Cohon is best known for her contributions to the field of Jewish music in the English language. The National Council on Jewish Women published <em>Introduction to Jewish Music in Eight Illustrated Lectures<\/em>, with a second edition coming out in 1923. This work became a basis for the Council's study of music for nearly 30 years. She collaborated with Abraham Zevi Idelsohn on <em>Harvest Festivals, A Children’s Succoth Celebration<\/em> (1925).",
@@ -27114,7 +27113,9 @@
         "status": "inactive",
         "last_active": "2022-06-24 18:49:58",
         "role_label": null,
-        "sibling_ids": []
+        "sibling_ids": [
+            2469
+        ]
     },
     "1830": {
         "display_name": "Joshua Seigel",
@@ -41700,6 +41701,52 @@
         "status": "active",
         "last_active": "2023-12-10 18:57:31",
         "role_label": null,
+        "sibling_ids": []
+    },
+    "2469": {
+        "display_name": "Angie Irma Cohon (translation)",
+        "first_name": "Angie Irma",
+        "last_name": "Cohon",
+        "base_name": "angie irma cohon",
+        "post_count": 1,
+        "post_ids": [
+            15093
+        ],
+        "avatar_url": "https:\/\/opensiddur.org\/wp-content\/uploads\/2014\/11\/Keith-Evans-Green-Tree-Yellow-Field-CC-BY-SA-250x250.jpg",
+        "description": "Angie Irma Cohon (née Reinhart, 1890-1991) was a Jewish author, poet, translator, and educator. Born to parents J.F. and Amelia (Marks) Reinhart in 1890, Cohon lived in Portland, Oregon until moving to Ohio at 19 to attend Hebrew Union College. She transferred to the University of Cincinnati, earning a bachelors degree in 1912. On June 12 of the same year she graduated, Cohon married Rabbi Samuel S. Cohon. In Chicago, they ran Temple Mizpah, with A. Irma Cohon organizing the sisterhood (Women of Mizpah) and the synagogue's religious school. A prayer pamphlet she prepared, <em>A Brief Jewish Ritual<\/em>, was published by Women of Mizpah in 1921. Cohon is best known for her contributions to the field of Jewish music in the English language. The National Council on Jewish Women published <em>Introduction to Jewish Music in Eight Illustrated Lectures<\/em>, with a second edition coming out in 1923. This work became a basis for the Council's study of music for nearly 30 years. She collaborated with Abraham Zevi Idelsohn on <em>Harvest Festivals, A Children’s Succoth Celebration<\/em> (1925).",
+        "birth_date": "",
+        "death_date": "",
+        "website": "https:\/\/en.wikipedia.org\/wiki\/Angie_Irma_Cohon",
+        "author_slug": "angie-irma-cohon-translation",
+        "author_id": 2469,
+        "profile_page_link": "https:\/\/opensiddur.org\/profile\/angie-irma-cohon-translation",
+        "status": "inactive",
+        "last_active": "2017-02-03 01:46:55",
+        "role_label": "translation",
+        "sibling_ids": [
+            1828
+        ]
+    },
+    "2470": {
+        "display_name": "Josh Fleet (translation)",
+        "first_name": "Josh",
+        "last_name": "Fleet",
+        "base_name": "josh fleet",
+        "post_count": 1,
+        "post_ids": [
+            54072
+        ],
+        "avatar_url": "https:\/\/opensiddur.org\/wp-content\/uploads\/2026\/12\/josh-fleet-96x96.jpg",
+        "description": "Josh Fleet is the Associate Director of Hadar's Rising Song Institute. Previously a (kosher) winemaker at Covenant Winery in Berkeley and an editor for religion at <em>The Huffington Post<\/em>, he is the author\/organizer of an ongoing book project and virtual community known as Phish Talmud, who most recently compiled The Geulah Papyrus, a haggadah inspired by the band Phish. Along with his wife, Dori, a Jewish educator and alumna of Yeshivat Hadar, he is a Hebrew scribal artist and ketubah maker. They live in Atlanta with their sons, Maayan and Avi-Lev.",
+        "birth_date": "",
+        "death_date": "",
+        "website": "https:\/\/www.hadar.org\/about\/people\/josh-fleet",
+        "author_slug": "josh-fleet",
+        "author_id": 2470,
+        "profile_page_link": "https:\/\/opensiddur.org\/profile\/josh-fleet",
+        "status": "active",
+        "last_active": "2024-02-03 05:48:55",
+        "role_label": "translation",
         "sibling_ids": []
     }
 }
