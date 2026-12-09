@@ -155,6 +155,17 @@ function enqueue_custom_styles() {
         array(), 
         '1.1.0' // Version number for cache-busting: raise it when the file changes
     );
+
+    // Shared button styles (rest, hover, selected, focus) for the light and dark themes.
+    $buttons_css = get_stylesheet_directory() . '/css/buttons.css';
+    if ( file_exists( $buttons_css ) ) {
+        wp_enqueue_style(
+            'opensiddur-buttons',
+            get_stylesheet_directory_uri() . '/css/buttons.css',
+            array(),
+            (string) filemtime( $buttons_css ) // changes whenever the file does
+        );
+    }
 }
 add_action('wp_enqueue_scripts', 'enqueue_custom_styles');
 

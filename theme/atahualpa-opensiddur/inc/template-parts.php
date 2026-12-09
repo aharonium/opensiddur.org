@@ -60,11 +60,83 @@ function atahualpa_opensiddur_sort_toggle() {
     echo do_shortcode( '[spacer height="40px"]' );
 }
 
+/**
+ * The sort in effect on a date or author page (see the Open Siddur Site
+ * Functions plugin, includes/list-sort.php), or null elsewhere.
+ */
+function atahualpa_opensiddur_list_sort() {
+    return function_exists( 'opensiddur_list_sort_state' ) ? opensiddur_list_sort_state() : null;
+}
+
+/**
+ * Sort control above the list on date and author pages:
+ *
+ *   Sort by [Date shared|Source date]  [Newest first ⇅]
+ *
+ * Plain links styled as buttons (css/buttons.css), so a sorted list can be
+ * bookmarked and shared and works without JavaScript; the filters in the
+ * address (?col=, ?cat= …) are kept. The second button reverses the order.
+ */
+function atahualpa_opensiddur_sort_control() {
+    $state = atahualpa_opensiddur_list_sort();
+    if ( ! $state ) {
+        return;
+    }
+    $sorts = array(
+        'shared' => array(
+            'label' => 'Date shared',
+            'title' => 'When the resource was shared on the Open Siddur Project',
+            'asc'   => 'Oldest first',
+            'desc'  => 'Newest first',
+        ),
+        'source' => array(
+            'label' => 'Source date',
+            'title' => 'When the original text was written or first published (often approximate)',
+            'asc'   => 'Earliest first',
+            'desc'  => 'Latest first',
+        ),
+    );
+    $current = $sorts[ $state['sort'] ];
+    $other   = ( 'asc' === $state['order'] ) ? 'desc' : 'asc';
+
+    echo '<div class="os-sort-control">';
+    echo '<span class="os-sort-label" id="os-sort-label">Sort by</span>';
+    echo '<span class="os-seg" role="group" aria-labelledby="os-sort-label">';
+    foreach ( $sorts as $key => $sort ) {
+        $selected = ( $key === $state['sort'] );
+        printf(
+            '<a class="os-btn%1$s" href="%2$s" title="%3$s"%4$s rel="nofollow">%5$s</a>',
+            $selected ? ' is-selected' : '',
+            esc_url( opensiddur_list_sort_link( $key, opensiddur_list_sort_default_order( $key ) ) ),
+            esc_attr( $sort['title'] ),
+            $selected ? ' aria-current="true"' : '',
+            esc_html( $sort['label'] )
+        );
+    }
+    echo '</span>';
+    printf(
+        '<a class="os-btn os-sort-dir" href="%1$s" title="%2$s" aria-label="%3$s" rel="nofollow">%4$s <span aria-hidden="true">&#x21C5;</span></a>',
+        esc_url( opensiddur_list_sort_link( $state['sort'], $other ) ),
+        esc_attr( 'Show ' . strtolower( $current[ $other ] ) . ' instead' ),
+        esc_attr( 'Sorted ' . strtolower( $current[ $state['order'] ] ) . '. Show ' . strtolower( $current[ $other ] ) . ' instead.' ),
+        esc_html( $current[ $state['order'] ] )
+    );
+    if ( 'source' === $state['sort'] ) {
+        echo '<span class="os-sort-note">Resources without a source date are listed last.</span>';
+    }
+    echo '</div>';
+}
+
 /** The page links' replacement and the sort toggle, above a list. */
 function atahualpa_opensiddur_list_controls() {
     atahualpa_opensiddur_loadmore_top_note(); // replaces the page links above the list, see inc/load-more.php
     bfa_next_previous_page_links( 'Top' );    // if activated at ATO -> Next/Previous Navigation
-    atahualpa_opensiddur_sort_toggle();
+    if ( atahualpa_opensiddur_list_sort() ) {
+        atahualpa_opensiddur_sort_control(); // date pages
+        echo do_shortcode( '[spacer height="30px"]' );
+    } else {
+        atahualpa_opensiddur_sort_toggle();  // category and tag pages
+    }
 }
 
 /** "Resources filtered by TAG: “…” (clear filter)", when a filter is applied to a category or tag list. */

@@ -1,0 +1,164 @@
+/******************************************************************************
+ * Open Siddur buttons
+ *
+ * One look for buttons across opensiddur.org, in the light and dark themes.
+ * Plugins and templates use these classes instead of styling their own:
+ *
+ *   .os-btn                 any button, or a link styled as one
+ *   .os-btn.is-selected     the chosen option in a group (also set
+ *                           aria-current="true", aria-checked="true" or
+ *                           aria-pressed="true" for screen readers)
+ *   .os-seg                 a joined group of options (segmented control):
+ *                           <span class="os-seg" role="group">…buttons…</span>
+ *
+ * States
+ *   at rest   neutral outline, page text color
+ *   hover     site blue (#3F32DF) with white text        (7.7:1 contrast)
+ *   selected  site orange (#F8991D) with near-black text (8.7:1 contrast);
+ *             dark outline in the light theme, white outline in the dark
+ *             theme, so the orange stands apart from either background.
+ *             A selected button does not change on hover.
+ *   focus     keyboard focus ring: blue in the light theme, orange in the
+ *             dark theme (blue is too dim against the dark background).
+ *
+ * White text on the orange would be only 2.2:1, so the text stays dark in
+ * both themes, matching the dark theme's category menu.
+ *
+ * The dark theme is switched by the Custom Atahualpa Dark Mode plugin,
+ * which sets html[data-theme="dark"]. Its link and focus colors use
+ * !important, so the color rules below use "html" and a doubled class to
+ * outrank them.
+ ******************************************************************************/
+
+:root {
+    --os-orange: #F8991D;
+    --os-blue: #3F32DF;
+
+    --os-btn-text: #222222;
+    --os-btn-bg: transparent;
+    --os-btn-border: #888888;
+
+    --os-btn-hover-text: #FFFFFF;
+    --os-btn-hover-border: #3F32DF;
+
+    --os-btn-selected-text: #111111;
+    --os-btn-selected-outline: #111111;
+
+    --os-btn-focus: #3F32DF;
+}
+
+html[data-theme="dark"] {
+    --os-btn-text: #ECECEC;
+    --os-btn-bg: #222222;
+    --os-btn-border: #777777;
+
+    --os-btn-hover-border: #ECECEC;
+
+    --os-btn-selected-outline: #FFFFFF;
+
+    --os-btn-focus: #F8991D;
+}
+
+/* At rest */
+
+html .os-btn.os-btn,
+html .os-btn.os-btn:link,
+html .os-btn.os-btn:visited,
+html .os-btn.os-btn:focus {
+    display: inline-block;
+    padding: 0.3em 0.8em;
+    font: inherit;
+    line-height: 1.4;
+    text-decoration: none;
+    cursor: pointer;
+    color: var(--os-btn-text) !important;
+    background: var(--os-btn-bg) !important;
+    border: 1px solid var(--os-btn-border) !important;
+    border-radius: 4px;
+    box-shadow: none;
+}
+
+/* Hover (only on buttons that are not already selected) */
+
+html .os-btn.os-btn:not(.is-selected):hover {
+    color: var(--os-btn-hover-text) !important;
+    background: var(--os-blue) !important;
+    border-color: var(--os-btn-hover-border) !important;
+}
+
+/* Selected */
+
+html .os-btn.os-btn.is-selected,
+html .os-btn.os-btn.is-selected:link,
+html .os-btn.os-btn.is-selected:visited,
+html .os-btn.os-btn.is-selected:focus,
+html .os-btn.os-btn.is-selected:hover {
+    color: var(--os-btn-selected-text) !important;
+    background: var(--os-orange) !important;
+    border-color: var(--os-btn-selected-outline) !important;
+    font-weight: bold;
+    cursor: default;
+}
+
+/* Keyboard focus */
+
+html .os-btn.os-btn:focus {
+    outline: none;
+}
+
+html .os-btn.os-btn:focus-visible {
+    outline: 2px solid var(--os-btn-focus);
+    outline-offset: 2px;
+}
+
+/* Segmented control: options joined into one bar */
+
+.os-seg {
+    display: inline-flex;
+    flex-wrap: nowrap;
+    vertical-align: middle;
+}
+
+html .os-seg > .os-btn.os-btn {
+    border-radius: 0;
+    margin: 0;
+}
+
+html .os-seg > .os-btn.os-btn + .os-btn {
+    margin-left: -1px;
+}
+
+html .os-seg > .os-btn.os-btn:first-child {
+    border-radius: 4px 0 0 4px;
+}
+
+html .os-seg > .os-btn.os-btn:last-child {
+    border-radius: 0 4px 4px 0;
+}
+
+/* Raise the selected or hovered option so its full outline shows */
+html .os-seg > .os-btn.os-btn.is-selected,
+html .os-seg > .os-btn.os-btn:hover,
+html .os-seg > .os-btn.os-btn:focus-visible {
+    position: relative;
+    z-index: 1;
+}
+
+/******************************************************************************
+ * Sort control above date and author page lists
+ * (inc/template-parts.php, atahualpa_opensiddur_sort_control())
+ ******************************************************************************/
+
+.os-sort-control {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6em 0.8em;
+    margin: 0 0 10px;
+}
+
+.os-sort-note {
+    flex-basis: 100%;
+    font-size: 0.9em;
+    opacity: 0.8;
+}

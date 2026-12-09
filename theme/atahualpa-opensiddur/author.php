@@ -286,44 +286,16 @@ if ($filter_message) {
 <p />
  
  
-<!-- Sort options for posts -->
+<!-- Sort options for posts: date shared or source date (inc/template-parts.php) -->
 
-<?php 
-
-/*
-$current_order = isset($_GET['order']) ? $_GET['order'] : 'asc';
-$next_order = ($current_order === 'asc') ? 'desc' : 'asc';
-$base_url = add_query_arg(array(
-    'order' => $next_order,
-));
-*/
-
-// $filtered_count = isset($_GET['filtered_posts']) ? (int) $_GET['filtered_posts'] : 0;
-
-// if ($filtered_count > 1) {
-    // Capture the current order from the URL, defaulting to 'asc'
-    $current_order = isset($_GET['order']) ? $_GET['order'] : 'asc';
-    // Determine the opposite order for the toggle link
-    $next_order = ($current_order === 'asc') ? 'desc' : 'asc';
-    // Generate the base URL (keeping any existing query parameters like category or tag)
-    $base_url = add_query_arg(array(
-        'order' => $next_order,
-    ));
-
-    // Display the toggle link
-    echo '<div class="sort-options">';
-    if ($current_order === 'asc') {
-        echo '<span style="text-decoration: underline; text-underline-offset: 10px; text-decoration-thickness: from-font;">';
-        echo 'Sorted Chronologically (new to old). Sort <a href="' . esc_url($base_url) . '">oldest first</a>?';
-        echo '</span>';
-    } else {
-        echo '<span style="text-decoration: underline; text-underline-offset: 10px; text-decoration-thickness: from-font;">';
-        echo 'Sorted Chronologically (old to new). Sort <a href="' . esc_url($base_url) . '">most recent first</a>?';
-        echo '</span>';    
-    }   
-    echo '</div>';
-    echo do_shortcode('[spacer height="20px"]');
-// }
+<?php
+if ( atahualpa_opensiddur_list_sort() ) {
+    atahualpa_opensiddur_sort_control();
+} else {
+    // Without the Open Siddur Site Functions plugin's list sorting: the old toggle
+    atahualpa_opensiddur_sort_toggle();
+}
+echo do_shortcode('[spacer height="20px"]');
 ?>
 
 

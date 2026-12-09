@@ -51,10 +51,18 @@
     }
 
     function centuryLabel(c) {
+        if (c === 'none') {
+            return 'Date unknown';
+        }
         return ordinal(Math.abs(c)) + ' century ' + (c > 0 ? 'CE' : 'BCE');
     }
 
+    // A post's century, 'none' for a post marked as having no source date
+    // (listed last on date and author pages sorted by source date), or null.
     function centuryOfItem(el) {
+        if (el.getAttribute('data-src-year') === 'none') {
+            return 'none';
+        }
         var y = parseInt(el.getAttribute('data-src-year'), 10);
         return isNaN(y) ? null : centuryOf(y);
     }
