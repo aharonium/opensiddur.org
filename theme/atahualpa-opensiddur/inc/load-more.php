@@ -30,20 +30,39 @@ function atahualpa_opensiddur_loadmore_mode() {
 
 /**
  * Whether this list is in source-date order, so century notes make sense.
- * Category, tag and author pages are sorted by menu order, which is kept in
- * order of source date; date archives and search results are not.
+ * Category and tag pages are sorted by menu order, which is kept in order of
+ * source date. Date and author pages are when the visitor has chosen (or
+ * the page defaults to) "Source date" (see atahualpa_opensiddur_sort_control()).
+ * Search results are not.
  */
 function atahualpa_opensiddur_loadmore_by_source_date() {
-    return is_category() || is_tag() || is_author();
+    if ( is_category() || is_tag() ) {
+        return true;
+    }
+    $state = atahualpa_opensiddur_list_sort();
+    return $state && 'source' === $state['sort'];
 }
 
 /**
  * The data-src-year attribute for the current post in the loop: the year its
  * source text dates from (negative = BCE), or nothing if it has none.
+ *
+ * On date and author pages sorted by source date, the year is that of the
+ * midpoint the list is sorted by, so the century notes follow the order, and
+ * posts without a source date get data-src-year="none" (a "Date unknown"
+ * note goes before them).
  */
 function atahualpa_opensiddur_loadmore_item_attrs() {
     if ( is_singular() ) {
         return '';
+    }
+    $state = atahualpa_opensiddur_list_sort();
+    if ( $state && 'source' === $state['sort'] && defined( 'OPENSIDDUR_SOURCE_SORT_META' ) ) {
+        $mid = get_post_meta( get_the_ID(), OPENSIDDUR_SOURCE_SORT_META, true );
+        if ( '' === $mid || ! is_numeric( $mid ) ) {
+            return ' data-src-year="none"';
+        }
+        return ' data-src-year="' . (int) floor( (float) $mid ) . '"';
     }
     $year = get_post_meta( get_the_ID(), 'date_src_start_year', true );
     if ( '' === $year || null === $year || ! is_numeric( $year ) ) {
