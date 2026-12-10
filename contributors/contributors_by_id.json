@@ -2482,8 +2482,11 @@
         "first_name": "Aharon N.",
         "last_name": "Varady",
         "base_name": "aharon n. varady",
-        "post_count": 1731,
+        "post_count": 1734,
         "post_ids": [
+            70356,
+            70370,
+            70374,
             69617,
             67437,
             67449,
@@ -4225,7 +4228,7 @@
         "author_id": 131,
         "profile_page_link": "https:\/\/opensiddur.org\/profile\/aharon-varady-transcription",
         "status": "active",
-        "last_active": "2026-11-12 18:24:51",
+        "last_active": "2026-12-09 13:41:09",
         "role_label": "transcription",
         "sibling_ids": [
             455,
@@ -8176,8 +8179,13 @@
         "first_name": "the",
         "last_name": "Congressional Record",
         "base_name": "the congressional record",
-        "post_count": 370,
+        "post_count": 375,
         "post_ids": [
+            70370,
+            70374,
+            70356,
+            67437,
+            67449,
             67456,
             59702,
             57664,
@@ -8558,7 +8566,7 @@
         "author_id": 328,
         "profile_page_link": "https:\/\/opensiddur.org\/profile\/united-states-congressional-record",
         "status": "active",
-        "last_active": "2026-06-25 21:20:23",
+        "last_active": "2026-12-09 13:41:09",
         "role_label": null,
         "sibling_ids": []
     },
@@ -37311,8 +37319,9 @@
         "first_name": "Ari",
         "last_name": "Berman",
         "base_name": "ari berman",
-        "post_count": 2,
+        "post_count": 3,
         "post_ids": [
+            70374,
             67449,
             59702
         ],
@@ -37325,7 +37334,7 @@
         "author_id": 2261,
         "profile_page_link": "https:\/\/opensiddur.org\/profile\/ari-berman",
         "status": "active",
-        "last_active": "2026-05-01 11:04:23",
+        "last_active": "2026-12-09 13:41:09",
         "role_label": null,
         "sibling_ids": []
     },
@@ -41747,6 +41756,50 @@
         "status": "active",
         "last_active": "2024-02-03 05:48:55",
         "role_label": "translation",
+        "sibling_ids": []
+    },
+    "2471": {
+        "display_name": "Shlomo Litvin",
+        "first_name": "Shlomo",
+        "last_name": "Litvin",
+        "base_name": "shlomo litvin",
+        "post_count": 1,
+        "post_ids": [
+            70356
+        ],
+        "avatar_url": "https:\/\/opensiddur.org\/wp-content\/uploads\/2026\/12\/shlomo-litvin-96x96.jpg",
+        "description": "Rabbi Shlomo Litvin is a ḤaBaD shaliaḥ in Lexington, Kentucky. Together with his wife Shoshi, he runs the Chabad of the Bluegrass and the Chabad at the University of Kentucky Jewish Student Center.",
+        "birth_date": "",
+        "death_date": "",
+        "website": "https:\/\/chabadofthebluegra.wixsite.com\/chabadbluegrass\/about",
+        "author_slug": "shlomo-litvin",
+        "author_id": 2471,
+        "profile_page_link": "https:\/\/opensiddur.org\/profile\/shlomo-litvin",
+        "status": "active",
+        "last_active": "2026-12-09 06:26:56",
+        "role_label": null,
+        "sibling_ids": []
+    },
+    "2472": {
+        "display_name": "Joel Gluck",
+        "first_name": "Joel",
+        "last_name": "Gluck",
+        "base_name": "joel gluck",
+        "post_count": 1,
+        "post_ids": [
+            70370
+        ],
+        "avatar_url": "https:\/\/opensiddur.org\/wp-content\/uploads\/2026\/12\/joel-gluck-96x96.jpg",
+        "description": "Cantor Dr. Joel Gluck is the spiritual leader of United Brothers Synagogue in  Bristol, Rhode Island and artistic director of the Shireinu, the Jewish Community Chorus of Temple Sinai, in Cranston, Rhode Island. He began singing with the Arbel Chorale in Philadelphia before joining the Zamir Chorale of Boston under the direction of Joshua Jacobson. He received his training in ḥazzanut at the the Jewish Spiritual Leaders Institute and at the Academy for Jewish Religion in California. He teaches anatomy and physiology at Cranston High School West and the Community College of Rhode Island, where he is president of the Part-Time Faculty Association.",
+        "birth_date": "",
+        "death_date": "",
+        "website": "https:\/\/www.unitedbrotherssynagogue.org\/spiritual-leader",
+        "author_slug": "joel-gluck",
+        "author_id": 2472,
+        "profile_page_link": "https:\/\/opensiddur.org\/profile\/joel-gluck",
+        "status": "active",
+        "last_active": "2026-12-09 12:10:41",
+        "role_label": null,
         "sibling_ids": []
     }
 }

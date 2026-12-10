@@ -3579,10 +3579,10 @@
         "complementary_cat_id": []
     },
     {
-        "name": "Rosh Ḥodesh Tevet (טֵבֵת)",
+        "name": "Rosh Ḥodesh Ṭevet (טֵבֵת)",
         "id": 579,
         "stub": "tevet",
-        "description": "This is an archive of prayers and songs written for, or relevant to, Rosh Ḥodesh Tevet, the tenth month in the Jewish calendar. \r\n\r\n<a href=\"\/contribute\/upload\">Click here<\/a> to contribute a public reading you have written or selected for Rosh Ḥodesh Tevet.\r\n\r\n<hr \/>\r\n\r\n<em>Looking for something else?<\/em>\r\n\r\nFor prayers composed for Rosh Ḥodesh in general, <a href=\"\/index.php?cat=401\">visit here<\/a>.\r\n\r\nFor public readings selected for Rosh Ḥodesh, <a href=\"\/index.php?cat=4313\">visit here<\/a>.",
+        "description": "This is an archive of prayers and songs written for, or relevant to, <span class=\"hebrew\">רֹאשׁ חֹדֶשׁ טֵבֵת<\/span> Rosh Ḥodesh Ṭevet, the tenth month in the Jewish calendar. Rosh Ḥodesh Ṭevet is the longest darkest night of the year.\n\n<a href=\"\/contribute\/upload\">Click here<\/a> to contribute a public reading you have written or selected for Rosh Ḥodesh Tevet.\n\n<hr>\n\n<em>Looking for something else?<\/em>\n\nFor Ḥag haBanot (Eid el Benat) readings, <a href=\"\/index.php?cat=4628\">go here<\/a>.\n\nFor prayers composed for Rosh Ḥodesh in general, <a href=\"\/index.php?cat=401\">visit here<\/a>.\n\nFor public readings selected for Rosh Ḥodesh, <a href=\"\/index.php?cat=4313\">visit here<\/a>.",
         "featured_image": {
             "url": "https:\/\/opensiddur.org\/wp-content\/uploads\/2017\/12\/Sefer-Evronot-p.-144-Pinchas-ben-Avraham-Halevi-1716.png",
             "title": "Sefer Evronot &#8211; p. 144 (Pinchas ben Avraham Halevi 1716)",
@@ -10454,8 +10454,11 @@
         "subcategory_count": 0,
         "subcategories": [],
         "parent_id": 776,
-        "post_count": 476,
+        "post_count": 479,
         "post_ids": [
+            70356,
+            70370,
+            70374,
             67848,
             67437,
             67449,
@@ -11013,8 +11016,11 @@
         "subcategory_count": 0,
         "subcategories": [],
         "parent_id": 776,
-        "post_count": 389,
+        "post_count": 392,
         "post_ids": [
+            70356,
+            70370,
+            70374,
             67437,
             67449,
             67456,
@@ -15423,7 +15429,7 @@
         "name": "Ḥag haBanot (Eid el Benat) Readings",
         "id": 4628,
         "stub": "hag-habanot",
-        "description": "This is an archive of special readings prepared for the <span class=\"hebrew\">חג הבנות<\/span> | Ḥag haBanot (عيد البنات | <span class=\"hebrew\">עיד אלבנאת<\/span> | Eid el Benat), for the days on which Rosh Ḥodesh Tevet coincide with Ḥanukkah.\r\n\r\nAs Dr. Lori Lefkowitz <a href=\"https:\/\/nujewishstudiesblog.org\/2020\/12\/15\/secrets-of-the-sixth-candle\/\">has written<\/a>, \"On this New Moon...girls are given gifts, sometimes jewelry that would be their inheritance, and special blessings. It is customary to read the story of Judith, and yes, to eat salty cheeses. And one custom that I especially like, girls who were quarreling used the occasion of the festival to kiss and make up.\"\r\n\r\n<a href=\"\/contribute\/upload\">Click here<\/a> to contribute a special reading, prayer, or song that you have prepared for the Ḥag haBanot.\r\n\r\n<hr \/>\r\n\r\n<em>Looking for something else?<\/em>\r\n\r\nFor all special readings for Ḥanukkah, <a href=\"\/index.php?cat=3018\">go here<\/a>.\r\n\r\nFor all prayers, prayer-poems, and songs for Ḥanukkah, <a href=\"\/index.php?cat=183\">go here<\/a>.\r\n\r\nFor prayers on International Day for the Elimination of Violence Against Women, <a href=\"\/index.php?cat=4608\">go here<\/a>.\r\n\r\nFor prayers on Rosh Ḥodesh Tevet, <a href=\"\/index.php?cat=579\">go here<\/a>.\r\n\r\nFor prayers on Agunah Day before Purim, <a href=\"\/index.php?cat=2482\">go here<\/a>.",
+        "description": "This is an archive of special readings prepared for the <span class=\"hebrew\">חַג הַבָּנוֹת<\/span> | Ḥag haBanot (عيد البنات | <span class=\"hebrew\">עיד אלבנאת<\/span> | Eid el Benat), for the days on which Rosh Ḥodesh Tevet coincide with Ḥanukkah.\n\nAs Dr. Lori Lefkowitz <a href=\"https:\/\/nujewishstudiesblog.org\/2020\/12\/15\/secrets-of-the-sixth-candle\/\">has written<\/a>, \"On this New Moon...girls are given gifts, sometimes jewelry that would be their inheritance, and special blessings. It is customary to read the story of Judith, and yes, to eat salty cheeses. And one custom that I especially like, girls who were quarreling used the occasion of the festival to kiss and make up.\"\n\n<a href=\"\/contribute\/upload\">Click here<\/a> to contribute a special reading, prayer, or song that you have prepared for the Ḥag haBanot.\n\n<hr>\n\n<em>Looking for something else?<\/em>\n\nFor all special readings for Ḥanukkah, <a href=\"\/index.php?cat=3018\">go here<\/a>.\n\nFor all prayers, prayer-poems, and songs for Ḥanukkah, <a href=\"\/index.php?cat=183\">go here<\/a>.\n\nFor prayers on International Day for the Elimination of Violence Against Women, <a href=\"\/index.php?cat=4608\">go here<\/a>.\n\nFor prayers on Rosh Ḥodesh Tevet, <a href=\"\/index.php?cat=579\">go here<\/a>.\n\nFor prayers on Agunah Day before Purim, <a href=\"\/index.php?cat=2482\">go here<\/a>.",
         "featured_image": {
             "url": "https:\/\/opensiddur.org\/wp-content\/uploads\/2021\/12\/judith-1921-arthur-szyk.png",
             "title": "judith-1921-arthur-szyk",
