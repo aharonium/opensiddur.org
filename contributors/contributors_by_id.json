@@ -8181,9 +8181,9 @@
         "base_name": "the congressional record",
         "post_count": 375,
         "post_ids": [
+            70356,
             70370,
             70374,
-            70356,
             67437,
             67449,
             67456,
@@ -36565,8 +36565,9 @@
         "first_name": "Aharon N.",
         "last_name": "Varady",
         "base_name": "aharon n. varady",
-        "post_count": 164,
+        "post_count": 165,
         "post_ids": [
+            70387,
             177,
             64490,
             63025,
@@ -36741,7 +36742,7 @@
         "author_id": 2241,
         "profile_page_link": "https:\/\/opensiddur.org\/profile\/aharon-varady-digital-imaging",
         "status": "active",
-        "last_active": "2026-11-05 19:46:51",
+        "last_active": "2026-12-10 16:12:56",
         "role_label": "digital imaging and document preparation",
         "sibling_ids": [
             455,
@@ -37825,8 +37826,9 @@
         "first_name": "Meir Matsliaḥ",
         "last_name": "Melamed",
         "base_name": "meir matsliaḥ melamed",
-        "post_count": 7,
+        "post_count": 8,
         "post_ids": [
+            70387,
             63025,
             62979,
             63096,
@@ -37844,7 +37846,7 @@
         "author_id": 2288,
         "profile_page_link": "https:\/\/opensiddur.org\/profile\/meir-matsliah-melamed",
         "status": "inactive",
-        "last_active": "2026-10-22 15:59:47",
+        "last_active": "2026-12-10 16:12:56",
         "role_label": null,
         "sibling_ids": []
     },
