@@ -12,6 +12,11 @@
 	max-width: 46em;
 	text-align: left;
 }
+.os-upload p,
+.os-upload li,
+.os-upload dd,
+.os-upload dt,
+.os-upload label { text-align: left; }
 html[data-theme="dark"] .os-upload {
 	--os-accent: #F8991D;
 	--os-line: #555555;
@@ -180,9 +185,10 @@ html .os-upload input.wpcf7-submit.os-btn.os-btn {
 .os-upload .os-step-nav .os-next,
 .os-upload input.wpcf7-submit { font-weight: bold; }
 
-/* the spam check: Contact Form 7 puts its question in a label around the answer box */
-.os-upload .wpcf7-quiz-label { display: block; font-weight: bold; margin: 0 0 .35em; line-height: 1.4; }
-.os-upload .os-field input.wpcf7-quiz { width: 6em; }
+/* the spam check: the prompt is the label above; Contact Form 7's own question ("Answer:") sits
+   beside the short answer box */
+.os-upload .wpcf7-quiz-label { display: inline; font-weight: normal; margin-right: .4em; }
+html .os-upload .os-field input.wpcf7-quiz.wpcf7-quiz { width: 6em !important; max-width: 100%; display: inline-block; }
 
 /* review */
 .os-upload .os-review section { border-bottom: 1px solid var(--os-line); padding: .4em 0 .6em; }

@@ -223,7 +223,8 @@ Unsure? Try our <a href="https://opensiddur.org/help/decision-tree-for-choosing-
 <div class="os-review" aria-live="polite"></div>
 
 <div class="os-field os-quiz-field" data-label="Spam check">
-[quiz os-quiz id:os-quiz size:10 "One last thing, to keep out spambots: type the number seven.|7"]
+<div class="os-label"><label for="os-quiz">One last thing, to keep out spambots: type the number seven.</label></div>
+[quiz os-quiz id:os-quiz size:10 "Answer:|7"]
 </div>
 
 <p class="os-note">You'll get a receipt by email. Questions? Use our <a href="https://opensiddur.org/contact/" target="_blank" rel="noopener">contact form</a>.</p>

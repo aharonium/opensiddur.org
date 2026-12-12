@@ -1,6 +1,6 @@
 === Open Siddur Upload Form ===
 Requires Plugins: contact-form-7
-Stable tag: 1.0.6
+Stable tag: 1.0.7
 License: LGPL-3.0-or-later
 
 Companion to the Contact Form 7 upload form at https://opensiddur.org/upload/.
