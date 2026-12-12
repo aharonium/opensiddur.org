@@ -62,8 +62,8 @@
 </div>
 
 <div class="os-field" data-label="Kind of work">
-<div class="os-label"><label for="os-kind">What kind of work is it?</label> <span class="os-opt">(optional)</span></div>
-[select os-kind id:os-kind include_blank "A single prayer, blessing, poem, or piyyut" "A collection of sources (source sheet)" "A reading from the Tanakh (Torah, haftarah, megillah)" "Another reading or study text" "A whole book: scan of a printed edition" "A whole book: digital edition" "An essay, artwork, ketubah, or other related work" "A font" "Something else"]
+<div class="os-label"><label for="os-kind">What kind of work is it?</label> <span class="os-req">(required)</span></div>
+[select* os-kind id:os-kind include_blank "A single prayer, blessing, poem, or piyyut" "A collection of sources (source sheet)" "A reading from the Tanakh (Torah, haftarah, megillah)" "An extracanonical reading or source text" "A whole book: scan of a printed edition" "A whole book: digital edition" "An essay, artwork, ketubah, or other related work" "A font" "Something else"]
 </div>
 
 <div class="os-when os-callout" data-when="os-kind" data-is="A font">
@@ -79,7 +79,7 @@
 <div class="os-field" data-label="Origin">
 <div class="os-label">How did this work come about? <span class="os-req">(required)</span>
 <details class="os-help"><summary aria-label="About origin">?</summary><div>We can only publish work that is in the Public Domain or shared under an open content license by the people who hold its copyright. Our <a href="https://opensiddur.org/about-this-project/policies/copyright-policy/" data-lightbox-type="iframe" target="_blank" rel="noopener">copyright policy</a> explains more. Not sure? <a href="https://opensiddur.org/contact/" target="_blank" rel="noopener">Ask us</a>.</div></details></div>
-[radio os-origin use_label_element "I made it: I'm its creator or copyright steward" "It's my translation, transcription, or adaptation of a Public Domain work" "It's my translation or adaptation of someone else's openly licensed (Creative Commons) work"]
+[radio os-origin use_label_element "I made it: I'm its creator or copyright steward" "It's my translation, transcription, or adaptation of a Public Domain work" "It's my translation or adaptation of someone else's work"]
 </div>
 
 <div class="os-when os-subfields" data-when="os-origin" data-is="It's my">
@@ -97,10 +97,10 @@
 <div class="os-when os-subfields" data-when="os-origin" data-is="It's my translation or adaptation of someone">
 <div class="os-field" data-label="Original's license">
 <div class="os-label"><label for="os-source-license">The original's license</label> <span class="os-req">(required)</span></div>
-[select os-source-license id:os-source-license include_blank "CC0 / Public Domain dedication" "CC BY" "CC BY-SA" "Another license (please say in the description)"]
+[select os-source-license id:os-source-license include_blank "CC0 / Public Domain dedication" "CC BY" "CC BY-SA" "Another license, or the creator's permission (please explain in the description)"]
 </div>
 <div class="os-field" data-label="Endorsed by the original's creator?">
-<div class="os-label"><label for="os-endorsed">Has the original's creator <a href="https://questioncopyright.org/creator_endorsed.html" target="_blank" rel="noopener">endorsed</a> your version?</label> <span class="os-opt">(optional)</span></div>
+<div class="os-label"><label for="os-endorsed">Has the original's creator <a href="https://questioncopyright.org/creator_endorsed.html" target="_blank" rel="noopener">endorsed</a> your version?</label> <span class="os-req">(required)</span></div>
 [select os-endorsed id:os-endorsed include_blank "Yes" "No" "I haven't asked"]
 </div>
 </div>
