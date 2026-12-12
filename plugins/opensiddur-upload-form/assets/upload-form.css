@@ -1,11 +1,25 @@
-/* Open Siddur Upload Form. Inherits the theme's fonts and link colors. */
+/* Open Siddur Upload Form. Inherits the theme's fonts and link colors; buttons use the theme's
+   shared .os-btn styles (atahualpa-opensiddur/css/buttons.css), in light and dark mode alike. */
 .os-upload {
-	--os-accent: #8a5a00;
+	--os-accent: #3F32DF;
 	--os-line: #d8d2c4;
 	--os-soft: #faf7ef;
 	--os-muted: #6b665c;
 	--os-bad: #b3261e;
+	--os-panel: #ffffff;
+	--os-input-bg: #ffffff;
+	--os-input-border: #bdb6a6;
 	max-width: 46em;
+}
+html[data-theme="dark"] .os-upload {
+	--os-accent: #F8991D;
+	--os-line: #555555;
+	--os-soft: #2a2a2a;
+	--os-muted: #b0aaa0;
+	--os-bad: #ff8a80;
+	--os-panel: transparent;
+	--os-input-bg: #1b1b1b;
+	--os-input-border: #777777;
 }
 .os-upload [hidden] { display: none !important; }
 
@@ -14,7 +28,7 @@
 	border-radius: 8px;
 	padding: 1.2em 1.4em 1.4em;
 	margin: 0 0 1.5em;
-	background: #fff;
+	background: var(--os-panel);
 }
 .os-upload fieldset.os-step > legend {
 	font-size: 1.25em;
@@ -36,25 +50,8 @@
 }
 .os-upload .os-progress li { margin: 0; padding: 0; }
 .os-upload .os-progress li::before { content: none; }
-.os-upload .os-progress button {
-	font: inherit;
-	font-size: .88em;
-	padding: .3em .8em;
-	border-radius: 999px;
-	border: 1px solid var(--os-line);
-	background: #fff;
-	color: var(--os-muted);
-	cursor: pointer;
-}
-.os-upload .os-progress li.is-done button { color: inherit; border-color: var(--os-accent); }
-.os-upload .os-progress li.is-current button {
-	background: var(--os-accent);
-	border-color: var(--os-accent);
-	color: #fff;
-	font-weight: bold;
-}
-.os-upload .os-progress button:disabled { cursor: default; opacity: .65; }
-.os-upload .os-progress li.is-current button:disabled { opacity: 1; }
+.os-upload .os-progress .os-btn { font-size: .88em; border-radius: 999px; }
+html .os-upload .os-progress .os-btn.os-btn:disabled { opacity: .5; cursor: default; pointer-events: none; }
 
 /* fields */
 .os-upload .os-field { margin: 0 0 1.25em; }
@@ -71,10 +68,11 @@
 	width: 100%;
 	box-sizing: border-box;
 	padding: .45em .6em;
-	border: 1px solid #bdb6a6;
+	border: 1px solid var(--os-input-border);
 	border-radius: 4px;
 	font: inherit;
-	background: #fff;
+	color: inherit;
+	background: var(--os-input-bg);
 }
 .os-upload .os-field input[type=date] { width: auto; }
 .os-upload .os-field input:focus,
@@ -138,6 +136,7 @@
 }
 .os-upload details.os-help > summary::-webkit-details-marker { display: none; }
 .os-upload details.os-help[open] > summary { background: var(--os-accent); color: #fff; }
+html[data-theme="dark"] .os-upload details.os-help[open] > summary { color: #111; }
 .os-upload details.os-help > div {
 	position: absolute;
 	z-index: 30;
@@ -160,7 +159,7 @@
 	.os-upload .os-label { position: relative; }
 }
 
-/* step buttons */
+/* step buttons (look from .os-btn) */
 .os-upload .os-step-nav {
 	display: flex;
 	justify-content: space-between;
@@ -168,37 +167,26 @@
 	margin: 0 0 1em;
 }
 .os-upload .os-step-nav .os-next { margin-left: auto; }
-.os-upload .os-step-nav button,
-.os-upload .os-again,
-.os-upload input.wpcf7-submit {
-	font: inherit;
-	padding: .55em 1.3em;
-	border-radius: 6px;
-	border: 1px solid var(--os-accent);
-	background: #fff;
-	color: var(--os-accent);
-	cursor: pointer;
+html .os-upload .os-step-nav .os-btn.os-btn,
+html .os-upload input.wpcf7-submit.os-btn.os-btn {
+	padding: .45em 1.3em;
+	text-align: center;
+	vertical-align: middle;
+	width: auto;
+	height: auto;
+	text-indent: 0;
 }
 .os-upload .os-step-nav .os-next,
-.os-upload input.wpcf7-submit {
-	background: var(--os-accent);
-	color: #fff;
-	font-weight: bold;
-}
+.os-upload input.wpcf7-submit { font-weight: bold; }
+
+/* the spam check: the question is already in the label above */
+.os-upload .wpcf7-quiz-label { display: none; }
+.os-upload .os-field input.wpcf7-quiz { width: 6em; }
 
 /* review */
 .os-upload .os-review section { border-bottom: 1px solid var(--os-line); padding: .4em 0 .6em; }
 .os-upload .os-review h4 { margin: .4em 0; display: flex; align-items: center; gap: .6em; }
-.os-upload .os-review .os-edit {
-	font: inherit;
-	font-size: .8em;
-	font-weight: normal;
-	padding: .1em .6em;
-	border: 1px solid var(--os-line);
-	border-radius: 4px;
-	background: #fff;
-	cursor: pointer;
-}
+.os-upload .os-review .os-edit { font-size: .8em; font-weight: normal; padding: .1em .6em; }
 .os-upload .os-review dl {
 	display: grid;
 	grid-template-columns: minmax(8em, 30%) 1fr;
@@ -225,8 +213,8 @@
 	margin: 2px 0 0;
 	padding: .2em 0;
 	list-style: none;
-	background: #fff;
-	border: 1px solid #bdb6a6;
+	background: var(--os-input-bg);
+	border: 1px solid var(--os-input-border);
 	border-radius: 4px;
 	box-shadow: 0 6px 16px rgba(0, 0, 0, .14);
 }

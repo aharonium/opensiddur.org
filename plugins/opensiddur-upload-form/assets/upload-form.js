@@ -125,8 +125,9 @@
 					var idx = steps.indexOf(s);
 					var b = document.createElement('button');
 					b.type = 'button';
+					b.className = 'os-btn';
 					b.textContent = (k + 1) + '. ' + (s.getAttribute('data-title') || '');
-					if (idx === current) { b.setAttribute('aria-current', 'step'); li.className = 'is-current'; }
+					if (idx === current) { b.setAttribute('aria-current', 'step'); b.classList.add('is-selected'); li.className = 'is-current'; }
 					else if (idx < current || idx <= furthest) { li.className = 'is-done'; }
 					if (idx > furthest || idx === current) { b.disabled = idx !== current; }
 					b.addEventListener('click', function () {
@@ -302,7 +303,7 @@
 				h.textContent = s.getAttribute('data-title') || '';
 				var edit = document.createElement('button');
 				edit.type = 'button';
-				edit.className = 'os-edit';
+				edit.className = 'os-btn os-edit';
 				edit.textContent = 'Edit';
 				edit.setAttribute('aria-label', 'Edit ' + h.textContent);
 				edit.addEventListener('click', function () { go(steps.indexOf(s)); });
@@ -355,7 +356,7 @@
 					'We may write with questions, and we’ll let you know when it’s published.</p>' +
 					'<p>To add or correct anything, reply to your receipt or use our <a href="https://opensiddur.org/contact/">contact form</a>. ' +
 					'If you’d like to help keep the project going, here’s <a href="https://opensiddur.org/help/donations/">how you can support it</a>.</p>' +
-					'<p><button type="button" class="os-again">Share another work</button></p>';
+					'<p><button type="button" class="os-btn os-again">Share another work</button></p>';
 				form.insertBefore(done, form.firstChild);
 				done.querySelector('.os-again').addEventListener('click', function () {
 					form.classList.remove('os-done');

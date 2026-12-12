@@ -228,12 +228,12 @@ Unsure? Try our <a href="https://opensiddur.org/help/decision-tree-for-choosing-
 </div>
 
 <p class="os-note">You'll get a receipt by email. Questions? Use our <a href="https://opensiddur.org/contact/" target="_blank" rel="noopener">contact form</a>.</p>
-[submit "Share my work"]
+[submit class:os-btn "Share my work"]
 </fieldset>
 
 <div class="os-step-nav" hidden>
-<button type="button" class="os-back">← Back</button>
-<button type="button" class="os-next">Next →</button>
+<button type="button" class="os-btn os-back">← Back</button>
+<button type="button" class="os-btn os-next">Next →</button>
 </div>
 
 <!--[dropuploader_message "Files are uploading > > >"]-->
