@@ -1,0 +1,119 @@
+CONTACT FORM 7 › MAIL TAB  (to the editors)
+==========================================
+Keep your current "To" and "From" lines.
+
+Additional headers:
+Reply-To: [os-name] <[os-email]>
+
+Subject:
+[_site_title] upload: [os-title] — from [os-name]
+
+Message body:
+-------------------------------------------------------------------
+NEW CONTRIBUTION  ·  [_date] [_time]
+
+CONTRIBUTOR
+Name:            [os-name]
+Email:           [os-email]
+Pronouns:        [os-pronouns]
+Status:          [os-status]
+Update profile:  [os-update-profile]
+
+THE WORK
+Title:           [os-title]
+Kind:            [os-kind]
+Origin:          [os-origin]
+Original work:   [os-source-work]
+Original link:   [os-source-url]
+Original lic.:   [os-source-license]
+Endorsed:        [os-endorsed]
+Composed:        [os-date-composed]
+Translated:      [os-date-translated]
+Made for/where:  [os-provenance]
+Languages:       [os-languages]
+Published before:[os-previously]
+
+Description:
+[os-description]
+
+Files:
+[dropuploader-331]
+
+FINDING IT
+Categories:      [os-categories]
+Tags:            [os-tags]
+Featured image:  [os-image-url]
+
+SHARING
+License:         [os-license]
+Credit:          [os-attribution]
+Publish on:      [os-publish-date]
+No-AI confirmed: [os-no-ai]
+Terms accepted:  [os-terms]
+
+PROFILE
+Bio:
+[os-bio]
+
+Photo:           [dropuploader-597]
+Website:         [os-website]
+Promotion:
+[os-promotion]
+-------------------------------------------------------------------
+Sent from [_url]
+
+File attachments:
+Use whatever your Drop Uploader settings already use, with the same two
+field names: [dropuploader-331] [dropuploader-597]
+
+
+CONTACT FORM 7 › MAIL (2) TAB  (receipt to the contributor)
+==========================================
+☑ Use Mail (2)
+
+To:        [os-name] <[os-email]>
+From:      (same as Mail)
+Subject:   Thank you for sharing “[os-title]” with the Open Siddur Project
+
+Message body:
+-------------------------------------------------------------------
+Dear [os-name],
+
+Thank you for sharing “[os-title]” with the Open Siddur Project. This
+email is your receipt. Our volunteer editors will read your contribution,
+may write to you with questions, and will let you know when it is
+published.
+
+What you told us:
+  License:   [os-license]
+  Credit:    [os-attribution]
+  Publish:   [os-publish-date]
+  Files:     [dropuploader-331]
+
+To correct or add anything, simply reply to this email, or use our
+contact form: https://opensiddur.org/contact/
+
+The Open Siddur Project is run by volunteers. If you'd like to help keep it
+going, here's how: https://opensiddur.org/help/donations/
+
+With gratitude,
+the Open Siddur Project
+-------------------------------------------------------------------
+
+
+CONTACT FORM 7 › MESSAGES TAB  (suggested changes)
+==========================================
+Sender's message was sent successfully:
+  Thank you! Your work has been sent to our editors. Check your email for a receipt.
+
+There are fields that the sender must fill in:
+  Please fill in this field.
+
+One or more fields have an error:
+  Some answers need another look. We've taken you to the first one.
+
+The sender doesn't accept the terms:
+  Please tick this box to continue.
+
+Answer to quiz is incorrect:
+  Please type the number 7.
