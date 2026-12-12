@@ -1,0 +1,239 @@
+<!--
+  Open Siddur Project: Upload form (Contact Form 7 › Form tab)
+  Needs the "Open Siddur Upload Form" companion plugin active (it turns off
+  CF7's automatic <p>/<br> insertion for this form, runs the steps, shows and
+  hides the conditional parts, suggests categories and tags, and checks the
+  conditional answers on the server). Without the plugin's JavaScript the
+  whole form still works as one long page.
+-->
+[hidden os-upload-form "1"]
+
+<nav class="os-progress" aria-label="Steps of this form"></nav>
+
+<!-- ───────────────────────── STEP 1 · YOU ───────────────────────── -->
+<fieldset class="os-step" data-title="You">
+<legend>Who's sharing this work?</legend>
+
+<div class="os-field" data-label="Contributed before?">
+<div class="os-label">Have you shared work with the Open Siddur Project before? <span class="os-req">(required)</span></div>
+[radio os-status use_label_element "This is my first contribution" "I've contributed before"]
+</div>
+
+<div class="os-when" data-when="os-status" data-is="I've contributed">
+<div class="os-field" data-label="Update profile?">
+[checkbox os-update-profile use_label_element "I'd also like to update my contributor profile (bio, photo, website)"]
+</div>
+</div>
+
+<div class="os-field" data-label="Name">
+<div class="os-label"><label for="os-name">Your name or pseudonym</label> <span class="os-req">(required)</span>
+<details class="os-help"><summary aria-label="About your name">?</summary><div>This is the name we credit, unless you choose to stay anonymous in the Sharing step. A pseudonym is fine.</div></details></div>
+[text* os-name id:os-name autocomplete:name default:user_display_name maxlength:128]
+</div>
+
+<div class="os-field" data-label="Email">
+<div class="os-label"><label for="os-email">Your email address</label> <span class="os-req">(required)</span>
+<details class="os-help"><summary aria-label="About your email">?</summary><div>We send your receipt here and write to you if we have questions. If you already have an account on opensiddur.org, use the same address so we can link this work to your profile. We never publish it; see our <a href="https://opensiddur.org/about-this-project/policies/privacy-policy/" data-lightbox-type="iframe" target="_blank" rel="noopener">privacy policy</a>.</div></details></div>
+[email* os-email id:os-email autocomplete:email default:user_email maxlength:128]
+</div>
+
+<div class="os-field" data-label="Pronouns">
+<div class="os-label"><label for="os-pronouns">Your pronouns</label> <span class="os-opt">(optional)</span>
+<details class="os-help"><summary aria-label="About pronouns">?</summary><div>So we can respect your gender expression when we write to you or about you.</div></details></div>
+[text os-pronouns id:os-pronouns maxlength:128]
+</div>
+</fieldset>
+
+<!-- ─────────────────────── STEP 2 · YOUR WORK ─────────────────────── -->
+<fieldset class="os-step" data-title="Your work">
+<legend>The work you're sharing</legend>
+
+<div class="os-field" data-label="Files" data-review="files">
+<div class="os-label">Your files <span class="os-req">(required)</span>
+<details class="os-help"><summary aria-label="About files">?</summary><div>Please send the editable original: a word-processor document, text file, or the file you made your PDF or image from. A PDF or picture of text is welcome too, but send its source alongside it.<br><br>Fonts are welcome (.ttf, .otf, .woff, .woff2, FontForge .sfd, Glyphs, .designspace). A UFO font is a folder, so zip it first.<br><br>If your format isn't accepted, put the files in a .zip archive. Up to 100 MB per file.</div></details></div>
+[dropuploader* dropuploader-331 limit:104857600 filetypes:txt|md|odt|ods|odg|rtf|doc|docx|wpd|xls|xlsx|mdb|pdf|epub|xml|jpg|jpeg|png|gif|tif|tiff|psd|svg|svgx|vsd|mp3|ogg|wav|aiff|flac|m4a|mp4|ttf|otf|woff|woff2|sfd|glyphs|designspace|vfj|ufoz|zip]
+<p class="os-note">Don't see your file type? Zip it and upload the .zip. Only have it on paper? <a href="https://opensiddur.org/contact/" target="_blank" rel="noopener">Write to us</a> and we can arrange scanning and transcription.</p>
+</div>
+
+<div class="os-field" data-label="Title">
+<div class="os-label"><label for="os-title">Title</label> <span class="os-req">(required)</span>
+<details class="os-help"><summary aria-label="About the title">?</summary><div>The title as you'd like it to appear. For a translation, give the original's title too, in its own language and script if you can.</div></details></div>
+[text* os-title id:os-title maxlength:256]
+</div>
+
+<div class="os-field" data-label="Kind of work">
+<div class="os-label"><label for="os-kind">What kind of work is it?</label> <span class="os-opt">(optional)</span></div>
+[select os-kind id:os-kind include_blank "A single prayer, blessing, poem, or piyyut" "A collection of sources (source sheet)" "A reading from the Tanakh (Torah, haftarah, megillah)" "Another reading or study text" "A whole book: scan of a printed edition" "A whole book: digital edition" "An essay, artwork, ketubah, or other related work" "A font" "Something else"]
+</div>
+
+<div class="os-when os-callout" data-when="os-kind" data-is="A font">
+<p>Thank you! Fonts on the site are shared under the <a href="https://openfontlicense.org/" target="_blank" rel="noopener">SIL Open Font License</a> or the GPL with font exception; you can choose the OFL in the Sharing step. Please include your source files (.sfd, .glyphs, .designspace, or a zipped UFO) along with the built fonts.</p>
+</div>
+
+<div class="os-field" data-label="Description">
+<div class="os-label"><label for="os-description">Describe this work</label> <span class="os-req">(required)</span>
+<details class="os-help"><summary aria-label="About the description">?</summary><div>What is it, when is it used, and what moved you to make or share it? Anything you write here may become the introduction to your post. Our <a href="https://opensiddur.org/help/style-guide/" data-lightbox-type="iframe" target="_blank" rel="noopener">style guide</a> has suggestions (all voluntary).</div></details></div>
+[textarea* os-description id:os-description maxlength:2400 x6]
+</div>
+
+<div class="os-field" data-label="Origin">
+<div class="os-label">How did this work come about? <span class="os-req">(required)</span>
+<details class="os-help"><summary aria-label="About origin">?</summary><div>We can only publish work that is in the Public Domain or shared under an open content license by the people who hold its copyright. Our <a href="https://opensiddur.org/about-this-project/policies/copyright-policy/" data-lightbox-type="iframe" target="_blank" rel="noopener">copyright policy</a> explains more. Not sure? <a href="https://opensiddur.org/contact/" target="_blank" rel="noopener">Ask us</a>.</div></details></div>
+[radio os-origin use_label_element "I made it: I'm its creator or copyright steward" "It's my translation, transcription, or adaptation of a Public Domain work" "It's my translation or adaptation of someone else's openly licensed (Creative Commons) work"]
+</div>
+
+<div class="os-when os-subfields" data-when="os-origin" data-is="It's my">
+<div class="os-field" data-label="Original work">
+<div class="os-label"><label for="os-source-work">The original work and its author</label> <span class="os-req">(required)</span>
+<details class="os-help"><summary aria-label="About the original">?</summary><div>Title, author, and edition or year, e.g. <em>Seder Rav Amram Gaon, ed. Frumkin, Jerusalem 1912</em>.</div></details></div>
+[text os-source-work id:os-source-work maxlength:512]
+</div>
+<div class="os-field" data-label="Link to the original">
+<div class="os-label"><label for="os-source-url">A link to the original or a scan of it</label> <span class="os-opt">(optional)</span></div>
+[url os-source-url id:os-source-url placeholder "https://"]
+</div>
+</div>
+
+<div class="os-when os-subfields" data-when="os-origin" data-is="It's my translation or adaptation of someone">
+<div class="os-field" data-label="Original's license">
+<div class="os-label"><label for="os-source-license">The original's license</label> <span class="os-req">(required)</span></div>
+[select os-source-license id:os-source-license include_blank "CC0 / Public Domain dedication" "CC BY" "CC BY-SA" "Another license (please say in the description)"]
+</div>
+<div class="os-field" data-label="Endorsed by the original's creator?">
+<div class="os-label"><label for="os-endorsed">Has the original's creator <a href="https://questioncopyright.org/creator_endorsed.html" target="_blank" rel="noopener">endorsed</a> your version?</label> <span class="os-opt">(optional)</span></div>
+[select os-endorsed id:os-endorsed include_blank "Yes" "No" "I haven't asked"]
+</div>
+</div>
+
+<div class="os-field" data-label="Composed">
+<div class="os-label"><label for="os-date-composed">When was it first composed?</label> <span class="os-req">(required)</span>
+<details class="os-help"><summary aria-label="About dates">?</summary><div>A year, or a range if you aren't sure: <em>2019</em>, <em>c. 1750–1800</em>, <em>13th century</em>. For a translation, this is when the original was composed.</div></details></div>
+[text* os-date-composed id:os-date-composed maxlength:128]
+</div>
+
+<div class="os-when" data-when="os-origin" data-is="It's my">
+<div class="os-field" data-label="Translated / transcribed">
+<div class="os-label"><label for="os-date-translated">When did you make your translation or transcription?</label> <span class="os-opt">(optional)</span></div>
+[text os-date-translated id:os-date-translated maxlength:128]
+</div>
+</div>
+
+<div class="os-field" data-label="Made for / where">
+<div class="os-label"><label for="os-provenance">Who was it made for, and where?</label> <span class="os-opt">(optional)</span>
+<details class="os-help"><summary aria-label="About provenance">?</summary><div>A community, occasion, or person, and a city or region, e.g. <em>for our havurah's Tu Bishvat seder, Philadelphia</em>.</div></details></div>
+[text os-provenance id:os-provenance maxlength:256]
+</div>
+
+<div class="os-field" data-label="Languages">
+<div class="os-label"><label for="os-languages">Language(s)</label> <span class="os-opt">(optional)</span></div>
+[text os-languages id:os-languages maxlength:256 placeholder "e.g. Hebrew, English, Yiddish"]
+</div>
+
+<div class="os-field" data-label="Published before">
+<div class="os-label"><label for="os-previously">Was it published before? Where?</label> <span class="os-opt">(optional)</span></div>
+[text os-previously id:os-previously maxlength:512]
+</div>
+</fieldset>
+
+<!-- ───────────────────── STEP 3 · FINDING IT ───────────────────── -->
+<fieldset class="os-step" data-title="Finding it">
+<legend>Help readers find it</legend>
+
+<div class="os-field" data-label="Categories">
+<div class="os-label"><label for="os-categories">Where should it go on the site?</label> <span class="os-opt">(optional)</span>
+<details class="os-help"><summary aria-label="About categories">?</summary><div>Start typing (a holiday, a time of day, a life event, a prayer's name) and pick from our existing categories. Separate several with semicolons. Suggest a new one if nothing fits; the editors make the final choice.</div></details></div>
+[text os-categories id:os-categories class:os-suggest class:os-suggest-categories maxlength:1000]
+</div>
+
+<div class="os-field" data-label="Tags">
+<div class="os-label"><label for="os-tags">Tags</label> <span class="os-opt">(optional)</span>
+<details class="os-help"><summary aria-label="About tags">?</summary><div>Themes, people, places, or traditions your work touches on. Start typing to see tags already in use; new tags are welcome. Separate them with semicolons.</div></details></div>
+[text os-tags id:os-tags class:os-suggest class:os-suggest-tags maxlength:1000]
+</div>
+
+<div class="os-field" data-label="Featured image">
+<div class="os-label"><label for="os-image-url">A featured image</label> <span class="os-opt">(optional)</span>
+<details class="os-help"><summary aria-label="About the featured image">?</summary><div>A link to an image that says something about your work's inner meaning. It appears when the post is shared on social media. Public Domain or openly licensed images are preferred, and we don't publish AI-generated images. Made your own? Add it to your files in the previous step. If you leave this blank, we'll choose one.</div></details></div>
+[url os-image-url id:os-image-url placeholder "https://"]
+</div>
+</fieldset>
+
+<!-- ───────────────────── STEP 4 · SHARING ───────────────────── -->
+<fieldset class="os-step" data-title="Sharing">
+<legend>How you're sharing it</legend>
+
+<div class="os-field" data-label="License">
+<div class="os-label">Open content license <span class="os-req">(required)</span>
+<details class="os-help"><summary aria-label="About the licenses">?</summary><div>Each choice legally guarantees that your work stays free for others to share and adapt.<ul>
+<li><strong>CC BY-SA</strong> (our default): others may reuse and adapt it with credit, and must share their adaptations under the same license.</li>
+<li><strong>CC BY</strong>: others may reuse and adapt it with credit, under any terms.</li>
+<li><strong>CC0</strong>: you give up all rights and dedicate it to the Public Domain.</li>
+<li><strong>SIL OFL</strong>: the standard open license for fonts.</li></ul>
+Unsure? Try our <a href="https://opensiddur.org/help/decision-tree-for-choosing-freelibre-licenses-for-cultural-and-technological-work/" data-lightbox-type="iframe" target="_blank" rel="noopener">decision tree for choosing a license</a>.</div></details></div>
+[radio os-license use_label_element default:2 "Creative Commons Zero (CC0): a Public Domain dedication" "Creative Commons Attribution-ShareAlike (CC BY-SA 4.0 International)" "Creative Commons Attribution (CC BY 4.0 International)" "SIL Open Font License 1.1 (fonts only)"]
+</div>
+
+<div class="os-field" data-label="Credit">
+<div class="os-label">Credit <span class="os-req">(required)</span>
+<details class="os-help"><summary aria-label="About credit">?</summary><div>Credit is recorded for you in the Open Siddur Project's database and shown with your work. Choosing to stay anonymous transfers your copyright to the Open Siddur Project.</div></details></div>
+[radio os-attribution use_label_element default:1 "Credit me by name" "Keep me anonymous (transfers my copyright to the Open Siddur Project)"]
+</div>
+
+<div class="os-field" data-label="Publish on">
+<div class="os-label"><label for="os-publish-date">Publish it on a particular date?</label> <span class="os-opt">(optional; otherwise as soon as it's ready)</span></div>
+[date os-publish-date id:os-publish-date]
+</div>
+
+<div class="os-field os-checks" data-label="Confirmations">
+[acceptance os-no-ai] I confirm that none of this work was generated by an AI or LLM prompt, and that I have carefully proofread any machine translation or transcription in it. [/acceptance]
+[acceptance os-terms] I agree to the <a href="https://opensiddur.org/about-this-project/policies/terms-of-use/" data-lightbox-type="iframe" target="_blank" rel="noopener">terms of use</a> and <a href="https://opensiddur.org/about-this-project/policies/copyright-policy/" data-lightbox-type="iframe" target="_blank" rel="noopener">copyright policy</a>, and I have the right to share this work under the license I chose. [/acceptance]
+</div>
+</fieldset>
+
+<!-- ─────────── STEP 5 · YOUR PROFILE (new contributors, or by request) ─────────── -->
+<fieldset class="os-step" data-title="Your profile" data-when="os-status|os-update-profile" data-is="This is my first|I'd also like">
+<legend>Your contributor profile</legend>
+<p class="os-intro">Your profile appears in a box beneath your work and in our index of authors and contributors. Everything here is optional.</p>
+
+<div class="os-field" data-label="Bio">
+<div class="os-label"><label for="os-bio">A short bio</label> <span class="os-opt">(3 to 5 sentences)</span></div>
+[textarea os-bio id:os-bio maxlength:1500 x4]
+</div>
+
+<div class="os-field" data-label="Photo" data-review="files">
+<div class="os-label">A photo or image of you <span class="os-opt">(at least 300×300 px; a headshot is best)</span></div>
+[dropuploader dropuploader-597 limit:5242880 filetypes:jpg|jpeg|png|webp|zip]
+</div>
+
+<div class="os-field" data-label="Website">
+<div class="os-label"><label for="os-website">Your website or project page</label></div>
+[url os-website id:os-website placeholder "https://"]
+</div>
+
+<div class="os-field" data-label="Promotion or appeal">
+<div class="os-label"><label for="os-promotion">Anything to promote, or an appeal for support?</label>
+<details class="os-help"><summary aria-label="About promotion">?</summary><div>A project, business, or organization, with links where people can donate or learn more (e.g. Patreon or PayPal). We'll include it with your work.</div></details></div>
+[textarea os-promotion id:os-promotion maxlength:1500 x3]
+</div>
+</fieldset>
+
+<!-- ───────────────────── STEP 6 · REVIEW & SEND ───────────────────── -->
+<fieldset class="os-step" data-title="Review &amp; send">
+<legend>Review and send</legend>
+<div class="os-review" aria-live="polite"></div>
+
+<div class="os-field" data-label="Spam check">
+<div class="os-label"><label for="os-quiz">One last thing, to keep out spambots: type the number seven.</label></div>
+[quiz os-quiz id:os-quiz size:10 "Type the number seven|7"]
+</div>
+
+<p class="os-note">You'll get a receipt by email. Questions? Use our <a href="https://opensiddur.org/contact/" target="_blank" rel="noopener">contact form</a>.</p>
+[submit "Share my work"]
+</fieldset>
+
+<div class="os-step-nav" hidden>
+<button type="button" class="os-back">← Back</button>
+<button type="button" class="os-next">Next →</button>
+</div>
+
+<!--[dropuploader_message "Files are uploading > > >"]-->

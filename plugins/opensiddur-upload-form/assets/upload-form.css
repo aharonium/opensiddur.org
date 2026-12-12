@@ -1,0 +1,261 @@
+/* Open Siddur Upload Form. Inherits the theme's fonts and link colors. */
+.os-upload {
+	--os-accent: #8a5a00;
+	--os-line: #d8d2c4;
+	--os-soft: #faf7ef;
+	--os-muted: #6b665c;
+	--os-bad: #b3261e;
+	max-width: 46em;
+}
+.os-upload [hidden] { display: none !important; }
+
+.os-upload fieldset.os-step {
+	border: 1px solid var(--os-line);
+	border-radius: 8px;
+	padding: 1.2em 1.4em 1.4em;
+	margin: 0 0 1.5em;
+	background: #fff;
+}
+.os-upload fieldset.os-step > legend {
+	font-size: 1.25em;
+	font-weight: bold;
+	padding: 0 .4em;
+	outline: none;
+}
+.os-upload.os-steps-on fieldset.os-step { margin-bottom: 1em; }
+
+/* progress */
+.os-upload .os-progress ol {
+	list-style: none;
+	margin: 0 0 1em;
+	padding: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: .4em;
+	counter-reset: none;
+}
+.os-upload .os-progress li { margin: 0; padding: 0; }
+.os-upload .os-progress li::before { content: none; }
+.os-upload .os-progress button {
+	font: inherit;
+	font-size: .88em;
+	padding: .3em .8em;
+	border-radius: 999px;
+	border: 1px solid var(--os-line);
+	background: #fff;
+	color: var(--os-muted);
+	cursor: pointer;
+}
+.os-upload .os-progress li.is-done button { color: inherit; border-color: var(--os-accent); }
+.os-upload .os-progress li.is-current button {
+	background: var(--os-accent);
+	border-color: var(--os-accent);
+	color: #fff;
+	font-weight: bold;
+}
+.os-upload .os-progress button:disabled { cursor: default; opacity: .65; }
+.os-upload .os-progress li.is-current button:disabled { opacity: 1; }
+
+/* fields */
+.os-upload .os-field { margin: 0 0 1.25em; }
+.os-upload .os-label { margin: 0 0 .35em; font-weight: bold; line-height: 1.4; }
+.os-upload .os-label label { font-weight: bold; }
+.os-upload .os-req,
+.os-upload .os-opt { font-weight: normal; font-size: .85em; color: var(--os-muted); }
+.os-upload .os-field input[type=text],
+.os-upload .os-field input[type=email],
+.os-upload .os-field input[type=url],
+.os-upload .os-field input[type=date],
+.os-upload .os-field select,
+.os-upload .os-field textarea {
+	width: 100%;
+	box-sizing: border-box;
+	padding: .45em .6em;
+	border: 1px solid #bdb6a6;
+	border-radius: 4px;
+	font: inherit;
+	background: #fff;
+}
+.os-upload .os-field input[type=date] { width: auto; }
+.os-upload .os-field input:focus,
+.os-upload .os-field select:focus,
+.os-upload .os-field textarea:focus {
+	outline: 2px solid var(--os-accent);
+	outline-offset: 1px;
+}
+.os-upload .wpcf7-radio,
+.os-upload .wpcf7-checkbox { display: block; }
+.os-upload .wpcf7-radio .wpcf7-list-item,
+.os-upload .wpcf7-checkbox .wpcf7-list-item { display: block; margin: .25em 0; }
+.os-upload .wpcf7-list-item label { font-weight: normal; cursor: pointer; }
+.os-upload .os-checks .wpcf7-acceptance { display: block; margin: .5em 0; }
+.os-upload .os-checks .wpcf7-list-item { margin: 0; }
+
+.os-upload .os-note { font-size: .9em; color: var(--os-muted); margin: .4em 0 0; }
+.os-upload .os-intro { color: var(--os-muted); }
+.os-upload .os-subfields {
+	border-left: 3px solid var(--os-line);
+	padding-left: 1em;
+	margin: -.5em 0 1.25em;
+}
+.os-upload .os-callout {
+	background: var(--os-soft);
+	border-left: 3px solid var(--os-accent);
+	padding: .6em 1em;
+	margin: -.5em 0 1.25em;
+	font-size: .95em;
+}
+.os-upload .os-callout p { margin: 0; }
+
+/* validation */
+.os-upload .os-js-invalid input,
+.os-upload .os-js-invalid select,
+.os-upload .os-js-invalid textarea { border-color: var(--os-bad); }
+.os-upload .wpcf7-not-valid-tip { color: var(--os-bad); font-size: .9em; display: block; margin-top: .25em; }
+
+/* help tips */
+.os-upload details.os-help {
+	display: inline-block;
+	position: relative;
+	font-weight: normal;
+	vertical-align: baseline;
+	margin-left: .25em;
+}
+.os-upload details.os-help > summary {
+	list-style: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 1.35em;
+	height: 1.35em;
+	border-radius: 50%;
+	border: 1px solid var(--os-accent);
+	color: var(--os-accent);
+	font-size: .8em;
+	font-weight: bold;
+	cursor: pointer;
+	user-select: none;
+}
+.os-upload details.os-help > summary::-webkit-details-marker { display: none; }
+.os-upload details.os-help[open] > summary { background: var(--os-accent); color: #fff; }
+.os-upload details.os-help > div {
+	position: absolute;
+	z-index: 30;
+	top: 1.7em;
+	left: -.5em;
+	width: min(26em, 80vw);
+	padding: .75em 1em;
+	background: var(--os-soft);
+	border: 1px solid var(--os-line);
+	border-radius: 6px;
+	box-shadow: 0 4px 14px rgba(0, 0, 0, .12);
+	font-size: .92em;
+	line-height: 1.5;
+	font-weight: normal;
+}
+.os-upload details.os-help ul { margin: .5em 0; padding-left: 1.2em; }
+@media (max-width: 640px) {
+	.os-upload details.os-help { position: static; }
+	.os-upload details.os-help > div { position: absolute; left: 1em; right: 1em; width: auto; }
+	.os-upload .os-label { position: relative; }
+}
+
+/* step buttons */
+.os-upload .os-step-nav {
+	display: flex;
+	justify-content: space-between;
+	gap: 1em;
+	margin: 0 0 1em;
+}
+.os-upload .os-step-nav .os-next { margin-left: auto; }
+.os-upload .os-step-nav button,
+.os-upload .os-again,
+.os-upload input.wpcf7-submit {
+	font: inherit;
+	padding: .55em 1.3em;
+	border-radius: 6px;
+	border: 1px solid var(--os-accent);
+	background: #fff;
+	color: var(--os-accent);
+	cursor: pointer;
+}
+.os-upload .os-step-nav .os-next,
+.os-upload input.wpcf7-submit {
+	background: var(--os-accent);
+	color: #fff;
+	font-weight: bold;
+}
+
+/* review */
+.os-upload .os-review section { border-bottom: 1px solid var(--os-line); padding: .4em 0 .6em; }
+.os-upload .os-review h4 { margin: .4em 0; display: flex; align-items: center; gap: .6em; }
+.os-upload .os-review .os-edit {
+	font: inherit;
+	font-size: .8em;
+	font-weight: normal;
+	padding: .1em .6em;
+	border: 1px solid var(--os-line);
+	border-radius: 4px;
+	background: #fff;
+	cursor: pointer;
+}
+.os-upload .os-review dl {
+	display: grid;
+	grid-template-columns: minmax(8em, 30%) 1fr;
+	gap: .2em 1em;
+	margin: 0;
+}
+.os-upload .os-review dt { color: var(--os-muted); }
+.os-upload .os-review dd { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+	.os-upload .os-review dl { grid-template-columns: 1fr; }
+	.os-upload .os-review dd { margin-bottom: .4em; }
+}
+
+/* suggestions */
+.os-upload .os-suggest-holder { position: relative; display: block; }
+.os-upload .os-suggest-list {
+	position: absolute;
+	z-index: 40;
+	left: 0;
+	right: 0;
+	top: 100%;
+	max-height: 18em;
+	overflow-y: auto;
+	margin: 2px 0 0;
+	padding: .2em 0;
+	list-style: none;
+	background: #fff;
+	border: 1px solid #bdb6a6;
+	border-radius: 4px;
+	box-shadow: 0 6px 16px rgba(0, 0, 0, .14);
+}
+.os-upload .os-suggest-list li {
+	margin: 0;
+	padding: .35em .7em;
+	cursor: pointer;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0 .6em;
+}
+.os-upload .os-suggest-list li::before { content: none; }
+.os-upload .os-suggest-list li[aria-selected=true],
+.os-upload .os-suggest-list li:hover { background: var(--os-soft); }
+.os-upload .os-s-path { font-size: .82em; color: var(--os-muted); order: 3; flex-basis: 100%; }
+.os-upload .os-s-count { font-size: .8em; color: var(--os-muted); margin-left: auto; }
+.os-upload .os-suggest-none { color: var(--os-muted); font-style: italic; cursor: default; }
+
+/* after sending */
+.os-upload.os-done fieldset.os-step,
+.os-upload.os-done .os-step-nav,
+.os-upload.os-done .os-progress { display: none !important; }
+.os-upload .os-done-panel {
+	display: none;
+	background: var(--os-soft);
+	border: 1px solid var(--os-line);
+	border-radius: 8px;
+	padding: 1.2em 1.4em;
+	outline: none;
+}
+.os-upload.os-done .os-done-panel { display: block; }
