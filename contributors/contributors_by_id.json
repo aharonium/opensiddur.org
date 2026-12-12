@@ -1717,8 +1717,9 @@
         "first_name": "Isaac Seligman",
         "last_name": "Baer",
         "base_name": "isaac seligman baer",
-        "post_count": 12,
+        "post_count": 13,
         "post_ids": [
+            70399,
             7547,
             3276,
             62845,
@@ -1741,7 +1742,7 @@
         "author_id": 84,
         "profile_page_link": "https:\/\/opensiddur.org\/profile\/isaac-seligman-baer",
         "status": "inactive",
-        "last_active": "2026-10-08 23:19:42",
+        "last_active": "2026-12-10 21:20:37",
         "role_label": null,
         "sibling_ids": []
     },
@@ -2484,9 +2485,9 @@
         "base_name": "aharon n. varady",
         "post_count": 1734,
         "post_ids": [
-            70356,
-            70370,
             70374,
+            70370,
+            70356,
             69617,
             67437,
             67449,
@@ -8181,9 +8182,9 @@
         "base_name": "the congressional record",
         "post_count": 375,
         "post_ids": [
-            70356,
-            70370,
             70374,
+            70370,
+            70356,
             67437,
             67449,
             67456,
@@ -36565,8 +36566,9 @@
         "first_name": "Aharon N.",
         "last_name": "Varady",
         "base_name": "aharon n. varady",
-        "post_count": 165,
+        "post_count": 166,
         "post_ids": [
+            70399,
             70387,
             177,
             64490,
@@ -36742,7 +36744,7 @@
         "author_id": 2241,
         "profile_page_link": "https:\/\/opensiddur.org\/profile\/aharon-varady-digital-imaging",
         "status": "active",
-        "last_active": "2026-12-10 16:12:56",
+        "last_active": "2026-12-10 21:20:37",
         "role_label": "digital imaging and document preparation",
         "sibling_ids": [
             455,
