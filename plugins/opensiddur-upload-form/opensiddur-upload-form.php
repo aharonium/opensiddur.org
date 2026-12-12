@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Open Siddur Upload Form
  * Description:       Companion to the Contact Form 7 upload form on opensiddur.org: splits it into steps, shows and hides conditional questions, suggests existing categories and tags, and checks conditional answers on the server.
- * Version:           1.0.5
+ * Version:           1.0.6
  * Requires at least: 6.4
  * Requires PHP:      8.0
  * Requires Plugins:  contact-form-7
@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
 
 final class OS_Upload_Form {
 
-	const VERSION    = '1.0.5';
+	const VERSION    = '1.0.6';
 	const MARKER     = 'os-upload-form';           // name of the hidden field that identifies the form
 	const CRON_HOOK  = 'os_upload_form_build_terms';
 	const OPT_VER    = 'os_upload_form_terms_ver';

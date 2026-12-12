@@ -10,6 +10,7 @@
 	--os-input-bg: #ffffff;
 	--os-input-border: #bdb6a6;
 	max-width: 46em;
+	text-align: left;
 }
 html[data-theme="dark"] .os-upload {
 	--os-accent: #F8991D;
@@ -179,8 +180,8 @@ html .os-upload input.wpcf7-submit.os-btn.os-btn {
 .os-upload .os-step-nav .os-next,
 .os-upload input.wpcf7-submit { font-weight: bold; }
 
-/* the spam check: the question is already in the label above */
-.os-upload .wpcf7-quiz-label { display: none; }
+/* the spam check: Contact Form 7 puts its question in a label around the answer box */
+.os-upload .wpcf7-quiz-label { display: block; font-weight: bold; margin: 0 0 .35em; line-height: 1.4; }
 .os-upload .os-field input.wpcf7-quiz { width: 6em; }
 
 /* review */
