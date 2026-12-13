@@ -77,13 +77,22 @@ class OST_Frontend {
 		echo '<div class="ost-tasks" data-ost-tasks>';
 
 		if ( 'yes' === $atts['show_filters'] && $tasks ) {
-			$used = array();
+			$used  = array();
+			$leads = array();
+			$help  = false;
 			foreach ( $tasks as $t ) {
 				if ( ! empty( $t['category'] ) ) {
 					$used[ $t['category'] ] = OST_Store::category_name( $t['category'] );
 				}
+				$name = trim( $t['lead']['name'] ?? '' );
+				if ( '' === $name ) {
+					$help = true;
+				} else {
+					$leads[ $name ] = true;
+				}
 			}
 			asort( $used, SORT_NATURAL | SORT_FLAG_CASE );
+			ksort( $leads, SORT_NATURAL | SORT_FLAG_CASE );
 			$uid = wp_unique_id( 'ost-' );
 			echo '<div class="ost-filters">';
 			printf( '<label for="%1$s-q">%2$s</label> <input type="search" id="%1$s-q" data-ost-search placeholder="%3$s">', esc_attr( $uid ), esc_html__( 'Search', 'opensiddur-tasks' ), esc_attr__( 'Search task titles', 'opensiddur-tasks' ) );
@@ -94,10 +103,33 @@ class OST_Frontend {
 				}
 				echo '</select>';
 			}
-			if ( $active_view ) {
-				printf( ' <label class="ost-check"><input type="checkbox" data-ost-helpwanted> %s</label>', esc_html__( 'Help wanted only', 'opensiddur-tasks' ) );
+			if ( count( $leads ) + ( $help ? 1 : 0 ) > 1 ) {
+				printf( ' <label for="%1$s-l">%2$s</label> <select id="%1$s-l" data-ost-lead><option value="">%3$s</option>', esc_attr( $uid ), esc_html__( 'Lead', 'opensiddur-tasks' ), esc_html__( 'All', 'opensiddur-tasks' ) );
+				if ( $help ) {
+					printf( '<option value="__none">%s</option>', esc_html__( 'Help wanted (no lead yet)', 'opensiddur-tasks' ) );
+				}
+				foreach ( array_keys( $leads ) as $name ) {
+					printf( '<option value="%s">%s</option>', esc_attr( mb_strtolower( $name ) ), esc_html( $name ) );
+				}
+				echo '</select>';
 			}
 			echo '</div>';
+
+			// Legend: what each category shown here means (only those with a description).
+			$legend = array();
+			foreach ( $used as $slug => $name ) {
+				$desc = OST_Store::category_description( $slug );
+				if ( '' !== $desc ) {
+					$legend[ $name ] = $desc;
+				}
+			}
+			if ( $legend ) {
+				echo '<details class="ost-legend"><summary>' . esc_html__( 'What the categories mean', 'opensiddur-tasks' ) . '</summary><dl>';
+				foreach ( $legend as $name => $desc ) {
+					printf( '<dt>%s</dt><dd>%s</dd>', esc_html( $name ), esc_html( $desc ) );
+				}
+				echo '</dl></details>';
+			}
 		}
 
 		if ( ! $tasks ) {
@@ -138,10 +170,10 @@ class OST_Frontend {
 				$has_more = '' !== $desc || ! empty( $t['related_url'] ) || ! empty( $t['requested_by'] );
 				// Each task is its own <tbody>: its row plus its description row sort, filter and stripe together.
 				printf(
-					'<tbody class="ost-task%s" data-category="%s" data-helpwanted="%s" data-title="%s"><tr class="ost-task-row">',
+					'<tbody class="ost-task%s" data-category="%s" data-lead="%s" data-title="%s"><tr class="ost-task-row">',
 					$i % 2 ? ' ost-alt' : '',
 					esc_attr( $t['category'] ?? '' ),
-					'' === $lead ? '1' : '0',
+					'' === $lead ? '__none' : esc_attr( mb_strtolower( $lead ) ),
 					esc_attr( mb_strtolower( $t['title'] ) )
 				);
 				if ( $active_view ) {
@@ -160,7 +192,17 @@ class OST_Frontend {
 				}
 				echo '</td>';
 
-				printf( '<td class="ost-col-category" data-sort="%s">%s</td>', esc_attr( mb_strtolower( $catname ) ), esc_html( $catname ) );
+				$catdesc = OST_Store::category_description( $t['category'] ?? '' );
+				if ( '' !== $catdesc ) {
+					printf(
+						'<td class="ost-col-category" data-sort="%s"><span class="ost-cat" title="%s" tabindex="0">%s</span></td>',
+						esc_attr( mb_strtolower( $catname ) ),
+						esc_attr( $catdesc ),
+						esc_html( $catname )
+					);
+				} else {
+					printf( '<td class="ost-col-category" data-sort="%s">%s</td>', esc_attr( mb_strtolower( $catname ) ), esc_html( $catname ) );
+				}
 
 				echo '<td class="ost-col-lead" data-sort="' . esc_attr( '' === $lead ? '~' : mb_strtolower( $lead ) ) . '">';
 				if ( '' === $lead ) {

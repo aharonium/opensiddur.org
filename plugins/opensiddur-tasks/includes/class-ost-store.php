@@ -294,6 +294,16 @@ class OST_Store {
 		return is_array( $cats ) && $cats ? $cats : self::default_categories();
 	}
 
+	/** What a category means, for tooltips and the legend ('' if not set). */
+	public static function category_description( string $slug ): string {
+		foreach ( self::categories() as $c ) {
+			if ( $c['slug'] === $slug ) {
+				return (string) ( $c['description'] ?? '' );
+			}
+		}
+		return '';
+	}
+
 	public static function category_name( string $slug ): string {
 		foreach ( self::categories() as $c ) {
 			if ( $c['slug'] === $slug ) {

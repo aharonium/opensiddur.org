@@ -150,6 +150,29 @@ html[data-theme="dark"] .ost-form-wrap {
 .ost-status-done { color: var(--os-good); }
 .ost-request-link { margin-top: 1em; }
 
+/* Category meanings: tooltip on the name, and a legend above the list */
+.ost-cat { border-bottom: 1px dotted var(--os-muted); cursor: help; }
+.ost-cat:focus-visible { outline: 2px solid var(--os-accent); outline-offset: 2px; }
+.ost-legend { margin: 0 0 1em; }
+.ost-legend summary { cursor: pointer; color: var(--os-accent); }
+.ost-legend dl {
+	display: grid;
+	grid-template-columns: minmax(9em, max-content) 1fr;
+	gap: .3em 1.2em;
+	margin: .6em 0 0;
+	padding: .8em 1em;
+	background: var(--os-soft);
+	border: 1px solid var(--os-line);
+	border-radius: 6px;
+	font-size: .95em;
+}
+.ost-legend dt { font-weight: bold; }
+.ost-legend dd { margin: 0; }
+@media (max-width: 640px) {
+	.ost-legend dl { grid-template-columns: 1fr; }
+	.ost-legend dd { margin-bottom: .4em; }
+}
+
 @media (max-width: 700px) {
 	.ost-col-category,
 	.ost-col-submitted { display: none; }

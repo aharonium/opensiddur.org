@@ -349,7 +349,11 @@ class OST_Tasks_Table extends WP_List_Table {
 	}
 
 	protected function column_category( $item ) {
-		return esc_html( OST_Store::category_name( $item['category'] ?? '' ) );
+		$slug = $item['category'] ?? '';
+		$desc = OST_Store::category_description( $slug );
+		return $desc
+			? '<span title="' . esc_attr( $desc ) . '" style="border-bottom:1px dotted;cursor:help">' . esc_html( OST_Store::category_name( $slug ) ) . '</span>'
+			: esc_html( OST_Store::category_name( $slug ) );
 	}
 
 	protected function column_lead( $item ) {
