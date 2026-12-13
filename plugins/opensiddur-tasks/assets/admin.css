@@ -1,0 +1,30 @@
+.wp-list-table .column-order { width: 6.5em; }
+.wp-list-table .column-visible { width: 4.5em; text-align: center; }
+.wp-list-table .column-cb + .column-order { white-space: nowrap; }
+.ost-move a { text-decoration: none; display: inline-block; padding: 0 .2em; font-size: 1.15em; }
+.ost-move a:hover { color: #135e96; }
+.ost-help-wanted { color: #996800; }
+.ost-status-in_progress { font-weight: 600; }
+.ost-status-stalled { color: #b32d2e; }
+.ost-status-done { color: #00a32a; }
+.ost-status-declined { color: #8c8f94; }
+.ost-excerpt { margin: .2em 0 0; color: #50575e; }
+
+.ost-request-box { background: #fff; border: 1px solid #c3c4c7; border-inline-start: 4px solid #72aee6; padding: .5em 1.2em 1em; max-width: 60em; margin: 1em 0; }
+.ost-request-box dl { display: grid; grid-template-columns: 11em 1fr; gap: .3em 1em; margin: 0; }
+.ost-request-box dt { font-weight: 600; }
+.ost-request-box dd { margin: 0; }
+.ost-request-actions .button-link-delete { margin-inline-start: 1em; }
+.ost-status-table th { width: 14em; }
+
+/* Quick edit and bulk fields */
+.wp-list-table.tasks > tbody > tr:nth-child(odd) { background: #fff; }
+.wp-list-table.tasks > tbody > tr:nth-child(4n+1) { background: #f6f7f7; }
+.ost-quick-row td { background: #f0f6fc; border-inline-start: 4px solid #72aee6; }
+.ost-quick-fields { margin: 0; padding: .3em .2em; }
+.ost-quick-fields legend { font-weight: 600; margin-bottom: .4em; }
+.ost-quick-fields > label { display: block; margin-bottom: .6em; }
+.ost-quick-line { display: flex; flex-wrap: wrap; gap: .6em 1.4em; align-items: center; }
+.ost-bulk-fields { clear: both; padding: .5em 0 .2em; display: flex; flex-wrap: wrap; gap: .4em .6em; align-items: center; }
+.ost-bulk-all { margin-inline-start: .6em; }
+.ost-lead-input { min-width: 20em; }

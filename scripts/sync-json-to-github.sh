@@ -18,7 +18,8 @@
 #   4. copies in posts.json, categories.json, tags.json and
 #      contributors_by_id.json, which WP-Cron already rebuilds every night;
 #   5. copies in the Hebrew Fonts page's data files (fonts.json,
-#      positioning-results.json, coverage-results.json);
+#      positioning-results.json, coverage-results.json), and the public task
+#      list (tasks.json) kept by the Open Siddur Project Tasks plugin;
 #   6. commits whatever changed and pushes it to GitHub.
 #
 # The push uses the server's GitHub deploy key (~/.ssh), which never goes
@@ -124,9 +125,18 @@ fi
         copy_if_changed "$FONTDATA/$f" "plugins/custom-fonts-display/data/$f"
     done
 
+    #    The project task list (opensiddur-tasks plugin). Only tasks.json:
+    #    requests.json, beside it, holds visitors' contact details and stays
+    #    on the server.
+    if [ -f "$UPLOADS/opensiddur-tasks/tasks.json" ]; then
+        mkdir -p tasks
+        copy_if_changed "$UPLOADS/opensiddur-tasks/tasks.json" "tasks/tasks.json"
+    fi
+
     # 6. Commit and push
     git add -A -- posts pages contributors "categories and tags" \
         theme/theme.txt theme/widgets.wie plugins/custom-fonts-display/data
+    [ -f tasks/tasks.json ] && git add -- tasks/tasks.json
     if git diff --cached --quiet; then
         echo "No changes to commit." >> "$LOG"
     else
