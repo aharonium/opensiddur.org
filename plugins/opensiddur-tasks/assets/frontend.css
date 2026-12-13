@@ -1,0 +1,217 @@
+/* Open Siddur Project Tasks — public styles.
+   Matches the upload form (opensiddur-upload-form): same colours, field boxes and
+   dark-mode switch; buttons use the theme's shared .os-btn styles. */
+
+.ost-tasks,
+.ost-form-wrap {
+	--os-accent: #3F32DF;
+	--os-line: #d8d2c4;
+	--os-soft: #faf7ef;
+	--os-muted: #6b665c;
+	--os-bad: #b3261e;
+	--os-good: #1e7b34;
+	--os-panel: #ffffff;
+	--os-input-bg: #ffffff;
+	--os-input-border: #bdb6a6;
+	--ost-stripe: rgba(120, 110, 90, .07);
+	text-align: left;
+}
+html[data-theme="dark"] .ost-tasks,
+html[data-theme="dark"] .ost-form-wrap {
+	--os-accent: #F8991D;
+	--os-line: #555555;
+	--os-soft: #2a2a2a;
+	--os-muted: #b0aaa0;
+	--os-bad: #ff8a80;
+	--os-good: #7fd18b;
+	--os-panel: transparent;
+	--os-input-bg: #1b1b1b;
+	--os-input-border: #777777;
+	--ost-stripe: rgba(255, 255, 255, .05);
+}
+.ost-tasks [hidden],
+.ost-form-wrap [hidden] { display: none !important; }
+
+/* Shared field look */
+.ost-tasks input[type="search"],
+.ost-tasks select,
+.ost-form-wrap input[type="text"],
+.ost-form-wrap input[type="url"],
+.ost-form-wrap input[type="email"],
+.ost-form-wrap select,
+.ost-form-wrap textarea {
+	box-sizing: border-box;
+	padding: .45em .6em;
+	border: 1px solid var(--os-input-border);
+	border-radius: 4px;
+	font: inherit;
+	color: inherit;
+	background: var(--os-input-bg);
+	line-height: 1.4;
+}
+.ost-tasks input:focus,
+.ost-tasks select:focus,
+.ost-form-wrap input:focus,
+.ost-form-wrap select:focus,
+.ost-form-wrap textarea:focus {
+	outline: 2px solid var(--os-accent);
+	outline-offset: 1px;
+}
+
+/* ------------------------------------------------------------------
+ * Task list
+ * --------------------------------------------------------------- */
+
+.ost-filters {
+	display: flex;
+	flex-wrap: wrap;
+	gap: .5em 1em;
+	align-items: center;
+	margin: 0 0 1em;
+}
+.ost-filters label { font-weight: bold; }
+.ost-filters .ost-check { font-weight: normal; }
+.ost-filters input[type="search"] { min-width: 16em; }
+
+.ost-tasks-table { width: 100%; border-collapse: collapse; }
+.ost-tasks-table th,
+.ost-tasks-table td {
+	padding: .5em .6em;
+	vertical-align: top;
+	text-align: left;
+}
+.ost-tasks-table thead th { border-bottom: 2px solid var(--os-line); }
+.ost-tasks-table th button {
+	all: unset;
+	cursor: pointer;
+	font-weight: bold;
+	white-space: nowrap;
+}
+.ost-tasks-table th button:focus-visible { outline: 2px solid var(--os-accent); outline-offset: 2px; }
+.ost-tasks-table th[aria-sort="ascending"] button::after { content: " ▲"; font-size: .75em; }
+.ost-tasks-table th[aria-sort="descending"] button::after { content: " ▼"; font-size: .75em; }
+
+/* One task = one <tbody>, striped as a unit with its description */
+.ost-tasks-table tbody.ost-task { border-bottom: 1px solid var(--os-line); }
+.ost-tasks-table tbody.ost-alt { background: var(--ost-stripe); }
+
+.ost-col-num {
+	width: 3.5em;
+	min-width: 3.5em;
+	white-space: nowrap;
+	text-align: right !important;
+	letter-spacing: 0;
+	font-variant-numeric: tabular-nums;
+}
+.ost-col-title { width: 50%; }
+.ost-col-submitted,
+.ost-col-completed,
+.ost-col-status { white-space: nowrap; }
+
+.ost-toggle {
+	all: unset;
+	cursor: pointer;
+	display: inline;
+}
+.ost-toggle:focus-visible { outline: 2px solid var(--os-accent); outline-offset: 2px; }
+.ost-toggle:hover { color: var(--os-accent); }
+.ost-arrow::before {
+	content: "▸";
+	display: inline-block;
+	width: 1em;
+}
+.ost-toggle[aria-expanded="true"] .ost-arrow::before { content: "▾"; }
+
+.ost-desc-row td { padding-top: 0; }
+.ost-desc {
+	padding: .2em 1em .6em 1.1em;
+	margin-inline-start: calc(3.5em + 1.2em); /* line up with the task title */
+	border-left: 3px solid var(--os-line);
+	font-size: .95em;
+	max-width: 52em;
+}
+.ost-desc p { margin: .4em 0; }
+.ost-credit { font-style: italic; color: var(--os-muted); }
+.ost-tasks-table:not(:has(.ost-col-num)) .ost-desc { margin-inline-start: 1.2em; }
+
+.ost-help-wanted {
+	display: inline-block;
+	padding: .05em .5em;
+	border-radius: 999px;
+	background: var(--os-soft);
+	border: 1px solid var(--os-accent);
+	color: var(--os-accent);
+	font-size: .85em;
+	white-space: nowrap;
+}
+.ost-volunteer { display: block; font-size: .88em; margin-top: .15em; }
+.ost-status-in_progress { font-weight: bold; }
+.ost-status-stalled { color: var(--os-bad); }
+.ost-status-done { color: var(--os-good); }
+.ost-request-link { margin-top: 1em; }
+
+@media (max-width: 700px) {
+	.ost-col-category,
+	.ost-col-submitted { display: none; }
+	.ost-col-title { width: auto; }
+	.ost-desc { margin-inline-start: 0; }
+}
+
+/* ------------------------------------------------------------------
+ * Request form
+ * --------------------------------------------------------------- */
+
+.ost-form-wrap { max-width: 46em; }
+.ost-request-form > p,
+.ost-request-form fieldset > p { margin: 0 0 1.25em; }
+.ost-request-form label {
+	display: block;
+	font-weight: bold;
+	margin: 0 0 .35em;
+	line-height: 1.4;
+}
+.ost-request-form .ost-check label { font-weight: normal; cursor: pointer; }
+.ost-request-form .ost-check input { margin-right: .4em; }
+.ost-request-form input[type="text"],
+.ost-request-form input[type="url"],
+.ost-request-form select,
+.ost-request-form textarea { width: 100%; }
+.ost-request-form textarea { min-height: 9em; resize: vertical; }
+.ost-request-form fieldset {
+	border: 1px solid var(--os-line);
+	border-radius: 8px;
+	padding: 1.2em 1.4em .4em;
+	margin: 0 0 1.5em;
+	background: var(--os-panel);
+}
+.ost-request-form legend {
+	font-size: 1.25em;
+	font-weight: bold;
+	padding: 0 .4em;
+}
+.ost-hint { display: block; font-size: .9em; font-weight: normal; color: var(--os-muted); margin-top: .35em; }
+.ost-req { font-weight: normal; font-size: .85em; color: var(--os-muted); }
+.ost-hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.ost-volunteer-intro {
+	background: var(--os-soft);
+	border-left: 3px solid var(--os-accent);
+	padding: .6em 1em;
+	font-weight: bold;
+}
+html .ost-request-form .ost-submit .os-btn {
+	padding: .45em 1.3em;
+	font-weight: bold;
+	width: auto;
+	height: auto;
+}
+.ost-form-message {
+	padding: .6em 1em;
+	border-left: 3px solid;
+	border-radius: 4px;
+	margin: 0 0 1.25em;
+	background: var(--os-soft);
+}
+.ost-form-message p { margin: 0; }
+.ost-ok { border-color: var(--os-good); }
+.ost-error { border-color: var(--os-bad); }
+.ost-form-wrap .cf-turnstile { margin: 0 0 1.25em; }
