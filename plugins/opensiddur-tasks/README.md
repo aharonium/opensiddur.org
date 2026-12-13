@@ -46,8 +46,8 @@ Data is stored in two JSON files, not in the WordPress database:
 
 - `[opensiddur_task_request]` — the request form. With `?volunteer=<task id>` in the address it becomes
   a "volunteer for this task" form. The task list links to it that way.
-- `[opensiddur_tasks]` — visible active tasks in priority order, with title search, category and lead filters
-  (the lead filter includes "Help wanted"), sortable columns, and a "What the categories mean" legend. Pointing at a
+- `[opensiddur_tasks]` — visible active tasks in priority order, with title search, and category, lead and status
+  filters (the lead filter includes "Help wanted"), sortable columns, and a "What the categories mean" legend. Pointing at a
   category name shows its meaning too.
   - `status="done"` (or `queued`, `in_progress`, `stalled`, `declined`, `all`)
   - Statuses: Queued, In progress, Stalled (tried and stuck; still shown as active so volunteers can pick it up), Done, Declined.

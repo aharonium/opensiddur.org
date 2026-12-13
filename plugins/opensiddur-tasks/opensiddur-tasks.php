@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Open Siddur Project Tasks
  * Description:       A public request form, an admin-managed task queue, and a [opensiddur_tasks] list shortcode. Data is kept in JSON files (requests.json private, tasks.json public-safe) instead of the database.
- * Version:           0.4.0
+ * Version:           0.4.1
  * Requires at least: 6.4
  * Requires PHP:      8.1
  * Author:            Open Siddur Project
@@ -12,7 +12,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'OST_VERSION', '0.4.0' );
+define( 'OST_VERSION', '0.4.1' );
 define( 'OST_FILE', __FILE__ );
 define( 'OST_DIR', plugin_dir_path( __FILE__ ) );
 define( 'OST_URL', plugin_dir_url( __FILE__ ) );

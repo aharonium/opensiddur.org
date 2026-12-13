@@ -72,6 +72,8 @@ html[data-theme="dark"] .ost-form-wrap {
 .ost-filters label { font-weight: bold; }
 .ost-filters .ost-check { font-weight: normal; }
 .ost-filters input[type="search"] { min-width: 16em; }
+.ost-filter { display: inline-flex; align-items: center; gap: .4em; max-width: 100%; }
+.ost-filters select { max-width: 18em; }
 
 .ost-tasks-table { width: 100%; border-collapse: collapse; }
 .ost-tasks-table th,
