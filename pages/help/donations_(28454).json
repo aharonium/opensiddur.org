@@ -34,5 +34,6 @@
     "author_id": 310,
     "category_terms": [],
     "tag_terms": [],
-    "content_raw": "<h3>Can't contribute as a volunteer? Here's another option.</h3>\r\n<div class=\"english-sans\" lang=\"eng-Latn\" style=\"font-size: 1.2em; letter-spacing: 1px;\">\r\n[xyz-ihs snippet=\"Pushke-appeal\"]\r\n</div>\r\n<script>(function() { var d = document, fr = d.createElement('script'); fr.type = 'text/javascript'; fr.async = true; fr.src = 'https://static.fundrazr.com/widgets/loader.js'; var s = d.getElementsByTagName('script')[0]; s.parentNode.insertBefore(fr, s);})();</script>"
+    "content_raw": "<h3>Can't contribute as a volunteer? Here's another option.</h3>\r\n<div class=\"english-sans\" lang=\"eng-Latn\" style=\"font-size: 1.2em; letter-spacing: 1px;\">\r\n[xyz-ihs snippet=\"Pushke-appeal\"]\r\n</div>\r\n<script>(function() { var d = document, fr = d.createElement('script'); fr.type = 'text/javascript'; fr.async = true; fr.src = 'https://static.fundrazr.com/widgets/loader.js'; var s = d.getElementsByTagName('script')[0]; s.parentNode.insertBefore(fr, s);})();</script>",
+    "resource_type": null
 }

@@ -1,0 +1,39 @@
+{
+    "post_id": 70443,
+    "title": "Task Request Form",
+    "author": "the Hierophant",
+    "coauthors": [
+        {
+            "name": "the Hierophant",
+            "bio": "A <em>hierophant</em> is a person who invites participants in a sacred exercise into the presence of that which is deemed holy. The title, hierophant, originated in Ancient Greece and combines the words <span lang=\"el\">φαίνω</span> (<em>phainein</em>, \"to show\") and <span lang=\"el\">‏τα ειρα</span> (<em>ta hiera</em>, \"the holy\"); hierophants served as interpreters of sacred mysteries and arcane principles. For the Open Siddur Project, the Hierophant welcomes new contributors and explains <a href=\"http://opensiddur.org/development/mission\">our mission</a>: ensuring creatively inspired work intended for communal use is shared freely for creative reuse and redistribution.",
+            "website": "http://gravatar.com/opensiddur",
+            "avatar": "https://opensiddur.org/wp-content/uploads/2013/12/be25ccf9c669f14f3bbf2c8b0b04cd8a-96x96.jpeg",
+            "profile_link": "https://opensiddur.org/profile/hierophant",
+            "id": 310
+        }
+    ],
+    "date": "2026-12-12",
+    "last_updated": "2026-12-12",
+    "excerpt": "&nbsp;",
+    "content": "<div class=\"english-sans\" style=\"font-size: 1.2em;\">\n<div class=\"ost-form-wrap\" id=\"ost-form\">\t\t<form class=\"ost-request-form\" method=\"post\" action=\"https://opensiddur.org/wp-admin/admin-post.php\" data-ost-form>\n\t\t\t<input type=\"hidden\" name=\"action\" value=\"ost_submit_request\">\n\t\t\t<input type=\"hidden\" name=\"return_to\" value=\"/wp-admin/admin-post.php?action=export2json&#038;post_id=70443&#038;extension=.json\">\n\t\t\t<input type=\"hidden\" name=\"ost_js\" value=\"\">\n\t\t\t<input type=\"hidden\" name=\"ost_t0\" value=\"\">\n\t\t\t<input type=\"hidden\" name=\"ost_t1\" value=\"\">\n\t\t\t<div class=\"ost-hp\" aria-hidden=\"true\"><label>Leave this empty <input type=\"text\" name=\"website\" tabindex=\"-1\" autocomplete=\"off\"></label></div>\n\n\t\t\t\t\t\t\t<p>\n\t\t\t\t\t<label for=\"ost-f-title\">What are you requesting? <span class=\"ost-req\">(required)</span></label>\n\t\t\t\t\t<input type=\"text\" id=\"ost-f-title\" name=\"title\" maxlength=\"200\" required value=\"\">\n\t\t\t\t\t<span class=\"ost-hint\">A short title, e.g. “Transcribe the 1928 edition of …” or “Fix a typo in …”.</span>\n\t\t\t\t</p>\n\t\t\t\t<p>\n\t\t\t\t\t<label for=\"ost-f-cat\">Kind of request</label>\n\t\t\t\t\t<select id=\"ost-f-cat\" name=\"category\">\n\t\t\t\t\t\t<option value=\"\">Not sure</option>\n\t\t\t\t\t\t\t\t\t\t\t\t\t<option value=\"research-locate\" >Research: locate</option>\n\t\t\t\t\t\t\t\t\t\t\t\t\t<option value=\"transcription\" >Transcription</option>\n\t\t\t\t\t\t\t\t\t\t\t\t\t<option value=\"feature-improvement\" >Feature improvement</option>\n\t\t\t\t\t\t\t\t\t\t\t\t\t<option value=\"feature-request\" >Feature request</option>\n\t\t\t\t\t\t\t\t\t\t\t\t\t<option value=\"item-correction\" >Item correction</option>\n\t\t\t\t\t\t\t\t\t\t\t\t\t<option value=\"item-request\" >Item request</option>\n\t\t\t\t\t\t\t\t\t\t\t\t\t<option value=\"other\" >Other</option>\n\t\t\t\t\t\t\t\t\t\t\t</select>\n\t\t\t\t</p>\n\t\t\t\t<p>\n\t\t\t\t\t<label for=\"ost-f-desc\">Details <span class=\"ost-req\">(required)</span></label>\n\t\t\t\t\t<textarea id=\"ost-f-desc\" name=\"description\" rows=\"6\" maxlength=\"5000\" required></textarea>\n\t\t\t\t</p>\n\t\t\t\t<p>\n\t\t\t\t\t<label for=\"ost-f-url\">Related link <span class=\"ost-req\">(optional)</span></label>\n\t\t\t\t\t<input type=\"url\" id=\"ost-f-url\" name=\"related_url\" maxlength=\"500\" value=\"\" placeholder=\"https://\">\n\t\t\t\t</p>\n\t\t\t\n\t\t\t<fieldset class=\"ost-private\">\n\t\t\t\t<legend>About you</legend>\n\t\t\t\t<p class=\"ost-hint\">Your contact details are seen only by project administrators and are never published.</p>\n\t\t\t\t<p>\n\t\t\t\t\t<label for=\"ost-f-name\">Your name <span class=\"ost-req\">(optional)</span></label>\n\t\t\t\t\t<input type=\"text\" id=\"ost-f-name\" name=\"name\" maxlength=\"100\" value=\"\" >\n\t\t\t\t</p>\n\t\t\t\t<p>\n\t\t\t\t\t<label for=\"ost-f-contact\">Email or other way to reach you <span class=\"ost-req\">(optional)</span></label>\n\t\t\t\t\t<input type=\"text\" id=\"ost-f-contact\" name=\"contact\" maxlength=\"200\" value=\"\" >\n\t\t\t\t</p>\n\t\t\t\t\t\t\t\t<p class=\"ost-check\">\n\t\t\t\t\t<label><input type=\"checkbox\" name=\"credit_ok\" value=\"1\" > You may credit me by name on the public task list</label>\n\t\t\t\t</p>\n\t\t\t\t\t\t\t</fieldset>\n\n\t\t\t\n\t\t\t<p class=\"ost-submit\"><button type=\"submit\" class=\"os-btn\">Send request</button></p>\n\t\t\t<noscript><p class=\"ost-error\">Please enable JavaScript to send this form.</p></noscript>\n\t\t</form>\n\t\t</div>\n</div>\n<p>&nbsp;</p>\n",
+    "categories": [],
+    "tags": [],
+    "custom_fields": {
+        "_thumbnail_id": [
+            "10855"
+        ]
+    },
+    "featured_image": {
+        "url": "https://opensiddur.org/wp-content/uploads/2015/03/Open-Siddur-Project-Logo-2015-5509b4bdv1_site_icon.png",
+        "title": "the Open Siddur Project [logo]",
+        "caption": "<a href=\"https://opensiddur.org/?p=43409\">Logo of the Open Siddur Project</a> (credit: Aharon Varady 2009, license: CC BY-SA)"
+    },
+    "source_link": "https://opensiddur.org/?p=70443",
+    "permalink": "https://opensiddur.org/request-form/",
+    "slug": "request-form",
+    "author_id": 310,
+    "category_terms": [],
+    "tag_terms": [],
+    "content_raw": "<div class=\"english-sans\" style=\"font-size: 1.2em;\">\r\n[opensiddur_task_request]\r\n</div>\r\n\r\n&nbsp;",
+    "resource_type": null
+}

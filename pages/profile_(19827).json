@@ -26,5 +26,6 @@
     "author_id": 1,
     "category_terms": [],
     "tag_terms": [],
-    "content_raw": "This is a stub parent page for our profile pages. For a complete list of authors, translators, and other contributors whose resources are shared through the project, find our <a href=\"/contributors/\">Contributors Index</a>.\r\n\r\n<!-- [wpum_profile] -->"
+    "content_raw": "This is a stub parent page for our profile pages. For a complete list of authors, translators, and other contributors whose resources are shared through the project, find our <a href=\"/contributors/\">Contributors Index</a>.\r\n\r\n<!-- [wpum_profile] -->",
+    "resource_type": null
 }

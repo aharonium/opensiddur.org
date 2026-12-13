@@ -26,5 +26,6 @@
     "author_id": 1,
     "category_terms": [],
     "tag_terms": [],
-    "content_raw": "[wpum_account]"
+    "content_raw": "[wpum_account]",
+    "resource_type": null
 }

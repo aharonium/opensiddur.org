@@ -34,5 +34,6 @@
     "author_id": 310,
     "category_terms": [],
     "tag_terms": [],
-    "content_raw": "Please report vulnerabilities privately via our <a href=\"/contact/\">contact form</a>. Let us know whether you prefer public acknowledgment or whether you'd like to remain anonymous.\r\n\r\nDo not publicly disclose security issues until we have had a reasonable opportunity to investigate and remediate them. \r\n\r\nThank you! "
+    "content_raw": "Please report vulnerabilities privately via our <a href=\"/contact/\">contact form</a>. Let us know whether you prefer public acknowledgment or whether you'd like to remain anonymous.\r\n\r\nDo not publicly disclose security issues until we have had a reasonable opportunity to investigate and remediate them. \r\n\r\nThank you! ",
+    "resource_type": null
 }

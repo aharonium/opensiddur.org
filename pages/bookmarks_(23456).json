@@ -42,5 +42,6 @@
     "author_id": 131,
     "category_terms": [],
     "tag_terms": [],
-    "content_raw": "[user_favorites include_excerpts=\"true\" include_thumbnails=\"true\" include_buttons=\"true\"]\n\n[clear_favorites_button]"
+    "content_raw": "[user_favorites include_excerpts=\"true\" include_thumbnails=\"true\" include_buttons=\"true\"]\n\n[clear_favorites_button]",
+    "resource_type": null
 }
