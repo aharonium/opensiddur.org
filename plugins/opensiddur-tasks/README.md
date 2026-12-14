@@ -46,8 +46,9 @@ Data is stored in two JSON files, not in the WordPress database:
 
 - `[opensiddur_task_request]` — the request form. With `?volunteer=<task id>` in the address it becomes
   a "volunteer for this task" form. The task list links to it that way.
-- `[opensiddur_tasks]` — visible queued and in-progress tasks in priority order, with search, a category filter,
-  a "help wanted only" box, and sortable columns.
+- `[opensiddur_tasks]` — visible active tasks in priority order, with title search, and category, lead and status
+  filters (the lead filter includes "Help wanted"), sortable columns, and a "What the categories mean" legend. Pointing at a
+  category name shows its meaning too.
   - `status="done"` (or `queued`, `in_progress`, `stalled`, `declined`, `all`)
   - Statuses: Queued, In progress, Stalled (tried and stuck; still shown as active so volunteers can pick it up), Done, Declined.
   - `category="item-request,item-correction"` — only these categories
@@ -82,7 +83,8 @@ None of this depends on page caching, so it works with W3TC and Cloudflare cachi
 - **Requests** — the private inbox. Open a request to edit it into a task, then press "Approve and add to tasks".
   You can also mark it handled, or delete it as spam. For a volunteer offer, "Set as lead on that task" puts their
   name on the task.
-- **Settings** — categories, the request page address, and a status panel showing where the files are kept.
+- **Settings** — categories (one per line as `slug | Label | What it means`), the request page address, and a
+  status panel showing where the files are kept. Category meanings are stored in `tasks.json` with the categories.
 
 Whenever the task list changes, the plugin clears the cached copy of every published page that contains
 `[opensiddur_tasks]` from W3 Total Cache. If Cloudflare caches HTML for those pages, purge them there too,

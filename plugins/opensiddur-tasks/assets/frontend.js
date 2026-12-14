@@ -25,7 +25,8 @@
 		};
 		var search = wrap.querySelector( '[data-ost-search]' );
 		var cat = wrap.querySelector( '[data-ost-category]' );
-		var help = wrap.querySelector( '[data-ost-helpwanted]' );
+		var lead = wrap.querySelector( '[data-ost-lead]' );
+		var status = wrap.querySelector( '[data-ost-status]' );
 		var none = wrap.querySelector( '.ost-noresults' );
 
 		function restripe() {
@@ -56,12 +57,14 @@
 		function filter() {
 			var q = search ? search.value.trim().toLowerCase() : '';
 			var c = cat ? cat.value : '';
-			var h = help ? help.checked : false;
+			var l = lead ? lead.value : '';
+			var st = status ? status.value : '';
 			var shown = 0;
 			tasks().forEach( function ( tb ) {
 				var ok = ( ! q || tb.dataset.title.indexOf( q ) !== -1 ) &&
 					( ! c || tb.dataset.category === c ) &&
-					( ! h || tb.dataset.helpwanted === '1' );
+					( ! l || tb.dataset.lead === l ) &&
+					( ! st || tb.dataset.status === st );
 				tb.hidden = ! ok;
 				if ( ok ) {
 					shown++;
@@ -72,7 +75,7 @@
 			}
 			restripe();
 		}
-		[ search, cat, help ].forEach( function ( el ) {
+		[ search, cat, lead, status ].forEach( function ( el ) {
 			if ( el ) {
 				el.addEventListener( el.type === 'search' ? 'input' : 'change', filter );
 			}

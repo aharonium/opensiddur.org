@@ -698,7 +698,7 @@ class OST_Admin {
 	public static function page_settings(): void {
 		$lines = array();
 		foreach ( OST_Store::categories() as $c ) {
-			$lines[] = $c['slug'] . ' | ' . $c['name'];
+			$lines[] = $c['slug'] . ' | ' . $c['name'] . ( ! empty( $c['description'] ) ? ' | ' . $c['description'] : '' );
 		}
 		$turnstile = defined( 'OPENSIDDUR_TURNSTILE_SITE_KEY' ) && defined( 'OPENSIDDUR_TURNSTILE_SECRET_KEY' );
 		$copy      = OST_Store::repo_copy_path();
@@ -712,7 +712,7 @@ class OST_Admin {
 					<tr>
 						<th scope="row"><label for="ost-cats"><?php esc_html_e( 'Categories', 'opensiddur-tasks' ); ?></label></th>
 						<td><textarea id="ost-cats" name="categories" rows="8" class="large-text code"><?php echo esc_textarea( implode( "\n", $lines ) ); ?></textarea>
-						<p class="description"><?php esc_html_e( 'One per line, as “slug | Label” (or just a label). Changing a slug does not update tasks already filed under the old one.', 'opensiddur-tasks' ); ?></p></td>
+						<p class="description"><?php esc_html_e( 'One per line, as “slug | Label | What it means” (the meaning is optional, and so is the slug: a line can be just a label). The meaning appears when visitors point at a category, and in the “What the categories mean” legend. Changing a slug does not update tasks already filed under the old one.', 'opensiddur-tasks' ); ?></p></td>
 					</tr>
 					<tr>
 						<th scope="row"><label for="ost-reqpage"><?php esc_html_e( 'Request form page', 'opensiddur-tasks' ); ?></label></th>
@@ -752,19 +752,24 @@ class OST_Admin {
 			if ( '' === $line ) {
 				continue;
 			}
+			$desc = '';
 			if ( str_contains( $line, '|' ) ) {
-				list( $slug, $name ) = array_map( 'trim', explode( '|', $line, 2 ) );
+				$parts = array_map( 'trim', explode( '|', $line, 3 ) );
+				$slug  = $parts[0];
+				$name  = $parts[1];
+				$desc  = $parts[2] ?? '';
 			} else {
 				$slug = '';
 				$name = $line;
 			}
 			$name = sanitize_text_field( $name );
+			$desc = sanitize_text_field( $desc );
 			$slug = sanitize_title( $slug ?: $name );
 			if ( '' === $slug || isset( $seen[ $slug ] ) ) {
 				continue;
 			}
 			$seen[ $slug ] = true;
-			$cats[]        = array( 'slug' => $slug, 'name' => $name ?: $slug );
+			$cats[]        = array_filter( array( 'slug' => $slug, 'name' => $name ?: $slug, 'description' => $desc ), 'strlen' );
 		}
 		$result = OST_Store::update(
 			OST_Store::TASKS,
