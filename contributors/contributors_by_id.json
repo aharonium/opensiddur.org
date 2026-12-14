@@ -2483,8 +2483,11 @@
         "first_name": "Aharon N.",
         "last_name": "Varady",
         "base_name": "aharon n. varady",
-        "post_count": 1734,
+        "post_count": 1737,
         "post_ids": [
+            70464,
+            70467,
+            70455,
             70374,
             70370,
             70356,
@@ -4229,7 +4232,7 @@
         "author_id": 131,
         "profile_page_link": "https:\/\/opensiddur.org\/profile\/aharon-varady-transcription",
         "status": "active",
-        "last_active": "2026-12-09 13:41:09",
+        "last_active": "2026-12-13 09:46:12",
         "role_label": "transcription",
         "sibling_ids": [
             455,
@@ -8180,8 +8183,11 @@
         "first_name": "the",
         "last_name": "Congressional Record",
         "base_name": "the congressional record",
-        "post_count": 375,
+        "post_count": 378,
         "post_ids": [
+            70455,
+            70464,
+            70467,
             70374,
             70370,
             70356,
@@ -8567,7 +8573,7 @@
         "author_id": 328,
         "profile_page_link": "https:\/\/opensiddur.org\/profile\/united-states-congressional-record",
         "status": "active",
-        "last_active": "2026-12-09 13:41:09",
+        "last_active": "2026-12-13 09:46:12",
         "role_label": null,
         "sibling_ids": []
     },
@@ -12032,8 +12038,9 @@
         "first_name": "Hannah",
         "last_name": "Spiro",
         "base_name": "hannah spiro",
-        "post_count": 5,
+        "post_count": 6,
         "post_ids": [
+            70464,
             52905,
             43281,
             31701,
@@ -12049,7 +12056,7 @@
         "author_id": 439,
         "profile_page_link": "https:\/\/opensiddur.org\/profile\/hannah-spiro",
         "status": "active",
-        "last_active": "2023-10-06 19:17:55",
+        "last_active": "2026-12-13 09:24:55",
         "role_label": null,
         "sibling_ids": []
     },
@@ -32079,8 +32086,9 @@
         "first_name": "Mendy",
         "last_name": "Deitsch",
         "base_name": "mendy deitsch",
-        "post_count": 1,
+        "post_count": 2,
         "post_ids": [
+            70467,
             54083
         ],
         "avatar_url": "https:\/\/opensiddur.org\/wp-content\/uploads\/2024\/02\/mendy-deitsch-96x96.jpg",
@@ -32092,7 +32100,7 @@
         "author_id": 2044,
         "profile_page_link": "https:\/\/opensiddur.org\/profile\/mendy-deitsch",
         "status": "active",
-        "last_active": "2024-02-03 07:54:38",
+        "last_active": "2026-12-13 09:46:12",
         "role_label": null,
         "sibling_ids": []
     },
@@ -41803,6 +41811,28 @@
         "profile_page_link": "https:\/\/opensiddur.org\/profile\/joel-gluck",
         "status": "active",
         "last_active": "2026-12-09 12:10:41",
+        "role_label": null,
+        "sibling_ids": []
+    },
+    "2473": {
+        "display_name": "Rachel Steiner",
+        "first_name": "Rachel",
+        "last_name": "Steiner",
+        "base_name": "rachel steiner",
+        "post_count": 1,
+        "post_ids": [
+            70455
+        ],
+        "avatar_url": "https:\/\/opensiddur.org\/wp-content\/uploads\/2026\/12\/rachel-steiner-96x96.jpg",
+        "description": "Rabbi Rachel Steiner is a Reform movment rabbi in the United States and the Senior Rabbi of Barnert Temple (Fair Lawn, New Kersey). From the Upper West Side of Manhattan, she received her B.A. in Sociology from the University of Pennsylvania in 2002. Before beginning her rabbinical studies at HUC-JIR in 2005, she spent a year in San Francisco working in Jewish education and a year and a half back in New York City, where she worked at the Covenant Foundation and at Rodeph Sholom. She spent six months on Kibbutz Ma'agan Michael in Israel before her first year of rabbinical school in Jerusalem. She began serving Barnert Temple in 2010 and became the Senior Rabbi in 2018.",
+        "birth_date": "",
+        "death_date": "",
+        "website": "https:\/\/atrarabbis.org\/people\/rachel-steiner\/",
+        "author_slug": "rachel-steiner",
+        "author_id": 2473,
+        "profile_page_link": "https:\/\/opensiddur.org\/profile\/rachel-steiner",
+        "status": "active",
+        "last_active": "2026-12-13 08:38:02",
         "role_label": null,
         "sibling_ids": []
     }

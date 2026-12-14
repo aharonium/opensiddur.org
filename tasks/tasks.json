@@ -1,44 +1,921 @@
 {
     "version": 1,
-    "updated": "2026-12-13T05:00:24+00:00",
-    "next_id": 286,
+    "updated": "2026-12-14T02:53:52+00:00",
+    "next_id": 333,
     "categories": [
         {
             "slug": "research-locate",
-            "name": "Research: locate"
+            "name": "Research: locate",
+            "description": "Finding where a text survives (in a newspaper, an archive, a library, or the author's papers) so that it can be imaged or transcribed."
         },
         {
             "slug": "transcription",
-            "name": "Transcription"
+            "name": "Transcription",
+            "description": "Typing up a text from scans, print or an older file format as Unicode text, ready to publish on opensiddur.org."
         },
         {
             "slug": "feature-improvement",
-            "name": "Feature improvement"
+            "name": "Feature improvement",
+            "description": "Making an existing feature of the opensiddur.org website work or look better."
         },
         {
             "slug": "feature-request",
-            "name": "Feature request"
+            "name": "Feature request",
+            "description": "A new feature for the opensiddur.org website and its readers."
         },
         {
             "slug": "item-correction",
-            "name": "Item correction"
+            "name": "Item correction",
+            "description": "Fixing a mistake in something already published on opensiddur.org, such as a typo, a wrong label, a missing credit or broken markup."
         },
         {
             "slug": "item-request",
-            "name": "Item request"
+            "name": "Item request",
+            "description": "A text or book not yet in the collection that someone would like added as a new digital edition."
+        },
+        {
+            "slug": "imaging",
+            "name": "Imaging",
+            "description": "Scanning or photographing a printed book or manuscript, so that there are page images to read from or to check a text against."
+        },
+        {
+            "slug": "encoding-from-images",
+            "name": "Encoding from images",
+            "description": "Turning page scans of a book into structured text in JLPTEI, the project's TEI format, with the opensiddur-processor."
+        },
+        {
+            "slug": "encoding-from-digital-text",
+            "name": "Encoding from digital text",
+            "description": "Bringing an existing digital text (from Sefaria, Wikisource, opensiddur.org posts and other sources) into JLPTEI, the project's TEI format."
+        },
+        {
+            "slug": "exporting",
+            "name": "Exporting",
+            "description": "Building finished books, printable (PDF) and electronic (HTML), from the encoded texts."
+        },
+        {
+            "slug": "annotation",
+            "name": "Annotation",
+            "description": "Adding markup that records more about a text, such as which words are names of God."
+        },
+        {
+            "slug": "application",
+            "name": "Application",
+            "description": "Building software that lets people use the collection, such as the Open Siddur Builder."
         },
         {
             "slug": "other",
-            "name": "Other"
+            "name": "Other",
+            "description": "Anything that doesn't fit the categories above."
         }
     ],
     "tasks": [
         {
-            "id": 285,
+            "id": 332,
             "order": 1,
             "status": "queued",
-            "date_added": "2026-12-13T02:59:52+00:00",
+            "date_added": "2026-12-14T02:24:57+00:00",
             "date_completed": null,
+            "request_id": null,
+            "title": "Toolbar option offering transliteration (romanization) of pointed Hebrew text",
+            "description": "A toolbar option that looks at a \"Source (Hebrew)\" titled column and, on click, provides a transliteration in accord with Open Siddur's simplified or advanced (disambiguated) romanization schema. Once working, we could add user preferred options for other preferred schemas (ALA, Academy for the Hebrew Language, SBL, etc.)\n\nSee https://opensiddur.org/?p=14234 (style guide) for the project's suggested romanization schema and https://opensiddur.org/?p=7944 (legacy transliteration page) for a list of trasliteration schema alternatives.",
+            "category": "feature-request",
+            "visible": true,
+            "lead": {
+                "name": "Aharon N. Varady",
+                "user_id": 455
+            },
+            "requested_by": "",
+            "related_url": "",
+            "date_submitted": "2026-12-14T02:17:09+00:00",
+            "date_updated": "2026-12-14T02:24:57+00:00"
+        },
+        {
+            "id": 331,
+            "order": 2,
+            "status": "queued",
+            "date_added": "2026-12-14T01:59:26+00:00",
+            "date_completed": null,
+            "request_id": null,
+            "title": "Image HaMadrikh, a rabbis manual by Hyman Goldin (1939)",
+            "description": "HaMadrikh by Hyman Goldin (revised edition, 1956) has been imaged, but the first edition has not yet been. Additionally, the revised edition scans suffered from having been created by imaging with a flatbed scanner instead of overhead scanning equipment.",
+            "category": "imaging",
+            "visible": true,
+            "lead": {
+                "name": "Aharon N. Varady (digital imaging and document preparation)",
+                "user_id": 2241
+            },
+            "requested_by": "",
+            "related_url": "",
+            "date_submitted": "2026-12-14T01:54:50+00:00",
+            "date_updated": "2026-12-14T02:02:37+00:00"
+        },
+        {
+            "id": 330,
+            "order": 3,
+            "status": "queued",
+            "date_added": "2026-12-13T22:15:00+00:00",
+            "date_completed": null,
+            "request_id": null,
+            "title": "Extend the opensiddur.org import to posts in every category",
+            "description": "<p>The opensiddur.org importer now takes only posts filed under Prayers &amp; Praxes (category 1132) and its subcategories. Extend it to every category of the site, so that all posts are encoded except those, or the parts of them, that are under copyright and shared only under fair use or a reproduction right. (That licence check is already made column by column, in <a href=\"https://github.com/opensiddur/opensiddur-processor/blob/main/opensiddur/importer/opensiddur_org/licence_decisions.yaml\">licence_decisions.yaml</a>.)</p><p>In the site export of December 2026, about 900 of 4,181 posts are outside Prayers &amp; Praxes: 452 in Liturgical Readings, Sources, and Cantillation; 355 in Compiled Prayer Books (Siddurim, Haggadot, &amp;c.); and 94 in Miscellanea (Ketubot, Art, Essays on Prayer, &amp;c.).</p><p>The importer's conversion rules were worked out from a survey of Prayers &amp; Praxes posts only, so the other categories will need a survey of their own first. Posts to leave out for reasons other than copyright (for example, ones that only link to a file or embed a scan) should be identified from better post metadata, a separate piece of work.</p><p>The category selection is in <a href=\"https://github.com/opensiddur/opensiddur-processor/blob/main/opensiddur/importer/opensiddur_org/download.py\">download.py</a> and <a href=\"https://github.com/opensiddur/opensiddur-processor/blob/main/opensiddur/importer/opensiddur_org/scope.py\">scope.py</a>; the import is described in <a href=\"https://github.com/opensiddur/opensiddur-processor/blob/main/specs/OPENSIDDUR_ORG_IMPORT.md\">specs/OPENSIDDUR_ORG_IMPORT.md</a>.</p>",
+            "category": "encoding-from-digital-text",
+            "visible": true,
+            "lead": {
+                "name": "Efraim Feinstein",
+                "user_id": 2
+            },
+            "requested_by": "",
+            "related_url": "",
+            "date_submitted": "2026-12-13T22:15:00+00:00",
+            "date_updated": "2026-12-13T22:15:00+00:00"
+        },
+        {
+            "id": 292,
+            "order": 4,
+            "status": "done",
+            "date_added": "2026-12-13T21:30:00+00:00",
+            "date_completed": "2026-10-02T00:00:00+00:00",
+            "request_id": null,
+            "title": "Encode Ha-Siddur ha-Shalem, translated by Paltiel Birnbaum (1949), from its scans",
+            "description": "<p>Hebrew and English text of Birnbaum's siddur, read from the scans on Wikimedia Commons and the Internet Archive with the Wikisource transcription as a check. Encoded in JLPTEI, the Open Siddur Project's TEI schema, by the <a href=\"https://github.com/opensiddur/opensiddur-processor\">opensiddur-processor</a>.</p><p>Source files: <a href=\"https://github.com/opensiddur/sourcetexts/tree/master/sources/birnbaum_siddur\">sourcetexts/sources/birnbaum_siddur</a>. Importers: <a href=\"https://github.com/opensiddur/opensiddur-processor/tree/main/opensiddur/importer/birnbaum_scan\">opensiddur-processor/opensiddur/importer/birnbaum_scan</a>, <a href=\"https://github.com/opensiddur/opensiddur-processor/tree/main/opensiddur/importer/birnbaum_siddur\">opensiddur-processor/opensiddur/importer/birnbaum_siddur</a>.</p><p>Encoded text: <a href=\"https://github.com/opensiddur/opensiddur-projects/tree/main/project/hasiddur_hashalem-birnbaum-1949-he\">opensiddur-projects/project/hasiddur_hashalem-birnbaum-1949-he</a> and <a href=\"https://github.com/opensiddur/opensiddur-projects/tree/main/project/hasiddur_hashalem-birnbaum-1949-en\">opensiddur-projects/project/hasiddur_hashalem-birnbaum-1949-en</a>.</p>",
+            "category": "encoding-from-images",
+            "visible": true,
+            "lead": {
+                "name": "Efraim Feinstein",
+                "user_id": 2
+            },
+            "requested_by": "",
+            "related_url": "https://opensiddur.org/?p=14900",
+            "date_submitted": "2026-12-13T21:30:00+00:00",
+            "date_updated": "2026-12-13T21:30:00+00:00"
+        },
+        {
+            "id": 293,
+            "order": 5,
+            "status": "done",
+            "date_added": "2026-12-13T21:30:00+00:00",
+            "date_completed": "2026-11-26T00:00:00+00:00",
+            "request_id": null,
+            "title": "Encode Seder Seliḥot, translated by David Asher (1912 reprint), from its scans",
+            "description": "<p>Hebrew and English text of Asher's Selichoth (Vallentine &amp; Sons, London, 1912 reprint of the 1866 edition), read from <a href=\"https://archive.org/details/selichothdavidasher1912\">the Internet Archive scan</a>. Encoded in JLPTEI, the Open Siddur Project's TEI schema, by the <a href=\"https://github.com/opensiddur/opensiddur-processor\">opensiddur-processor</a>.</p><p>Source files: <a href=\"https://github.com/opensiddur/sourcetexts/tree/master/sources/asher_selichot\">sourcetexts/sources/asher_selichot</a>. Importer: <a href=\"https://github.com/opensiddur/opensiddur-processor/tree/main/opensiddur/importer/asher_selichot\">opensiddur-processor/opensiddur/importer/asher_selichot</a>.</p><p>Encoded text: <a href=\"https://github.com/opensiddur/opensiddur-projects/tree/main/project/selichoth-asher-1912-he\">opensiddur-projects/project/selichoth-asher-1912-he</a> and <a href=\"https://github.com/opensiddur/opensiddur-projects/tree/main/project/selichoth-asher-1912-en\">opensiddur-projects/project/selichoth-asher-1912-en</a>.</p>",
+            "category": "encoding-from-images",
+            "visible": true,
+            "lead": {
+                "name": "Efraim Feinstein",
+                "user_id": 2
+            },
+            "requested_by": "",
+            "related_url": "https://opensiddur.org/?p=26350",
+            "date_submitted": "2026-12-13T21:30:00+00:00",
+            "date_updated": "2026-12-13T21:30:00+00:00"
+        },
+        {
+            "id": 294,
+            "order": 6,
+            "status": "done",
+            "date_added": "2026-12-13T21:30:00+00:00",
+            "date_completed": "2026-10-02T00:00:00+00:00",
+            "request_id": null,
+            "title": "Encode the Heidenheim Haggadah (Rödelheim, 1822)",
+            "description": "<p>Hebrew text of Wolf Heidenheim's 1822 Haggadah, taken from the Hebrew of the Haggadah compilation on opensiddur.org (post 6207), with its page breaks matched by hand to the 1822 facsimile at <a href=\"https://www.hebrewbooks.org/4909\">HebrewBooks.org #4909</a>. Encoded in JLPTEI, the Open Siddur Project's TEI schema, by the <a href=\"https://github.com/opensiddur/opensiddur-processor\">opensiddur-processor</a>.</p><p>Source files: <a href=\"https://github.com/opensiddur/sourcetexts/tree/master/sources/heidenheim_haggadah_1822\">sourcetexts/sources/heidenheim_haggadah_1822</a> (the facsimile) and <a href=\"https://github.com/opensiddur/sourcetexts/tree/master/sources/feinstein_haggadah_2009\">sourcetexts/sources/feinstein_haggadah_2009</a> (the text). Importer: <a href=\"https://github.com/opensiddur/opensiddur-processor/tree/main/opensiddur/importer/feinstein_haggadah\">opensiddur-processor/opensiddur/importer/feinstein_haggadah</a>.</p><p>Encoded text: <a href=\"https://github.com/opensiddur/opensiddur-projects/tree/main/project/haggadah_leleil_shimmurim-heidenheim-1822-he\">opensiddur-projects/project/haggadah_leleil_shimmurim-heidenheim-1822-he</a>.</p>",
+            "category": "encoding-from-digital-text",
+            "visible": true,
+            "lead": {
+                "name": "Efraim Feinstein",
+                "user_id": 2
+            },
+            "requested_by": "",
+            "related_url": "https://www.hebrewbooks.org/4909",
+            "date_submitted": "2026-12-13T21:30:00+00:00",
+            "date_updated": "2026-12-13T21:30:00+00:00"
+        },
+        {
+            "id": 295,
+            "order": 7,
+            "status": "done",
+            "date_added": "2026-12-13T21:30:00+00:00",
+            "date_completed": "2026-11-26T00:00:00+00:00",
+            "request_id": null,
+            "title": "Encode Maḥzor l’Yom Rishon shel Rosh ha-Shanah, arranged by Wolf Heidenheim (translation by Jenny Marmorstein, 1965), from its scans",
+            "description": "<p>Hebrew and English text of the first day of Rosh ha-Shanah, read from Aharon Varady's scan of the Klau Library copy <a href=\"https://archive.org/details/mahzor-lyom-rishon-shel-rosh-hashanah-day-one-jenny-marmorstein-1965\">at the Internet Archive</a>. All 355 leaves are encoded and independently reviewed. Encoded in JLPTEI, the Open Siddur Project's TEI schema, by the <a href=\"https://github.com/opensiddur/opensiddur-processor\">opensiddur-processor</a>.</p><p>Source files: <a href=\"https://github.com/opensiddur/sourcetexts/tree/master/sources/marmorstein_rosh_hashanah_1\">sourcetexts/sources/marmorstein_rosh_hashanah_1</a>. Importer: <a href=\"https://github.com/opensiddur/opensiddur-processor/tree/main/opensiddur/importer/marmorstein_rosh_hashanah_1\">opensiddur-processor/opensiddur/importer/marmorstein_rosh_hashanah_1</a>.</p><p>Encoded text: <a href=\"https://github.com/opensiddur/opensiddur-projects/tree/main/project/prayerbook_for_the_new_year-heidenheim-1965-he\">opensiddur-projects/project/prayerbook_for_the_new_year-heidenheim-1965-he</a> and <a href=\"https://github.com/opensiddur/opensiddur-projects/tree/main/project/prayerbook_for_the_new_year-marmorstein-1965-en\">opensiddur-projects/project/prayerbook_for_the_new_year-marmorstein-1965-en</a>.</p>",
+            "category": "encoding-from-images",
+            "visible": true,
+            "lead": {
+                "name": "Efraim Feinstein",
+                "user_id": 2
+            },
+            "requested_by": "",
+            "related_url": "https://opensiddur.org/?p=69112",
+            "date_submitted": "2026-12-13T21:30:00+00:00",
+            "date_updated": "2026-12-13T21:30:00+00:00"
+        },
+        {
+            "id": 296,
+            "order": 8,
+            "status": "in_progress",
+            "date_added": "2026-12-13T21:30:00+00:00",
+            "date_completed": null,
+            "request_id": null,
+            "title": "Encode Maḥzor l’Yom Sheni shel Rosh ha-Shanah, arranged by Wolf Heidenheim (translation by Jenny Marmorstein, 1965), from its scans",
+            "description": "<p>Hebrew and English text of the second day of Rosh ha-Shanah (385 scanned pages), read from Aharon Varady's scan. First released in opensiddur-processor v0.9.0; Minḥah, Shabbat Shuvah and the appendices are still being refined. Encoded in JLPTEI, the Open Siddur Project's TEI schema, by the <a href=\"https://github.com/opensiddur/opensiddur-processor\">opensiddur-processor</a>.</p><p>Source files: <a href=\"https://github.com/opensiddur/sourcetexts/tree/master/sources/marmorstein_rosh_hashanah_2\">sourcetexts/sources/marmorstein_rosh_hashanah_2</a>. Importer: <a href=\"https://github.com/opensiddur/opensiddur-processor/tree/main/opensiddur/importer/marmorstein_rosh_hashanah_2\">opensiddur-processor/opensiddur/importer/marmorstein_rosh_hashanah_2</a>.</p><p>Encoded text: <a href=\"https://github.com/opensiddur/opensiddur-projects/tree/main/project/prayerbook_for_the_new_year_second_day-heidenheim-1965-he\">opensiddur-projects/project/prayerbook_for_the_new_year_second_day-heidenheim-1965-he</a> and <a href=\"https://github.com/opensiddur/opensiddur-projects/tree/main/project/prayerbook_for_the_new_year_second_day-marmorstein-1965-en\">opensiddur-projects/project/prayerbook_for_the_new_year_second_day-marmorstein-1965-en</a>.</p>",
+            "category": "encoding-from-images",
+            "visible": true,
+            "lead": {
+                "name": "Efraim Feinstein",
+                "user_id": 2
+            },
+            "requested_by": "",
+            "related_url": "https://opensiddur.org/?p=69124",
+            "date_submitted": "2026-12-13T21:30:00+00:00",
+            "date_updated": "2026-12-13T21:30:00+00:00"
+        },
+        {
+            "id": 297,
+            "order": 9,
+            "status": "done",
+            "date_added": "2026-12-13T21:30:00+00:00",
+            "date_completed": "2026-12-07T00:00:00+00:00",
+            "request_id": null,
+            "title": "Encode Maḥzor l’Arvit Yom Kipur, arranged by Wolf Heidenheim (translation by Jenny Marmorstein, 1965), from its scans",
+            "description": "<p>Hebrew and English text of the Eve of Yom Kippur, with an expanded Minḥah, read from Aharon Varady's scan. Encoded in JLPTEI, the Open Siddur Project's TEI schema, by the <a href=\"https://github.com/opensiddur/opensiddur-processor\">opensiddur-processor</a>.</p><p>Source files: <a href=\"https://github.com/opensiddur/sourcetexts/tree/master/sources/marmorstein_yom_kippur_eve\">sourcetexts/sources/marmorstein_yom_kippur_eve</a>. Importer: <a href=\"https://github.com/opensiddur/opensiddur-processor/tree/main/opensiddur/importer/marmorstein_yom_kippur_eve\">opensiddur-processor/opensiddur/importer/marmorstein_yom_kippur_eve</a>.</p><p>Encoded text: <a href=\"https://github.com/opensiddur/opensiddur-projects/tree/main/project/prayerbook_for_the_eve_of_atonement-heidenheim-1965-he\">opensiddur-projects/project/prayerbook_for_the_eve_of_atonement-heidenheim-1965-he</a> and <a href=\"https://github.com/opensiddur/opensiddur-projects/tree/main/project/prayerbook_for_the_eve_of_atonement-marmorstein-1965-en\">opensiddur-projects/project/prayerbook_for_the_eve_of_atonement-marmorstein-1965-en</a>.</p>",
+            "category": "encoding-from-images",
+            "visible": true,
+            "lead": {
+                "name": "Efraim Feinstein",
+                "user_id": 2
+            },
+            "requested_by": "",
+            "related_url": "https://opensiddur.org/?p=68916",
+            "date_submitted": "2026-12-13T21:30:00+00:00",
+            "date_updated": "2026-12-13T21:30:00+00:00"
+        },
+        {
+            "id": 298,
+            "order": 10,
+            "status": "in_progress",
+            "date_added": "2026-12-13T21:30:00+00:00",
+            "date_completed": null,
+            "request_id": null,
+            "title": "Encode Maḥzor l’Yom Kipur, arranged by Wolf Heidenheim (translation by Jenny Marmorstein, 1965), from its scans",
+            "description": "<p>Hebrew and English text of the day of Yom Kippur, read from Aharon Varady's scan. Work is on a branch that has not been merged yet; scans have been accepted through no. 485. Encoded in JLPTEI, the Open Siddur Project's TEI schema, by the <a href=\"https://github.com/opensiddur/opensiddur-processor\">opensiddur-processor</a>.</p><p>Source files: <a href=\"https://github.com/opensiddur/sourcetexts/tree/feat/marmorstein-yom-kippur-day/sources/marmorstein_yom_kippur_day\">sourcetexts/sources/marmorstein_yom_kippur_day</a> (branch feat/marmorstein-yom-kippur-day). Code: <a href=\"https://github.com/opensiddur/opensiddur-processor/tree/feat/marmorstein-yom-kippur-day\">opensiddur-processor, branch feat/marmorstein-yom-kippur-day</a>.</p>",
+            "category": "encoding-from-images",
+            "visible": true,
+            "lead": {
+                "name": "Efraim Feinstein",
+                "user_id": 2
+            },
+            "requested_by": "",
+            "related_url": "https://opensiddur.org/?p=68922",
+            "date_submitted": "2026-12-13T21:30:00+00:00",
+            "date_updated": "2026-12-13T21:30:00+00:00"
+        },
+        {
+            "id": 299,
+            "order": 11,
+            "status": "done",
+            "date_added": "2026-12-13T21:30:00+00:00",
+            "date_completed": "2026-05-26T00:00:00+00:00",
+            "request_id": null,
+            "title": "Encode the JPS 1917 Tanakh from Wikisource",
+            "description": "<p>English text of The Holy Scriptures (JPS, 1917), from the Wikisource transcription (wiki markup) proofread against <a href=\"https://commons.wikimedia.org/wiki/File:JPS-1917-Universal.djvu\">the scan on Wikimedia Commons</a>. Encoded in JLPTEI, the Open Siddur Project's TEI schema, by the <a href=\"https://github.com/opensiddur/opensiddur-processor\">opensiddur-processor</a>.</p><p>Source files: <a href=\"https://github.com/opensiddur/sourcetexts/tree/master/sources/jps1917\">sourcetexts/sources/jps1917</a>. Importer: <a href=\"https://github.com/opensiddur/opensiddur-processor/tree/main/opensiddur/importer/jps1917\">opensiddur-processor/opensiddur/importer/jps1917</a>.</p><p>Encoded text: <a href=\"https://github.com/opensiddur/opensiddur-projects/tree/main/project/tanakh-jps-1917-en\">opensiddur-projects/project/tanakh-jps-1917-en</a>.</p>",
+            "category": "encoding-from-digital-text",
+            "visible": true,
+            "lead": {
+                "name": "Efraim Feinstein",
+                "user_id": 2
+            },
+            "requested_by": "",
+            "related_url": "https://opensiddur.org/?p=1082",
+            "date_submitted": "2026-12-13T21:30:00+00:00",
+            "date_updated": "2026-12-13T21:30:00+00:00"
+        },
+        {
+            "id": 300,
+            "order": 12,
+            "status": "done",
+            "date_added": "2026-12-13T21:30:00+00:00",
+            "date_completed": "2026-05-26T00:00:00+00:00",
+            "request_id": null,
+            "title": "Encode the Westminster Leningrad Codex",
+            "description": "<p>Hebrew Tanakh from the Westminster Leningrad Codex (XML). Encoded in JLPTEI, the Open Siddur Project's TEI schema, by the <a href=\"https://github.com/opensiddur/opensiddur-processor\">opensiddur-processor</a>.</p><p>Source files: <a href=\"https://github.com/opensiddur/sourcetexts/tree/master/sources/wlc\">sourcetexts/sources/wlc</a>. Importer: <a href=\"https://github.com/opensiddur/opensiddur-processor/tree/main/opensiddur/importer/wlc\">opensiddur-processor/opensiddur/importer/wlc</a>.</p><p>Encoded text: <a href=\"https://github.com/opensiddur/opensiddur-projects/tree/main/project/tanakh-wlc-he\">opensiddur-projects/project/tanakh-wlc-he</a>.</p>",
+            "category": "encoding-from-digital-text",
+            "visible": true,
+            "lead": {
+                "name": "Efraim Feinstein",
+                "user_id": 2
+            },
+            "requested_by": "",
+            "related_url": "",
+            "date_submitted": "2026-12-13T21:30:00+00:00",
+            "date_updated": "2026-12-13T21:30:00+00:00"
+        },
+        {
+            "id": 301,
+            "order": 13,
+            "status": "done",
+            "date_added": "2026-12-13T21:30:00+00:00",
+            "date_completed": "2026-08-17T00:00:00+00:00",
+            "request_id": null,
+            "title": "Encode Miqra al pi ha-Masorah",
+            "description": "<p>Hebrew Tanakh of Miqra al pi ha-Masorah, from Ben Denckla's <a href=\"https://github.com/bdenckla/MAM-basics\">MAM-parsed plus</a> (JSON). It is updated monthly. Encoded in JLPTEI, the Open Siddur Project's TEI schema, by the <a href=\"https://github.com/opensiddur/opensiddur-processor\">opensiddur-processor</a>.</p><p>Source files: <a href=\"https://github.com/opensiddur/sourcetexts/tree/master/sources/miqra_al_pi_hamasorah\">sourcetexts/sources/miqra_al_pi_hamasorah</a>. Importer: <a href=\"https://github.com/opensiddur/opensiddur-processor/tree/main/opensiddur/importer/miqra_al_pi_hamasorah\">opensiddur-processor/opensiddur/importer/miqra_al_pi_hamasorah</a>.</p><p>Encoded text: <a href=\"https://github.com/opensiddur/opensiddur-projects/tree/main/project/tanakh-miqra_al_pi_hamasorah-he\">opensiddur-projects/project/tanakh-miqra_al_pi_hamasorah-he</a>.</p>",
+            "category": "encoding-from-digital-text",
+            "visible": true,
+            "lead": {
+                "name": "Efraim Feinstein",
+                "user_id": 2
+            },
+            "requested_by": "",
+            "related_url": "https://opensiddur.org/?p=7610",
+            "date_submitted": "2026-12-13T21:30:00+00:00",
+            "date_updated": "2026-12-13T21:30:00+00:00"
+        },
+        {
+            "id": 302,
+            "order": 14,
+            "status": "done",
+            "date_added": "2026-12-13T21:30:00+00:00",
+            "date_completed": "2026-11-26T00:00:00+00:00",
+            "request_id": null,
+            "title": "Encode the Metsudah Siddur (weekday, Nusaḥ Sefard), translated by Avrohom Davis (1981) from Sefaria",
+            "description": "<p>Hebrew and linear English text from Sefaria's export (JSON), published there under CC BY 3.0, aligned phrase by phrase with the texts already in the collection. Encoded in JLPTEI, the Open Siddur Project's TEI schema, by the <a href=\"https://github.com/opensiddur/opensiddur-processor\">opensiddur-processor</a>.</p><p>Source files: <a href=\"https://github.com/opensiddur/sourcetexts/tree/master/sources/sefaria/weekday_siddur_sefard_linear\">sourcetexts/sources/sefaria/weekday_siddur_sefard_linear</a>. Importer: <a href=\"https://github.com/opensiddur/opensiddur-processor/tree/main/opensiddur/importer/sefaria\">opensiddur-processor/opensiddur/importer/sefaria</a>.</p><p>Encoded text: <a href=\"https://github.com/opensiddur/opensiddur-projects/tree/main/project/metsudah_siddur_weekday-davis-1981-he\">opensiddur-projects/project/metsudah_siddur_weekday-davis-1981-he</a> and <a href=\"https://github.com/opensiddur/opensiddur-projects/tree/main/project/metsudah_siddur_weekday-davis-1981-en\">opensiddur-projects/project/metsudah_siddur_weekday-davis-1981-en</a>.</p>",
+            "category": "encoding-from-digital-text",
+            "visible": true,
+            "lead": {
+                "name": "Efraim Feinstein",
+                "user_id": 2
+            },
+            "requested_by": "",
+            "related_url": "",
+            "date_submitted": "2026-12-13T21:30:00+00:00",
+            "date_updated": "2026-12-13T21:30:00+00:00"
+        },
+        {
+            "id": 303,
+            "order": 15,
+            "status": "done",
+            "date_added": "2026-12-13T21:30:00+00:00",
+            "date_completed": "2026-11-26T00:00:00+00:00",
+            "request_id": null,
+            "title": "Encode the Metsudah Siddur (Shabbat, Nusaḥ Sefard), translated by Avrohom Davis (1981) from Sefaria",
+            "description": "<p>Hebrew and linear English text from Sefaria's export (JSON), published there under CC BY 3.0, aligned phrase by phrase with the texts already in the collection. Encoded in JLPTEI, the Open Siddur Project's TEI schema, by the <a href=\"https://github.com/opensiddur/opensiddur-processor\">opensiddur-processor</a>.</p><p>Source files: <a href=\"https://github.com/opensiddur/sourcetexts/tree/master/sources/sefaria/shabbat_siddur_sefard_linear\">sourcetexts/sources/sefaria/shabbat_siddur_sefard_linear</a>. Importer: <a href=\"https://github.com/opensiddur/opensiddur-processor/tree/main/opensiddur/importer/sefaria\">opensiddur-processor/opensiddur/importer/sefaria</a>.</p><p>Encoded text: <a href=\"https://github.com/opensiddur/opensiddur-projects/tree/main/project/metsudah_siddur_shabbat-davis-1981-he\">opensiddur-projects/project/metsudah_siddur_shabbat-davis-1981-he</a> and <a href=\"https://github.com/opensiddur/opensiddur-projects/tree/main/project/metsudah_siddur_shabbat-davis-1981-en\">opensiddur-projects/project/metsudah_siddur_shabbat-davis-1981-en</a>.</p>",
+            "category": "encoding-from-digital-text",
+            "visible": true,
+            "lead": {
+                "name": "Efraim Feinstein",
+                "user_id": 2
+            },
+            "requested_by": "",
+            "related_url": "",
+            "date_submitted": "2026-12-13T21:30:00+00:00",
+            "date_updated": "2026-12-13T21:30:00+00:00"
+        },
+        {
+            "id": 304,
+            "order": 16,
+            "status": "done",
+            "date_added": "2026-12-13T21:30:00+00:00",
+            "date_completed": "2026-11-26T00:00:00+00:00",
+            "request_id": null,
+            "title": "Encode the Metsudah Selichot (Nusaḥ Lita), translated by Avrohom Davis (1986) from Sefaria",
+            "description": "<p>Hebrew and linear English text from Sefaria's export (JSON), published there under CC BY 3.0, aligned phrase by phrase with the texts already in the collection. Encoded in JLPTEI, the Open Siddur Project's TEI schema, by the <a href=\"https://github.com/opensiddur/opensiddur-processor\">opensiddur-processor</a>.</p><p>Source files: <a href=\"https://github.com/opensiddur/sourcetexts/tree/master/sources/sefaria/selichot_nusach_lita_linear\">sourcetexts/sources/sefaria/selichot_nusach_lita_linear</a>. Importer: <a href=\"https://github.com/opensiddur/opensiddur-processor/tree/main/opensiddur/importer/sefaria\">opensiddur-processor/opensiddur/importer/sefaria</a>.</p><p>Encoded text: <a href=\"https://github.com/opensiddur/opensiddur-projects/tree/main/project/metsudah_selichot-davis-1986-he\">opensiddur-projects/project/metsudah_selichot-davis-1986-he</a> and <a href=\"https://github.com/opensiddur/opensiddur-projects/tree/main/project/metsudah_selichot-davis-1986-en\">opensiddur-projects/project/metsudah_selichot-davis-1986-en</a>.</p>",
+            "category": "encoding-from-digital-text",
+            "visible": true,
+            "lead": {
+                "name": "Efraim Feinstein",
+                "user_id": 2
+            },
+            "requested_by": "",
+            "related_url": "",
+            "date_submitted": "2026-12-13T21:30:00+00:00",
+            "date_updated": "2026-12-13T21:30:00+00:00"
+        },
+        {
+            "id": 305,
+            "order": 17,
+            "status": "done",
+            "date_added": "2026-12-13T21:30:00+00:00",
+            "date_completed": "2026-12-07T00:00:00+00:00",
+            "request_id": null,
+            "title": "Encode the Metsudah Siddur (Ashkenaz), translated by Avrohom Davis (1981) from Sefaria",
+            "description": "<p>Hebrew and linear English text from Sefaria's export (JSON), published there under CC BY 3.0, aligned phrase by phrase with the texts already in the collection. Encoded in JLPTEI, the Open Siddur Project's TEI schema, by the <a href=\"https://github.com/opensiddur/opensiddur-processor\">opensiddur-processor</a>.</p><p>Source files: <a href=\"https://github.com/opensiddur/sourcetexts/tree/master/sources/sefaria/siddur_ashkenaz\">sourcetexts/sources/sefaria/siddur_ashkenaz</a>. Importer: <a href=\"https://github.com/opensiddur/opensiddur-processor/tree/main/opensiddur/importer/sefaria\">opensiddur-processor/opensiddur/importer/sefaria</a>.</p><p>Encoded text: <a href=\"https://github.com/opensiddur/opensiddur-projects/tree/main/project/metsudah_siddur_ashkenaz-davis-1981-he\">opensiddur-projects/project/metsudah_siddur_ashkenaz-davis-1981-he</a> and <a href=\"https://github.com/opensiddur/opensiddur-projects/tree/main/project/metsudah_siddur_ashkenaz-davis-1981-en\">opensiddur-projects/project/metsudah_siddur_ashkenaz-davis-1981-en</a>.</p>",
+            "category": "encoding-from-digital-text",
+            "visible": true,
+            "lead": {
+                "name": "Efraim Feinstein",
+                "user_id": 2
+            },
+            "requested_by": "",
+            "related_url": "",
+            "date_submitted": "2026-12-13T21:30:00+00:00",
+            "date_updated": "2026-12-13T21:30:00+00:00"
+        },
+        {
+            "id": 306,
+            "order": 18,
+            "status": "done",
+            "date_added": "2026-12-13T21:30:00+00:00",
+            "date_completed": "2026-10-02T00:00:00+00:00",
+            "request_id": null,
+            "title": "Encode the Haggadah translation by Eve Levavi Feinstein (2009)",
+            "description": "<p>Dr. Eve Levavi Feinstein's English translation of the Haggadah, with her notes, from its opensiddur.org post. It is paired with the Heidenheim Haggadah (1822). Encoded in JLPTEI, the Open Siddur Project's TEI schema, by the <a href=\"https://github.com/opensiddur/opensiddur-processor\">opensiddur-processor</a>.</p><p>Source files: <a href=\"https://github.com/opensiddur/sourcetexts/tree/master/sources/feinstein_haggadah_2009\">sourcetexts/sources/feinstein_haggadah_2009</a>. Importer: <a href=\"https://github.com/opensiddur/opensiddur-processor/tree/main/opensiddur/importer/feinstein_haggadah\">opensiddur-processor/opensiddur/importer/feinstein_haggadah</a>.</p><p>Encoded text: <a href=\"https://github.com/opensiddur/opensiddur-projects/tree/main/project/haggadah_leleil_shimmurim-feinstein-2009-en\">opensiddur-projects/project/haggadah_leleil_shimmurim-feinstein-2009-en</a>.</p>",
+            "category": "encoding-from-digital-text",
+            "visible": true,
+            "lead": {
+                "name": "Efraim Feinstein",
+                "user_id": 2
+            },
+            "requested_by": "",
+            "related_url": "https://opensiddur.org/?p=6207",
+            "date_submitted": "2026-12-13T21:30:00+00:00",
+            "date_updated": "2026-12-13T21:30:00+00:00"
+        },
+        {
+            "id": 307,
+            "order": 19,
+            "status": "in_progress",
+            "date_added": "2026-12-13T21:30:00+00:00",
+            "date_completed": null,
+            "request_id": null,
+            "title": "Encode opensiddur.org Prayers & Praxes posts",
+            "description": "<p>Each month the opensiddur.org importer converts the site's Prayers &amp; Praxes posts (HTML inside the site's JSON export, <a href=\"https://github.com/aharonium/opensiddur.org\">aharonium/opensiddur.org</a>) into JLPTEI projects, crediting each contributor with their role. Most of the roughly 5,700 projects in opensiddur-projects come from here.</p><p>Source files: <a href=\"https://github.com/opensiddur/sourcetexts/tree/master/sources/opensiddur_org\">sourcetexts/sources/opensiddur_org</a>. Importer: <a href=\"https://github.com/opensiddur/opensiddur-processor/tree/main/opensiddur/importer/opensiddur_org\">opensiddur-processor/opensiddur/importer/opensiddur_org</a>, with per-post decisions in <a href=\"https://github.com/opensiddur/opensiddur-processor/blob/main/opensiddur/importer/opensiddur_org/post_decisions.yaml\">post_decisions.yaml</a>.</p><p>Encoded text: <a href=\"https://github.com/opensiddur/opensiddur-projects/tree/main/project\">opensiddur-projects/project</a>.</p>",
+            "category": "encoding-from-digital-text",
+            "visible": true,
+            "lead": {
+                "name": "Efraim Feinstein",
+                "user_id": 2
+            },
+            "requested_by": "",
+            "related_url": "",
+            "date_submitted": "2026-12-13T21:30:00+00:00",
+            "date_updated": "2026-12-13T21:30:00+00:00"
+        },
+        {
+            "id": 308,
+            "order": 20,
+            "status": "queued",
+            "date_added": "2026-12-13T21:30:00+00:00",
+            "date_completed": null,
+            "request_id": null,
+            "title": "Image the Metsudah Siddur (weekday, Nusaḥ Sefard), translated by Avrohom Davis (1981)",
+            "description": "<p>We encoded this book from Sefaria's digital text, but we have no scans of the printed book to check that text against. Locate a copy and image it.</p><p>Digital source: <a href=\"https://github.com/opensiddur/sourcetexts/tree/master/sources/sefaria/weekday_siddur_sefard_linear\">sourcetexts/sources/sefaria/weekday_siddur_sefard_linear</a>. Encoded text: <a href=\"https://github.com/opensiddur/opensiddur-projects/tree/main/project/metsudah_siddur_weekday-davis-1981-he\">opensiddur-projects/project/metsudah_siddur_weekday-davis-1981-he</a>.</p>",
+            "category": "imaging",
+            "visible": true,
+            "lead": {
+                "name": "Aharon N. Varady (digital imaging and document preparation)",
+                "user_id": 2241
+            },
+            "requested_by": "",
+            "related_url": "",
+            "date_submitted": "2026-12-13T21:30:00+00:00",
+            "date_updated": "2026-12-14T01:52:46+00:00"
+        },
+        {
+            "id": 309,
+            "order": 21,
+            "status": "queued",
+            "date_added": "2026-12-13T21:30:00+00:00",
+            "date_completed": null,
+            "request_id": null,
+            "title": "Image the Metsudah Siddur (Shabbat, Nusaḥ Sefard), translated by Avrohom Davis (1981)",
+            "description": "<p>We encoded this book from Sefaria's digital text, but we have no scans of the printed book to check that text against. Locate a copy and image it.</p><p>Digital source: <a href=\"https://github.com/opensiddur/sourcetexts/tree/master/sources/sefaria/shabbat_siddur_sefard_linear\">sourcetexts/sources/sefaria/shabbat_siddur_sefard_linear</a>. Encoded text: <a href=\"https://github.com/opensiddur/opensiddur-projects/tree/main/project/metsudah_siddur_shabbat-davis-1981-he\">opensiddur-projects/project/metsudah_siddur_shabbat-davis-1981-he</a>.</p>",
+            "category": "imaging",
+            "visible": true,
+            "lead": {
+                "name": "Aharon N. Varady (digital imaging and document preparation)",
+                "user_id": 2241
+            },
+            "requested_by": "",
+            "related_url": "",
+            "date_submitted": "2026-12-13T21:30:00+00:00",
+            "date_updated": "2026-12-14T01:53:17+00:00"
+        },
+        {
+            "id": 310,
+            "order": 22,
+            "status": "queued",
+            "date_added": "2026-12-13T21:30:00+00:00",
+            "date_completed": null,
+            "request_id": null,
+            "title": "Image the Metsudah Selichot (Nusaḥ Lita), translated by Avrohom Davis (1986)",
+            "description": "<p>We encoded this book from Sefaria's digital text, but we have no scans of the printed book to check that text against. Locate a copy and image it.</p><p>Digital source: <a href=\"https://github.com/opensiddur/sourcetexts/tree/master/sources/sefaria/selichot_nusach_lita_linear\">sourcetexts/sources/sefaria/selichot_nusach_lita_linear</a>. Encoded text: <a href=\"https://github.com/opensiddur/opensiddur-projects/tree/main/project/metsudah_selichot-davis-1986-he\">opensiddur-projects/project/metsudah_selichot-davis-1986-he</a>.</p>",
+            "category": "imaging",
+            "visible": true,
+            "lead": {
+                "name": "Aharon N. Varady (digital imaging and document preparation)",
+                "user_id": 2241
+            },
+            "requested_by": "",
+            "related_url": "",
+            "date_submitted": "2026-12-13T21:30:00+00:00",
+            "date_updated": "2026-12-14T01:54:28+00:00"
+        },
+        {
+            "id": 311,
+            "order": 23,
+            "status": "queued",
+            "date_added": "2026-12-13T21:30:00+00:00",
+            "date_completed": null,
+            "request_id": null,
+            "title": "Image the Metsudah Siddur (Ashkenaz), translated by Avrohom Davis (1981)",
+            "description": "<p>We encoded this book from Sefaria's digital text, but we have no scans of the printed book to check that text against. Locate a copy and image it.</p><p>Digital source: <a href=\"https://github.com/opensiddur/sourcetexts/tree/master/sources/sefaria/siddur_ashkenaz\">sourcetexts/sources/sefaria/siddur_ashkenaz</a>. Encoded text: <a href=\"https://github.com/opensiddur/opensiddur-projects/tree/main/project/metsudah_siddur_ashkenaz-davis-1981-he\">opensiddur-projects/project/metsudah_siddur_ashkenaz-davis-1981-he</a>.</p>",
+            "category": "imaging",
+            "visible": true,
+            "lead": {
+                "name": "Aharon N. Varady (digital imaging and document preparation)",
+                "user_id": 2241
+            },
+            "requested_by": "",
+            "related_url": "",
+            "date_submitted": "2026-12-13T21:30:00+00:00",
+            "date_updated": "2026-12-14T01:53:42+00:00"
+        },
+        {
+            "id": 312,
+            "order": 24,
+            "status": "done",
+            "date_added": "2026-12-13T21:30:00+00:00",
+            "date_completed": "2026-12-01T00:00:00+00:00",
+            "request_id": null,
+            "title": "Export the annual-cycle Humash (Miqra al pi ha-Masorah with JPS 1917 and haftarot) as printed (PDF) and electronic (HTML) books",
+            "description": "<p>Released in <a href=\"https://github.com/opensiddur/opensiddur-projects/releases/tag/v20261201\">opensiddur-projects v20261201</a> and rebuilt in each monthly release. Downloads are listed in <a href=\"https://github.com/opensiddur/opensiddur-projects/blob/main/DOWNLOADS.md\">DOWNLOADS.md</a>.</p><p>Export settings: <a href=\"https://github.com/opensiddur/opensiddur-projects/tree/main/settings/chumash-opensiddur-he\">opensiddur-projects/settings/chumash-opensiddur-he</a>.</p>",
+            "category": "exporting",
+            "visible": true,
+            "lead": {
+                "name": "Efraim Feinstein",
+                "user_id": 2
+            },
+            "requested_by": "",
+            "related_url": "https://github.com/opensiddur/opensiddur-projects/releases/tag/v20261201",
+            "date_submitted": "2026-12-13T21:30:00+00:00",
+            "date_updated": "2026-12-13T21:30:00+00:00"
+        },
+        {
+            "id": 313,
+            "order": 25,
+            "status": "done",
+            "date_added": "2026-12-13T21:30:00+00:00",
+            "date_completed": "2026-12-01T00:00:00+00:00",
+            "request_id": null,
+            "title": "Export Ha-Siddur ha-Shalem (Birnbaum, 1949) as printed (PDF) and electronic (HTML) books",
+            "description": "<p>Released in <a href=\"https://github.com/opensiddur/opensiddur-projects/releases/tag/v20261201\">opensiddur-projects v20261201</a> and rebuilt in each monthly release. Downloads are listed in <a href=\"https://github.com/opensiddur/opensiddur-projects/blob/main/DOWNLOADS.md\">DOWNLOADS.md</a>.</p><p>Export settings: <a href=\"https://github.com/opensiddur/opensiddur-projects/tree/main/settings/hasiddur_hashalem-birnbaum-1949-he\">opensiddur-projects/settings/hasiddur_hashalem-birnbaum-1949-he</a>.</p>",
+            "category": "exporting",
+            "visible": true,
+            "lead": {
+                "name": "Efraim Feinstein",
+                "user_id": 2
+            },
+            "requested_by": "",
+            "related_url": "https://github.com/opensiddur/opensiddur-projects/releases/tag/v20261201",
+            "date_submitted": "2026-12-13T21:30:00+00:00",
+            "date_updated": "2026-12-13T21:30:00+00:00"
+        },
+        {
+            "id": 314,
+            "order": 26,
+            "status": "done",
+            "date_added": "2026-12-13T21:30:00+00:00",
+            "date_completed": "2026-12-01T00:00:00+00:00",
+            "request_id": null,
+            "title": "Export the Heidenheim Haggadah (1822) with the Feinstein translation as printed (PDF) and electronic (HTML) books",
+            "description": "<p>Released in <a href=\"https://github.com/opensiddur/opensiddur-projects/releases/tag/v20261201\">opensiddur-projects v20261201</a> and rebuilt in each monthly release. Downloads are listed in <a href=\"https://github.com/opensiddur/opensiddur-projects/blob/main/DOWNLOADS.md\">DOWNLOADS.md</a>.</p><p>Export settings: <a href=\"https://github.com/opensiddur/opensiddur-projects/tree/main/settings/haggadah_leleil_shimmurim-heidenheim-1822-he\">opensiddur-projects/settings/haggadah_leleil_shimmurim-heidenheim-1822-he</a>.</p>",
+            "category": "exporting",
+            "visible": true,
+            "lead": {
+                "name": "Efraim Feinstein",
+                "user_id": 2
+            },
+            "requested_by": "",
+            "related_url": "https://github.com/opensiddur/opensiddur-projects/releases/tag/v20261201",
+            "date_submitted": "2026-12-13T21:30:00+00:00",
+            "date_updated": "2026-12-13T21:30:00+00:00"
+        },
+        {
+            "id": 315,
+            "order": 27,
+            "status": "done",
+            "date_added": "2026-12-13T21:30:00+00:00",
+            "date_completed": "2026-12-01T00:00:00+00:00",
+            "request_id": null,
+            "title": "Export the expanded first-day Rosh ha-Shanah maḥzor as printed (PDF) and electronic (HTML) books",
+            "description": "<p>Released in <a href=\"https://github.com/opensiddur/opensiddur-projects/releases/tag/v20261201\">opensiddur-projects v20261201</a> and rebuilt in each monthly release. Downloads are listed in <a href=\"https://github.com/opensiddur/opensiddur-projects/blob/main/DOWNLOADS.md\">DOWNLOADS.md</a>.</p><p>Export settings: <a href=\"https://github.com/opensiddur/opensiddur-projects/tree/main/settings/machzor_expanded-opensiddur-he\">opensiddur-projects/settings/machzor_expanded-opensiddur-he</a>.</p>",
+            "category": "exporting",
+            "visible": true,
+            "lead": {
+                "name": "Efraim Feinstein",
+                "user_id": 2
+            },
+            "requested_by": "",
+            "related_url": "https://github.com/opensiddur/opensiddur-projects/releases/tag/v20261201",
+            "date_submitted": "2026-12-13T21:30:00+00:00",
+            "date_updated": "2026-12-13T21:30:00+00:00"
+        },
+        {
+            "id": 316,
+            "order": 28,
+            "status": "done",
+            "date_added": "2026-12-13T21:30:00+00:00",
+            "date_completed": "2026-12-01T00:00:00+00:00",
+            "request_id": null,
+            "title": "Export the Metsudah weekday siddur as printed (PDF) and electronic (HTML) books",
+            "description": "<p>Released in <a href=\"https://github.com/opensiddur/opensiddur-projects/releases/tag/v20261201\">opensiddur-projects v20261201</a> and rebuilt in each monthly release. Downloads are listed in <a href=\"https://github.com/opensiddur/opensiddur-projects/blob/main/DOWNLOADS.md\">DOWNLOADS.md</a>.</p><p>Export settings: <a href=\"https://github.com/opensiddur/opensiddur-projects/tree/main/settings/metsudah_siddur_weekday-davis-1981-he\">opensiddur-projects/settings/metsudah_siddur_weekday-davis-1981-he</a>.</p>",
+            "category": "exporting",
+            "visible": true,
+            "lead": {
+                "name": "Efraim Feinstein",
+                "user_id": 2
+            },
+            "requested_by": "",
+            "related_url": "https://github.com/opensiddur/opensiddur-projects/releases/tag/v20261201",
+            "date_submitted": "2026-12-13T21:30:00+00:00",
+            "date_updated": "2026-12-13T21:30:00+00:00"
+        },
+        {
+            "id": 317,
+            "order": 29,
+            "status": "done",
+            "date_added": "2026-12-13T21:30:00+00:00",
+            "date_completed": "2026-12-01T00:00:00+00:00",
+            "request_id": null,
+            "title": "Export the Heidenheim–Marmorstein first-day Rosh ha-Shanah maḥzor (documentary and with translation) as printed (PDF) and electronic (HTML) books",
+            "description": "<p>Released in <a href=\"https://github.com/opensiddur/opensiddur-projects/releases/tag/v20261201\">opensiddur-projects v20261201</a> and rebuilt in each monthly release. Downloads are listed in <a href=\"https://github.com/opensiddur/opensiddur-projects/blob/main/DOWNLOADS.md\">DOWNLOADS.md</a>.</p><p>Export settings: <a href=\"https://github.com/opensiddur/opensiddur-projects/tree/main/settings/prayerbook_for_the_new_year-heidenheim-1965-he\">opensiddur-projects/settings/prayerbook_for_the_new_year-heidenheim-1965-he</a>.</p>",
+            "category": "exporting",
+            "visible": true,
+            "lead": {
+                "name": "Efraim Feinstein",
+                "user_id": 2
+            },
+            "requested_by": "",
+            "related_url": "https://github.com/opensiddur/opensiddur-projects/releases/tag/v20261201",
+            "date_submitted": "2026-12-13T21:30:00+00:00",
+            "date_updated": "2026-12-13T21:30:00+00:00"
+        },
+        {
+            "id": 318,
+            "order": 30,
+            "status": "in_progress",
+            "date_added": "2026-12-13T21:30:00+00:00",
+            "date_completed": null,
+            "request_id": null,
+            "title": "Export the Metsudah Shabbat siddur as printed (PDF) and electronic (HTML) books",
+            "description": "<p>Export settings are written but the book was not in the December 2026 release; expected in a coming monthly release (<a href=\"https://github.com/opensiddur/opensiddur-projects/releases\">releases</a>).</p><p>Export settings: <a href=\"https://github.com/opensiddur/opensiddur-projects/tree/main/settings/metsudah_siddur_shabbat-davis-1981-he\">opensiddur-projects/settings/metsudah_siddur_shabbat-davis-1981-he</a>.</p>",
+            "category": "exporting",
+            "visible": true,
+            "lead": {
+                "name": "Efraim Feinstein",
+                "user_id": 2
+            },
+            "requested_by": "",
+            "related_url": "",
+            "date_submitted": "2026-12-13T21:30:00+00:00",
+            "date_updated": "2026-12-13T21:30:00+00:00"
+        },
+        {
+            "id": 319,
+            "order": 31,
+            "status": "in_progress",
+            "date_added": "2026-12-13T21:30:00+00:00",
+            "date_completed": null,
+            "request_id": null,
+            "title": "Export the Heidenheim–Marmorstein second-day Rosh ha-Shanah maḥzor as printed (PDF) and electronic (HTML) books",
+            "description": "<p>Export settings are written but the book was not in the December 2026 release; expected in a coming monthly release (<a href=\"https://github.com/opensiddur/opensiddur-projects/releases\">releases</a>).</p><p>Export settings: <a href=\"https://github.com/opensiddur/opensiddur-projects/tree/main/settings/prayerbook_for_the_new_year_second_day-heidenheim-1965-he\">opensiddur-projects/settings/prayerbook_for_the_new_year_second_day-heidenheim-1965-he</a>.</p>",
+            "category": "exporting",
+            "visible": true,
+            "lead": {
+                "name": "Efraim Feinstein",
+                "user_id": 2
+            },
+            "requested_by": "",
+            "related_url": "",
+            "date_submitted": "2026-12-13T21:30:00+00:00",
+            "date_updated": "2026-12-13T21:30:00+00:00"
+        },
+        {
+            "id": 320,
+            "order": 32,
+            "status": "in_progress",
+            "date_added": "2026-12-13T21:30:00+00:00",
+            "date_completed": null,
+            "request_id": null,
+            "title": "Export the Heidenheim–Marmorstein Eve of Yom Kippur maḥzor as printed (PDF) and electronic (HTML) books",
+            "description": "<p>Export settings are written but the book was not in the December 2026 release; expected in a coming monthly release (<a href=\"https://github.com/opensiddur/opensiddur-projects/releases\">releases</a>).</p><p>Export settings: <a href=\"https://github.com/opensiddur/opensiddur-projects/tree/main/settings/prayerbook_for_the_eve_of_atonement-heidenheim-1965-he\">opensiddur-projects/settings/prayerbook_for_the_eve_of_atonement-heidenheim-1965-he</a>.</p>",
+            "category": "exporting",
+            "visible": true,
+            "lead": {
+                "name": "Efraim Feinstein",
+                "user_id": 2
+            },
+            "requested_by": "",
+            "related_url": "",
+            "date_submitted": "2026-12-13T21:30:00+00:00",
+            "date_updated": "2026-12-13T21:30:00+00:00"
+        },
+        {
+            "id": 321,
+            "order": 33,
+            "status": "in_progress",
+            "date_added": "2026-12-13T21:30:00+00:00",
+            "date_completed": null,
+            "request_id": null,
+            "title": "Export Asher's Selichoth (1912) as printed (PDF) and electronic (HTML) books",
+            "description": "<p>Export settings are written but the book was not in the December 2026 release; expected in a coming monthly release (<a href=\"https://github.com/opensiddur/opensiddur-projects/releases\">releases</a>).</p><p>Export settings: <a href=\"https://github.com/opensiddur/opensiddur-projects/tree/main/settings/selichoth-asher-1912-he\">opensiddur-projects/settings/selichoth-asher-1912-he</a>.</p>",
+            "category": "exporting",
+            "visible": true,
+            "lead": {
+                "name": "Efraim Feinstein",
+                "user_id": 2
+            },
+            "requested_by": "",
+            "related_url": "",
+            "date_submitted": "2026-12-13T21:30:00+00:00",
+            "date_updated": "2026-12-13T21:30:00+00:00"
+        },
+        {
+            "id": 322,
+            "order": 34,
+            "status": "in_progress",
+            "date_added": "2026-12-13T21:30:00+00:00",
+            "date_completed": null,
+            "request_id": null,
+            "title": "Export the expanded siddur as printed (PDF) and electronic (HTML) books",
+            "description": "<p>Export settings are written but the book was not in the December 2026 release; expected in a coming monthly release (<a href=\"https://github.com/opensiddur/opensiddur-projects/releases\">releases</a>).</p><p>Export settings: <a href=\"https://github.com/opensiddur/opensiddur-projects/tree/main/settings/siddur_expanded-opensiddur-he\">opensiddur-projects/settings/siddur_expanded-opensiddur-he</a>.</p>",
+            "category": "exporting",
+            "visible": true,
+            "lead": {
+                "name": "Efraim Feinstein",
+                "user_id": 2
+            },
+            "requested_by": "",
+            "related_url": "",
+            "date_submitted": "2026-12-13T21:30:00+00:00",
+            "date_updated": "2026-12-13T21:30:00+00:00"
+        },
+        {
+            "id": 323,
+            "order": 35,
+            "status": "in_progress",
+            "date_added": "2026-12-13T21:30:00+00:00",
+            "date_completed": null,
+            "request_id": null,
+            "title": "Mark every name of God in the encoded texts",
+            "description": "<p>One shared marker tags names of God, their abbreviations and substitutes, and epithets such as HaMakom, in Hebrew, Aramaic, Yiddish and English, across every importer. Substitute spellings (ה׳, G-d) are typed as circumlocutions. Pronouns are not marked. Reviewed exceptions (judges, other gods) are listed in <a href=\"https://github.com/opensiddur/opensiddur-processor/blob/main/opensiddur/importer/util/divine_names_verses.yaml\">divine_names_verses.yaml</a>.</p><p>Code: <a href=\"https://github.com/opensiddur/opensiddur-processor/blob/main/opensiddur/importer/util/divine_names.py\">divine_names.py</a>. Tracking issue: <a href=\"https://github.com/opensiddur/opensiddur-processor/issues/391\">opensiddur-processor #391</a>.</p>",
+            "category": "annotation",
+            "visible": true,
+            "lead": {
+                "name": "Efraim Feinstein",
+                "user_id": 2
+            },
+            "requested_by": "",
+            "related_url": "https://github.com/opensiddur/opensiddur-processor/issues/391",
+            "date_submitted": "2026-12-13T21:30:00+00:00",
+            "date_updated": "2026-12-13T21:30:00+00:00"
+        },
+        {
+            "id": 324,
+            "order": 36,
+            "status": "in_progress",
+            "date_added": "2026-12-13T21:30:00+00:00",
+            "date_completed": null,
+            "request_id": null,
+            "title": "Mark names of God, divine epithets and divine referents in opensiddur.org posts",
+            "description": "<p>Manual marking (span.divine-referent) of names of God, epithets and referents in transcriptions and original works published on opensiddur.org. The opensiddur.org importer keeps these marks when it encodes a post; the corrections it makes post by post are recorded in <a href=\"https://github.com/opensiddur/opensiddur-processor/blob/main/opensiddur/importer/opensiddur_org/post_decisions.yaml\">post_decisions.yaml</a> and could be applied back on the site.</p>",
+            "category": "annotation",
+            "visible": true,
+            "lead": {
+                "name": "Aharon N. Varady",
+                "user_id": 455
+            },
+            "requested_by": "",
+            "related_url": "",
+            "date_submitted": "2026-12-13T21:30:00+00:00",
+            "date_updated": "2026-12-13T21:30:00+00:00"
+        },
+        {
+            "id": 325,
+            "order": 37,
+            "status": "queued",
+            "date_added": "2026-12-13T21:30:00+00:00",
+            "date_completed": null,
+            "request_id": null,
+            "title": "Agree on how divine pronouns are marked",
+            "description": "<p>opensiddur.org posts mark pronouns that refer to God, but the encoding rule marks only names and epithets, so the importer removes pronoun marks. Agree on one rule (for example, a separate type for pronouns) before more marking is done on either side, since the planned toolbar option for alternatives to divine names depends on it.</p><p>See <a href=\"https://github.com/opensiddur/opensiddur-processor/issues/391\">opensiddur-processor #391</a>.</p>",
+            "category": "annotation",
+            "visible": true,
+            "lead": {
+                "name": "Efraim Feinstein and Aharon N. Varady",
+                "user_id": 0
+            },
+            "requested_by": "",
+            "related_url": "",
+            "date_submitted": "2026-12-13T21:30:00+00:00",
+            "date_updated": "2026-12-13T21:30:00+00:00"
+        },
+        {
+            "id": 326,
+            "order": 38,
+            "status": "queued",
+            "date_added": "2026-12-13T21:30:00+00:00",
+            "date_completed": null,
+            "request_id": null,
+            "title": "Toolbar option offering alternatives to divine names, epithets and referents in English translations",
+            "description": "<p>Add a reader-selectable option to the table toolbar on opensiddur.org posts (which now mainly shows and hides columns) that replaces divine names, epithets and referents in English translations with cognate alternatives. It depends on consistent divine-name marking on the site and in the encoded texts.</p>",
+            "category": "feature-request",
+            "visible": true,
+            "lead": {
+                "name": "Aharon N. Varady",
+                "user_id": 455
+            },
+            "requested_by": "",
+            "related_url": "",
+            "date_submitted": "2026-12-13T21:30:00+00:00",
+            "date_updated": "2026-12-13T21:30:00+00:00"
+        },
+        {
+            "id": 327,
+            "order": 39,
+            "status": "done",
+            "date_added": "2026-12-13T21:30:00+00:00",
+            "date_completed": "2026-12-13T21:35:09+00:00",
+            "request_id": null,
+            "title": "Correct column language labels on three German seliḥot posts",
+            "description": "<p>The opensiddur.org importer found German translation columns headed and marked as English in these posts: <a href=\"https://opensiddur.org/?p=68058\">68058</a>, <a href=\"https://opensiddur.org/?p=68074\">68074</a> and <a href=\"https://opensiddur.org/?p=68093\">68093</a>. The posts themselves declare German. Correct the column labels and language markup.</p>",
+            "category": "item-correction",
+            "visible": true,
+            "lead": {
+                "name": "Aharon N. Varady (transcription)",
+                "user_id": 131
+            },
+            "requested_by": "",
+            "related_url": "",
+            "date_submitted": "2026-12-13T21:30:00+00:00",
+            "date_updated": "2026-12-13T21:35:09+00:00"
+        },
+        {
+            "id": 328,
+            "order": 40,
+            "status": "in_progress",
+            "date_added": "2026-12-13T21:30:00+00:00",
+            "date_completed": null,
+            "request_id": null,
+            "title": "Open Siddur Builder: build your own siddur from the collection",
+            "description": "<p>A hosted web application where visitors choose sources, translations, customs and typography, preview the result, and build their own PDF or HTML prayerbook from public-domain and openly licensed texts in the collection. Development and production sites are running; public sign-up is not open yet.</p><p>Code: <a href=\"https://github.com/opensiddur/opensiddur-infra\">opensiddur/opensiddur-infra</a>. Engine: <a href=\"https://github.com/opensiddur/opensiddur-processor\">opensiddur/opensiddur-processor</a>.</p>",
+            "category": "application",
+            "visible": true,
+            "lead": {
+                "name": "Efraim Feinstein",
+                "user_id": 2
+            },
+            "requested_by": "",
+            "related_url": "https://github.com/opensiddur/opensiddur-infra",
+            "date_submitted": "2026-12-13T21:30:00+00:00",
+            "date_updated": "2026-12-13T21:30:00+00:00"
+        },
+        {
+            "id": 329,
+            "order": 41,
+            "status": "queued",
+            "date_added": "2026-12-13T21:30:00+00:00",
+            "date_completed": null,
+            "request_id": null,
+            "title": "Add historic siddur layouts as templates for the Open Siddur Builder",
+            "description": "<p>Each template is a settings file describing how a historic siddur laid out its prayers, translations, instructions and commentary. The settings for the books released so far are the first templates; study further historic layouts and write settings for them.</p><p>Existing settings: <a href=\"https://github.com/opensiddur/opensiddur-projects/tree/main/settings\">opensiddur-projects/settings</a>.</p>",
+            "category": "application",
+            "visible": true,
+            "lead": {
+                "name": "",
+                "user_id": 0
+            },
+            "requested_by": "",
+            "related_url": "",
+            "date_submitted": "2026-12-13T21:30:00+00:00",
+            "date_updated": "2026-12-13T21:30:00+00:00"
+        },
+        {
+            "id": 291,
+            "order": 42,
+            "status": "queued",
+            "date_added": "2026-12-13T21:06:30+00:00",
+            "date_completed": null,
+            "request_id": null,
+            "title": "Convert Len Fellman's transtropilations from ODT to Unicode text, preserving images of trōp into Unicode t'amim for Latin text",
+            "description": "Len Fellman's English translations of parashot and haftarot are currently preserved in ODT files where the text of his translations are set opposite to the Masoretic Hebrew text (Miqra al pi-hamesora). Images of the t'amim were manually placed by Len over the portions of words in his translation that might be chanted using those t'amim. The t'amim are stylistically similar to those that are offered in the Hebrew Unicode range, however, since English uses the Left-to-Right Latin script, some of these diacritics are displayed in their mirror image. The t'amim images are also larger and bolder than they normally appear over or under Hebrew text. A new Latin+Hebrew script font should be developed that has Len's cantillated images set in the Unicode Hebrew code range for use over letters in the Latin code range. The content of the ODT files with the positioning of the t'amim will need to be carefully converted to Unicode text, so that the translation and the t'amim will be displayed as intended with that Unicode Hebrew+Latin script font.",
+            "category": "transcription",
+            "visible": true,
+            "lead": {
+                "name": "Aharon N. Varady (transcription)",
+                "user_id": 131
+            },
+            "requested_by": "",
+            "related_url": "",
+            "date_submitted": "2026-12-13T19:15:09+00:00",
+            "date_updated": "2026-12-13T21:06:30+00:00"
+        },
+        {
+            "id": 285,
+            "order": 43,
+            "status": "done",
+            "date_added": "2026-12-13T02:59:52+00:00",
+            "date_completed": "2026-12-13T17:38:39+00:00",
             "request_id": null,
             "title": "Prayer of the Guest Chaplain of the U.S. House of Representatives: Rachel Steiner on 11 December 2026",
             "description": "<p>Transcribe the prayer offered by Rachel Steiner as guest chaplain of the U.S. House of Representatives on 11 December 2026 (Barnert Temple, Fair Lawn, NJ).</p><p>Source: the Congressional Record for that day.</p>",
@@ -51,15 +928,15 @@
             "requested_by": "",
             "related_url": "",
             "date_submitted": "2026-12-13T02:59:52+00:00",
-            "date_updated": "2026-12-13T02:59:52+00:00",
+            "date_updated": "2026-12-13T17:38:39+00:00",
             "source_list_no": 654
         },
         {
             "id": 284,
-            "order": 2,
-            "status": "queued",
+            "order": 44,
+            "status": "done",
             "date_added": "2026-12-13T02:59:52+00:00",
-            "date_completed": null,
+            "date_completed": "2026-12-13T18:25:16+00:00",
             "request_id": null,
             "title": "Prayer of the Guest Chaplain of the U.S. House of Representatives: Hannah Spiro on 3 September 2024",
             "description": "<p>Transcribe the prayer offered by Hannah Spiro as guest chaplain of the U.S. House of Representatives on 3 September 2024 (Hill Havurah, Washington, DC).</p><p>Source: the Congressional Record for that day.</p>",
@@ -72,15 +949,15 @@
             "requested_by": "",
             "related_url": "",
             "date_submitted": "2026-12-13T02:59:52+00:00",
-            "date_updated": "2026-12-13T02:59:52+00:00",
+            "date_updated": "2026-12-13T18:25:16+00:00",
             "source_list_no": 646
         },
         {
             "id": 283,
-            "order": 3,
-            "status": "queued",
+            "order": 45,
+            "status": "done",
             "date_added": "2026-12-13T02:59:52+00:00",
-            "date_completed": null,
+            "date_completed": "2026-12-13T18:46:31+00:00",
             "request_id": null,
             "title": "Prayer of the Guest Chaplain of the U.S. House of Representatives: Mendy Deitsch on 11 July 2024",
             "description": "<p>Transcribe the prayer offered by Mendy Deitsch as guest chaplain of the U.S. House of Representatives on 11 July 2024 (Chabad of the East Valley, Chandler, AZ).</p><p>Source: the Congressional Record for that day.</p>",
@@ -93,12 +970,12 @@
             "requested_by": "",
             "related_url": "",
             "date_submitted": "2026-12-13T02:59:52+00:00",
-            "date_updated": "2026-12-13T02:59:52+00:00",
+            "date_updated": "2026-12-13T18:46:31+00:00",
             "source_list_no": 643
         },
         {
             "id": 282,
-            "order": 4,
+            "order": 46,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -119,7 +996,7 @@
         },
         {
             "id": 281,
-            "order": 5,
+            "order": 47,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -139,8 +1016,108 @@
             "source_list_no": 546
         },
         {
+            "id": 286,
+            "order": 48,
+            "status": "in_progress",
+            "date_added": "2026-12-13T16:40:09+00:00",
+            "date_completed": null,
+            "request_id": null,
+            "title": "Jewish Family Bible by Michael Friedlander (1881)",
+            "description": "Creating a new digital edition of Michael Friedlander's 1881 Jewish Family Bible.",
+            "category": "item-request",
+            "visible": true,
+            "lead": {
+                "name": "Aharon N. Varady (digital imaging and document preparation)",
+                "user_id": 2241
+            },
+            "requested_by": "",
+            "related_url": "",
+            "date_submitted": "2026-12-13T16:36:57+00:00",
+            "date_updated": "2026-12-14T02:52:08+00:00"
+        },
+        {
+            "id": 290,
+            "order": 49,
+            "status": "queued",
+            "date_added": "2026-12-13T16:51:46+00:00",
+            "date_completed": null,
+            "request_id": null,
+            "title": "The Old Testament: A New Translation by James Moffatt, vol. 1 (Genesis to Esther)",
+            "description": "A new digital edition of James Moffatt's pioneering idiomatic translation of the Tanakh. Volume II is already imaged at the Internet Archive. Volume I has not (but should be rechecked in case it has since this volume was first requested). ",
+            "category": "item-request",
+            "visible": true,
+            "lead": {
+                "name": "Aharon N. Varady (digital imaging and document preparation)",
+                "user_id": 2241
+            },
+            "requested_by": "",
+            "related_url": "",
+            "date_submitted": "2026-12-13T16:47:11+00:00",
+            "date_updated": "2026-12-14T02:52:28+00:00"
+        },
+        {
+            "id": 288,
+            "order": 50,
+            "status": "in_progress",
+            "date_added": "2026-12-13T16:45:26+00:00",
+            "date_completed": null,
+            "request_id": null,
+            "title": "La Ley De Moises: Exodo, by Meir Matsliaḥ Melamed (1970)",
+            "description": "A new digital edition of Exodus in its Spanish translation by Rabbi Melamed",
+            "category": "item-request",
+            "visible": true,
+            "lead": {
+                "name": "Aharon N. Varady (digital imaging and document preparation)",
+                "user_id": 2241
+            },
+            "requested_by": "",
+            "related_url": "",
+            "date_submitted": "2026-12-13T16:44:38+00:00",
+            "date_updated": "2026-12-14T02:53:52+00:00"
+        },
+        {
+            "id": 287,
+            "order": 51,
+            "status": "queued",
+            "date_added": "2026-12-13T16:43:11+00:00",
+            "date_completed": null,
+            "request_id": null,
+            "title": "La Ley De Moises: Levítico, by Meir Matsliaḥ Melamed (1970)",
+            "description": "A new digital edition of Leviticus in its Spanish translation by Rabbi Melamed.",
+            "category": "item-request",
+            "visible": true,
+            "lead": {
+                "name": "Aharon N. Varady (digital imaging and document preparation)",
+                "user_id": 2241
+            },
+            "requested_by": "",
+            "related_url": "",
+            "date_submitted": "2026-12-13T16:40:42+00:00",
+            "date_updated": "2026-12-14T02:53:52+00:00"
+        },
+        {
+            "id": 289,
+            "order": 52,
+            "status": "queued",
+            "date_added": "2026-12-13T16:46:33+00:00",
+            "date_completed": null,
+            "request_id": null,
+            "title": "La Ley De Moises: Deuteronomio, by Meir Matsliaḥ Melamed (1970)",
+            "description": "A new digital edition of Deuteronomy in its Spanish translation by Rabbi Melamed.",
+            "category": "item-request",
+            "visible": true,
+            "lead": {
+                "name": "Aharon N. Varady (digital imaging and document preparation)",
+                "user_id": 2241
+            },
+            "requested_by": "",
+            "related_url": "",
+            "date_submitted": "2026-12-13T16:45:37+00:00",
+            "date_updated": "2026-12-14T02:53:52+00:00"
+        },
+        {
             "id": 17,
-            "order": 6,
+            "order": 53,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -161,7 +1138,7 @@
         },
         {
             "id": 18,
-            "order": 7,
+            "order": 54,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -182,7 +1159,7 @@
         },
         {
             "id": 19,
-            "order": 8,
+            "order": 55,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -203,7 +1180,7 @@
         },
         {
             "id": 20,
-            "order": 9,
+            "order": 56,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -224,7 +1201,7 @@
         },
         {
             "id": 21,
-            "order": 10,
+            "order": 57,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -245,7 +1222,7 @@
         },
         {
             "id": 22,
-            "order": 11,
+            "order": 58,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -266,7 +1243,7 @@
         },
         {
             "id": 23,
-            "order": 12,
+            "order": 59,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -287,7 +1264,7 @@
         },
         {
             "id": 24,
-            "order": 13,
+            "order": 60,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -308,7 +1285,7 @@
         },
         {
             "id": 25,
-            "order": 14,
+            "order": 61,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -329,7 +1306,7 @@
         },
         {
             "id": 26,
-            "order": 15,
+            "order": 62,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -350,7 +1327,7 @@
         },
         {
             "id": 27,
-            "order": 16,
+            "order": 63,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -371,7 +1348,7 @@
         },
         {
             "id": 28,
-            "order": 17,
+            "order": 64,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -392,7 +1369,7 @@
         },
         {
             "id": 29,
-            "order": 18,
+            "order": 65,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -413,7 +1390,7 @@
         },
         {
             "id": 30,
-            "order": 19,
+            "order": 66,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -434,7 +1411,7 @@
         },
         {
             "id": 31,
-            "order": 20,
+            "order": 67,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -455,7 +1432,7 @@
         },
         {
             "id": 32,
-            "order": 21,
+            "order": 68,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -476,7 +1453,7 @@
         },
         {
             "id": 33,
-            "order": 22,
+            "order": 69,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -497,7 +1474,7 @@
         },
         {
             "id": 34,
-            "order": 23,
+            "order": 70,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -518,7 +1495,7 @@
         },
         {
             "id": 35,
-            "order": 24,
+            "order": 71,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -539,7 +1516,7 @@
         },
         {
             "id": 36,
-            "order": 25,
+            "order": 72,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -560,7 +1537,7 @@
         },
         {
             "id": 37,
-            "order": 26,
+            "order": 73,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -581,7 +1558,7 @@
         },
         {
             "id": 38,
-            "order": 27,
+            "order": 74,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -602,7 +1579,7 @@
         },
         {
             "id": 39,
-            "order": 28,
+            "order": 75,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -623,7 +1600,7 @@
         },
         {
             "id": 40,
-            "order": 29,
+            "order": 76,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -644,7 +1621,7 @@
         },
         {
             "id": 41,
-            "order": 30,
+            "order": 77,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -665,7 +1642,7 @@
         },
         {
             "id": 42,
-            "order": 31,
+            "order": 78,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -686,7 +1663,7 @@
         },
         {
             "id": 43,
-            "order": 32,
+            "order": 79,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -707,7 +1684,7 @@
         },
         {
             "id": 44,
-            "order": 33,
+            "order": 80,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -728,7 +1705,7 @@
         },
         {
             "id": 45,
-            "order": 34,
+            "order": 81,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -749,7 +1726,7 @@
         },
         {
             "id": 46,
-            "order": 35,
+            "order": 82,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -770,7 +1747,7 @@
         },
         {
             "id": 47,
-            "order": 36,
+            "order": 83,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -791,7 +1768,7 @@
         },
         {
             "id": 48,
-            "order": 37,
+            "order": 84,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -812,7 +1789,7 @@
         },
         {
             "id": 49,
-            "order": 38,
+            "order": 85,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -833,7 +1810,7 @@
         },
         {
             "id": 50,
-            "order": 39,
+            "order": 86,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -854,7 +1831,7 @@
         },
         {
             "id": 51,
-            "order": 40,
+            "order": 87,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -875,7 +1852,7 @@
         },
         {
             "id": 52,
-            "order": 41,
+            "order": 88,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -896,7 +1873,7 @@
         },
         {
             "id": 53,
-            "order": 42,
+            "order": 89,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -917,7 +1894,7 @@
         },
         {
             "id": 54,
-            "order": 43,
+            "order": 90,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -938,7 +1915,7 @@
         },
         {
             "id": 55,
-            "order": 44,
+            "order": 91,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -959,7 +1936,7 @@
         },
         {
             "id": 56,
-            "order": 45,
+            "order": 92,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -980,7 +1957,7 @@
         },
         {
             "id": 57,
-            "order": 46,
+            "order": 93,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -1001,7 +1978,7 @@
         },
         {
             "id": 58,
-            "order": 47,
+            "order": 94,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -1022,7 +1999,7 @@
         },
         {
             "id": 59,
-            "order": 48,
+            "order": 95,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -1043,7 +2020,7 @@
         },
         {
             "id": 60,
-            "order": 49,
+            "order": 96,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -1064,7 +2041,7 @@
         },
         {
             "id": 61,
-            "order": 50,
+            "order": 97,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -1085,7 +2062,7 @@
         },
         {
             "id": 62,
-            "order": 51,
+            "order": 98,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -1106,7 +2083,7 @@
         },
         {
             "id": 63,
-            "order": 52,
+            "order": 99,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -1127,7 +2104,7 @@
         },
         {
             "id": 64,
-            "order": 53,
+            "order": 100,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -1148,7 +2125,7 @@
         },
         {
             "id": 65,
-            "order": 54,
+            "order": 101,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -1169,7 +2146,7 @@
         },
         {
             "id": 66,
-            "order": 55,
+            "order": 102,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -1190,7 +2167,7 @@
         },
         {
             "id": 67,
-            "order": 56,
+            "order": 103,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -1211,7 +2188,7 @@
         },
         {
             "id": 68,
-            "order": 57,
+            "order": 104,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -1232,7 +2209,7 @@
         },
         {
             "id": 69,
-            "order": 58,
+            "order": 105,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -1253,7 +2230,7 @@
         },
         {
             "id": 70,
-            "order": 59,
+            "order": 106,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -1274,7 +2251,7 @@
         },
         {
             "id": 71,
-            "order": 60,
+            "order": 107,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -1295,7 +2272,7 @@
         },
         {
             "id": 72,
-            "order": 61,
+            "order": 108,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -1316,7 +2293,7 @@
         },
         {
             "id": 73,
-            "order": 62,
+            "order": 109,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -1337,7 +2314,7 @@
         },
         {
             "id": 74,
-            "order": 63,
+            "order": 110,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -1358,7 +2335,7 @@
         },
         {
             "id": 75,
-            "order": 64,
+            "order": 111,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -1379,7 +2356,7 @@
         },
         {
             "id": 76,
-            "order": 65,
+            "order": 112,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -1400,7 +2377,7 @@
         },
         {
             "id": 77,
-            "order": 66,
+            "order": 113,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -1421,7 +2398,7 @@
         },
         {
             "id": 78,
-            "order": 67,
+            "order": 114,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -1442,7 +2419,7 @@
         },
         {
             "id": 79,
-            "order": 68,
+            "order": 115,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -1463,7 +2440,7 @@
         },
         {
             "id": 80,
-            "order": 69,
+            "order": 116,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -1484,7 +2461,7 @@
         },
         {
             "id": 81,
-            "order": 70,
+            "order": 117,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -1505,7 +2482,7 @@
         },
         {
             "id": 82,
-            "order": 71,
+            "order": 118,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -1526,7 +2503,7 @@
         },
         {
             "id": 83,
-            "order": 72,
+            "order": 119,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -1547,7 +2524,7 @@
         },
         {
             "id": 84,
-            "order": 73,
+            "order": 120,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -1568,7 +2545,7 @@
         },
         {
             "id": 85,
-            "order": 74,
+            "order": 121,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -1589,7 +2566,7 @@
         },
         {
             "id": 86,
-            "order": 75,
+            "order": 122,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -1610,7 +2587,7 @@
         },
         {
             "id": 87,
-            "order": 76,
+            "order": 123,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -1631,7 +2608,7 @@
         },
         {
             "id": 88,
-            "order": 77,
+            "order": 124,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -1652,7 +2629,7 @@
         },
         {
             "id": 89,
-            "order": 78,
+            "order": 125,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -1673,7 +2650,7 @@
         },
         {
             "id": 90,
-            "order": 79,
+            "order": 126,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -1694,7 +2671,7 @@
         },
         {
             "id": 91,
-            "order": 80,
+            "order": 127,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -1715,7 +2692,7 @@
         },
         {
             "id": 92,
-            "order": 81,
+            "order": 128,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -1736,7 +2713,7 @@
         },
         {
             "id": 93,
-            "order": 82,
+            "order": 129,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -1757,7 +2734,7 @@
         },
         {
             "id": 94,
-            "order": 83,
+            "order": 130,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -1778,7 +2755,7 @@
         },
         {
             "id": 95,
-            "order": 84,
+            "order": 131,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -1799,7 +2776,7 @@
         },
         {
             "id": 96,
-            "order": 85,
+            "order": 132,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -1820,7 +2797,7 @@
         },
         {
             "id": 97,
-            "order": 86,
+            "order": 133,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -1841,7 +2818,7 @@
         },
         {
             "id": 98,
-            "order": 87,
+            "order": 134,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -1862,7 +2839,7 @@
         },
         {
             "id": 99,
-            "order": 88,
+            "order": 135,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -1883,7 +2860,7 @@
         },
         {
             "id": 100,
-            "order": 89,
+            "order": 136,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -1904,7 +2881,7 @@
         },
         {
             "id": 101,
-            "order": 90,
+            "order": 137,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -1925,7 +2902,7 @@
         },
         {
             "id": 102,
-            "order": 91,
+            "order": 138,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -1946,7 +2923,7 @@
         },
         {
             "id": 103,
-            "order": 92,
+            "order": 139,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -1967,7 +2944,7 @@
         },
         {
             "id": 104,
-            "order": 93,
+            "order": 140,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -1988,7 +2965,7 @@
         },
         {
             "id": 105,
-            "order": 94,
+            "order": 141,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -2009,7 +2986,7 @@
         },
         {
             "id": 106,
-            "order": 95,
+            "order": 142,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -2030,7 +3007,7 @@
         },
         {
             "id": 107,
-            "order": 96,
+            "order": 143,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -2051,7 +3028,7 @@
         },
         {
             "id": 108,
-            "order": 97,
+            "order": 144,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -2072,7 +3049,7 @@
         },
         {
             "id": 109,
-            "order": 98,
+            "order": 145,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -2093,7 +3070,7 @@
         },
         {
             "id": 110,
-            "order": 99,
+            "order": 146,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -2114,7 +3091,7 @@
         },
         {
             "id": 111,
-            "order": 100,
+            "order": 147,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -2135,7 +3112,7 @@
         },
         {
             "id": 112,
-            "order": 101,
+            "order": 148,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -2156,7 +3133,7 @@
         },
         {
             "id": 113,
-            "order": 102,
+            "order": 149,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -2177,7 +3154,7 @@
         },
         {
             "id": 114,
-            "order": 103,
+            "order": 150,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -2198,7 +3175,7 @@
         },
         {
             "id": 115,
-            "order": 104,
+            "order": 151,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -2219,7 +3196,7 @@
         },
         {
             "id": 116,
-            "order": 105,
+            "order": 152,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -2240,7 +3217,7 @@
         },
         {
             "id": 117,
-            "order": 106,
+            "order": 153,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -2261,7 +3238,7 @@
         },
         {
             "id": 118,
-            "order": 107,
+            "order": 154,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -2282,7 +3259,7 @@
         },
         {
             "id": 119,
-            "order": 108,
+            "order": 155,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -2303,7 +3280,7 @@
         },
         {
             "id": 120,
-            "order": 109,
+            "order": 156,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -2324,7 +3301,7 @@
         },
         {
             "id": 121,
-            "order": 110,
+            "order": 157,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -2345,7 +3322,7 @@
         },
         {
             "id": 122,
-            "order": 111,
+            "order": 158,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -2366,7 +3343,7 @@
         },
         {
             "id": 123,
-            "order": 112,
+            "order": 159,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -2387,7 +3364,7 @@
         },
         {
             "id": 124,
-            "order": 113,
+            "order": 160,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -2408,7 +3385,7 @@
         },
         {
             "id": 125,
-            "order": 114,
+            "order": 161,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -2429,7 +3406,7 @@
         },
         {
             "id": 126,
-            "order": 115,
+            "order": 162,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -2450,7 +3427,7 @@
         },
         {
             "id": 127,
-            "order": 116,
+            "order": 163,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -2471,7 +3448,7 @@
         },
         {
             "id": 128,
-            "order": 117,
+            "order": 164,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -2492,7 +3469,7 @@
         },
         {
             "id": 129,
-            "order": 118,
+            "order": 165,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -2513,7 +3490,7 @@
         },
         {
             "id": 130,
-            "order": 119,
+            "order": 166,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -2534,7 +3511,7 @@
         },
         {
             "id": 131,
-            "order": 120,
+            "order": 167,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -2555,7 +3532,7 @@
         },
         {
             "id": 132,
-            "order": 121,
+            "order": 168,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -2576,7 +3553,7 @@
         },
         {
             "id": 133,
-            "order": 122,
+            "order": 169,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -2597,7 +3574,7 @@
         },
         {
             "id": 134,
-            "order": 123,
+            "order": 170,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -2618,7 +3595,7 @@
         },
         {
             "id": 135,
-            "order": 124,
+            "order": 171,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -2639,7 +3616,7 @@
         },
         {
             "id": 136,
-            "order": 125,
+            "order": 172,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -2660,7 +3637,7 @@
         },
         {
             "id": 137,
-            "order": 126,
+            "order": 173,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -2681,7 +3658,7 @@
         },
         {
             "id": 138,
-            "order": 127,
+            "order": 174,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -2702,7 +3679,7 @@
         },
         {
             "id": 139,
-            "order": 128,
+            "order": 175,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -2723,7 +3700,7 @@
         },
         {
             "id": 140,
-            "order": 129,
+            "order": 176,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -2744,7 +3721,7 @@
         },
         {
             "id": 141,
-            "order": 130,
+            "order": 177,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -2765,7 +3742,7 @@
         },
         {
             "id": 142,
-            "order": 131,
+            "order": 178,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -2786,7 +3763,7 @@
         },
         {
             "id": 143,
-            "order": 132,
+            "order": 179,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -2807,7 +3784,7 @@
         },
         {
             "id": 144,
-            "order": 133,
+            "order": 180,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -2828,7 +3805,7 @@
         },
         {
             "id": 145,
-            "order": 134,
+            "order": 181,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -2849,7 +3826,7 @@
         },
         {
             "id": 146,
-            "order": 135,
+            "order": 182,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -2870,7 +3847,7 @@
         },
         {
             "id": 147,
-            "order": 136,
+            "order": 183,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -2891,7 +3868,7 @@
         },
         {
             "id": 148,
-            "order": 137,
+            "order": 184,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -2912,7 +3889,7 @@
         },
         {
             "id": 149,
-            "order": 138,
+            "order": 185,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -2933,7 +3910,7 @@
         },
         {
             "id": 150,
-            "order": 139,
+            "order": 186,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -2954,7 +3931,7 @@
         },
         {
             "id": 151,
-            "order": 140,
+            "order": 187,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -2975,7 +3952,7 @@
         },
         {
             "id": 152,
-            "order": 141,
+            "order": 188,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -2996,7 +3973,7 @@
         },
         {
             "id": 153,
-            "order": 142,
+            "order": 189,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -3017,7 +3994,7 @@
         },
         {
             "id": 154,
-            "order": 143,
+            "order": 190,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -3038,7 +4015,7 @@
         },
         {
             "id": 155,
-            "order": 144,
+            "order": 191,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -3059,7 +4036,7 @@
         },
         {
             "id": 156,
-            "order": 145,
+            "order": 192,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -3080,7 +4057,7 @@
         },
         {
             "id": 157,
-            "order": 146,
+            "order": 193,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -3101,7 +4078,7 @@
         },
         {
             "id": 158,
-            "order": 147,
+            "order": 194,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -3122,7 +4099,7 @@
         },
         {
             "id": 159,
-            "order": 148,
+            "order": 195,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -3143,7 +4120,7 @@
         },
         {
             "id": 160,
-            "order": 149,
+            "order": 196,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -3164,7 +4141,7 @@
         },
         {
             "id": 161,
-            "order": 150,
+            "order": 197,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -3185,7 +4162,7 @@
         },
         {
             "id": 162,
-            "order": 151,
+            "order": 198,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -3206,7 +4183,7 @@
         },
         {
             "id": 163,
-            "order": 152,
+            "order": 199,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -3227,7 +4204,7 @@
         },
         {
             "id": 164,
-            "order": 153,
+            "order": 200,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -3248,7 +4225,7 @@
         },
         {
             "id": 165,
-            "order": 154,
+            "order": 201,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -3269,7 +4246,7 @@
         },
         {
             "id": 166,
-            "order": 155,
+            "order": 202,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -3290,7 +4267,7 @@
         },
         {
             "id": 167,
-            "order": 156,
+            "order": 203,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -3311,7 +4288,7 @@
         },
         {
             "id": 168,
-            "order": 157,
+            "order": 204,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -3332,7 +4309,7 @@
         },
         {
             "id": 169,
-            "order": 158,
+            "order": 205,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -3353,7 +4330,7 @@
         },
         {
             "id": 170,
-            "order": 159,
+            "order": 206,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -3374,7 +4351,7 @@
         },
         {
             "id": 171,
-            "order": 160,
+            "order": 207,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -3395,7 +4372,7 @@
         },
         {
             "id": 172,
-            "order": 161,
+            "order": 208,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -3416,7 +4393,7 @@
         },
         {
             "id": 173,
-            "order": 162,
+            "order": 209,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -3437,7 +4414,7 @@
         },
         {
             "id": 174,
-            "order": 163,
+            "order": 210,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -3458,7 +4435,7 @@
         },
         {
             "id": 175,
-            "order": 164,
+            "order": 211,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -3479,7 +4456,7 @@
         },
         {
             "id": 176,
-            "order": 165,
+            "order": 212,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -3500,7 +4477,7 @@
         },
         {
             "id": 177,
-            "order": 166,
+            "order": 213,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -3521,7 +4498,7 @@
         },
         {
             "id": 178,
-            "order": 167,
+            "order": 214,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -3542,7 +4519,7 @@
         },
         {
             "id": 179,
-            "order": 168,
+            "order": 215,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -3563,7 +4540,7 @@
         },
         {
             "id": 180,
-            "order": 169,
+            "order": 216,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -3584,7 +4561,7 @@
         },
         {
             "id": 181,
-            "order": 170,
+            "order": 217,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -3605,7 +4582,7 @@
         },
         {
             "id": 182,
-            "order": 171,
+            "order": 218,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -3626,7 +4603,7 @@
         },
         {
             "id": 183,
-            "order": 172,
+            "order": 219,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -3647,7 +4624,7 @@
         },
         {
             "id": 184,
-            "order": 173,
+            "order": 220,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -3668,7 +4645,7 @@
         },
         {
             "id": 185,
-            "order": 174,
+            "order": 221,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -3689,7 +4666,7 @@
         },
         {
             "id": 186,
-            "order": 175,
+            "order": 222,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -3710,7 +4687,7 @@
         },
         {
             "id": 187,
-            "order": 176,
+            "order": 223,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -3731,7 +4708,7 @@
         },
         {
             "id": 188,
-            "order": 177,
+            "order": 224,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -3752,7 +4729,7 @@
         },
         {
             "id": 189,
-            "order": 178,
+            "order": 225,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -3773,7 +4750,7 @@
         },
         {
             "id": 190,
-            "order": 179,
+            "order": 226,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -3794,7 +4771,7 @@
         },
         {
             "id": 191,
-            "order": 180,
+            "order": 227,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -3815,7 +4792,7 @@
         },
         {
             "id": 192,
-            "order": 181,
+            "order": 228,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -3836,7 +4813,7 @@
         },
         {
             "id": 193,
-            "order": 182,
+            "order": 229,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -3857,7 +4834,7 @@
         },
         {
             "id": 194,
-            "order": 183,
+            "order": 230,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -3878,7 +4855,7 @@
         },
         {
             "id": 195,
-            "order": 184,
+            "order": 231,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -3899,7 +4876,7 @@
         },
         {
             "id": 196,
-            "order": 185,
+            "order": 232,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -3920,7 +4897,7 @@
         },
         {
             "id": 197,
-            "order": 186,
+            "order": 233,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -3941,7 +4918,7 @@
         },
         {
             "id": 198,
-            "order": 187,
+            "order": 234,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -3962,7 +4939,7 @@
         },
         {
             "id": 199,
-            "order": 188,
+            "order": 235,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -3983,7 +4960,7 @@
         },
         {
             "id": 200,
-            "order": 189,
+            "order": 236,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -4004,7 +4981,7 @@
         },
         {
             "id": 201,
-            "order": 190,
+            "order": 237,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -4025,7 +5002,7 @@
         },
         {
             "id": 202,
-            "order": 191,
+            "order": 238,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -4046,7 +5023,7 @@
         },
         {
             "id": 203,
-            "order": 192,
+            "order": 239,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -4067,7 +5044,7 @@
         },
         {
             "id": 204,
-            "order": 193,
+            "order": 240,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -4088,7 +5065,7 @@
         },
         {
             "id": 205,
-            "order": 194,
+            "order": 241,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -4109,7 +5086,7 @@
         },
         {
             "id": 206,
-            "order": 195,
+            "order": 242,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -4130,7 +5107,7 @@
         },
         {
             "id": 207,
-            "order": 196,
+            "order": 243,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -4151,7 +5128,7 @@
         },
         {
             "id": 208,
-            "order": 197,
+            "order": 244,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -4172,7 +5149,7 @@
         },
         {
             "id": 209,
-            "order": 198,
+            "order": 245,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -4193,7 +5170,7 @@
         },
         {
             "id": 210,
-            "order": 199,
+            "order": 246,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -4214,7 +5191,7 @@
         },
         {
             "id": 211,
-            "order": 200,
+            "order": 247,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -4235,7 +5212,7 @@
         },
         {
             "id": 212,
-            "order": 201,
+            "order": 248,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -4256,7 +5233,7 @@
         },
         {
             "id": 213,
-            "order": 202,
+            "order": 249,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -4277,7 +5254,7 @@
         },
         {
             "id": 214,
-            "order": 203,
+            "order": 250,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -4298,7 +5275,7 @@
         },
         {
             "id": 215,
-            "order": 204,
+            "order": 251,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -4319,7 +5296,7 @@
         },
         {
             "id": 216,
-            "order": 205,
+            "order": 252,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -4340,7 +5317,7 @@
         },
         {
             "id": 217,
-            "order": 206,
+            "order": 253,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -4361,7 +5338,7 @@
         },
         {
             "id": 218,
-            "order": 207,
+            "order": 254,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -4382,7 +5359,7 @@
         },
         {
             "id": 219,
-            "order": 208,
+            "order": 255,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -4403,7 +5380,7 @@
         },
         {
             "id": 220,
-            "order": 209,
+            "order": 256,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -4424,7 +5401,7 @@
         },
         {
             "id": 221,
-            "order": 210,
+            "order": 257,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -4445,7 +5422,7 @@
         },
         {
             "id": 222,
-            "order": 211,
+            "order": 258,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -4466,7 +5443,7 @@
         },
         {
             "id": 223,
-            "order": 212,
+            "order": 259,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -4487,7 +5464,7 @@
         },
         {
             "id": 224,
-            "order": 213,
+            "order": 260,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -4508,7 +5485,7 @@
         },
         {
             "id": 225,
-            "order": 214,
+            "order": 261,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -4529,7 +5506,7 @@
         },
         {
             "id": 226,
-            "order": 215,
+            "order": 262,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -4550,7 +5527,7 @@
         },
         {
             "id": 227,
-            "order": 216,
+            "order": 263,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -4571,7 +5548,7 @@
         },
         {
             "id": 228,
-            "order": 217,
+            "order": 264,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -4592,7 +5569,7 @@
         },
         {
             "id": 229,
-            "order": 218,
+            "order": 265,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -4613,7 +5590,7 @@
         },
         {
             "id": 230,
-            "order": 219,
+            "order": 266,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -4634,7 +5611,7 @@
         },
         {
             "id": 231,
-            "order": 220,
+            "order": 267,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -4655,7 +5632,7 @@
         },
         {
             "id": 232,
-            "order": 221,
+            "order": 268,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -4676,7 +5653,7 @@
         },
         {
             "id": 233,
-            "order": 222,
+            "order": 269,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -4697,7 +5674,7 @@
         },
         {
             "id": 234,
-            "order": 223,
+            "order": 270,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -4718,7 +5695,7 @@
         },
         {
             "id": 235,
-            "order": 224,
+            "order": 271,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -4739,7 +5716,7 @@
         },
         {
             "id": 236,
-            "order": 225,
+            "order": 272,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -4760,7 +5737,7 @@
         },
         {
             "id": 237,
-            "order": 226,
+            "order": 273,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -4781,7 +5758,7 @@
         },
         {
             "id": 238,
-            "order": 227,
+            "order": 274,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -4802,7 +5779,7 @@
         },
         {
             "id": 239,
-            "order": 228,
+            "order": 275,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -4823,7 +5800,7 @@
         },
         {
             "id": 240,
-            "order": 229,
+            "order": 276,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -4844,7 +5821,7 @@
         },
         {
             "id": 241,
-            "order": 230,
+            "order": 277,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -4865,7 +5842,7 @@
         },
         {
             "id": 242,
-            "order": 231,
+            "order": 278,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -4886,7 +5863,7 @@
         },
         {
             "id": 243,
-            "order": 232,
+            "order": 279,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -4907,7 +5884,7 @@
         },
         {
             "id": 244,
-            "order": 233,
+            "order": 280,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -4928,7 +5905,7 @@
         },
         {
             "id": 245,
-            "order": 234,
+            "order": 281,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -4949,7 +5926,7 @@
         },
         {
             "id": 246,
-            "order": 235,
+            "order": 282,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -4970,7 +5947,7 @@
         },
         {
             "id": 247,
-            "order": 236,
+            "order": 283,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -4991,7 +5968,7 @@
         },
         {
             "id": 248,
-            "order": 237,
+            "order": 284,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -5012,7 +5989,7 @@
         },
         {
             "id": 249,
-            "order": 238,
+            "order": 285,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -5033,7 +6010,7 @@
         },
         {
             "id": 250,
-            "order": 239,
+            "order": 286,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -5054,7 +6031,7 @@
         },
         {
             "id": 251,
-            "order": 240,
+            "order": 287,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -5075,7 +6052,7 @@
         },
         {
             "id": 252,
-            "order": 241,
+            "order": 288,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -5096,7 +6073,7 @@
         },
         {
             "id": 253,
-            "order": 242,
+            "order": 289,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -5117,7 +6094,7 @@
         },
         {
             "id": 254,
-            "order": 243,
+            "order": 290,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -5138,7 +6115,7 @@
         },
         {
             "id": 255,
-            "order": 244,
+            "order": 291,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -5159,7 +6136,7 @@
         },
         {
             "id": 256,
-            "order": 245,
+            "order": 292,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -5180,7 +6157,7 @@
         },
         {
             "id": 257,
-            "order": 246,
+            "order": 293,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -5201,7 +6178,7 @@
         },
         {
             "id": 258,
-            "order": 247,
+            "order": 294,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -5222,7 +6199,7 @@
         },
         {
             "id": 259,
-            "order": 248,
+            "order": 295,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -5243,7 +6220,7 @@
         },
         {
             "id": 260,
-            "order": 249,
+            "order": 296,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -5264,7 +6241,7 @@
         },
         {
             "id": 261,
-            "order": 250,
+            "order": 297,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -5285,7 +6262,7 @@
         },
         {
             "id": 262,
-            "order": 251,
+            "order": 298,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -5306,7 +6283,7 @@
         },
         {
             "id": 263,
-            "order": 252,
+            "order": 299,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -5327,7 +6304,7 @@
         },
         {
             "id": 264,
-            "order": 253,
+            "order": 300,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -5348,7 +6325,7 @@
         },
         {
             "id": 265,
-            "order": 254,
+            "order": 301,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -5369,7 +6346,7 @@
         },
         {
             "id": 266,
-            "order": 255,
+            "order": 302,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -5390,7 +6367,7 @@
         },
         {
             "id": 267,
-            "order": 256,
+            "order": 303,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -5411,7 +6388,7 @@
         },
         {
             "id": 268,
-            "order": 257,
+            "order": 304,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -5432,7 +6409,7 @@
         },
         {
             "id": 269,
-            "order": 258,
+            "order": 305,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -5453,7 +6430,7 @@
         },
         {
             "id": 270,
-            "order": 259,
+            "order": 306,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -5474,7 +6451,7 @@
         },
         {
             "id": 271,
-            "order": 260,
+            "order": 307,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -5495,7 +6472,7 @@
         },
         {
             "id": 272,
-            "order": 261,
+            "order": 308,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -5516,7 +6493,7 @@
         },
         {
             "id": 273,
-            "order": 262,
+            "order": 309,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -5537,7 +6514,7 @@
         },
         {
             "id": 274,
-            "order": 263,
+            "order": 310,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -5558,7 +6535,7 @@
         },
         {
             "id": 275,
-            "order": 264,
+            "order": 311,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -5579,7 +6556,7 @@
         },
         {
             "id": 276,
-            "order": 265,
+            "order": 312,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -5600,7 +6577,7 @@
         },
         {
             "id": 277,
-            "order": 266,
+            "order": 313,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -5621,7 +6598,7 @@
         },
         {
             "id": 278,
-            "order": 267,
+            "order": 314,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -5642,7 +6619,7 @@
         },
         {
             "id": 279,
-            "order": 268,
+            "order": 315,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -5663,7 +6640,7 @@
         },
         {
             "id": 280,
-            "order": 269,
+            "order": 316,
             "status": "queued",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -5684,7 +6661,7 @@
         },
         {
             "id": 2,
-            "order": 270,
+            "order": 317,
             "status": "stalled",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -5705,7 +6682,7 @@
         },
         {
             "id": 3,
-            "order": 271,
+            "order": 318,
             "status": "stalled",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -5726,7 +6703,7 @@
         },
         {
             "id": 4,
-            "order": 272,
+            "order": 319,
             "status": "stalled",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -5747,7 +6724,7 @@
         },
         {
             "id": 5,
-            "order": 273,
+            "order": 320,
             "status": "stalled",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -5768,7 +6745,7 @@
         },
         {
             "id": 6,
-            "order": 274,
+            "order": 321,
             "status": "stalled",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -5789,7 +6766,7 @@
         },
         {
             "id": 7,
-            "order": 275,
+            "order": 322,
             "status": "stalled",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -5810,7 +6787,7 @@
         },
         {
             "id": 8,
-            "order": 276,
+            "order": 323,
             "status": "stalled",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -5831,7 +6808,7 @@
         },
         {
             "id": 9,
-            "order": 277,
+            "order": 324,
             "status": "stalled",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -5852,7 +6829,7 @@
         },
         {
             "id": 10,
-            "order": 278,
+            "order": 325,
             "status": "stalled",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -5873,7 +6850,7 @@
         },
         {
             "id": 11,
-            "order": 279,
+            "order": 326,
             "status": "stalled",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -5894,7 +6871,7 @@
         },
         {
             "id": 12,
-            "order": 280,
+            "order": 327,
             "status": "stalled",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -5915,7 +6892,7 @@
         },
         {
             "id": 13,
-            "order": 281,
+            "order": 328,
             "status": "stalled",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -5936,7 +6913,7 @@
         },
         {
             "id": 14,
-            "order": 282,
+            "order": 329,
             "status": "stalled",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -5957,7 +6934,7 @@
         },
         {
             "id": 15,
-            "order": 283,
+            "order": 330,
             "status": "stalled",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
@@ -5978,7 +6955,7 @@
         },
         {
             "id": 16,
-            "order": 284,
+            "order": 331,
             "status": "stalled",
             "date_added": "2026-12-13T02:59:52+00:00",
             "date_completed": null,
