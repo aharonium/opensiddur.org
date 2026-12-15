@@ -18,6 +18,8 @@ class OST_Admin {
 		add_action( 'admin_post_ost_request_action', array( __CLASS__, 'request_action' ) );
 		add_action( 'admin_post_ost_save_settings', array( __CLASS__, 'save_settings' ) );
 		add_action( 'admin_post_ost_quick_edit', array( __CLASS__, 'quick_edit' ) );
+		add_action( 'admin_post_ost_save_github', array( __CLASS__, 'save_github' ) );
+		add_action( 'admin_post_ost_github_sync', array( __CLASS__, 'github_sync_now' ) );
 		add_filter( 'set_screen_option_ost_tasks_per_page', fn( $keep, $option, $value ) => max( 1, min( 999, (int) $value ) ), 10, 3 );
 	}
 
@@ -141,6 +143,7 @@ class OST_Admin {
 			'updated'  => __( 'Updated.', 'opensiddur-tasks' ),
 			'lead'     => __( 'Volunteer set as lead.', 'opensiddur-tasks' ),
 			'settings' => __( 'Settings saved.', 'opensiddur-tasks' ),
+			'synced'   => __( 'GitHub sync finished. The results are under “Last sync” below.', 'opensiddur-tasks' ),
 		);
 		$msg = sanitize_key( $_GET['ost_msg'] ?? '' );
 		if ( isset( $messages[ $msg ] ) ) {
@@ -194,6 +197,7 @@ class OST_Admin {
 		}
 		$bulk_lead = self::parse_lead( wp_unslash( $_GET['bulk_lead'] ?? '' ) );
 		$bulk_cat  = sanitize_title( wp_unslash( $_GET['bulk_category'] ?? '' ) );
+		$doomed    = 'delete' === $action ? self::tasks_by_id( $ids ) : array();
 		$result    = OST_Store::update(
 			OST_Store::TASKS,
 			function ( &$data ) use ( $action, $ids, $bulk_lead, $bulk_cat ) {
@@ -220,8 +224,14 @@ class OST_Admin {
 			}
 		);
 		self::fail( $result, 'ost-tasks' );
+		OST_GitHub::ignore_tasks( $doomed );
 		$keep = array_intersect_key( wp_unslash( $_GET ), array_flip( array( 'view', 's', 'lead', 'category', 'orderby', 'order', 'paged' ) ) );
 		self::redirect( 'ost-tasks', array_merge( array_map( 'rawurlencode', array_map( 'strval', $keep ) ), array( 'ost_msg' => 'delete' === $action ? 'deleted' : 'updated' ) ) );
+	}
+
+	/** The tasks with these ids (read before a delete, to remember their GitHub issues). */
+	protected static function tasks_by_id( array $ids ): array {
+		return array_values( array_filter( OST_Store::read( OST_Store::TASKS )['tasks'], fn( $t ) => in_array( (int) $t['id'], $ids, true ) ) );
 	}
 
 	protected static function apply_status( array &$task, string $status ): void {
@@ -241,6 +251,7 @@ class OST_Admin {
 		$id = (int) ( $_GET['id'] ?? 0 );
 		self::check( 'ost_task_action_' . $id );
 		$do     = sanitize_key( $_GET['do'] ?? '' );
+		$doomed = 'delete' === $do ? self::tasks_by_id( array( $id ) ) : array();
 		$result = OST_Store::update(
 			OST_Store::TASKS,
 			function ( &$data ) use ( $id, $do ) {
@@ -262,6 +273,7 @@ class OST_Admin {
 			}
 		);
 		self::fail( $result, 'ost-tasks' );
+		OST_GitHub::ignore_tasks( $doomed );
 		// Return to the same filtered/sorted list view.
 		$back = wp_get_referer();
 		if ( $back && str_contains( $back, 'page=ost-tasks' ) ) {
@@ -412,6 +424,11 @@ class OST_Admin {
 					<td><input type="url" id="ost-url" name="related_url" class="large-text" value="<?php echo esc_attr( $v['related_url'] ?? '' ); ?>"></td>
 				</tr>
 				<tr>
+					<th scope="row"><label for="ost-gh"><?php esc_html_e( 'GitHub issue', 'opensiddur-tasks' ); ?></label></th>
+					<td><input type="url" id="ost-gh" name="github_url" class="large-text" placeholder="https://github.com/opensiddur/opensiddur-processor/issues/123" value="<?php echo esc_attr( $v['github']['url'] ?? '' ); ?>">
+					<p class="description"><?php esc_html_e( 'Optional. When the issue is closed on GitHub, the nightly sync marks this task Done (or Declined, if closed as “not planned”); when it is reopened, the task goes back to In progress. Linking a task also stops the sync from adding a second task for the same issue.', 'opensiddur-tasks' ); ?></p></td>
+				</tr>
+				<tr>
 					<th scope="row"><label for="ost-date"><?php esc_html_e( 'Date submitted', 'opensiddur-tasks' ); ?></label></th>
 					<td><input type="date" id="ost-date" name="date_submitted" value="<?php echo esc_attr( substr( (string) ( $v['date_submitted'] ?? '' ), 0, 10 ) ); ?>"></td>
 				</tr>
@@ -530,6 +547,12 @@ class OST_Admin {
 			'date_submitted' => $date_submitted,
 			'date_updated'   => gmdate( 'c' ),
 		);
+		$gh_url = esc_url_raw( trim( wp_unslash( $_POST['github_url'] ?? '' ) ) );
+		if ( '' !== $gh_url && '' === OST_GitHub::key_from_url( $gh_url ) ) {
+			self::redirect( 'ost-task-edit', array_merge( $id ? array( 'id' => $id ) : array(), array( 'ost_err' => rawurlencode( __( 'The GitHub issue must be an address like https://github.com/owner/repository/issues/123.', 'opensiddur-tasks' ) ) ) ) );
+		}
+		$fields['github'] = '' !== $gh_url ? array( 'url' => $gh_url ) : null;
+
 		$status   = sanitize_key( $_POST['status'] ?? 'queued' );
 		$position = 'top' === ( $_POST['position'] ?? '' ) ? 'top' : 'bottom';
 
@@ -540,6 +563,9 @@ class OST_Admin {
 					foreach ( $data['tasks'] as &$t ) {
 						if ( (int) $t['id'] === $id ) {
 							$t = array_merge( $t, $fields );
+							if ( empty( $t['github'] ) ) {
+								unset( $t['github'] );
+							}
 							OST_Admin::apply_status_public( $t, $status );
 							return $id;
 						}
@@ -557,6 +583,9 @@ class OST_Admin {
 					),
 					$fields
 				);
+				if ( empty( $new['github'] ) ) {
+					unset( $new['github'] );
+				}
 				OST_Admin::apply_status_public( $new, $status );
 				$data['tasks'][] = $new;
 				$data['next_id'] = (int) $data['next_id'] + 1;
@@ -737,8 +766,149 @@ class OST_Admin {
 				<tr><th><?php esc_html_e( 'Cloudflare Turnstile', 'opensiddur-tasks' ); ?></th><td><?php echo $turnstile ? esc_html__( 'On', 'opensiddur-tasks' ) : esc_html__( 'Off — the form relies on the honeypot, timing check and rate limit only. Define OPENSIDDUR_TURNSTILE_SITE_KEY and OPENSIDDUR_TURNSTILE_SECRET_KEY in wp-config.php to turn it on.', 'opensiddur-tasks' ); ?></td></tr>
 				<tr><th><?php esc_html_e( 'Shortcodes', 'opensiddur-tasks' ); ?></th><td><code>[opensiddur_task_request]</code> <code>[opensiddur_tasks]</code> <code>[opensiddur_tasks status="done"]</code></td></tr>
 			</table>
+			<?php self::github_section(); ?>
 		</div>
 		<?php
+	}
+
+	/* ---------------------------------------------------------------------
+	 * GitHub sync settings
+	 * ------------------------------------------------------------------ */
+
+	protected static function github_section(): void {
+		$g     = OST_GitHub::settings();
+		$last  = get_option( OST_GitHub::LAST, array() );
+		$next  = wp_next_scheduled( OST_GitHub::HOOK );
+		$labels = array();
+		foreach ( $g['labels'] as $label => $cat ) {
+			$labels[] = $label . ' | ' . $cat;
+		}
+		$leads = array();
+		foreach ( $g['leads'] as $login => $lead ) {
+			$leads[] = $login . ' | ' . self::lead_value( $lead );
+		}
+		?>
+		<h2 id="github"><?php esc_html_e( 'GitHub sync', 'opensiddur-tasks' ); ?></h2>
+		<p><?php esc_html_e( 'Once a night, labelled issues in these repositories become tasks, and tasks linked to an issue follow it: closed as completed → Done, closed as not planned → Declined, reopened → In progress. A new task’s title, description, category, lead and visibility are set once, when it is created; the sync never overwrites your edits, and an open issue never changes the status of an active task.', 'opensiddur-tasks' ); ?></p>
+		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+			<input type="hidden" name="action" value="ost_save_github">
+			<?php wp_nonce_field( 'ost_save_github' ); ?>
+			<table class="form-table" role="presentation">
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Nightly sync', 'opensiddur-tasks' ); ?></th>
+					<td><label><input type="checkbox" name="enabled" value="1" <?php checked( $g['enabled'] ); ?>> <?php esc_html_e( 'Sync with GitHub every night', 'opensiddur-tasks' ); ?></label></td>
+				</tr>
+				<tr>
+					<th scope="row"><label for="ost-gh-repos"><?php esc_html_e( 'Repositories', 'opensiddur-tasks' ); ?></label></th>
+					<td><textarea id="ost-gh-repos" name="repos" rows="3" class="large-text code"><?php echo esc_textarea( implode( "\n", $g['repos'] ) ); ?></textarea>
+					<p class="description"><?php esc_html_e( 'One per line, as owner/repository.', 'opensiddur-tasks' ); ?></p></td>
+				</tr>
+				<tr>
+					<th scope="row"><label for="ost-gh-labels"><?php esc_html_e( 'Labels', 'opensiddur-tasks' ); ?></label></th>
+					<td><textarea id="ost-gh-labels" name="labels" rows="3" class="large-text code"><?php echo esc_textarea( implode( "\n", $labels ) ); ?></textarea>
+					<p class="description"><?php esc_html_e( 'One per line, as “label | category slug”. Open issues with the label become tasks in that category.', 'opensiddur-tasks' ); ?></p></td>
+				</tr>
+				<tr>
+					<th scope="row"><label for="ost-gh-leads"><?php esc_html_e( 'Leads', 'opensiddur-tasks' ); ?></label></th>
+					<td><textarea id="ost-gh-leads" name="leads" rows="3" class="large-text code"><?php echo esc_textarea( implode( "\n", $leads ) ); ?></textarea>
+					<p class="description"><?php esc_html_e( 'One per line, as “GitHub username | lead”, where the lead is written as in the lead box: “Name (user ID)” or a plain name. The issue’s assignee, or else its author, becomes the lead of a new task; anyone not listed leaves it as “Help wanted”.', 'opensiddur-tasks' ); ?></p></td>
+				</tr>
+				<tr>
+					<th scope="row"><?php esc_html_e( 'New tasks', 'opensiddur-tasks' ); ?></th>
+					<td><label><input type="checkbox" name="new_visible" value="1" <?php checked( $g['new_visible'] ); ?>> <?php esc_html_e( 'Show new tasks from GitHub on the public lists right away', 'opensiddur-tasks' ); ?></label></td>
+				</tr>
+				<tr>
+					<th scope="row"><label for="ost-gh-ignored"><?php esc_html_e( 'Ignored issues', 'opensiddur-tasks' ); ?></label></th>
+					<td><textarea id="ost-gh-ignored" name="ignored" rows="3" class="large-text code"><?php echo esc_textarea( implode( "\n", $g['ignored'] ) ); ?></textarea>
+					<p class="description"><?php esc_html_e( 'Issues that never become tasks, one per line, as owner/repository#number. Deleting a task linked to an issue adds the issue here, so the sync does not bring it back.', 'opensiddur-tasks' ); ?></p></td>
+				</tr>
+			</table>
+			<?php submit_button( __( 'Save GitHub settings', 'opensiddur-tasks' ) ); ?>
+		</form>
+
+		<h3><?php esc_html_e( 'Last sync', 'opensiddur-tasks' ); ?></h3>
+		<?php
+		if ( empty( $last['time'] ) ) {
+			echo '<p>' . esc_html__( 'Not run yet.', 'opensiddur-tasks' ) . '</p>';
+		} else {
+			echo '<p>' . esc_html( wp_date( 'Y-m-d H:i', strtotime( $last['time'] ) ) ) . '</p><ul class="ul-disc">';
+			$parts = array(
+				'created'  => __( 'Added', 'opensiddur-tasks' ),
+				'closed'   => __( 'Marked done', 'opensiddur-tasks' ),
+				'declined' => __( 'Marked declined', 'opensiddur-tasks' ),
+				'reopened' => __( 'Reopened', 'opensiddur-tasks' ),
+				'errors'   => __( 'Errors', 'opensiddur-tasks' ),
+			);
+			$any = false;
+			foreach ( $parts as $k => $label ) {
+				if ( ! empty( $last[ $k ] ) ) {
+					$any = true;
+					echo '<li><strong>' . esc_html( $label ) . ':</strong> ' . esc_html( implode( '; ', $last[ $k ] ) ) . '</li>';
+				}
+			}
+			if ( ! $any ) {
+				echo '<li>' . esc_html__( 'No changes.', 'opensiddur-tasks' ) . '</li>';
+			}
+			echo '</ul>';
+		}
+		if ( $next ) {
+			echo '<p>' . esc_html( sprintf( __( 'Next nightly sync: %s', 'opensiddur-tasks' ), wp_date( 'Y-m-d H:i', $next ) ) ) . '</p>';
+		}
+		$sync = wp_nonce_url( admin_url( 'admin-post.php?action=ost_github_sync' ), 'ost_github_sync' );
+		printf( '<p><a class="button" href="%s">%s</a></p>', esc_url( $sync ), esc_html__( 'Sync now', 'opensiddur-tasks' ) );
+	}
+
+	public static function save_github(): void {
+		self::check( 'ost_save_github' );
+		$lines = fn( string $field ) => array_values( array_filter( array_map( 'trim', preg_split( '/\R/', (string) wp_unslash( $_POST[ $field ] ?? '' ) ) ), 'strlen' ) );
+
+		$repos = array();
+		foreach ( $lines( 'repos' ) as $line ) {
+			if ( preg_match( '#^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$#', $line ) ) {
+				$repos[] = $line;
+			}
+		}
+		$labels = array();
+		foreach ( $lines( 'labels' ) as $line ) {
+			$parts = array_map( 'trim', explode( '|', $line, 2 ) );
+			$label = sanitize_text_field( $parts[0] );
+			if ( '' !== $label ) {
+				$labels[ $label ] = sanitize_title( $parts[1] ?? '' );
+			}
+		}
+		$leads = array();
+		foreach ( $lines( 'leads' ) as $line ) {
+			$parts = array_map( 'trim', explode( '|', $line, 2 ) );
+			$login = preg_replace( '/[^A-Za-z0-9-]/', '', $parts[0] );
+			if ( '' !== $login && isset( $parts[1] ) ) {
+				$leads[ $login ] = self::parse_lead( $parts[1] );
+			}
+		}
+		$ignored = array();
+		foreach ( $lines( 'ignored' ) as $line ) {
+			if ( preg_match( '#^([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)\#(\d+)$#', $line, $m ) ) {
+				$ignored[] = strtolower( $m[1] ) . '#' . (int) $m[2];
+			}
+		}
+		OST_GitHub::save_settings(
+			array(
+				'enabled'     => ! empty( $_POST['enabled'] ),
+				'repos'       => $repos,
+				'labels'      => $labels,
+				'leads'       => $leads,
+				'new_visible' => ! empty( $_POST['new_visible'] ),
+				'ignored'     => array_values( array_unique( $ignored ) ),
+			)
+		);
+		wp_safe_redirect( add_query_arg( array( 'page' => 'ost-settings', 'ost_msg' => 'settings' ), admin_url( 'admin.php' ) ) . '#github' );
+		exit;
+	}
+
+	public static function github_sync_now(): void {
+		self::check( 'ost_github_sync' );
+		OST_GitHub::run( true );
+		wp_safe_redirect( add_query_arg( array( 'page' => 'ost-settings', 'ost_msg' => 'synced' ), admin_url( 'admin.php' ) ) . '#github' );
+		exit;
 	}
 
 	public static function save_settings(): void {
