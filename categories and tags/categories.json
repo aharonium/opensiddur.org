@@ -1213,7 +1213,7 @@
         "subcategory_count": 0,
         "subcategories": [],
         "parent_id": 6704,
-        "post_count": 14,
+        "post_count": 15,
         "post_ids": [
             57637,
             52255,
@@ -1221,6 +1221,7 @@
             35700,
             54786,
             5424,
+            2910,
             62892,
             3580,
             51208,
@@ -1863,9 +1864,10 @@
         "subcategory_count": 0,
         "subcategories": [],
         "parent_id": 389,
-        "post_count": 75,
+        "post_count": 76,
         "post_ids": [
             45467,
+            2910,
             62892,
             20721,
             44757,
