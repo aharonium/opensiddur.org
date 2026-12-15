@@ -83,8 +83,37 @@ None of this depends on page caching, so it works with W3TC and Cloudflare cachi
 - **Requests** — the private inbox. Open a request to edit it into a task, then press "Approve and add to tasks".
   You can also mark it handled, or delete it as spam. For a volunteer offer, "Set as lead on that task" puts their
   name on the task.
-- **Settings** — categories (one per line as `slug | Label | What it means`), the request page address, and a
-  status panel showing where the files are kept. Category meanings are stored in `tasks.json` with the categories.
+- **Settings** — categories (one per line as `slug | Label | What it means`), the request page address, a
+  status panel showing where the files are kept, and the GitHub sync (below). Category meanings are stored in `tasks.json` with the categories.
+
+## GitHub sync
+
+**Project Tasks → Settings → GitHub sync** keeps tasks in step with GitHub issues, so work tracked there
+(for example, Efraim's `encoding` issues in `opensiddur/opensiddur-processor`) needs no separate entry here.
+Once a night (WP-Cron, run by the server's system cron), or when you press **Sync now**:
+
+- An open issue with one of the chosen labels, in one of the chosen repositories, becomes a new task at the top of
+  the active list, in the category set for that label. Its lead is the issue's assignee, or else its author, looked up
+  in the "Leads" list (anyone not listed leaves the task as "Help wanted").
+- A task linked to an issue follows it: closed as completed → **Done** (dated when it was closed), closed as
+  "not planned" → **Declined**, reopened → **In progress**.
+- A new task's title, description, category, lead and visibility are set once, when it is created. Later edits
+  here are never overwritten, and an open issue never changes the status of an active task, so Queued, In progress
+  and Stalled stay as you set them.
+- Any task can be linked to an issue by hand, with the **GitHub issue** box on its edit screen, whatever the issue's
+  labels. That also stops the sync from adding a second task for the same issue.
+- Deleting a task linked to an issue adds the issue to **Ignored issues**, so the sync does not bring it back.
+  To let it come back, remove it from that list.
+
+The sync reads public repositories without a token. If GitHub's limit of 60 requests an hour for unsigned requests
+ever becomes a problem, create a fine-grained token with read-only access to public repositories and define it in
+wp-config.php (never in the GitHub repo):
+
+```php
+define( 'OPENSIDDUR_GITHUB_TOKEN', '...' );
+```
+
+Errors are written to the PHP error log (on opensiddur.org, the WordPress debug log) and shown under "Last sync".
 
 Whenever the task list changes, the plugin clears the cached copy of every published page that contains
 `[opensiddur_tasks]` from W3 Total Cache. If Cloudflare caches HTML for those pages, purge them there too,
