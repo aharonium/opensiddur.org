@@ -195,12 +195,12 @@ function crd_item_html( $post, $s ) {
     return $html;
 }
 
-/** The extra item listing categories for the months ahead, or null if there are none. */
+/** The extra item linking what the month lists give for the days ahead, or null if there is nothing. */
 function crd_upcoming_item( $window, $s ) {
     if ( empty( $s['upcoming_on'] ) ) {
         return null;
     }
-    $groups = crd_upcoming_categories( $window['end']->format( 'Y-m-d' ), $s );
+    $groups = crd_upcoming_groups( $window['end']->format( 'Y-m-d' ), $s );
     if ( ! $groups ) {
         return null;
     }
@@ -211,8 +211,8 @@ function crd_upcoming_item( $window, $s ) {
     }
     foreach ( $groups as $g ) {
         $links = array();
-        foreach ( $g['terms'] as $t ) {
-            $links[] = '<a href="' . esc_url( get_category_link( $t ) ) . '" style="color:#8a1c1c;text-decoration:none;">' . esc_html( crd_plain( $t->name ) ) . '</a>';
+        foreach ( $g['links'] as $l ) {
+            $links[] = '<a href="' . esc_url( $l['url'] ) . '" style="color:#8a1c1c;text-decoration:none;">' . esc_html( $l['text'] ) . '</a>';
         }
         $html .= '<p style="margin:0 0 6px 0;font-size:15px;line-height:1.5;color:#222222;"><strong>' . esc_html( $g['label'] ) . ':</strong> ' . implode( ' · ', $links ) . '</p>';
     }

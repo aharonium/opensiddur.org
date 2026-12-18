@@ -37,25 +37,35 @@ are left out. A week with no resources gives a feed with no items, and no email 
 
 ## Coming up
 
-An optional last item, "Coming up in Tevet 5787 and January 2027", links to categories for the
-civil and Jewish months that fall in the 7 days after the week ends. The categories for each
-month are listed on the settings page, one month per line:
+An optional last item, "Coming up in Tevet 5787 and January 2027", links to categories and
+posts for the days of the 7 days after the week ends, as the month lists on the settings
+page give them: one for Jewish months, one for civil months, one for Islamic months
+(Umm al-Qura calendar). One line per month, or per part of a month:
 
-    Nissan: 1234, 567
-    January: 89
+    Nissan: 1216, 409, 1078
+    Tishrei 1-10: 5090, 406                    # the Days of Awe
+    Tevet 13: https://opensiddur.org/?p=31723  # Megillat Lincoln
+    December 24: 6788, 4637
+
+A number is a category ID; `p` and a number (`p31723`), or a link ending in `?p=` and a
+number, is a post. Everything after ` #` is a note. A line with a day or days applies only
+when one of them falls in the coming days; a line without, whenever any day of the month
+does. Links appear in the order the months come, each only once; categories with no
+published posts and unpublished posts are skipped. A post shows its short title: the English
+after " | ", up to " — ".
 
 Jewish months: Tishrei, Heshvan, Kislev, Tevet, Shevat, Adar I, Adar, Adar II, Nissan, Iyyar,
 Sivan, Tammuz, Av, Elul (common other spellings are accepted). In a leap year Adar II uses
-Adar's list unless it has its own. Jewish dates come from PHP's intl extension, or its
-calendar extension; each day counts by its civil date, so the evening a month begins counts
-as the day before. Months with no categories listed are skipped, and the item is left out if
-none of the months have any.
+Adar's lines unless it has its own; Adar I has only its own. Jewish dates come from PHP's intl
+extension, or its calendar extension; Islamic dates need intl. Each day counts by its civil
+date, so the evening a date begins counts as the day before.
 
 ## Settings → Weekly Digest
 
 The cutoff day, time and time zone; days per digest; newest or oldest first; feed title and
 address; excerpt length; thumbnail size and display width; fallback image; whether each
-description includes the title; the Coming up item; and the month lists. Below them, a
+description includes the title; the Coming up item; and the month lists (lines it can't read
+are listed at the top of the page). Below them, a
 **preview** of the digest as the email will show it, for the current week or any week
 ending on a chosen date, with a button to download that week's feed file.
 

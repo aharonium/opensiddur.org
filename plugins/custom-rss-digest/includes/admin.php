@@ -43,6 +43,7 @@ function crd_sanitize_settings( $in ) {
     $out['upcoming_title'] = sanitize_text_field( $in['upcoming_title'] ?? $d['upcoming_title'] );
     $out['civil_months']   = sanitize_textarea_field( $in['civil_months'] ?? '' );
     $out['jewish_months']  = sanitize_textarea_field( $in['jewish_months'] ?? '' );
+    $out['islamic_months'] = sanitize_textarea_field( $in['islamic_months'] ?? '' );
     return $out;
 }
 
@@ -70,10 +71,8 @@ function crd_admin_page() {
     $days = array( 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday' );
     $name = 'crd_settings';
 
-    $unknown_c = array();
-    $unknown_j = array();
-    crd_parse_month_lists( $s['civil_months'], crd_civil_month_names(), $unknown_c );
-    crd_parse_month_lists( $s['jewish_months'], crd_jewish_month_names(), $unknown_j );
+    $unknown = array();
+    crd_all_month_rules( $s, $unknown );
     ?>
     <div class="wrap">
         <h1>Weekly Digest</h1>
@@ -81,9 +80,9 @@ function crd_admin_page() {
         Every Friday morning <code>scripts/sync-weekly-digest-to-github.sh</code> writes it to the repository's <code>feeds/weekly-digest.xml</code>
         on GitHub, where the RSS-to-email service reads it. This page sets what goes into it and shows a preview.</p>
 
-        <?php if ( $unknown_c || $unknown_j ) : ?>
-            <div class="notice notice-warning"><p>These month lines were not recognized and are ignored:
-                <?php echo implode( ', ', array_map( function ( $l ) { return '<code>' . esc_html( $l ) . '</code>'; }, array_merge( $unknown_c, $unknown_j ) ) ); ?></p></div>
+        <?php if ( $unknown ) : ?>
+            <div class="notice notice-warning"><p>These lines were not understood (an unknown month, or something other than a category ID, a post, or a note after #); unknown months are ignored, and the rest of a line is read as far as it can be:
+                <?php echo implode( ', ', array_map( function ( $l ) { return '<code>' . esc_html( $l ) . '</code>'; }, array_unique( $unknown ) ) ); ?></p></div>
         <?php endif; ?>
 
         <form method="post" action="options.php">
@@ -134,23 +133,30 @@ function crd_admin_page() {
             <table class="form-table" role="presentation">
                 <tr><th scope="row">Months ahead</th><td>
                     <label><input type="checkbox" name="<?php echo $name; ?>[upcoming_on]" value="1" <?php checked( ! empty( $s['upcoming_on'] ) ); ?>>
-                    Add an item linking to the categories listed below for the months of the coming</label>
+                    Add an item with links for the coming</label>
                     <input type="number" min="1" max="60" name="<?php echo $name; ?>[upcoming_days]" value="<?php echo (int) $s['upcoming_days']; ?>"> days,
                     <select name="<?php echo $name; ?>[upcoming_pos]">
                         <option value="last" <?php selected( $s['upcoming_pos'], 'last' ); ?>>after</option>
                         <option value="first" <?php selected( $s['upcoming_pos'], 'first' ); ?>>before</option>
                     </select> the week's resources.
-                    <p class="description">Counted from the day the week ends. A Jewish date is taken by its civil date (the evening it begins counts as the day before).
+                    <p class="description">Counted from the day the week ends. A Jewish or Islamic date is taken by its civil date (the evening it begins counts as the day before).
                     The email service may sort items by date, which puts this one first whatever is chosen here.</p>
                     <p><label>Item title (<code>%s</code> becomes the months, e.g. "Tevet 5787 and January 2027"):<br>
                         <input type="text" class="regular-text" name="<?php echo $name; ?>[upcoming_title]" value="<?php echo esc_attr( $s['upcoming_title'] ); ?>"></label></p>
                 </td></tr>
-                <tr><th scope="row">Categories by month</th><td>
-                    <p class="description">One month per line: its name, a colon, and category IDs separated by commas, in the order to show them, e.g. <code>Nissan: 1234, 567</code>.
-                    Months left empty are skipped. In a leap year, Adar II uses Adar's list unless it has its own.</p>
+                <tr><th scope="row">What to link, by month</th><td>
+                    <p class="description">One line per month, or per part of a month: the month's name, optionally a day or days, a colon, and what to link, in order, separated by commas.
+                    A number is a category ID; <code>p</code> and a number, or a link ending in <code>?p=</code> and a number, is a post. Anything after <code>#</code> is a note.</p>
+                    <pre style="margin:.5em 0;">Nissan: 1216, 409, 1078
+Tishrei 1-10: 5090, 406                       # the Days of Awe
+Tevet 13: https://opensiddur.org/?p=31723     # Megillat Lincoln
+December 24: 6788, 4637</pre>
+                    <p class="description">A line with days applies only when one of those days falls in the days ahead; a line without, whenever any day of the month does.
+                    In a leap year Adar II uses Adar's lines unless it has its own. Categories with no published posts are skipped.</p>
                     <div style="display:flex;gap:2em;flex-wrap:wrap;margin-top:.5em;">
-                        <label>Jewish months<br><textarea name="<?php echo $name; ?>[jewish_months]" rows="15" cols="40" style="font-family:monospace;"><?php echo esc_textarea( $s['jewish_months'] ); ?></textarea></label>
-                        <label>Civil months<br><textarea name="<?php echo $name; ?>[civil_months]" rows="15" cols="40" style="font-family:monospace;"><?php echo esc_textarea( $s['civil_months'] ); ?></textarea></label>
+                        <label>Jewish months<br><textarea name="<?php echo $name; ?>[jewish_months]" rows="24" cols="60" style="font-family:monospace;"><?php echo esc_textarea( $s['jewish_months'] ); ?></textarea></label>
+                        <label>Civil months<br><textarea name="<?php echo $name; ?>[civil_months]" rows="24" cols="60" style="font-family:monospace;"><?php echo esc_textarea( $s['civil_months'] ); ?></textarea></label>
+                        <label>Islamic months (Umm al-Qura)<br><textarea name="<?php echo $name; ?>[islamic_months]" rows="4" cols="60" style="font-family:monospace;"><?php echo esc_textarea( $s['islamic_months'] ); ?></textarea></label>
                     </div>
                 </td></tr>
             </table>
@@ -168,8 +174,7 @@ function crd_admin_preview( $end ) {
     $w      = $build['window'];
     $months = array();
     foreach ( crd_months_ahead( $w['end']->format( 'Y-m-d' ), crd_settings()['upcoming_days'] ) as $m ) {
-        $n        = count( crd_month_category_ids( $m ) );
-        $months[] = $m['name'] . ' ' . $m['year'] . ' (' . ( $n ? $n . ' categor' . ( 1 === $n ? 'y' : 'ies' ) : 'none listed' ) . ')';
+        $months[] = $m['name'] . ' ' . $m['year'];
     }
     $download = wp_nonce_url( add_query_arg( array( 'action' => 'crd_download', 'end' => $end ), admin_url( 'admin-post.php' ) ), 'crd_download' );
     ?>

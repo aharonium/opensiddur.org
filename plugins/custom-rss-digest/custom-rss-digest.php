@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: Custom RSS Digest
- * Description: Builds the weekly digest feed (weekly-digest.xml) of resources published on opensiddur.org in the past seven days, with featured-image thumbnails beside each title and excerpt, and links to categories for the coming civil and Jewish months. A Friday cron job publishes it to GitHub for the RSS-to-email service.
- * Version: 1.0
+ * Description: Builds the weekly digest feed (weekly-digest.xml) of resources published on opensiddur.org in the past seven days, with featured-image thumbnails beside each title and excerpt, and links for the coming days in the civil, Jewish and Islamic calendars. A Friday cron job publishes it to GitHub for the RSS-to-email service.
+ * Version: 1.1
  * Author: Aharon Varady
  * Author URI: https://github.com/aharonium/
  * Plugin URI: https://github.com/aharonium/opensiddur.org/tree/master/plugins/custom-rss-digest
@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'CRD_VERSION', '1.0' );
+define( 'CRD_VERSION', '1.1' );
 define( 'CRD_DIR', plugin_dir_path( __FILE__ ) );
 
 require_once CRD_DIR . 'includes/settings.php';
