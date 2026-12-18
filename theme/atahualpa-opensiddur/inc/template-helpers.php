@@ -153,7 +153,7 @@ function enqueue_custom_styles() {
         'custom-styles', 
         get_stylesheet_directory_uri() . '/css/custom-styles.css', 
         array(), 
-        '1.1.0' // Version number for cache-busting: raise it when the file changes
+        '1.1.1' // Version number for cache-busting: raise it when the file changes
     );
 
     // Shared button styles (rest, hover, selected, focus) for the light and dark themes.

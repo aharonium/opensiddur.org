@@ -191,7 +191,8 @@ function atahualpa_opensiddur_date_header() {
     if ( shortcode_exists( 'custom_dates' ) ) {
         echo do_shortcode( '[custom_dates]' );
     }
-    echo do_shortcode( '[spacer height="40px"]' );
+    // A line between the header (and its filter message) and the list
+    echo '<hr class="os-list-divider" />';
     atahualpa_opensiddur_list_controls();
 }
 
