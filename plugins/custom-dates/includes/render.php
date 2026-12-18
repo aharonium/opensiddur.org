@@ -68,8 +68,12 @@ function cdates_shortcode( $atts ) {
     $out .= '<div class="cdates-nav">';
     if ( 'year' === $p['type'] ) {
         $out .= cdates_year_months_html( $p );
+        $out .= cdates_year_weeks_html( $p );
     } else {
         $out .= cdates_month_calendar_html( $p );
+        if ( 'week' === $p['type'] && 'year' === $p['scope'] ) {
+            $out .= cdates_year_weeks_html( $p );
+        }
     }
     if ( $show_stats ) {
         $out .= '<section class="cdates-progress">' . cdates_stats_html( $p, $figures ) . '</section>';
@@ -121,18 +125,20 @@ function cdates_adjacent_links_html( $p ) {
         }
     }
 
-    $words = array( 'year' => 'year', 'month' => 'month', 'day' => 'day' );
-    $word  = $words[ $p['type'] ];
+    $word = $p['type']; // year, month, week or day
+    $from = function ( $date ) use ( $p ) {
+        return 'week' === $p['type'] ? cdates_week_of( $p['scope'], $date ) : cdates_period_from_date( $p['type'], $date );
+    };
 
     $prev_html = '';
     if ( $prev_date ) {
-        $q         = cdates_period_from_date( $p['type'], $prev_date );
-        $prev_html = '&#x1F844; (Previous ' . $word . ') :: <a href="' . esc_url( cdates_period_link( $q ) ) . '" class="prev-' . $word . '">&#x1F4C5; ' . esc_html( cdates_period_label( $q ) ) . '</a>';
+        $q         = $from( $prev_date );
+        $prev_html = '&#x1F844; (Previous ' . $word . ') :: <a href="' . esc_url( cdates_period_link( $q ) ) . '" class="prev-' . $word . '">&#x1F4C5; ' . esc_html( cdates_period_link_text( $q ) ) . '</a>';
     }
     $next_html = '';
     if ( $next_date ) {
-        $q         = cdates_period_from_date( $p['type'], $next_date );
-        $next_html = '<a href="' . esc_url( cdates_period_link( $q ) ) . '" class="next-' . $word . '">&#x1F4C5; ' . esc_html( cdates_period_label( $q ) ) . '</a> :: (Next ' . $word . ') &#x1F846;';
+        $q         = $from( $next_date );
+        $next_html = '<a href="' . esc_url( cdates_period_link( $q ) ) . '" class="next-' . $word . '">&#x1F4C5; ' . esc_html( cdates_period_link_text( $q ) ) . '</a> :: (Next ' . $word . ') &#x1F846;';
     }
 
     return '<div class="datelink-row">'
@@ -164,6 +170,24 @@ function cdates_title_html( $p ) {
             $label = esc_html( wp_date( 'F', $p['start_ts'], $utc ) ) . ' '
                 . '<a href="' . esc_url( get_year_link( $p['year'] ) ) . '">' . esc_html( $p['year'] ) . '</a>';
             $lead  = 'Resources published in ';
+            break;
+        case 'week':
+            $lead  = 'Resources published in ';
+            $range = esc_html( cdates_week_range_label( $p ) );
+            if ( 'month' === $p['scope'] ) {
+                // "the third week of December 2010 (12–18 December, in week 51 of 2010)"
+                $c         = $p['container'];
+                $year_week = cdates_week_of( 'year', $p['start'] );
+                $label     = 'the ' . cdates_ordinal_word( $p['week'] ) . ' week of '
+                    . '<a href="' . esc_url( cdates_period_link( $c ) ) . '">' . esc_html( wp_date( 'F Y', $c['start_ts'], $utc ) ) . '</a>'
+                    . ' <span class="cdates-week-range">(' . $range . ', in <a href="' . esc_url( cdates_period_link( $year_week ) ) . '">'
+                    . esc_html( cdates_period_label( $year_week ) ) . '</a>)</span>';
+            } else {
+                // "the 51st week of 2010 (12–18 December)"
+                $label = 'the ' . esc_html( cdates_ordinal_number( $p['week'] ) ) . ' week of '
+                    . '<a href="' . esc_url( get_year_link( $p['year'] ) ) . '">' . esc_html( $p['year'] ) . '</a>'
+                    . ' <span class="cdates-week-range">(' . $range . ')</span>';
+            }
             break;
         default:
             $label = esc_html( $p['day'] ) . ' '
@@ -203,8 +227,12 @@ function cdates_year_months_html( $p ) {
 }
 
 /**
- * Month and day pages: a calendar of the month, with days that have
- * resources linked. On a day page that day is marked as the current one.
+ * Month, week and day pages: a calendar of the month, with days that have
+ * resources linked, and to the left of each row a link to that week of the
+ * month ("first week", "second week" …; /2010/12/?week=3). On a day page
+ * that day is marked as the current one; on a week page, that week's row
+ * (a week of the month) or days (a week of the year, which may start in the
+ * previous month: the calendar shows the month it starts in).
  */
 function cdates_month_calendar_html( $p ) {
     $month = cdates_period( 'month', $p['year'], $p['month'] );
@@ -223,31 +251,115 @@ function cdates_month_calendar_html( $p ) {
     $first_weekday = (int) gmdate( 'w', $month['start_ts'] ); // Sunday = 0
     $days_in_month = (int) gmdate( 't', $month['start_ts'] );
     $current_day   = ( 'day' === $p['type'] ) ? $p['day'] : 0;
+    $current_week  = ( 'week' === $p['type'] && 'month' === $p['scope'] ) ? $p['week'] : 0;
+    $year_week     = ( 'week' === $p['type'] && 'year' === $p['scope'] ) ? $p : null;
 
     $out  = '<div class="month-calendar" role="group" aria-label="' . esc_attr( cdates_period_label( $month ) ) . '">';
+    $out .= '<div class="month-calendar-weekday month-calendar-week-heading"><span class="screen-reader-text">Week</span></div>';
     foreach ( array( 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat' ) as $weekday ) {
         $out .= '<div class="month-calendar-weekday">' . esc_html( $weekday ) . '</div>';
     }
-    $out .= str_repeat( '<div></div>', $first_weekday );
 
-    for ( $day = 1; $day <= $days_in_month; $day++ ) {
-        $classes = 'month-calendar-day';
-        if ( $day === $current_day ) {
-            $classes .= ' is-current';
+    // Day numbers (0 = an empty cell), one row of seven per week.
+    $cells = array_merge(
+        array_fill( 0, $first_weekday, 0 ),
+        range( 1, $days_in_month )
+    );
+    $cells = array_merge( $cells, array_fill( 0, ( 7 - count( $cells ) % 7 ) % 7, 0 ) );
+
+    foreach ( array_chunk( $cells, 7 ) as $i => $row ) {
+        $week = $i + 1;
+
+        // The week link: "first week", with a count of its resources.
+        $n = 0;
+        foreach ( $row as $day ) {
+            $n += $days[ $day ] ?? 0;
         }
-        if ( isset( $days[ $day ] ) ) {
-            $n     = $days[ $day ];
-            $title = sprintf( _n( '%s resource', '%s resources', $n ), number_format_i18n( $n ) );
-            $out  .= '<div class="' . $classes . ' has-posts"><a href="' . esc_url( get_day_link( $p['year'], $p['month'], $day ) ) . '" class="month-day-link" title="' . esc_attr( $title ) . '"'
-                . ( $day === $current_day ? ' aria-current="page"' : '' ) . '>' . $day . '</a></div>';
+        $classes = 'month-calendar-week' . ( $week === $current_week ? ' is-current' : '' );
+        $text    = esc_html( cdates_ordinal_word( $week ) . ' week' );
+        if ( $n ) {
+            $w     = cdates_week_period( 'month', $p['year'], $p['month'], $week );
+            $title = sprintf( _n( '%1$s: %2$s resource', '%1$s: %2$s resources', $n ), cdates_week_range_label( $w ), number_format_i18n( $n ) );
+            $out  .= '<div class="' . $classes . ' has-posts"><a href="' . esc_url( cdates_period_link( $w ) ) . '" class="month-week-link" title="' . esc_attr( $title ) . '"'
+                . ( $week === $current_week ? ' aria-current="page"' : '' ) . '>' . $text . '</a></div>';
         } else {
-            $out .= '<div class="' . $classes . '">' . $day . '</div>';
+            $out .= '<div class="' . $classes . '">' . $text . '</div>';
+        }
+
+        foreach ( $row as $day ) {
+            if ( ! $day ) {
+                $out .= '<div></div>';
+                continue;
+            }
+            $classes = 'month-calendar-day';
+            if ( $day === $current_day ) {
+                $classes .= ' is-current';
+            }
+            if ( $week === $current_week ) {
+                $classes .= ' in-week';
+            } elseif ( $year_week ) {
+                $day_ts = gmmktime( 0, 0, 0, $p['month'], $day, $p['year'] );
+                if ( $day_ts >= $year_week['start_ts'] && $day_ts < $year_week['end_ts'] ) {
+                    $classes .= ' in-week';
+                }
+            }
+            if ( isset( $days[ $day ] ) ) {
+                $count = $days[ $day ];
+                $title = sprintf( _n( '%s resource', '%s resources', $count ), number_format_i18n( $count ) );
+                $out  .= '<div class="' . $classes . ' has-posts"><a href="' . esc_url( get_day_link( $p['year'], $p['month'], $day ) ) . '" class="month-day-link" title="' . esc_attr( $title ) . '"'
+                    . ( $day === $current_day ? ' aria-current="page"' : '' ) . '>' . $day . '</a></div>';
+            } else {
+                $out .= '<div class="' . $classes . '">' . $day . '</div>';
+            }
         }
     }
-    $trailing = ( 7 - ( ( $first_weekday + $days_in_month ) % 7 ) ) % 7;
-    $out     .= str_repeat( '<div></div>', $trailing );
-    $out     .= '</div>';
+    $out .= '</div>';
 
+    return $out;
+}
+
+/**
+ * Year pages, and pages of a week of the year: the year's week numbers
+ * (1–53), those with resources linked (/2010/?week=51), the current one
+ * marked.
+ */
+function cdates_year_weeks_html( $p ) {
+    $year  = cdates_period( 'year', $p['year'] );
+    $count = cdates_week_count( $year );
+    $fw    = (int) gmdate( 'w', $year['start_ts'] );
+
+    $weeks = array();
+    foreach ( cdates_get_index()['posts'] as $post ) {
+        if ( $post['d'] >= $year['end'] ) {
+            break;
+        }
+        if ( $post['d'] >= $year['start'] ) {
+            $ts             = gmmktime( 0, 0, 0, (int) substr( $post['d'], 5, 2 ), (int) substr( $post['d'], 8, 2 ), $year['year'] );
+            $n              = intdiv( (int) round( ( $ts - $year['start_ts'] ) / DAY_IN_SECONDS ) + $fw, 7 ) + 1;
+            $weeks[ $n ]    = ( $weeks[ $n ] ?? 0 ) + 1;
+        }
+    }
+    if ( ! $weeks ) {
+        return '';
+    }
+
+    $current = ( 'week' === $p['type'] && 'year' === $p['scope'] ) ? $p['week'] : 0;
+
+    $out  = '<div class="year-week-links">';
+    $out .= '<span class="year-week-links-label">Weeks of ' . esc_html( $year['year'] ) . ':</span> ';
+    $out .= '<ol>';
+    for ( $week = 1; $week <= $count; $week++ ) {
+        $classes = 'year-week' . ( $week === $current ? ' is-current' : '' );
+        if ( isset( $weeks[ $week ] ) ) {
+            $w     = cdates_week_period( 'year', $year['year'], 1, $week );
+            $title = sprintf( _n( 'Week %1$s (%2$s): %3$s resource', 'Week %1$s (%2$s): %3$s resources', $weeks[ $week ] ), $week, cdates_week_range_label( $w ), number_format_i18n( $weeks[ $week ] ) );
+            $out  .= '<li class="' . $classes . ' has-posts"><a href="' . esc_url( cdates_period_link( $w ) ) . '" title="' . esc_attr( $title ) . '"'
+                . ( $week === $current ? ' aria-current="page"' : '' ) . '>' . $week . '</a></li>';
+        } else {
+            $out .= '<li class="' . $classes . '">' . $week . '</li>';
+        }
+    }
+    $out .= '</ol></div>';
     return $out;
 }
 
