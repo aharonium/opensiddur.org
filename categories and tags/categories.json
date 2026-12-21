@@ -5170,7 +5170,7 @@
         "parent_id": 793,
         "post_count": 9,
         "post_ids": [
-            69351,
+            70481,
             53844,
             60116,
             63451,
@@ -5790,10 +5790,10 @@
         ]
     },
     {
-        "name": "Asarah b'Tevet",
+        "name": "Asarah b'Ṭevet",
         "id": 691,
         "stub": "asarah-btevet",
-        "description": "This is an archive of prayers composed for (or relevant to)  <span class=\"hebrew\" lang=\"he\">עֲשָׂרָה בְּטֵבֵת<\/span> (<a href=\"https:\/\/en.wikipedia.org\/wiki\/Tenth_of_Tevet\">Asarah b'Tevet<\/a>, the 10th of the month of Tevet), a fast day in rabbinic Judaism observed from before dawn to nightfall. The fasting commemorates the commencement of the siege of Jerusalem by the Neo-Babylonian emperor Nebuchadnezzar Ⅱ, which ultimately culminated in the destruction of Solomon's Temple (the First Temple), the downfall of the Kingdom of Yehudah, and the exile of the Jewish people within the Neo-Babylonian empire. Several other events are noted in close proximity to the day including the translation of the Tanakh into Greek and the reconfiguration of the climax of the ancient Saturnalia festival by Christians in celebration of the incarnation of their deity.\r\n\r\n<a href=\"\/contribute\/upload\">Click here<\/a> to contribute a prayer you have composed for Asarah b'Tevet.\r\n\r\n<hr \/>\r\n\r\n<em>Looking for something else?<\/em>\r\n\r\nFor readings associated with (or relevant to) Nittle Nacht, <a href=\"\/index.php?cat=4637\">visit here<\/a>.",
+        "description": "This is an archive of prayers composed for (or relevant to)  <span class=\"hebrew\" lang=\"he\">עֲשָׂרָה בְּטֵבֵת<\/span> (<a href=\"https:\/\/en.wikipedia.org\/wiki\/Tenth_of_Tevet\">Asarah b'Ṭevet<\/a>, the 10th of the month of Ṭevet), a fast day in rabbinic Judaism observed from before dawn to nightfall. The fasting commemorates the commencement of the siege of Jerusalem by the Neo-Babylonian emperor Nebuchadnezzar Ⅱ, which ultimately culminated in the destruction of Solomon's Temple (the First Temple), the downfall of the Kingdom of Yehudah, and the exile of the Jewish people within the Neo-Babylonian empire. Several other events are noted in close proximity to the day including the translation of the Tanakh into Greek and the reconfiguration of the climax of the ancient Saturnalia festival by Christians in celebration of the incarnation of their deified messiah.\n\n<a href=\"\/contribute\/upload\">Click here<\/a> to contribute a prayer you have composed for Asarah b'Ṭevet.\n\n<hr>\n\n<em>Looking for something else?<\/em>\n\nFor readings associated with (or relevant to) Nittle Nacht, <a href=\"\/index.php?cat=4637\">visit here<\/a>.",
         "featured_image": {
             "url": "https:\/\/opensiddur.org\/wp-content\/uploads\/2022\/07\/818px-rembrandt-jeremiah-lamenting.png",
             "title": "818px-rembrandt-jeremiah-lamenting",
@@ -9170,7 +9170,7 @@
         "name": "Repenting, Resetting, and Reconciliation",
         "id": 393,
         "stub": "repenting-resetting-reconciliation",
-        "description": "This is an archive of prayers collected around the practice of <em>teshuvah<\/em>, a commitment to self-correction built upon developing self-awareness, social awareness, and empathic concern and consideration for the needs of others. \r\n\r\n\r\n\r\n<em>Looking for something else?<\/em>\r\n\r\nFor prayers composed for self-reflective activities, such as journaling, <a href=\"\/index.php?cat=811\">go here<\/a>.\r\n\r\nFor prayers composed for the custom of Tashlikh, <a href=\"\/index.php?cat=3661\">go here<\/a>.\r\n\r\n",
+        "description": "This is an archive of prayers collected around the practice of <em>teshuvah<\/em>, a commitment to self-correction built upon developing self-awareness, social awareness, and empathic concern and consideration for the needs of others. \n\n<hr>\n\n<em>Looking for something else?<\/em>\n\nFor prayers composed for self-reflective activities, such as journaling, <a href=\"\/index.php?cat=811\">go here<\/a>.\n\nFor prayers composed for the custom of Tashlikh, <a href=\"\/index.php?cat=3661\">go here<\/a>.\n\n",
         "featured_image": {
             "url": "https:\/\/opensiddur.org\/wp-content\/uploads\/2017\/09\/Burned_Gudgeonville_Covered_Bridge.jpg",
             "title": "Burned_Gudgeonville_Covered_Bridge",
@@ -10459,8 +10459,6 @@
         "post_count": 482,
         "post_ids": [
             70455,
-            70464,
-            70467,
             70374,
             70370,
             70356,
@@ -10474,9 +10472,11 @@
             58387,
             58358,
             57837,
+            70464,
             57664,
             57668,
             57407,
+            70467,
             57276,
             54083,
             53679,
@@ -11024,8 +11024,6 @@
         "post_count": 395,
         "post_ids": [
             70455,
-            70464,
-            70467,
             70374,
             70370,
             70356,
@@ -11033,8 +11031,10 @@
             67449,
             67456,
             58358,
+            70464,
             57664,
             57407,
+            70467,
             54083,
             53679,
             52905,
@@ -15668,8 +15668,9 @@
         "subcategory_count": 0,
         "subcategories": [],
         "parent_id": 4036,
-        "post_count": 9,
+        "post_count": 10,
         "post_ids": [
+            69351,
             37748,
             59318,
             31723,
@@ -16355,9 +16356,9 @@
         "parent_id": 2651,
         "post_count": 6,
         "post_ids": [
-            70387,
             4095,
             69528,
+            70387,
             69510,
             1082,
             4292
@@ -19326,7 +19327,6 @@
         "parent_id": 4431,
         "post_count": 12,
         "post_ids": [
-            70399,
             63025,
             63264,
             63243,
@@ -19335,6 +19335,7 @@
             26359,
             27181,
             29750,
+            70399,
             26350,
             64723,
             33276
@@ -19871,8 +19872,8 @@
         "post_count": 9,
         "post_ids": [
             53068,
-            15120,
             52739,
+            15120,
             27986,
             51743,
             64974,
@@ -19977,9 +19978,9 @@
         "post_ids": [
             32508,
             27974,
-            15120,
             34753,
             41837,
+            15120,
             64974,
             27967,
             54731,
