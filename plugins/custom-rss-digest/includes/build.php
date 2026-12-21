@@ -218,6 +218,69 @@ function crd_item_html( $post, $s ) {
     return $html;
 }
 
+/**
+ * Whether the digest for this week includes the week before it: never, every
+ * week, or only in the digest whose week ends on the date chosen in the settings.
+ */
+function crd_previous_applies( $window, $s ) {
+    if ( 'always' === $s['prev_mode'] ) {
+        return true;
+    }
+    return 'once' === $s['prev_mode'] && $s['prev_once_end'] === $window['end']->format( 'Y-m-d' );
+}
+
+/**
+ * The extra item listing the week before's resources (a small thumbnail, the
+ * title and contributors for each), or null if it is off or that week had none.
+ */
+function crd_previous_item( $window, $s ) {
+    if ( ! crd_previous_applies( $window, $s ) ) {
+        return null;
+    }
+    $prev  = array( 'start' => $window['start']->modify( '-' . max( 1, (int) $s['days'] ) . ' days' ), 'end' => $window['start'] );
+    $posts = crd_window_posts( $prev, $s );
+    if ( ! $posts ) {
+        return null;
+    }
+    $color = crd_link_color( $s );
+    $font  = 'font-family:Arial,Helvetica,sans-serif;';
+    $px    = 60;
+    $title = str_replace( '%s', $prev['end']->format( 'j F Y' ), $s['prev_title'] );
+    $html  = '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;width:100%;">';
+    if ( ! empty( $s['desc_title'] ) ) {
+        $html .= '<tr><td colspan="2" style="' . $font . 'padding:0 0 8px 0;font-size:17px;line-height:1.3;font-weight:bold;color:#222222;">' . esc_html( $title ) . '</td></tr>';
+    }
+    foreach ( $posts as $post ) {
+        $link  = get_permalink( $post );
+        $thumb = crd_post_thumbnail( $post, $s );
+        $names = crd_join_names( crd_post_contributors( $post ) );
+        $date  = wp_date( 'j F Y', strtotime( $post->post_date_gmt . ' UTC' ), crd_timezone( $s ) );
+        $html .= '<tr><td width="' . ( $px + 12 ) . '" valign="top" style="width:' . ( $px + 12 ) . 'px;vertical-align:top;padding:0 12px 10px 0;">';
+        if ( $thumb ) {
+            $h = ( $thumb['width'] && $thumb['height'] ) ? (int) round( $thumb['height'] * $px / $thumb['width'] ) : 0;
+            $html .= '<a href="' . esc_url( $link ) . '"><img src="' . esc_url( $thumb['url'] ) . '" width="' . $px . '"' . ( $h ? ' height="' . $h . '"' : '' )
+                . ' alt="" style="display:block;border:0;outline:none;text-decoration:none;width:' . $px . 'px;' . ( $h ? 'height:' . $h . 'px;' : 'height:auto;' ) . '"></a>';
+        }
+        $html .= '</td><td valign="top" style="vertical-align:top;padding:0 0 10px 0;' . $font . '">'
+            . '<p style="margin:0 0 2px 0;font-size:15px;line-height:1.35;font-weight:bold;"><a href="' . esc_url( $link ) . '" style="color:' . $color . ';text-decoration:none;">' . esc_html( crd_post_title( $post ) ) . '</a></p>'
+            . '<p style="margin:0;font-size:13px;line-height:1.4;color:#666666;">' . esc_html( ( $names ? 'by ' . $names . ' · ' : '' ) . $date ) . '</p>'
+            . '</td></tr>';
+    }
+    $html .= '</table>';
+
+    return array(
+        'title'   => $title,
+        'link'    => home_url( '/' ),
+        'guid'    => home_url( '/?weekly-digest=' . $window['end']->format( 'Y-m-d' ) . '-previous' ),
+        'date'    => $prev['end'],
+        'html'    => $html,
+        'creator' => array(),
+        'cats'    => array(),
+        'thumb'   => null,
+        'count'   => count( $posts ),
+    );
+}
+
 /** The extra item linking what the month lists give for the days ahead, or null if there is nothing. */
 function crd_upcoming_item( $window, $s ) {
     if ( empty( $s['upcoming_on'] ) ) {
@@ -296,6 +359,11 @@ function crd_build_feed( $end = null ) {
             'thumb'   => crd_post_thumbnail( $post, $s ),
             'excerpt' => crd_post_excerpt( $post, $s ),
         );
+    }
+
+    $previous = crd_previous_item( $window, $s );
+    if ( $previous ) {
+        $items[] = $previous;
     }
 
     $upcoming = crd_upcoming_item( $window, $s );

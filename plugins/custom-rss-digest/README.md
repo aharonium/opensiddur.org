@@ -37,6 +37,14 @@ are left out. A week with no resources gives a feed with no items, and no email 
 - `media:thumbnail`, `media:content` and `enclosure` for the same image, for templates that
   place the image themselves (Zoho's `$[RI:IMAGE]$`).
 
+## Resources from last week
+
+An optional item after the week's resources lists the resources of the week before, each with
+a small thumbnail, its title and contributors: for when a week's email wasn't sent. It can be
+off, in the digest for one chosen week only (it appears there and in no other), or in every
+week's digest. Its title can include the date that week ended (`%s`). A week with no new
+resources but this item still gets an email.
+
 ## Coming up
 
 An optional last item, "Coming up in Tevet 5787 and January 2027", links to categories and

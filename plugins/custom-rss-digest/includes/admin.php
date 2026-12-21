@@ -39,6 +39,9 @@ function crd_sanitize_settings( $in ) {
     $out['thumb_px']    = min( 300, max( 40, (int) ( $in['thumb_px'] ?? $d['thumb_px'] ) ) );
     $out['desc_title']  = empty( $in['desc_title'] ) ? 0 : 1;
     $out['fallback_image'] = esc_url_raw( trim( $in['fallback_image'] ?? '' ) );
+    $out['prev_mode']      = in_array( $in['prev_mode'] ?? '', array( 'off', 'once', 'always' ), true ) ? $in['prev_mode'] : 'off';
+    $out['prev_once_end']  = preg_match( '/^\d{4}-\d{2}-\d{2}$/', $in['prev_once_end'] ?? '' ) ? $in['prev_once_end'] : '';
+    $out['prev_title']     = sanitize_text_field( $in['prev_title'] ?? $d['prev_title'] );
     $out['upcoming_on']    = empty( $in['upcoming_on'] ) ? 0 : 1;
     $out['upcoming_days']  = min( 60, max( 1, (int) ( $in['upcoming_days'] ?? $d['upcoming_days'] ) ) );
     $out['upcoming_pos']   = ( $in['upcoming_pos'] ?? '' ) === 'first' ? 'first' : 'last';
@@ -138,6 +141,24 @@ function crd_admin_page() {
                     Turn it on for a template whose item loop has only <code>$[RI:DESCRIPTION]$</code>.</p></td></tr>
             </table>
 
+            <h2>Last week</h2>
+            <?php
+            $next_end = crd_window( null, $s )['end']->modify( '+' . max( 1, (int) $s['days'] ) . ' days' )->format( 'Y-m-d' );
+            $once_end = $s['prev_once_end'] ?: $next_end;
+            ?>
+            <table class="form-table" role="presentation">
+                <tr><th scope="row">Resources from last week</th><td>
+                    <label><input type="radio" name="<?php echo $name; ?>[prev_mode]" value="off" <?php checked( $s['prev_mode'], 'off' ); ?>> Off</label><br>
+                    <label><input type="radio" name="<?php echo $name; ?>[prev_mode]" value="once" <?php checked( $s['prev_mode'], 'once' ); ?>> Only in the digest for the week ending</label>
+                    <input type="date" name="<?php echo $name; ?>[prev_once_end]" value="<?php echo esc_attr( $once_end ); ?>"> (e.g. after a week's email wasn't sent)<br>
+                    <label><input type="radio" name="<?php echo $name; ?>[prev_mode]" value="always" <?php checked( $s['prev_mode'], 'always' ); ?>> Every week</label>
+                    <p class="description">Adds one item after the week's resources listing the week before's, each with a small thumbnail, its title and contributors.
+                    With "only", it appears in that one digest and in no other. A week with no new resources but this item still gets an email.</p>
+                    <p><label>Item title (<code>%s</code> becomes the date that week ended, e.g. "Resources from the week ending %s"):<br>
+                        <input type="text" class="regular-text" name="<?php echo $name; ?>[prev_title]" value="<?php echo esc_attr( $s['prev_title'] ); ?>"></label></p>
+                </td></tr>
+            </table>
+
             <h2>Coming up</h2>
             <table class="form-table" role="presentation">
                 <tr><th scope="row">Months ahead</th><td>
@@ -198,7 +219,7 @@ function crd_admin_preview( $end ) {
         <?php echo esc_html( $w['start']->format( 'l j F Y, g:i a' ) ); ?> to <?php echo esc_html( $w['end']->format( 'l j F Y, g:i a T' ) ); ?>.
         <a class="button" href="<?php echo esc_url( $download ); ?>">Download this week's weekly-digest.xml</a></p>
     <p>Months ahead: <?php echo esc_html( implode( ', ', $months ) ); ?></p>
-    <?php if ( ! $build['count'] ) : ?>
+    <?php if ( ! $build['items'] ) : ?>
         <p><em>No resources this week, so the feed has no items and no email goes out.</em></p>
     <?php endif; ?>
     <div style="max-width:600px;background:#fff;border:1px solid #ccd0d4;padding:20px;">

@@ -67,6 +67,9 @@ function crd_defaults() {
         'thumb_px'        => 100,
         'desc_title'      => 0,          // put the title inside each item's description (off: the email template shows it)
         'fallback_image'  => '',
+        'prev_mode'       => 'off',      // off | once | always: add the week before's resources
+        'prev_once_end'   => '',         // with 'once': the date the digest's week ends (Y-m-d)
+        'prev_title'      => 'Resources from last week',
         'upcoming_on'     => 1,
         'upcoming_days'   => 7,
         'upcoming_pos'    => 'last',     // first | last
