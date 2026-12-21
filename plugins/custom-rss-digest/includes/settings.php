@@ -61,9 +61,11 @@ function crd_defaults() {
         'feed_title'      => 'Open Siddur Project — new this week',
         'feed_url'        => 'https://raw.githubusercontent.com/aharonium/opensiddur.org/master/feeds/weekly-digest.xml',
         'excerpt_words'   => 40,
+        'excerpt_full'    => 1,          // show hand-written excerpts in full
+        'link_color'      => '#2980b9',  // the Zoho template's link blue
         'thumb_size'      => 'thumbnail',
         'thumb_px'        => 100,
-        'desc_title'      => 1,          // put the title inside each item's description
+        'desc_title'      => 0,          // put the title inside each item's description (off: the email template shows it)
         'fallback_image'  => '',
         'upcoming_on'     => 1,
         'upcoming_days'   => 7,

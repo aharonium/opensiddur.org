@@ -74,6 +74,11 @@ function crd_window_posts( $window, $s = null ) {
     } ) );
 }
 
+/** The link colour from the settings, as a safe #rrggbb. */
+function crd_link_color( $s ) {
+    return preg_match( '/^#[0-9a-f]{6}$/i', $s['link_color'] ?? '' ) ? $s['link_color'] : '#2980b9';
+}
+
 /** Removes characters XML 1.0 does not allow. */
 function crd_clean( $text ) {
     return (string) preg_replace( '/[^\x{9}\x{A}\x{D}\x{20}-\x{D7FF}\x{E000}-\x{FFFD}\x{10000}-\x{10FFFF}]/u', '', (string) $text );
@@ -96,7 +101,25 @@ function crd_post_title( $post ) {
     return crd_plain( $post->post_title );
 }
 
-/** The post's manual excerpt, or the start of its text, cut to the set number of words. */
+/**
+ * The post's excerpt as HTML: a hand-written excerpt in full (with its italics
+ * and bold), unless the settings say to cut it too; otherwise the start of the
+ * post's text, cut to the set number of words.
+ */
+function crd_post_excerpt_html( $post, $s ) {
+    $manual = '' !== trim( $post->post_excerpt );
+    if ( $manual && ! empty( $s['excerpt_full'] ) ) {
+        $html = wp_kses( $post->post_excerpt, array( 'em' => array(), 'i' => array(), 'strong' => array(), 'b' => array() ) );
+        $html = preg_replace( '/\s+/u', ' ', trim( $html ) );
+        // Keep characters as characters (title markers, Hebrew), and escape only what HTML needs.
+        $html = html_entity_decode( $html, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+        $html = str_replace( array( '&', '<', '>' ), array( '&amp;', '&lt;', '&gt;' ), $html );
+        return preg_replace( '#&lt;(/?)(em|i|strong|b)&gt;#i', '<$1$2>', $html );
+    }
+    return esc_html( crd_post_excerpt( $post, $s ) );
+}
+
+/** The excerpt as plain text, cut to the set number of words. */
 function crd_post_excerpt( $post, $s ) {
     $text = '' !== trim( $post->post_excerpt ) ? $post->post_excerpt : strip_shortcodes( $post->post_content );
     $text = crd_plain( preg_replace( '/<(br|\/p|\/div|\/h\d|\/li)[^>]*>/i', '$0 ', $text ) );
@@ -184,12 +207,12 @@ function crd_item_html( $post, $s ) {
     $html .= '<td valign="top" style="vertical-align:top;' . $font . '">';
     if ( ! empty( $s['desc_title'] ) ) {
         $html .= '<p style="margin:0 0 4px 0;font-size:17px;line-height:1.3;font-weight:bold;">'
-            . '<a href="' . esc_url( $link ) . '" style="color:#8a1c1c;text-decoration:none;">' . esc_html( $title ) . '</a></p>';
+            . '<a href="' . esc_url( $link ) . '" style="color:' . crd_link_color( $s ) . ';text-decoration:none;">' . esc_html( $title ) . '</a></p>';
     }
     $html .= '<p style="margin:0 0 6px 0;font-size:13px;line-height:1.4;color:#666666;">' . esc_html( $meta ) . '</p>';
-    $excerpt = crd_post_excerpt( $post, $s );
+    $excerpt = crd_post_excerpt_html( $post, $s );
     if ( '' !== $excerpt ) {
-        $html .= '<p dir="auto" style="margin:0;font-size:15px;line-height:1.45;color:#222222;">' . esc_html( $excerpt ) . '</p>';
+        $html .= '<p dir="auto" style="margin:0;font-size:15px;line-height:1.45;color:#222222;text-align:start;">' . $excerpt . '</p>';
     }
     $html .= '</td></tr></table>';
     return $html;
@@ -212,7 +235,7 @@ function crd_upcoming_item( $window, $s ) {
     foreach ( $groups as $g ) {
         $links = array();
         foreach ( $g['links'] as $l ) {
-            $links[] = '<a href="' . esc_url( $l['url'] ) . '" style="color:#8a1c1c;text-decoration:none;">' . esc_html( $l['text'] ) . '</a>';
+            $links[] = '<a href="' . esc_url( $l['url'] ) . '" style="color:' . crd_link_color( $s ) . ';text-decoration:none;">' . esc_html( $l['text'] ) . '</a>';
         }
         $html .= '<p style="margin:0 0 6px 0;font-size:15px;line-height:1.5;color:#222222;"><strong>' . esc_html( $g['label'] ) . ':</strong> ' . implode( ' · ', $links ) . '</p>';
     }

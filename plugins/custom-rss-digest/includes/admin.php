@@ -33,6 +33,8 @@ function crd_sanitize_settings( $in ) {
     $out['feed_title']  = sanitize_text_field( $in['feed_title'] ?? $d['feed_title'] );
     $out['feed_url']    = esc_url_raw( trim( $in['feed_url'] ?? '' ) );
     $out['excerpt_words'] = min( 200, max( 5, (int) ( $in['excerpt_words'] ?? $d['excerpt_words'] ) ) );
+    $out['excerpt_full']  = empty( $in['excerpt_full'] ) ? 0 : 1;
+    $out['link_color']    = sanitize_hex_color( $in['link_color'] ?? '' ) ?: $d['link_color'];
     $out['thumb_size']  = in_array( $in['thumb_size'] ?? '', get_intermediate_image_sizes(), true ) || ( $in['thumb_size'] ?? '' ) === 'full' ? $in['thumb_size'] : $d['thumb_size'];
     $out['thumb_px']    = min( 300, max( 40, (int) ( $in['thumb_px'] ?? $d['thumb_px'] ) ) );
     $out['desc_title']  = empty( $in['desc_title'] ) ? 0 : 1;
@@ -112,7 +114,13 @@ function crd_admin_page() {
                 <tr><th scope="row">Feed title</th><td><input type="text" class="regular-text" name="<?php echo $name; ?>[feed_title]" value="<?php echo esc_attr( $s['feed_title'] ); ?>"></td></tr>
                 <tr><th scope="row">Feed address</th><td><input type="url" class="large-text" name="<?php echo $name; ?>[feed_url]" value="<?php echo esc_attr( $s['feed_url'] ); ?>">
                     <p class="description">Where the feed is published (the address the email service reads), written into the feed as its own address.</p></td></tr>
-                <tr><th scope="row">Excerpt length</th><td><input type="number" min="5" max="200" name="<?php echo $name; ?>[excerpt_words]" value="<?php echo (int) $s['excerpt_words']; ?>"> words</td></tr>
+                <tr><th scope="row">Excerpts</th><td>
+                    <label><input type="checkbox" name="<?php echo $name; ?>[excerpt_full]" value="1" <?php checked( ! empty( $s['excerpt_full'] ) ); ?>>
+                    Show hand-written excerpts in full, with their italics and bold</label><br>
+                    Otherwise, take the start of the post's text, up to <input type="number" min="5" max="200" name="<?php echo $name; ?>[excerpt_words]" value="<?php echo (int) $s['excerpt_words']; ?>"> words
+                    <p class="description">With the box unticked, hand-written excerpts are cut to that length too.</p></td></tr>
+                <tr><th scope="row">Link colour</th><td><input type="text" name="<?php echo $name; ?>[link_color]" value="<?php echo esc_attr( $s['link_color'] ); ?>" size="8">
+                    <p class="description">For links inside the descriptions, e.g. <code>#2980b9</code>, the blue of the email template's titles.</p></td></tr>
                 <tr><th scope="row">Thumbnails</th><td>
                     Image size <select name="<?php echo $name; ?>[thumb_size]">
                         <?php foreach ( array_merge( get_intermediate_image_sizes(), array( 'full' ) ) as $size ) : ?>
@@ -126,7 +134,8 @@ function crd_admin_page() {
                 </td></tr>
                 <tr><th scope="row">Titles</th><td><label><input type="checkbox" name="<?php echo $name; ?>[desc_title]" value="1" <?php checked( ! empty( $s['desc_title'] ) ); ?>>
                     Put each title inside its description, beside the thumbnail</label>
-                    <p class="description">With this on, an email template needs only <code>$[RI:DESCRIPTION]$</code> in its item loop; remove <code>$[RI:TITLE]$</code> and <code>$[RI:IMAGE]$</code> so they don't appear twice.</p></td></tr>
+                    <p class="description">Leave this off when the email template shows <code>$[RI:TITLE]$</code> itself, as the Open Siddur template does, or each title appears twice.
+                    Turn it on for a template whose item loop has only <code>$[RI:DESCRIPTION]$</code>.</p></td></tr>
             </table>
 
             <h2>Coming up</h2>
@@ -194,7 +203,12 @@ function crd_admin_preview( $end ) {
     <?php endif; ?>
     <div style="max-width:600px;background:#fff;border:1px solid #ccd0d4;padding:20px;">
         <?php foreach ( $build['items'] as $it ) : ?>
-            <div style="padding:12px 0;border-bottom:1px solid #eee;"><?php echo $it['html']; // phpcs:ignore -- built from escaped parts ?></div>
+            <div style="padding:12px 0;border-bottom:1px solid #eee;">
+                <?php if ( empty( crd_settings()['desc_title'] ) ) : // as the email template shows $[RI:TITLE]$ ?>
+                    <p style="margin:0 0 8px 0;font:bold 14pt/18pt Arial,Helvetica,sans-serif;"><a href="<?php echo esc_url( $it['link'] ); ?>" style="color:#2980b9;text-decoration:none;"><?php echo esc_html( $it['title'] ); ?></a></p>
+                <?php endif; ?>
+                <?php echo $it['html']; // phpcs:ignore -- built from escaped parts ?>
+            </div>
         <?php endforeach; ?>
     </div>
     <?php

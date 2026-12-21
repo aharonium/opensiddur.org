@@ -28,9 +28,11 @@ are left out. A week with no resources gives a feed with no items, and no email 
   (Co-Authors Plus), and `category`. Title markers stored as entities (`&#x1F4D6;`) become
   the emoji themselves.
 - `description` and `content:encoded`: a two-cell table, styled inline so email programs keep
-  the layout: the thumbnail (linked to the post) on the left, and on the right the title, a
-  line "by *contributors* · *date*", and the excerpt (the manual excerpt, or the start of the
-  text, cut to 40 words; `dir="auto"` so Hebrew runs right to left). Posts without a featured
+  the layout: the thumbnail (linked to the post) on the left, and on the right a line
+  "by *contributors* · *date*" and the excerpt (`dir="auto"` so Hebrew runs right to left).
+  A hand-written excerpt is shown in full, keeping its italics and bold; otherwise the start
+  of the post's text, cut to 40 words. The title can be put inside too, above the
+  contributors (off by default, since the Open Siddur email template shows the title itself). Posts without a featured
   image get the text alone, or a fallback image if one is set.
 - `media:thumbnail`, `media:content` and `enclosure` for the same image, for templates that
   place the image themselves (Zoho's `$[RI:IMAGE]$`).
@@ -71,15 +73,16 @@ ending on a chosen date, with a button to download that week's feed file.
 
 ## Email template
 
-With "Put each title inside its description" on (the default), the item loop of the Zoho
-template needs only the description:
+The Open Siddur template's item loop shows the title itself, then the description:
 
-    $[RSSITEMS:START:50]$
+    $[RSSITEMS:START:20]$
+    <h2><a href="http://$[RI:LINK]$">$[RI:TITLE]$</a></h2>
     $[RI:DESCRIPTION]$
     $[RSSITEMS:END]$
 
-Remove `$[RI:TITLE]$` and `$[RI:IMAGE]$` from the loop, or they appear twice. Set the number
-in `RSSITEMS:START` above the most resources a week is likely to have.
+so "Put each title inside its description" stays off, and the preview shows the title the
+same way. For a template whose loop has only `$[RI:DESCRIPTION]$`, turn it on. Links inside
+the descriptions use the link colour setting (the template's blue, `#2980b9`).
 
 ## WP-CLI
 
