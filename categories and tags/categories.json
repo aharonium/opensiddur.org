@@ -3033,7 +3033,7 @@
         "name": "the Winter Solstice in the Northern Hemisphere (21 December)",
         "id": 4024,
         "stub": "winter-solstice",
-        "description": "This is an archive of prayers, prayer-poems, and songs written for, or relevant to, Tequfat heḤoref -- the Winter Solstice in the Northern Hemisphere. Most years, Tequfat heḤoref falls in the month of Tevet, although some years, due to a recent leap year, it falls in the month of Kislev.\r\n\r\n<a href=\"\/contribute\/upload\">Click here<\/a> to contribute a prayer you have written for the Winter Solstice.\r\n\r\n\r\n<hr \/>\r\n\r\n<em>Looking for something else?<\/em>\r\n\r\nFor prayers, songs, and blessings for Ḥanukkah, <a href=\"\/index.php?cat=183\">go here<\/a>.\r\n\r\nFor public readings prepared for Ḥanukkah, <a href=\"\/index.php?cat=3018\">go here<\/a>.\r\n\r\nFor Nittel Nacht, <a href=\"\/index.php?cat=4637\">go here<\/a>.\r\n\r\nFor prayers for Asarah b'Tevet, <a href=\"\/index.php?cat=691\">visit here<\/a>.",
+        "description": "This is an archive of prayers, prayer-poems, and songs written for, or relevant to, <span class=\"hebrew\">תְּקוּפַת הֶחֹרֶף<\/span> Tequfat heḤoref -- the Winter Solstice in the Northern Hemisphere. Most years, Tequfat heḤoref falls in the month of Tevet, although some years, due to a recent leap year, it falls in the month of Kislev.\n\n<a href=\"\/contribute\/upload\">Click here<\/a> to contribute a prayer you have written for the Winter Solstice.\n\n\n<hr>\n\n<em>Looking for something else?<\/em>\n\nFor prayers, songs, and blessings for Ḥanukkah, <a href=\"\/index.php?cat=183\">go here<\/a>.\n\nFor public readings prepared for Ḥanukkah, <a href=\"\/index.php?cat=3018\">go here<\/a>.\n\nFor Nittel Nacht, <a href=\"\/index.php?cat=4637\">go here<\/a>.\n\nFor prayers for Asarah b'Tevet, <a href=\"\/index.php?cat=691\">visit here<\/a>.",
         "featured_image": {
             "url": "https:\/\/opensiddur.org\/wp-content\/uploads\/2010\/11\/tumblr-mxhcp9g15l1snfibxo1-1280.png",
             "title": "tumblr-mxhcp9g15l1snfibxo1-1280",
@@ -16354,8 +16354,11 @@
         "subcategory_count": 0,
         "subcategories": [],
         "parent_id": 2651,
-        "post_count": 6,
+        "post_count": 9,
         "post_ids": [
+            70516,
+            70535,
+            70540,
             4095,
             69528,
             70387,
@@ -18550,8 +18553,9 @@
         "subcategory_count": 0,
         "subcategories": [],
         "parent_id": 3894,
-        "post_count": 73,
+        "post_count": 74,
         "post_ids": [
+            70521,
             68449,
             51192,
             19550,

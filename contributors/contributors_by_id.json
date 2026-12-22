@@ -36575,10 +36575,12 @@
         "first_name": "Aharon N.",
         "last_name": "Varady",
         "base_name": "aharon n. varady",
-        "post_count": 169,
+        "post_count": 171,
         "post_ids": [
             70521,
             70516,
+            70535,
+            70540,
             177,
             64490,
             63025,
@@ -36756,7 +36758,7 @@
         "author_id": 2241,
         "profile_page_link": "https:\/\/opensiddur.org\/profile\/aharon-varady-digital-imaging",
         "status": "active",
-        "last_active": "2026-12-20 21:00:37",
+        "last_active": "2026-12-21 16:51:12",
         "role_label": "digital imaging and document preparation",
         "sibling_ids": [
             455,
@@ -37840,9 +37842,11 @@
         "first_name": "Meir Matsliaḥ",
         "last_name": "Melamed",
         "base_name": "meir matsliaḥ melamed",
-        "post_count": 9,
+        "post_count": 11,
         "post_ids": [
             70516,
+            70535,
+            70540,
             63025,
             62979,
             63096,
@@ -37861,7 +37865,7 @@
         "author_id": 2288,
         "profile_page_link": "https:\/\/opensiddur.org\/profile\/meir-matsliah-melamed",
         "status": "inactive",
-        "last_active": "2026-12-20 20:33:08",
+        "last_active": "2026-12-21 16:51:12",
         "role_label": null,
         "sibling_ids": []
     },
@@ -41839,6 +41843,28 @@
         "profile_page_link": "https:\/\/opensiddur.org\/profile\/rachel-steiner",
         "status": "active",
         "last_active": "2026-12-13 08:38:02",
+        "role_label": null,
+        "sibling_ids": []
+    },
+    "2475": {
+        "display_name": "James Moffatt",
+        "first_name": "James",
+        "last_name": "Moffatt",
+        "base_name": "james moffatt",
+        "post_count": 1,
+        "post_ids": [
+            70559
+        ],
+        "avatar_url": "https:\/\/opensiddur.org\/wp-content\/uploads\/2026\/12\/james-moffatt-96x96.jpg",
+        "description": "James Moffatt (1870–1944), born in Glasgow, Scotland, was a Christian theologian, author, and translator of biblical Hebrew and Aramaic text. A graduate of the University of Glasgow, he trained at the Free Church College (also in Glasgow). He was a practising minister at the United Free Church in Dundonald, Ayrshire, in the early years of his career. He received the degree Doctor of Divinity from the University of St Andrews in April 1902. In 1907 he became minister of the Broughty Ferry United Free Church in Dundee; the new denomination had been created in 1900 when the majority of Free Church congregations merged with the United Presbyterian Church. In 1911, he was appointed Professor of Greek and New Testament Exegesis at Mansfield College, Oxford. He returned to Glasgow in 1915 as Professor of Church History at the United Free Church College. His \"new translation\" of the TaNaKh, in two volumes, was published in 1924 and 1925. In 1927 he moved to the United States, and for the next 12 years he was Washburn Professor of Church History at the Union Theological Seminary, New York.",
+        "birth_date": "",
+        "death_date": "1944-06-24",
+        "website": "https:\/\/en.wikipedia.org\/wiki\/James_Moffatt",
+        "author_slug": "james-moffatt",
+        "author_id": 2475,
+        "profile_page_link": "https:\/\/opensiddur.org\/profile\/james-moffatt",
+        "status": "inactive",
+        "last_active": "2026-12-21 21:00:36",
         "role_label": null,
         "sibling_ids": []
     }
