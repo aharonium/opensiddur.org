@@ -93,6 +93,11 @@
 	     url('/wp-content/uploads/fonts/LatinTrop/LatinTrop.woff') format('woff');
 	}
 
+@font-face { font-family: 'TransTrop';
+	src: url('/wp-content/uploads/fonts/TransTrop/TransTrop.woff2') format('woff2'), 
+	     url('/wp-content/uploads/fonts/TransTrop/TransTrop.woff') format('woff');
+	}
+
 @font-face { font-family: 'LinuxLibertine';
 	src: url('/wp-content/uploads/fonts/LinuxLibertine/LinuxLibertine.woff2') format('woff2'), 
 	     url('/wp-content/uploads/fonts/LinuxLibertine/LinuxLibertine.woff') format('woff');
@@ -386,6 +391,17 @@
 	font-size: 1.5em;
 	line-height: 1.5em;
 }
+
+.transtrop { 
+	font-family: 'TransTrop';
+	direction: ltr;
+	text-align: justify;
+	margin-top: 28px;
+	font-size: 1.5em;
+	line-height: 2em;
+}
+/* optional words that fill out Len Fellman's melody (grey in the original) */
+.transtrop .optional { color: #5f5f5f; }
 
 
 /* RTL Languages */

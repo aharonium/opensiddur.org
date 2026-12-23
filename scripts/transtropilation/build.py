@@ -1,0 +1,209 @@
+#!/usr/bin/env python3
+"""Turn one of Len Fellman's transtropilation posts into a Unicode, two-column post.
+
+    python3 scripts/transtropilation/build.py 23622
+    python3 scripts/transtropilation/build.py all --out /tmp/transtrop
+
+For each post ID it writes to the output folder:
+    <id>-post.html     content to paste into WordPress (Text view)
+    <id>-preview.html  the same, with its fonts, to open in a browser
+    <id>-report.md     everything a person should look at before publishing
+"All" means every weekly Torah parashah that has a colour-coded post to take the
+Hebrew from and has not been converted yet. Nothing is sent to the site.
+"""
+import argparse
+import base64
+import html
+import json
+import re
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+from pathlib import Path
+import convert
+
+REPO = Path(__file__).resolve().parents[2]
+CREDIT = 'The Hebrew text is from Rabbi Dr. Seth (Avi) Kadish\'s <em><a href="/?p=7610">Miqra al pi ha-Mesorah</a></em>.'
+PLACE = re.compile(r'\((\w+) (\d+):(\d+)')
+
+
+def load_posts():
+    fellman, layered = {}, {}
+    for p in (REPO / 'posts/readings-and-sourcetexts').rglob('*.json'):
+        if 'fellman' not in p.name and 'narrative' not in p.name:
+            continue
+        d = json.loads(p.read_text(encoding='utf-8'))
+        d['name'] = html.unescape(d['title'])
+        m = PLACE.search(d['name'])
+        if 'color-coded' in d['name'] and m:
+            layered[m.groups()] = d
+        elif 'transtrop' in d['content_raw'].lower() or 'transtropilation' in d['tags']:
+            fellman[d['post_id']] = d
+    return fellman, layered
+
+
+def is_parashah(d):
+    return 'Torah Reading for Parashat' in d['name'] and 'Haftarah' not in d['name'] and PLACE.search(d['name'])
+
+
+def fetch(url, path):
+    if not path.exists():
+        req = urllib.request.Request(urllib.parse.quote(html.unescape(url), safe=':/%?=&()'), headers={'User-Agent': 'opensiddur-transtropilation'})
+        with urllib.request.urlopen(req, timeout=90) as r:
+            data = r.read()
+        if data[:2] != b'PK':
+            raise ValueError('the download is not an ODT file')
+        path.write_bytes(data)
+    return path
+
+
+def archive_files(item, cache={}):
+    if item not in cache:
+        with urllib.request.urlopen('https://archive.org/metadata/' + item, timeout=60) as r:
+            cache[item] = [f['name'] for f in json.load(r).get('files', [])]
+    return cache[item]
+
+
+def repair_links(content):
+    """Point Archive download links at files that exist. Returns content, notes."""
+    notes = []
+    for url in dict.fromkeys(re.findall(r'href="(https?://archive\.org/download/[^"]+\.(?:odt|pdf))"', content)):
+        item, name = urllib.parse.unquote(html.unescape(url)).split('/download/', 1)[1].split('/', 1)
+        files = archive_files(item)
+        if name in files:
+            continue
+        only = 'english only' in name.lower()
+        same = [f for f in files if f[-4:].lower() == name[-4:].lower() and ('english only' in f.lower()) == only]
+        if len(same) == 1:
+            content = content.replace(url, f'https://archive.org/download/{item}/{urllib.parse.quote(same[0])}')
+            notes.append(f'link repaired: “{name}” is now “{same[0]}”')
+        else:
+            notes.append(f'BROKEN LINK, no single match at the Archive: “{name}”')
+    return content, notes
+
+
+def sections(content):
+    """Pull the reusable parts out of an unconverted post."""
+    parts, rest = {}, content.replace('\r\n', '\n')
+    m = re.match(r'\s*(?:<style.*?</style>\s*)?(?:<strong>)?DOWNLOADS?:?(?:</strong>)?:?(.*?)<hr\s*/?>', rest, re.S | re.I)
+    if m:
+        parts['downloads'], rest = m[1].strip(), rest[m.end():]
+    pieces = re.split(r'<h3>\s*(.*?)\s*</h3>', rest)
+    parts['intro'] = re.sub(r'(<hr\s*/?>|&nbsp;|\s)+$', '', pieces[0]).strip()
+    parts['other'] = {}
+    for name, body in zip(pieces[1::2], pieces[2::2]):
+        parts['other'][name] = re.sub(r'(<hr\s*/?>|&nbsp;|\s)+$', '', body).strip()
+    return parts
+
+
+def table(r):
+    out = ['<table style="margin-left: auto; margin-right: auto;" class="draggable toggleable-table">',
+           '<thead><tr><th style="text-align: right;">Source (Hebrew)</th><th style="text-align: left;">Transtropilation (English)</th></tr></thead>', '<tbody>']
+    chapter = None
+    for heb, keys in r['rows']:
+        cells = []
+        for k in keys:
+            if k in r['verses']:
+                c, v = k.split(':')
+                cells.append((f'{c} ' if c != chapter else '') + f"<sup>{v}</sup>&nbsp;{convert.render(r['verses'][k]['chars'])}")
+                chapter = c
+        out += ['<tr><td style="vertical-align:top;">', heb + '</td>', '', '<td style="vertical-align:top;">',
+                '<div class="english transtrop" lang="eng-Latn">', ' '.join(cells), '</div></td></tr>', '']
+    return '\n'.join(out + ['</tbody></table>'])
+
+
+def compose(content, r):
+    p = sections(content)
+    intro = p['intro'] if 'Miqra al pi ha-Mesorah' in p['intro'] else p['intro'] + ' ' + CREDIT
+    out = [f'<div class="english" lang="eng-Latn" style="font-size: 1.2em;">\n{intro}\n</div>', '<hr />', table(r), '<hr />']
+    names = sorted(p['other'], key=lambda n: ('record' not in n.lower(), 'source' not in n.lower()))
+    out += [f"<h3>{n}</h3>\n\n{p['other'][n]}" for n in names]
+    if p.get('downloads'):
+        out.append('<h3>Legacy downloads</h3>\n\n' + p['downloads'])
+    return '\n\n'.join(out) + '\n\n&nbsp;'
+
+
+def report(d, r, url, source, links):
+    v = r['verses']
+    ok = sum(not (x['missing'] or x['extra']) for x in v.values())
+    out = [f"# {d['name']}", '', f"Post {d['post_id']}. Hebrew and rows from post {source}. ODT: {html.unescape(url)}", '',
+           f"- {len(v)} of {len(r['order'])} verses found; {ok} match the Hebrew mark for mark",
+           f"- Marks: {sum(x['english'] for x in v.values())} in the English, {sum(x['hebrew'] for x in v.values())} in the Hebrew"]
+
+    def section(title, items):
+        if items:
+            out.extend(['', f'## {title}', ''] + [f'- {i}' for i in items])
+    section('Fix before publishing', [f'verse {k} has no English: its number is missing or mistyped in the ODT, so its words are inside the verse before' for k in r['absent']] + r['problems'])
+    section('Download links', links)
+    section('Slips in the source of the Hebrew, post ' + str(source), r['numbering'])
+    section('Left out of the table: topic headings', [f'after {k}: {t}' for k, t in r['headings']])
+    section('Left out of the table: text boxes', r['boxes'])
+    section('Brackets that don’t pair up', [k for k, x in v.items() if any('brackets' in c for c in x['changes'])])
+    section('Spacing changed', [f"{k}: {'; '.join(c for c in x['changes'] if 'brackets' not in c)}" for k, x in v.items() if any('brackets' not in c for c in x['changes'])])
+    rows = [f"| {k} | {', '.join(f'{a} {b}' for a, b in x['missing']) or '–'} | {', '.join(x['extra']) or '–'} |" for k, x in v.items() if x['missing'] or x['extra']]
+    if rows:
+        out += ['', '## Marks that don’t pair with the Hebrew', '', 'Usually Len’s own choice or a gloss with its own marks. Kept as he placed them.', '',
+                '| Verse | Hebrew mark with no match | Len’s mark with no match |', '|---|---|---|'] + rows
+    return '\n'.join(out) + '\n'
+
+
+def preview(d, body):
+    def font(name):
+        return base64.b64encode((REPO / f'fonts/{name}/{name}.woff2').read_bytes()).decode()
+    body = re.sub(r'\[foot\](.*?)\[/foot\]', lambda m: f'<sup title="{html.escape(re.sub("<.*?>", "", m[1]))}">*</sup>', body, flags=re.S)
+    body = re.sub(r'\[advanced_iframe.*?\]', '<p>(embedded viewer)</p>', body, flags=re.S)
+    return f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(d['name'])}</title><style>
+@font-face{{font-family:TransTrop;src:url(data:font/woff2;base64,{font('TransTrop')})}}@font-face{{font-family:Shofar;src:url(data:font/woff2;base64,{font('Shofar')})}}
+body{{max-width:1150px;margin:0 auto;padding:20px;font:16px/1.5 serif}}td{{width:50%;padding:0 12px;border-top:1px solid #ddd}}
+.liturgy{{font-family:Shofar;direction:rtl;text-align:right;font-size:1.5em;line-height:1.5}}.transtrop{{font-family:TransTrop;font-size:1.4em;line-height:2}}
+.optional{{color:#5f5f5f}}.instruction{{font-size:.7em;background:#f4efdc}}sup{{line-height:0}}</style></head><body><h1>{html.escape(d['name'])}</h1>{body}</body></html>'''
+
+
+def main():
+    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    a.add_argument('posts', nargs='+', help='post IDs, or "all"')
+    a.add_argument('--out', type=Path, default=Path.home() / 'transtrop-out', help='output folder (default: transtrop-out in your home folder)')
+    a.add_argument('--odt', type=Path, help='use this ODT instead of downloading (one post only)')
+    o = a.parse_args()
+    o.out.mkdir(parents=True, exist_ok=True)
+    fellman, layered = load_posts()
+    ids = [i for i, d in sorted(fellman.items()) if is_parashah(d) and 'transtrop"' not in d['content_raw']] if o.posts == ['all'] else [int(i) for i in o.posts]
+    failed = 0
+    for i in ids:
+        try:
+            d = fellman.get(i)
+            if d is None:
+                raise ValueError('not one of Len Fellman’s transtropilation posts')
+            if 'transtrop"' in d['content_raw']:
+                raise ValueError('already converted')
+            m = is_parashah(d)
+            if not m or m.groups() not in layered:
+                raise ValueError('no colour-coded parashah post to take the Hebrew from')
+            content, fixed = repair_links(d['content_raw'])
+            broken = [n.split('“')[1][:-1] for n in fixed if n.startswith('BROKEN')]
+            links = [u for u in dict.fromkeys(re.findall(r'href="([^"]+\.odt)"', content))
+                     if not any(b in urllib.parse.unquote(html.unescape(u)) for b in broken)]
+            if not links and not o.odt:
+                raise ValueError('no working ODT link')
+            links.sort(key=lambda u: 'english only' not in urllib.parse.unquote(u).lower())
+            url, src = links[0] if links else '(given by hand)', layered[m.groups()]
+            try:
+                odt = o.odt or fetch(url, o.out / f'{i}.odt')
+            except urllib.error.HTTPError as e:
+                raise ValueError(f'the ODT link is broken ({e.code}): {html.unescape(url)}')
+            r = convert.convert(odt, src['content_raw'], int(m[2]))
+            body = compose(content, r)
+            (o.out / f'{i}-post.html').write_text(body, encoding='utf-8')
+            (o.out / f'{i}-preview.html').write_text(preview(d, body), encoding='utf-8')
+            (o.out / f'{i}-report.md').write_text(report(d, r, url, src['post_id'], fixed), encoding='utf-8')
+            ok = sum(not (x['missing'] or x['extra']) for x in r['verses'].values())
+            print(f"{i}  {len(r['verses'])}/{len(r['order'])} verses, {ok} exact  {d['name'][2:70]}")
+        except (ValueError, OSError) as e:
+            failed += 1
+            print(f'{i}  NOT DONE: {e}')
+    sys.exit(bool(failed))
+
+
+if __name__ == '__main__':
+    main()
