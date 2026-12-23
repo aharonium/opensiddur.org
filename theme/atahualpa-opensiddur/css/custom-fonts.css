@@ -405,7 +405,7 @@
 /* the Hebrew beside a transtropilation: line for line with it */
 tr:has(.transtrop) .liturgy { line-height: 2em; }
 /* words he underlines for a special melody: keep the line clear of the marks */
-.transtrop u { text-underline-offset: .35em; text-decoration-thickness: 1px; }
+.transtrop u { text-underline-offset: 0.40em; text-decoration-thickness: 1px; }
 
 
 /* RTL Languages */

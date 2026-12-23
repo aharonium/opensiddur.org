@@ -200,7 +200,7 @@ def preview(d, body):
 @font-face{{font-family:TransTrop;src:url(data:font/woff2;base64,{font('TransTrop')})}}@font-face{{font-family:Shofar;src:url(data:font/woff2;base64,{font('Shofar')})}}
 body{{max-width:1150px;margin:0 auto;padding:20px;font:16px/1.5 serif}}td{{width:50%;padding:0 12px;border-top:1px solid #ddd}}
 .liturgy,.transtrop{{font-size:1.5em;line-height:2em;margin-top:28px}}.liturgy{{font-family:Shofar;direction:rtl;text-align:justify}}.transtrop{{font-family:TransTrop}}
-.transtrop u{{text-underline-offset:.35em;text-decoration-thickness:1px}}.optional{{color:#5f5f5f}}.instruction{{font-size:.7em;background:#f4efdc}}sup{{line-height:0}}</style></head><body><h1>{html.escape(d['name'])}</h1>{body}</body></html>'''
+.transtrop u{{text-underline-offset:.4em;text-decoration-thickness:1px}}.optional{{color:#5f5f5f}}.instruction{{font-size:.7em;background:#f4efdc}}sup{{line-height:0}}</style></head><body><h1>{html.escape(d['name'])}</h1>{body}</body></html>'''
 
 
 def ranges(name):
