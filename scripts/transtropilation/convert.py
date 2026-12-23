@@ -191,6 +191,26 @@ def find_verses(lines, order):
     return found
 
 
+LABEL = '\ufffc'
+GREEK = str.maketrans('ΑΒΔΕΗΚΛΜΝΟΡΣςΤΥ', 'ABDEHKLMNORSVTU')        # one label was typed in a Greek font
+
+
+def lift_labels(lines):
+    """Replace each speaker's name with one character that carries it."""
+    for line in lines:
+        i = 0
+        while i < len(line):
+            j = i
+            while j < len(line) and line[j][1]['size'] < 11 and not line[j][2] and (line[j][0].isupper() or line[j][0] == 'ς' or line[j][0].isspace()):
+                j += 1
+            if extract.is_label(line[i:j]):
+                name = ' '.join(''.join(c[0] for c in line[i:j]).translate(GREEK).split())
+                del line[i:j]
+                line.insert(i - 1 if i and line[i - 1][0] == '[' else i, [LABEL, {**PLAIN, 'speaker': name}, []])   # a bracket belongs to what follows
+            i += 1
+    return lines
+
+
 def split_verses(lines, order):
     body = next((n for n, l in enumerate(lines) if any(c[2] for c in l)), 0)      # below the title
     lines = lines[body:]
@@ -202,7 +222,8 @@ def split_verses(lines, order):
         cuts = found.get(n, [])
         if not cuts and not any(c[2] for c in line) and any(ch.isalpha() for ch in text):
             if not cur or not out[cur] or any(0x5BD in c[2] for c in out[cur]):   # the last verse has ended
-                headings.append((cur, text.strip()))
+                if not re.fullmatch(r'\s*Chapter \d+\s*', text):
+                    headings.append((cur, text.strip()))
                 continue
         start = 0
         for a, b, key in cuts + [(len(line), len(line), None)]:
@@ -213,17 +234,24 @@ def split_verses(lines, order):
             if key:
                 cur, start = key, b
                 out[cur] = []
-    return out, headings
+    # a name at the end of a verse introduces the next one
+    lead, keys = {}, list(out)
+    for k, following in zip(keys, keys[1:]):
+        while out[k] and (out[k][-1][0] == LABEL or out[k][-1][0].isspace()):
+            c = out[k].pop()
+            if c[0] == LABEL:
+                lead.setdefault(following, []).insert(0, c[1]['speaker'])
+    return out, headings, lead
 
 
 def letter(ch=' ', **k):
-    return {**dict(ch=ch, marks=[], opt=False, it=False, note=False, foot=None), **k}
+    return {**dict(ch=ch, marks=[], opt=False, it=False, note=False, foot=None, speaker=None), **k}
 
 
 def tidy(chars):
     """Normalise spacing. Returns letters and a list of what was changed."""
     text = ''.join(c[0] for c in chars)
-    asides = [(m.start(), m.end()) for m in re.finditer(r'\[\s*end (?:(?:of )?aliyah|sepher melody)\s*\]', text, re.I)]
+    asides = [(m.start(), m.end()) for m in re.finditer(r'\[\s*end (?:(?:of )?aliyah|sepher melody|melody)\s*\]', text, re.I)]
     out, changes = [], []
     for i, (c, st, mk) in enumerate(chars):
         if c == '\xad' or st.get('drop') or c in notes.ARROWS:
@@ -231,7 +259,7 @@ def tidy(chars):
         c = {'\t': ' ', '\xa0': ' ', '|': '׀'}.get(c, c)            # Len sometimes typed the paseq
         note = any(a <= i < b for a, b in asides)
         c = c.upper() if st['caps'] and c.isalpha() else c
-        d = letter(c, foot=st.get('foot'), marks=list(mk), it=st['italic'] and c != ' ', note=note, opt=st['grey'] and not note and c not in '[]* ')
+        d = letter(c, foot=st.get('foot'), speaker=st.get('speaker'), marks=list(mk), it=st['italic'] and c != ' ', note=note, opt=st['grey'] and not note and c not in '[]* ')
         prev = out[-1]['ch'] if out else ' '
         if c == ' ' and prev == ' ':
             continue
@@ -241,7 +269,7 @@ def tidy(chars):
             changes.append(f'space added after “]” before “{c}”')
             out.append(letter())
         word = ''.join(x['ch'] for x in out[-12:]).split(' ')[-1]
-        if c == '[' and prev not in ' —–([“‘' and word != 'be':
+        if c == '[' and prev not in ' —–([“‘' + LABEL and word != 'be':
             changes.append(f'space added after “{word}”')
             out.append(letter())
         if c == ']' and note and prev == ' ':
@@ -321,6 +349,9 @@ def match(chars, words):
     return dict(chars=r, missing=missing, extra=extra, changes=changes, hebrew=len(heb), english=len(marks))
 
 
+SPEAKER = '<br />\n<span class="instruction">{}</span><br />\n'
+
+
 def render(r):
     """HTML for one verse: optional words > italics, aliyah notes, footnotes."""
     out, state = '', [False] * 3
@@ -335,16 +366,34 @@ def render(r):
             for i in range(3):
                 if want[i] and not state[i]:
                     out, state[i] = out + tags[i][0], True
+        if d['speaker']:
+            out += SPEAKER.format(d['speaker'])
+            continue
         out += f"[foot]{html.escape(d['foot'], quote=False)}[/foot]" if d['foot'] else html.escape(d['ch'], quote=False) + ''.join(map(chr, d['marks']))
     return out
 
 
-def convert(odt, content, chapter):
-    verses, rows, odd = hebrew(content, chapter)
+def convert(odt, source, speakers=False):
+    """source: (verses, rows, slips), from hebrew() or mam.reading(). speakers: show the names Len hid"""
+    verses, rows, odd = source
     lines, frames, problems = extract.load(odt)
     lines, boxes, noted = notes.attach(lines, frames)
+    lines = lift_labels(lines)
     order = list(verses)
-    english, headings = split_verses(lines, order)
+    english, headings, lead = split_verses(lines, order)
+    named = [(k, n) for k, names in lead.items() for n in names]
+    for k, line in english.items():
+        for i in reversed([i for i, c in enumerate(line) if c[0] == LABEL]):
+            named.append((k, line[i][1]['speaker'] + ' (inside the verse)'))
+            j = i + 2 if line[i + 1:i + 2] and line[i + 1][0] == '[' else i + 1
+            while j < len(line) and line[j][0].isspace():
+                del line[j]                                      # the line break after the name
+            if not speakers:
+                del line[i]
     result = collections.OrderedDict((k, match(c, verses[k])) for k, c in english.items())
-    return dict(verses=result, rows=rows, order=order, headings=headings, numbering=odd,
-                boxes=boxes, notes=noted, problems=problems, absent=[k for k in order if k not in result])
+    if speakers:
+        for k, names in lead.items():
+            result[k]['lead'] = names
+    return dict(verses=result, rows=rows, order=order, headings=headings, numbering=odd, speakers=sorted(named, key=lambda n: order.index(n[0])),
+                boxes=boxes, notes=noted, problems=[p for p in problems if isinstance(p, str)],
+                strays=[f'{NAMES[p[1]]}, {p[2]} inches below the word it is attached to' for p in problems if not isinstance(p, str)], absent=[k for k in order if k not in result])

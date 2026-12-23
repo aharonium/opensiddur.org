@@ -28,6 +28,7 @@ CODE = {
     'g(g(dot dot) L|)': 0x595,              # zaqef gadol
     'g(L| g(dot dot))': 0x595,
     'g(dot dot dot)': 0x592,                # segol
+    'g(L/ L\\ L- dot dot dot)': 0x592,       # segol with an arrow beside it
     'arc.H~-54': 0x599,                     # pashta or qadma
     'arc~-54': 0x59C,                       # geresh
     'g(arc~-54 arc~-54)': 0x59E,            # gershayim
@@ -135,6 +136,12 @@ def width(ch, st):
     return _hmtx[_cmap.get(ord(ch), 'space')][0] / 2048 * size / 72
 
 
+def is_label(line):
+    """A line in small capitals naming the speaker, as in the Song of Songs."""
+    l = [c for c in line if c[0].isalpha()]
+    return len(l) >= 6 and all(c[0].isupper() or c[0] == 'ς' for c in l) and all(c[1]['size'] < 11 for c in l)
+
+
 def load(path):
     """Return (lines, frames, problems)."""
     z = zipfile.ZipFile(path)
@@ -218,8 +225,12 @@ def load(path):
         walk(p, style(para, para))
         lines.append(cur)
 
-    full = [i for i, l in enumerate(lines) if any(c[0].isalpha() for c, _, _ in l)]
+    labels = {i for i, l in enumerate(lines) if is_label([c for c, _, _ in l])}
+    full = [i for i, l in enumerate(lines) if i not in labels and any(c[0].isalpha() for c, _, _ in l)]
     for li, first, pitch, ax, cp, (bx, y), vrel, hrel in pending:
+        if y < -2:                                   # lost far down the page, over other words or none
+            problems.append(('stray', cp, round(-y)))
+            continue
         x = bx if hrel in ('paragraph', 'paragraph-content') else ax + bx
         target = li
         if vrel in ('paragraph', 'paragraph-content'):
@@ -227,9 +238,12 @@ def load(path):
         elif cp == 0x5BD and y > 0:
             cp = PASEQ                               # a bar at text height
         elif cp not in BELOW and y < -.1:            # anchored on one line, drawn on the next
-            target = next((i for i in full if i > li), li)
+            down = li + max(1, round((.06 - y) / pitch))
+            target = next((i for i in full if i >= down), li)
         if target >= len(lines):
             target = li
+        if target in labels:                         # nothing is sung on a speaker's name
+            target = next((i for i in full if i > target), li) if cp not in BELOW else next((i for i in reversed(full) if i < target), li)
         best = None
         for c, l, r in lines[target]:
             if not c[0].isalpha():
@@ -242,7 +256,8 @@ def load(path):
         if best is None:
             problems.append(f'accent U+{cp:04X} has no letter on its line')
         else:
-            best[1][2].append((cp, x))
+            if not any(m[0] == cp and (c is best[1] or abs(m[1] - x) < .08) for c, _, _ in lines[target] for m in c[2]):   # else a second copy on top
+                best[1][2].append((cp, x))
     out = []
     for l in lines:
         for c, _, _ in l:

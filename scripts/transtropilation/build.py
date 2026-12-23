@@ -22,6 +22,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 import convert
+import mam
 
 REPO = Path(__file__).resolve().parents[2]
 CREDIT = 'The Hebrew text is from Rabbi Dr. Seth (Avi) Kadish\'s <em><a href="/?p=7610">Miqra al pi ha-Mesorah</a></em>.'
@@ -106,7 +107,8 @@ def table(r):
         for k in keys:
             if k in r['verses']:
                 c, v = k.split(':')
-                cells.append((f'{c} ' if c != chapter else '') + f"<sup>{v}</sup>&nbsp;{convert.render(r['verses'][k]['chars'])}")
+                lead = ''.join(convert.SPEAKER.format(n) for n in r['verses'][k].get('lead', []))
+                cells.append((lead if cells else lead.removeprefix('<br />\n')) + (f'{c} ' if c != chapter else '') + f"<sup>{v}</sup>&nbsp;{convert.render(r['verses'][k]['chars'])}")
                 chapter = c
         out += ['<tr><td style="vertical-align:top;">', heb + '</td>', '', '<td style="vertical-align:top;">',
                 '<div class="english transtrop" lang="eng-Latn">', ' '.join(cells), '</div></td></tr>', '']
@@ -124,10 +126,10 @@ def compose(content, r):
     return '\n\n'.join(out) + '\n\n&nbsp;'
 
 
-def report(d, r, url, source, links):
+def report(d, r, url, source, links, speakers=False):
     v = r['verses']
     ok = sum(not (x['missing'] or x['extra']) for x in v.values())
-    out = [f"# {d['name']}", '', f"Post {d['post_id']}. Hebrew and rows from post {source}. ODT: {html.unescape(url)}", '',
+    out = [f"# {d['name']}", '', f"Post {d['post_id']}. Hebrew and rows from {source}. ODT: {html.unescape(url)}", '',
            f"- {len(v)} of {len(r['order'])} verses found; {ok} match the Hebrew mark for mark",
            f"- Marks: {sum(x['english'] for x in v.values())} in the English, {sum(x['hebrew'] for x in v.values())} in the Hebrew"]
 
@@ -136,11 +138,13 @@ def report(d, r, url, source, links):
             out.extend(['', f'## {title}', ''] + [f'- {i}' for i in items])
     section('Fix before publishing', [f'verse {k} has no English: its number is missing or mistyped in the ODT, so its words are inside the verse before' for k in r['absent']] + r['problems'])
     section('Download links', links)
-    section('Slips in the source of the Hebrew, post ' + str(source), r['numbering'])
+    section('Slips in the source of the Hebrew, ' + source, r['numbering'])
     section('Notes to check', r['notes'])
     section('Left out of the table: topic headings', [f'after {k}: {t}' for k, t in r['headings']])
+    section('Speakers’ names, hidden in Len’s ODT' + ('' if speakers else ' and left out of the table'), [f'before {k}: {n}' for k, n in r['speakers']])
     section('Left out of the table: text boxes', r['boxes'])
     section('Brackets that don’t pair up', [k for k, x in v.items() if any('brackets' in c for c in x['changes'])])
+    section('Stray marks left out', r['strays'])
     section('Spacing changed', [f"{k}: {'; '.join(c for c in x['changes'] if 'brackets' not in c)}" for k, x in v.items() if any('brackets' not in c for c in x['changes'])])
     rows = [f"| {k} | {', '.join(f'{a} {b}' for a, b in x['missing']) or '–'} | {', '.join(x['extra']) or '–'} |" for k, x in v.items() if x['missing'] or x['extra']]
     if rows:
@@ -161,11 +165,42 @@ body{{max-width:1150px;margin:0 auto;padding:20px;font:16px/1.5 serif}}td{{width
 .optional{{color:#5f5f5f}}.instruction{{font-size:.7em;background:#f4efdc}}sup{{line-height:0}}</style></head><body><h1>{html.escape(d['name'])}</h1>{body}</body></html>'''
 
 
+def ranges(name):
+    """'(1 Kings 8:54-9:1)' -> '1 Kings', [((8, 54), (9, 1))]. Only plain references are understood."""
+    names = {'Ovadiah': 'Obadiah', 'Zekharyah': 'Zechariah', 'Hoshea': 'Hosea', 'Malakhi': 'Malachi', 'Mikhah': 'Micah', 'Ḥabaquq': 'Habakkuk'}
+    m = re.search(r'\((?:[^():]*?[:,] )?((?:[12] )?[^\W\d]+) (\d+:\d[^()\[\]]*)\)', name)
+    if not m or names.get(m[1], m[1]) not in mam.BOOKS:
+        raise ValueError('the reference in the title isn’t one that build.py understands')
+    out, c = [], None
+    for part in re.split(r'\s*(?:&|[,;]?\s+and\s|,|;)\s*', m[2]):
+        p = re.fullmatch(r'(?:(\d+):)?(\d+)(?:[-–](?:(\d+):)?(\d+))?', part.strip())
+        if part.strip() and not p:
+            raise ValueError(f'can’t read “{part}” in the title')
+        if p:
+            c = int(p[1] or c)
+            first = c, int(p[2])
+            c = int(p[3] or c)
+            out.append((first, (c, int(p[4] or p[2]))))
+    return names.get(m[1], m[1]), out
+
+
+def hebrew_source(d, layered, cache):
+    m = is_parashah(d)
+    if m:
+        if m.groups() not in layered:
+            raise ValueError('no colour-coded parashah post to take the Hebrew from')
+        p = layered[m.groups()]
+        return convert.hebrew(p['content_raw'], int(m[2])), f"post {p['post_id']}"
+    book, parts = (mam.WHOLE[d['post_id']], None) if d['post_id'] in mam.WHOLE else ranges(d['name'])
+    return mam.reading(book, parts, cache), 'Miqra al pi ha-Mesorah'
+
+
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument('posts', nargs='+', help='post IDs, or "all"')
     a.add_argument('--out', type=Path, default=Path.home() / 'transtrop-out', help='output folder (default: transtrop-out in your home folder)')
     a.add_argument('--odt', type=Path, help='use this ODT instead of downloading (one post only)')
+    a.add_argument('--speakers', action='store_true', help='show the speakers’ names that Len typed as hidden text (Song of Songs)')
     o = a.parse_args()
     o.out.mkdir(parents=True, exist_ok=True)
     fellman, layered = load_posts()
@@ -178,9 +213,7 @@ def main():
                 raise ValueError('not one of Len Fellman’s transtropilation posts')
             if 'transtrop"' in d['content_raw']:
                 raise ValueError('already converted')
-            m = is_parashah(d)
-            if not m or m.groups() not in layered:
-                raise ValueError('no colour-coded parashah post to take the Hebrew from')
+            source, credit = hebrew_source(d, layered, o.out)
             content, fixed = repair_links(d['content_raw'])
             broken = [n.split('“')[1][:-1] for n in fixed if n.startswith('BROKEN')]
             links = [u for u in dict.fromkeys(re.findall(r'href="([^"]+\.odt)"', content))
@@ -188,16 +221,16 @@ def main():
             if not links and not o.odt:
                 raise ValueError('no working ODT link')
             links.sort(key=lambda u: 'english only' not in urllib.parse.unquote(u).lower())
-            url, src = links[0] if links else '(given by hand)', layered[m.groups()]
+            url = links[0] if links else '(given by hand)'
             try:
                 odt = o.odt or fetch(url, o.out / f'{i}.odt')
             except urllib.error.HTTPError as e:
                 raise ValueError(f'the ODT link is broken ({e.code}): {html.unescape(url)}')
-            r = convert.convert(odt, src['content_raw'], int(m[2]))
+            r = convert.convert(odt, source, o.speakers)
             body = compose(content, r)
             (o.out / f'{i}-post.html').write_text(body, encoding='utf-8')
             (o.out / f'{i}-preview.html').write_text(preview(d, body), encoding='utf-8')
-            (o.out / f'{i}-report.md').write_text(report(d, r, url, src['post_id'], fixed), encoding='utf-8')
+            (o.out / f'{i}-report.md').write_text(report(d, r, url, credit, fixed, o.speakers), encoding='utf-8')
             ok = sum(not (x['missing'] or x['extra']) for x in r['verses'].values())
             print(f"{i}  {len(r['verses'])}/{len(r['order'])} verses, {ok} exact  {d['name'][2:70]}")
         except (ValueError, OSError) as e:
