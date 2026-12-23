@@ -1,0 +1,62 @@
+---
+name: transtropilation
+description: Convert Len Fellman's transtropilations (cantillated English Torah readings, haftarot, megillot) on opensiddur.org from his ODT files into Unicode two-column posts with the TransTrop font. Use when asked to convert, check, correct or publish any Len Fellman post, or to work on TransTrop or English text with Hebrew cantillation marks.
+---
+
+# Converting Len Fellman's transtropilations
+
+Len's translations set English words to the cantillation of the Hebrew. In his ODT files each mark is a small vector drawing anchored to a letter. The scripts turn the drawings into Hebrew Unicode accents, check them against the Masoretic text, and lay out the post.
+
+## Make a post
+
+    pip install lxml fonttools brotli
+    python3 scripts/transtropilation/build.py 22479 --out /tmp/transtrop
+
+Post IDs may be listed together; `all` does every weekly parashah not yet converted. Input comes from the post JSON in this repo, so check that the repo is up to date first. ODTs are downloaded from archive.org, which must be an allowed domain.
+
+Each post gives three files: `-post.html` (paste into WordPress, Text view), `-preview.html` (open in a browser) and `-report.md`.
+
+Then, for every post:
+1. Read the report. Resolve everything under "Fix before publishing" by looking at the ODT or its PDF.
+2. Look at the preview, especially rows with verses named in the report.
+3. Give Aharon the post file, plus a short list of what needs his eye. Don't paste the whole report.
+
+Never write to the live site. Aharon pastes posts in himself. If he asks for a bulk update, write a WP-CLI script like `scripts/apply-lifespans.php`: it lists changes by default and needs `apply` to make them, touches only listed post IDs, saves each post's content first, and skips a post whose content has changed since its file was built.
+
+## Decisions already made (Aharon, December 2026)
+
+- Post 23622 (Terumah) is the model for layout: introduction, table, recordings, source viewer, legacy downloads. `build.py` reproduces it.
+- Hebrew in one column, English in the other, using the row divisions of Tzemaḥ Yoreh's colour-coded post for the same parashah.
+- Leave out Yoreh's layers and commentary, to keep his work separate. They may be added later.
+- Len's grey words are optional words that fill out the melody: `<span class="optional">`. His glosses, such as "(perhaps 100 lb.)", stay in the text the same way.
+- Only notes that Len marks with an asterisk become `[foot]…[/foot]`.
+- `[end aliyah]` stays where Len put it, as `<span class="instruction">`.
+- Square brackets stay: they group the English words sung to one mark.
+- Don't correct Len's wording, spelling or marks. Report egregious misspellings for review. Known: "died" for "dyed" in Exodus 26:31, 26:36, 27:16.
+- Credit the Hebrew to Seth (Avi) Kadish's Miqra al pi ha-Mesorah in the introduction.
+
+## What to know about the marks
+
+- Len mirrored the marks for left-to-right text, so TransTrop's glyphs are mirrored too. In an ordinary Hebrew font merkha and tipḥa look swapped. Never use TransTrop for Hebrew.
+- He draws pashta and qadma alike, and mahpakh and yetiv alike. The Hebrew decides which one it is.
+- An upright bar below the line is silluq; at text height it is a paseq (U+05C0).
+- Zarqa is U+05AE, not U+0598.
+- The list of shapes is `CODE` in `extract.py`. An unknown shape is reported, never guessed: identify it from the Hebrew, then add it. The rare ones (shalshelet, qarnei farah, yeraḥ ben yomo, merkha kefulah) were identified from where they fall.
+- About 7 verses in 10 match the Hebrew exactly. Most of the rest are Len's choice: a gloss with its own marks, one mark for two, or an untranslated אֵת. A verse with many mismatches in a row more likely means a missed verse number.
+- The Decalogue (Exodus 20, Deuteronomy 5) has two sets of accents and will show many mismatches.
+
+## Not settled yet
+
+- **Topic headings.** Many of Len's files have headings from the Jerusalem Bible. They are left out of the table and listed in the report. Ask Aharon.
+- **Haftarot, megillot and festival readings.** They have no Yoreh post. Len's with-Hebrew ODTs contain the Hebrew, and rows need a rule. `build.py` refuses these for now.
+- **Exodus 20 and Deuteronomy 5.** Which accents to check against.
+
+## Files
+
+- `scripts/transtropilation/extract.py`: ODT to text and marks
+- `scripts/transtropilation/convert.py`: matching to the Hebrew, verse division, HTML
+- `scripts/transtropilation/build.py`: the command above; also repairs renamed Archive links
+- `scripts/transtropilation/build_font.py`: makes TransTrop from LatinTrop and Liberation Serif
+- `.transtrop` styles: `theme/atahualpa-opensiddur/css/custom-fonts.css`
+
+After changing a script, rebuild 23622 from its content before 23 December 2026 (in git history) and compare it with the live post. Only deliberate changes should show.
