@@ -34,17 +34,22 @@ Never write to the live site. Aharon pastes posts in himself. If he asks for a b
 - Square brackets stay: they group the English words sung to one mark.
 - Some of Len's words are grey in part ("divest*ment*", "sabbath year*s*"). That is deliberate: keep it.
 - Don't correct Len's wording, spelling or marks. Report egregious misspellings for review. Terumah has been published with the trōp notes; edit its live text, never a rebuild, which would undo his corrections. He corrected "died" to "dyed" in Exodus 26:31, 26:36 and 27:16 himself, and approved the same change in Vayaqhel (23998, twice).
-- Where Len has a different mark from the Hebrew's, add a footnote saying so (Aharon, 23 December 2026). `build.py` writes one per verse and lists them in the report. Check each against Len's PDF before sending. If the comparison has paired the wrong words, correct the verse in `CORRECTED` in `convert.py`. It covers a mark set in place of another. Marks he left out or added, usually because of a gloss or because two Hebrew words became one phrase, stay in the report only.
+- Where Len has a different mark from the Hebrew's, add a footnote ("Len Fellman’s trōp differs here from the masoretic Hebrew text: he has …") (Aharon, 23 December 2026). `build.py` writes one per verse and lists them in the report. Check each against Len's PDF before sending. If the comparison has paired the wrong words, correct the verse in `CORRECTED` in `convert.py`. It covers a mark set in place of another. Marks he left out or added, usually because of a gloss or because two Hebrew words became one phrase, stay in the report only.
 - Credit the Hebrew to Seth (Avi) Kadish's Miqra al pi ha-Mesorah in the introduction.
 
 ## Haftarot, megillot and festival readings (Aharon, 23 December 2026)
 
 - Hebrew: Miqra al pi ha-Mesorah. Its data, taken from Hebrew Wikisource, is on GitHub: `bdenckla/MAM-basics`, folder `MAM-parsed/plus`, one JSON file per book (CC BY-SA 4.0). Wikisource itself limits automated requests.
-- Rows: the paragraph breaks of Miqra al pi ha-Mesorah, for every reading, so that the rows match the Hebrew beside them. A verse whose first field holds the template `פפ`, `פפפ`, `סס` or `ססס` starts a paragraph. Don't use Len's own breaks: many are only the tops of his pages.
+- Rows (Aharon's rule):
+  - Parashot follow Tzemaḥ Yoreh's posts.
+  - Megillot and Jonah follow a comparative post already on the site. `rows.py` lists which post, and its breaks.
+  - Where the site has no such post, rows follow Miqra al pi ha-Mesorah: chapters and paragraph breaks for a whole book (Qohelet), paragraph breaks for a haftarah. In its data, a verse whose first field holds `פפ`, `פפפ`, `סס` or `ססס` starts a paragraph.
+  - Before converting a haftarah, look for another post of the same reading with a Hebrew table.
+  - Don't use Len's own breaks: many are only the tops of his pages.
 - Shir haShirim (24467) was the first made this way and is the model. The others have not been built or checked yet. `build.py` reads the verses from the title; six or so titles, such as those with two rites, are refused and need their ranges given by hand.
 - In Shir haShirim Len typed the speakers' names ("THE BELOVED") as hidden text, which his PDFs don't show. Aharon wants them, each on a line of its own before the verse: `<span class="instruction">The Beloved:</span>`.
-- Eikhah (20739): `lamentations.py` divides chapter 3, which Len numbered in sets of three with a melody arrow in place of cantillation, into single verses to match the edition's paragraphs. The arrows stay. 5:21 is repeated after 5:22, as he has it. "[final melody]" and "[special melody]" are instructions. The post has four ODTs; use the English-only one, whose wording is that of the live post. The two later "stanza" files change chapter 3 to gender-neutral wording.
-- Qohelet (21753), Jonah (27471), Rut (31527) and Esther (23716) are built too. Qohelet and Rut have so few paragraph breaks in the edition that one row holds most of the book; `--chapters` also starts a row at each chapter.
+- Eikhah (20739): `lamentations.py` divides chapter 3, which Len numbered in sets of three with a melody arrow in place of cantillation, into single verses. The rows keep his sets of three, as the site's other Eikhah posts do. The arrows stay. 5:21 is repeated after 5:22, as he has it. "[final melody]" and "[special melody]" are instructions. The post has four ODTs; use the English-only one, whose wording is that of the live post. The two later "stanza" files change chapter 3 to gender-neutral wording.
+- Qohelet (21753), Jonah (27471), Rut (31527) and Esther (23716) are built too. A few rows begin in mid-verse, as in the posts they follow: see `DIVIDED` in `rows.py`.
 - "[end of chapter melody]" is an instruction. Qohelet repeats 12:13 at the end, as Len has it.
 - Len underlines the words that take a special melody (Esther, B'midbar, Mas'ei, the Song of the Sea): kept as `<u>`. His notes "*Special melody" become footnotes.
 - Write "Zion", as Len does, not the site's usual "Ẓíōn": these texts already carry many diacritics (Aharon, 23 December 2026).
@@ -77,6 +82,7 @@ It should name the sources that Len names in his ODT. `sources.md`, beside this 
 - `scripts/transtropilation/notes.py`: the translator's notes
 - `scripts/transtropilation/convert.py`: matching to the Hebrew, verse division, HTML
 - `scripts/transtropilation/mam.py`: Hebrew and paragraph breaks from Miqra al pi ha-Mesorah
+- `scripts/transtropilation/rows.py`: row breaks for the megillot
 - `scripts/transtropilation/lamentations.py`: chapter 3 of Eikhah
 - `scripts/transtropilation/build.py`: the command above; also repairs renamed Archive links
 - `scripts/transtropilation/build_font.py`: makes TransTrop from LatinTrop and Liberation Serif

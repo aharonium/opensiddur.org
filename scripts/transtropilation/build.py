@@ -23,6 +23,7 @@ import urllib.request
 from pathlib import Path
 import convert
 import mam
+import rows
 
 REPO = Path(__file__).resolve().parents[2]
 CREDIT = 'The Hebrew text is from Rabbi Dr. Seth (Avi) Kadish\'s <em><a href="/?p=7610">Miqra al pi ha-Mesorah</a></em>.'
@@ -119,17 +120,29 @@ def name_sources(intro, post):
     return intro
 
 
-def table(r):
+def halves(chars, opening):
+    """Divide a verse where the English words "opening" begin."""
+    text = ''.join(c['ch'] if len(c['ch']) == 1 and not c['foot'] else '\x00' for c in chars)
+    at = text.index(opening)
+    return chars[:at], chars[at:]
+
+
+def table(r, post=None):
     out = ['<table style="margin-left: auto; margin-right: auto;" class="draggable toggleable-table">',
            '<thead><tr><th style="text-align: right;">Source (Hebrew)</th><th style="text-align: left;">Transtropilation (English)</th></tr></thead>', '<tbody>']
     chapter = None
     for heb, keys in r['rows']:
         cells = []
         for k in keys:
-            if k in r['verses']:
+            divided = rows.DIVIDED.get((post, k.rstrip('b')))
+            if k[-1] == 'b':
+                cells.append(convert.render(halves(r['verses'][k[:-1]]['chars'], divided[1])[1]).removeprefix('<br />\n'))
+            elif k in r['verses']:
+                chars = r['verses'][k]['chars']
+                chars = halves(chars, divided[1])[0] if divided else chars
                 c, v = k.rstrip('*').split(':')
                 lead = ''.join(convert.SPEAKER.format(n) for n in r['verses'][k].get('lead', []))
-                cells.append((lead if cells else lead.removeprefix('<br />\n')) + (f'{c} ' if c != chapter else '') + f"<sup>{v}</sup>&nbsp;{convert.render(r['verses'][k]['chars'])}")
+                cells.append((lead if cells else lead.removeprefix('<br />\n')) + (f'{c} ' if c != chapter else '') + f"<sup>{v}</sup>&nbsp;{convert.render(chars)}")
                 chapter = c
         out += ['<tr><td style="vertical-align:top;">', heb + '</td>', '', '<td style="vertical-align:top;">',
                 '<div class="english transtrop" lang="eng-Latn">', ' '.join(cells), '</div></td></tr>', '']
@@ -140,7 +153,7 @@ def compose(content, r, post):
     p = sections(content)
     p['intro'] = name_sources(p['intro'], post)
     intro = p['intro'] if 'Miqra al pi ha-Mesorah' in p['intro'] else p['intro'] + ('\n\n' if '\n\n' in p['intro'] else ' ') + CREDIT
-    out = [f'<div class="english" lang="eng-Latn" style="font-size: 1.2em;">\n{intro}\n</div>', '<hr />', table(r), '<hr />']
+    out = [f'<div class="english" lang="eng-Latn" style="font-size: 1.2em;">\n{intro}\n</div>', '<hr />', table(r, post), '<hr />']
     names = sorted(p['other'], key=lambda n: ('record' not in n.lower(), 'source' not in n.lower()))
     out += [f"<h3>{n}</h3>\n\n{p['other'][n]}" for n in names]
     if p.get('downloads'):
@@ -186,7 +199,7 @@ def preview(d, body):
     return f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(d['name'])}</title><style>
 @font-face{{font-family:TransTrop;src:url(data:font/woff2;base64,{font('TransTrop')})}}@font-face{{font-family:Shofar;src:url(data:font/woff2;base64,{font('Shofar')})}}
 body{{max-width:1150px;margin:0 auto;padding:20px;font:16px/1.5 serif}}td{{width:50%;padding:0 12px;border-top:1px solid #ddd}}
-.liturgy{{font-family:Shofar;direction:rtl;text-align:right;font-size:1.5em;line-height:1.5}}.transtrop{{font-family:TransTrop;font-size:1.4em;line-height:2}}
+.liturgy,.transtrop{{font-size:1.5em;line-height:2em;margin-top:28px}}.liturgy{{font-family:Shofar;direction:rtl;text-align:justify}}.transtrop{{font-family:TransTrop}}
 .transtrop u{{text-underline-offset:.35em;text-decoration-thickness:1px}}.optional{{color:#5f5f5f}}.instruction{{font-size:.7em;background:#f4efdc}}sup{{line-height:0}}</style></head><body><h1>{html.escape(d['name'])}</h1>{body}</body></html>'''
 
 
@@ -209,7 +222,7 @@ def ranges(name):
     return names.get(m[1], m[1]), out
 
 
-def hebrew_source(d, layered, cache, chapters=False):
+def hebrew_source(d, layered, cache):
     m = is_parashah(d)
     if m:
         if m.groups() not in layered:
@@ -217,7 +230,7 @@ def hebrew_source(d, layered, cache, chapters=False):
         p = layered[m.groups()]
         return convert.hebrew(p['content_raw'], int(m[2])), f"post {p['post_id']}"
     book, parts = (mam.WHOLE[d['post_id']], None) if d['post_id'] in mam.WHOLE else ranges(d['name'])
-    return mam.reading(book, parts, cache, chapters), 'Miqra al pi ha-Mesorah'
+    return mam.reading(book, parts, cache, d['post_id']), 'Miqra al pi ha-Mesorah'
 
 
 def main():
@@ -225,7 +238,6 @@ def main():
     a.add_argument('posts', nargs='+', help='post IDs, or "all"')
     a.add_argument('--out', type=Path, default=Path.home() / 'transtrop-out', help='output folder (default: transtrop-out in your home folder)')
     a.add_argument('--odt', type=Path, help='use this ODT instead of downloading (one post only)')
-    a.add_argument('--chapters', action='store_true', help='start a new row at each chapter too')
     o = a.parse_args()
     o.out.mkdir(parents=True, exist_ok=True)
     fellman, layered = load_posts()
@@ -238,7 +250,7 @@ def main():
                 raise ValueError('not one of Len Fellman’s transtropilation posts')
             if 'transtrop"' in d['content_raw']:
                 raise ValueError('already converted')
-            source, credit = hebrew_source(d, layered, o.out, o.chapters)
+            source, credit = hebrew_source(d, layered, o.out)
             content, fixed = repair_links(d['content_raw'])
             broken = [n.split('“')[1][:-1] for n in fixed if n.startswith('BROKEN')]
             links = [u for u in dict.fromkeys(re.findall(r'href="([^"]+\.odt)"', content))

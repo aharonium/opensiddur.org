@@ -399,7 +399,7 @@ def difference(items):
         return ', '.join(l[:-1]) + ' and ' + l[-1] if len(l) > 1 else l[0]
     ours = both([f'{NAMES[m]} on “{w}”' for m, w, _, _ in items])
     theirs = both([f'{NAMES[cp]} (<span class="hebrew" lang="heb-Hebr">{h.strip("׃׀ ")}</span>)' for _, _, cp, h in items])
-    return f'[foot]Len Fellman’s trōp differs here from the Hebrew: he has {ours}, where Miqra al pi ha-Mesorah has {theirs}.[/foot]'
+    return f'[foot]Len Fellman’s trōp differs here from the masoretic Hebrew text: he has {ours}, where Miqra al pi ha-Mesorah has {theirs}.[/foot]'
 
 
 def render(r):

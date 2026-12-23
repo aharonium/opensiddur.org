@@ -8,6 +8,7 @@ import json
 import re
 import urllib.parse
 import urllib.request
+import rows as templates
 
 COMMIT = '1f8dce91c8e32b4355a96a068b20c1e325582be9'          # the version these posts were made from
 URL = f'https://raw.githubusercontent.com/bdenckla/MAM-basics/{COMMIT}/MAM-parsed/plus/'
@@ -83,8 +84,15 @@ def load(book, cache):
     return next(b['chapters'] for b in json.loads(path.read_text(encoding='utf-8'))['book39s'] if not part or b['sub_book_name'] == part)
 
 
-def reading(book, ranges, cache, by_chapter=False):
-    """Verses and rows, in the same form as convert.hebrew(). ranges: [((ch, v), (ch, v)), ...] or None for the book."""
+def bare(word):
+    return re.sub('[^א-ת־]', '', word)
+
+
+def reading(book, ranges, cache, post=None):
+    """Verses and rows, in the same form as convert.hebrew(). ranges: [((ch, v), (ch, v)), ...] or None for the book.
+
+    A whole book takes its rows from rows.py, or failing that from its chapters and paragraphs."""
+    starts = set(templates.ROWS[post][1]) if post in templates.ROWS else None
     chapters = load(book, cache)
     every = [(int(c), int(v)) for c, vs in chapters.items() for v in vs]
     verses, rows, shown = {}, [], None
@@ -94,11 +102,19 @@ def reading(book, ranges, cache, by_chapter=False):
             space, _, body = chapters[str(c)][str(v)]
             line = re.sub(r'\s+', ' ', text(body)).strip()
             verses[f'{c}:{v}'] = [w for w in re.sub(r' ׀', '\x00׀', line).replace('\x00', ' ').split(' ') if w]
-            if row is None or starts_paragraph(space) or by_chapter and v == 1:
+            if row is None or (starts_paragraph(space) or not ranges and v == 1 if starts is None else f'{c}:{v}' in starts):
                 row = ([], [])
                 rows.append(row)
+            second = None
+            if (post, f'{c}:{v}') in templates.DIVIDED:
+                words = line.split(' ')
+                at = next(i for i, w in enumerate(words) if bare(w).startswith(templates.DIVIDED[post, f'{c}:{v}'][0]))
+                line, second = ' '.join(words[:at]), ' '.join(words[at:])
             row[0].append((f'{numeral(c)} ' if c != shown else '') + f'<sup>{numeral(v)}</sup>&nbsp;{line}')
             row[1].append(f'{c}:{v}')
+            if second:
+                row = ([second], [f'{c}:{v}b'])
+                rows.append(row)
             shown = c
     again = REPEAT.get(book)
     if again in verses and list(verses)[-1] != again:
