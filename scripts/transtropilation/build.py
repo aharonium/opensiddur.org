@@ -70,6 +70,9 @@ def archive_files(item, cache={}):
 def repair_links(content):
     """Point Archive download links at files that exist. Returns content, notes."""
     notes = []
+    if 'QoheletChapter9english' in content:                  # the file is numbered 09
+        content = content.replace('QoheletChapter9english', 'QoheletChapter09english')
+        notes.append('recording of Qohelet 9: link repaired')
     for url in dict.fromkeys(re.findall(r'href="(https?://archive\.org/download/[^"]+\.(?:odt|pdf))"', content)):
         item, name = urllib.parse.unquote(html.unescape(url)).split('/download/', 1)[1].split('/', 1)
         files = archive_files(item)
