@@ -21,6 +21,7 @@ BELOW = {0x591, 0x596, 0x59B, 0x5A3, 0x5A4, 0x5A5, 0x5A6, 0x5A7, 0x5AA, 0x5BD}
 # get the first of the two here; convert.py picks the right one from the Hebrew.
 CODE = {
     'arc.V~270': 0x596,                     # tipha
+    'arc.V~-114': 0x596,
     'arc.HV~270': 0x5A5,                    # merkha
     'g(arc.HV~270 arc.HV~270)': 0x5A6,      # merkha kefulah
     'g(L- L|)': 0x5A3,                      # munah
@@ -32,11 +33,13 @@ CODE = {
     'arc.H~-54': 0x599,                     # pashta or qadma
     'arc~-54': 0x59C,                       # geresh
     'g(arc~-54 arc~-54)': 0x59E,            # gershayim
+    'g(arc.H~-54 arc.H~-54)': 0x59E,
     'L|': 0x5BD,                            # silluq; at text height it is a paseq
     'g(arc~-178 L|)': 0x591,                # etnahta
     'g(arc.V~-178 L|)': 0x5AA,              # yerah ben yomo
     'g(arc.HV~270 arc.H~270 L|)': 0x5AA,
     'g(L\\ L/)': 0x5A4,                     # mahpakh or yetiv
+    'g(L/ L\\)': 0x5A4,
     'g(L\\ L/ L\\ L/ L\\ L/)': 0x593,       # shalshelet
     'flowchart-decision': 0x597,            # revia
     'g(arc.HV~270 dot)': 0x59B,             # tevir
@@ -222,8 +225,13 @@ def load(path):
                 elif t != 'soft-page-break':
                     walk(c, style(attr(c, 'style-name'), para) if t == 'span' else st)
                 add((c.tail or '').replace('\n', ' '), st)
+        start = len(pending)
         walk(p, style(para, para))
         lines.append(cur)
+        sizes = collections.Counter(c[0][1]['size'] for l in lines[first:] for c in l if c[0][0].isalpha())
+        if pct.endswith('%'):                        # lines are as far apart as their type is large
+            pitch *= (sizes.most_common(1)[0][0] if sizes else style(para, para)['size']) / 12
+            pending[start:] = [(m[0], m[1], pitch, *m[3:]) for m in pending[start:]]
 
     labels = {i for i, l in enumerate(lines) if is_label([c for c, _, _ in l])}
     full = [i for i, l in enumerate(lines) if i not in labels and any(c[0].isalpha() for c, _, _ in l)]
@@ -234,7 +242,7 @@ def load(path):
         x = bx if hrel in ('paragraph', 'paragraph-content') else ax + bx
         target = li
         if vrel in ('paragraph', 'paragraph-content'):
-            target = first + max(0, int((y - (.1 if cp in BELOW else -.06)) / pitch))
+            target = max(0, first + math.floor((y - (.1 if cp in BELOW else -.06)) / pitch))
         elif cp == 0x5BD and y > 0:
             cp = PASEQ                               # a bar at text height
         elif cp not in BELOW and y < -.1:            # anchored on one line, drawn on the next
@@ -242,6 +250,8 @@ def load(path):
             target = next((i for i in full if i >= down), li)
         if target >= len(lines):
             target = li
+        if target not in full and target not in labels and vrel in ('paragraph', 'paragraph-content'):       # an empty line
+            target = next((i for i in full if i > target), li) if cp not in BELOW else next((i for i in reversed(full) if i < target), li)
         if target in labels:                         # nothing is sung on a speaker's name
             target = next((i for i in full if i > target), li) if cp not in BELOW else next((i for i in reversed(full) if i < target), li)
         best = None

@@ -33,6 +33,7 @@ Never write to the live site. Aharon pastes posts in himself. If he asks for a b
 - `[end aliyah]` stays where Len put it, as `<span class="instruction">`.
 - Square brackets stay: they group the English words sung to one mark.
 - Don't correct Len's wording, spelling or marks. Report egregious misspellings for review. He corrected "died" to "dyed" in Exodus 26:31, 26:36 and 27:16 himself, and approved the same change in Vayaqhel (23998, twice).
+- Where Len has a different mark from the Hebrew's, add a footnote saying so (Aharon, 23 December 2026). `build.py` writes one per verse and lists them in the report. Check each against Len's PDF before sending. It covers a mark set in place of another. Marks he left out or added, usually because of a gloss or because two Hebrew words became one phrase, stay in the report only.
 - Credit the Hebrew to Seth (Avi) Kadish's Miqra al pi ha-Mesorah in the introduction.
 
 ## Haftarot, megillot and festival readings (Aharon, 23 December 2026)
@@ -40,7 +41,8 @@ Never write to the live site. Aharon pastes posts in himself. If he asks for a b
 - Hebrew: Miqra al pi ha-Mesorah. Its data, taken from Hebrew Wikisource, is on GitHub: `bdenckla/MAM-basics`, folder `MAM-parsed/plus`, one JSON file per book (CC BY-SA 4.0). Wikisource itself limits automated requests.
 - Rows: the paragraph breaks of Miqra al pi ha-Mesorah, for every reading, so that the rows match the Hebrew beside them. A verse whose first field holds the template `פפ`, `פפפ`, `סס` or `ססס` starts a paragraph. Don't use Len's own breaks: many are only the tops of his pages.
 - Shir haShirim (24467) was the first made this way and is the model. The others have not been built or checked yet. `build.py` reads the verses from the title; six or so titles, such as those with two rites, are refused and need their ranges given by hand.
-- In Shir haShirim Len typed the speakers’ names (“THE BELOVED”) as hidden text, which none of his PDFs show. They are left out and listed in the report; `--speakers` puts them in the table.
+- In Shir haShirim Len typed the speakers' names ("THE BELOVED") as hidden text, which his PDFs don't show. Aharon wants them, each on a line of its own before the verse: `<span class="instruction">The Beloved:</span>`.
+- Eikhah (20739): `lamentations.py` divides chapter 3, which Len numbered in sets of three with a melody arrow in place of cantillation, into single verses to match the edition's paragraphs. The arrows stay. 5:21 is repeated after 5:22, as he has it. "[final melody]" and "[special melody]" are instructions. The post has four ODTs; use the English-only one, whose wording is that of the live post. The two later "stanza" files change chapter 3 to gender-neutral wording.
 - A ketiv/qere is written `[ketiv] qere`, as elsewhere on the site.
 - A few readings, such as Shlaḥ (25791) and Vayishlaḥ (28445), have no break in the edition and make a single row.
 
@@ -62,7 +64,6 @@ It should name the sources that Len names in his ODT. `sources.md`, beside this 
 ## Not settled yet
 
 - **Topic headings.** Many of Len's files have headings from the Jerusalem Bible. They are left out of the table and listed in the report. Ask Aharon.
-- **Speakers’ names in Shir haShirim.** Left out unless Aharon wants them.
 - **Exodus 20 and Deuteronomy 5.** Which accents to check against.
 
 ## Files
@@ -71,6 +72,7 @@ It should name the sources that Len names in his ODT. `sources.md`, beside this 
 - `scripts/transtropilation/notes.py`: the translator's notes
 - `scripts/transtropilation/convert.py`: matching to the Hebrew, verse division, HTML
 - `scripts/transtropilation/mam.py`: Hebrew and paragraph breaks from Miqra al pi ha-Mesorah
+- `scripts/transtropilation/lamentations.py`: chapter 3 of Eikhah
 - `scripts/transtropilation/build.py`: the command above; also repairs renamed Archive links
 - `scripts/transtropilation/build_font.py`: makes TransTrop from LatinTrop and Liberation Serif
 - `.transtrop` styles: `theme/atahualpa-opensiddur/css/custom-fonts.css`

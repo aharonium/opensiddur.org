@@ -21,6 +21,8 @@ BOOKS = {'Genesis': 'A1-Genesis', 'Exodus': 'A2-Exodus', 'Leviticus': 'A3-Levit'
              'Habakkuk': 'חבקוק', 'Zechariah': 'זכריה', 'Malachi': 'מלאכי'}.items()}}
 WHOLE = {24467: 'Song of Songs', 31527: 'Ruth', 20739: 'Lamentations', 21753: 'Ecclesiastes', 23716: 'Esther', 27471: 'Jonah'}
 
+REPEAT = {'Lamentations': '5:21'}                               # sung again after the last verse
+
 BREAKS = {'פפ', 'פפפ', 'סס', 'ססס'}
 SPACE = BREAKS | {'מ:ששש', 'ר3', 'ר4', '__'}
 SILENT = {'מ:ספר חדש', 'מ:אין פרשה בתחילת פרק', 'מ:רווח בתרי עשר בפסוק הראשון', 'מ:אין רווח של פרשה בתחילת פרשת השבוע', 'ש'}
@@ -98,6 +100,11 @@ def reading(book, ranges, cache):
             row[0].append((f'{numeral(c)} ' if c != shown else '') + f'<sup>{numeral(v)}</sup>&nbsp;{line}')
             row[1].append(f'{c}:{v}')
             shown = c
+    again = REPEAT.get(book)
+    if again in verses and list(verses)[-1] != again:
+        verses[again + '*'] = verses[again]
+        line = next(x for cells, keys in rows for x, k in zip(cells, keys) if k == again)
+        rows.append(([line], [again + '*']))
     for k, words in verses.items():
         out = []
         for w in words:

@@ -3,6 +3,7 @@ import re
 import html
 import collections
 import extract
+import lamentations
 import notes
 
 NAMES = {0x591: 'etnaḥta', 0x592: 'segol', 0x593: 'shalshelet', 0x594: 'zaqef qatan', 0x595: 'zaqef gadol', 0x596: 'tipḥa',
@@ -166,7 +167,7 @@ def find_verses(lines, order):
             first = not text[:m.start()].strip()
             if m[1] or first or re.search(r'[\s\],.;:?!”’a-z]$', text[:m.start()]):
                 tokens.append((n, m.start(), m.end(), m[1], m[2], 3 if m[1] and first else 2 if first or m[1] else 1))
-    keys = [k.split(':') for k in order]
+    keys = [k.rstrip('*').split(':') for k in order]        # * a verse sung again at the end
     n, m = len(keys), len(tokens)
     best = [[0] * (m + 1) for _ in range(n + 1)]
 
@@ -221,9 +222,13 @@ def split_verses(lines, order):
             continue
         cuts = found.get(n, [])
         if not cuts and not any(c[2] for c in line) and any(ch.isalpha() for ch in text):
+            m = re.fullmatch(r'\s*Chapter \d+\s*(\[.*\])?\s*', text, re.I)
+            if m:
+                if m[1] and cur:                                              # "[special melody--see note below]"
+                    out[cur].append([LABEL, {**PLAIN, 'speaker': m[1]}, []])
+                continue
             if not cur or not out[cur] or any(0x5BD in c[2] for c in out[cur]):   # the last verse has ended
-                if not re.fullmatch(r'\s*Chapter \d+\s*', text):
-                    headings.append((cur, text.strip()))
+                headings.append((cur, text.strip()))
                 continue
         start = 0
         for a, b, key in cuts + [(len(line), len(line), None)]:
@@ -245,13 +250,13 @@ def split_verses(lines, order):
 
 
 def letter(ch=' ', **k):
-    return {**dict(ch=ch, marks=[], opt=False, it=False, note=False, foot=None, speaker=None), **k}
+    return {**dict(ch=ch, marks=[], opt=False, it=False, note=False, foot=None, speaker=None, differs=None), **k}
 
 
 def tidy(chars):
     """Normalise spacing. Returns letters and a list of what was changed."""
     text = ''.join(c[0] for c in chars)
-    asides = [(m.start(), m.end()) for m in re.finditer(r'\[\s*end (?:(?:of )?aliyah|sepher melody|melody)\s*\]', text, re.I)]
+    asides = [(m.start(), m.end()) for m in re.finditer(r'\[\s*end (?:(?:of )?aliyah|sepher melody|melody)\s*\]|\[\s*final melody\s*\]', text, re.I)]
     out, changes = [], []
     for i, (c, st, mk) in enumerate(chars):
         if c == '\xad' or st.get('drop') or c in notes.ARROWS:
@@ -299,7 +304,7 @@ def match(chars, words):
 
     def word(i):
         return ''.join(r[x]['ch'] for x in ws[where[i]]) if i in where else '?'
-    new, missing, extra, bars = collections.defaultdict(list), [], [], []
+    new, missing, extra, bars, differs = collections.defaultdict(list), [], [], [], []
     for h, e in align([m for m, _ in heb], [m for _, m in marks]):
         if e is None:
             missing.append((NAMES[heb[h][0]], words[heb[h][1]]))
@@ -310,6 +315,8 @@ def match(chars, words):
             extra.append(f'{NAMES[m]} on “{word(i)}”')
             if h is not None:
                 missing.append((NAMES[cp], words[heb[h][1]]))
+                if extract.PASEQ not in (cp, m):
+                    differs.append((i, m, cp, words[heb[h][1]]))
             cp = m
         if cp == extract.PASEQ:
             bars.append(i)
@@ -323,6 +330,13 @@ def match(chars, words):
         new[i].append(cp)
     for i, d in enumerate(r):
         d['marks'] = new.get(i, [])
+    notable = [(m, word(j), cp, w) for j, m, cp, w in differs]
+    if differs:
+        i = max(d[0] for d in differs)
+        i = ws[where[i]][-1] if i in where else i
+        while i + 1 < len(r) and r[i + 1]['ch'] in '],.;:!?”’)':
+            i += 1
+        r[i]['differs'] = notable
     for i in sorted(bars, reverse=True):                 # paseq goes in the nearer gap
         w = ws[where[i]] if i in where else [i]
         if len(w) > 1 and w.index(i) >= len(w) / 2:
@@ -346,10 +360,20 @@ def match(chars, words):
         bad |= depth not in (0, 1)
     if bad or depth:
         changes.append('brackets don’t pair up')
-    return dict(chars=r, missing=missing, extra=extra, changes=changes, hebrew=len(heb), english=len(marks))
+    return dict(chars=r, differs=notable, missing=missing, extra=extra, changes=changes, hebrew=len(heb), english=len(marks))
 
 
 SPEAKER = '<br />\n<span class="instruction">{}</span><br />\n'
+ARROWS = {a: b + '\ufe0e' for a, b in (('↗', '↗'), ('↘', '↘'), (lamentations.UP, '↑'))}        # as text, not as emoji
+
+
+def difference(items):
+    """Our own note where Len's mark is not the one in the Hebrew."""
+    def both(l):
+        return ', '.join(l[:-1]) + ' and ' + l[-1] if len(l) > 1 else l[0]
+    ours = both([f'{NAMES[m]} on “{w}”' for m, w, _, _ in items])
+    theirs = both([f'{NAMES[cp]} (<span class="hebrew" lang="heb-Hebr">{h.strip("׃׀ ")}</span>)' for _, _, cp, h in items])
+    return f'[foot]Len Fellman’s trōp differs here from the Hebrew: he has {ours}, where Miqra al pi ha-Mesorah has {theirs}.[/foot]'
 
 
 def render(r):
@@ -369,31 +393,39 @@ def render(r):
         if d['speaker']:
             out += SPEAKER.format(d['speaker'])
             continue
-        out += f"[foot]{html.escape(d['foot'], quote=False)}[/foot]" if d['foot'] else html.escape(d['ch'], quote=False) + ''.join(map(chr, d['marks']))
+        ch = ARROWS.get(d['ch']) or html.escape(d['ch'], quote=False)
+        out += f"[foot]{html.escape(d['foot'], quote=False)}[/foot]" if d['foot'] else ch + ''.join(map(chr, d['marks']))
+        if d['differs']:
+            out += difference(d['differs'])
     return out
 
 
-def convert(odt, source, speakers=False):
-    """source: (verses, rows, slips), from hebrew() or mam.reading(). speakers: show the names Len hid"""
+def spoken(name):
+    """THE DAUGHTERS OF JERUSALEM -> The Daughters of Jerusalem:"""
+    return name.replace('note below', 'note above') if name[0] == '[' else name.title().replace(' Of ', ' of ') + ':'
+
+
+def convert(odt, source):
+    """source: (verses, rows, slips), from hebrew() or mam.reading()."""
     verses, rows, odd = source
     lines, frames, problems = extract.load(odt)
     lines, boxes, noted = notes.attach(lines, frames)
     lines = lift_labels(lines)
     order = list(verses)
+    if '5:21*' in verses:
+        lines = lamentations.divide(lines, PLAIN)
     english, headings, lead = split_verses(lines, order)
-    named = [(k, n) for k, names in lead.items() for n in names]
+    named = [(k, spoken(n)) for k, names in lead.items() for n in names]
     for k, line in english.items():
         for i in reversed([i for i, c in enumerate(line) if c[0] == LABEL]):
-            named.append((k, line[i][1]['speaker'] + ' (inside the verse)'))
+            named.append((k, spoken(line[i][1]['speaker']) + ' (inside the verse)'))
             j = i + 2 if line[i + 1:i + 2] and line[i + 1][0] == '[' else i + 1
             while j < len(line) and line[j][0].isspace():
                 del line[j]                                      # the line break after the name
-            if not speakers:
-                del line[i]
+            line[i][1]['speaker'] = spoken(line[i][1]['speaker'])
     result = collections.OrderedDict((k, match(c, verses[k])) for k, c in english.items())
-    if speakers:
-        for k, names in lead.items():
-            result[k]['lead'] = names
+    for k, names in lead.items():
+        result[k]['lead'] = [spoken(n) for n in names]
     return dict(verses=result, rows=rows, order=order, headings=headings, numbering=odd, speakers=sorted(named, key=lambda n: order.index(n[0])),
                 boxes=boxes, notes=noted, problems=[p for p in problems if isinstance(p, str)],
                 strays=[f'{NAMES[p[1]]}, {p[2]} inches below the word it is attached to' for p in problems if not isinstance(p, str)], absent=[k for k in order if k not in result])

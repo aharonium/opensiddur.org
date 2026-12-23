@@ -87,6 +87,10 @@ def repair_links(content):
 def sections(content):
     """Pull the reusable parts out of an unconverted post."""
     parts, rest = {}, content.replace('\r\n', '\n')
+    m = re.search(r'(<h3>Recordings</h3>.*?)<hr\s*/?>\s*<div class="english"[^>]*>(.*?)</div>\s*<table.*</table>', rest, re.S)
+    if m:                                                    # an older layout, with a plain table to replace
+        before, viewer, _ = re.split(r'(\[advanced_iframe.*?\])', rest[:m.start()], maxsplit=1, flags=re.S)
+        rest = f'{before}\n<hr />\n{m[2].strip()}\n\n<hr />\n\n{m[1]}\n<h3>Source</h3>\n\n{viewer}\n{rest[m.end():]}'
     m = re.match(r'\s*(?:<style.*?</style>\s*)?(?:<strong>)?DOWNLOADS?:?(?:</strong>)?:?(.*?)<hr\s*/?>', rest, re.S | re.I)
     if m:
         parts['downloads'], rest = m[1].strip(), rest[m.end():]
@@ -106,7 +110,7 @@ def table(r):
         cells = []
         for k in keys:
             if k in r['verses']:
-                c, v = k.split(':')
+                c, v = k.rstrip('*').split(':')
                 lead = ''.join(convert.SPEAKER.format(n) for n in r['verses'][k].get('lead', []))
                 cells.append((lead if cells else lead.removeprefix('<br />\n')) + (f'{c} ' if c != chapter else '') + f"<sup>{v}</sup>&nbsp;{convert.render(r['verses'][k]['chars'])}")
                 chapter = c
@@ -117,7 +121,7 @@ def table(r):
 
 def compose(content, r):
     p = sections(content)
-    intro = p['intro'] if 'Miqra al pi ha-Mesorah' in p['intro'] else p['intro'] + ' ' + CREDIT
+    intro = p['intro'] if 'Miqra al pi ha-Mesorah' in p['intro'] else p['intro'] + ('\n\n' if '\n\n' in p['intro'] else ' ') + CREDIT
     out = [f'<div class="english" lang="eng-Latn" style="font-size: 1.2em;">\n{intro}\n</div>', '<hr />', table(r), '<hr />']
     names = sorted(p['other'], key=lambda n: ('record' not in n.lower(), 'source' not in n.lower()))
     out += [f"<h3>{n}</h3>\n\n{p['other'][n]}" for n in names]
@@ -126,11 +130,13 @@ def compose(content, r):
     return '\n\n'.join(out) + '\n\n&nbsp;'
 
 
-def report(d, r, url, source, links, speakers=False):
+def report(d, r, url, source, links):
     v = r['verses']
     ok = sum(not (x['missing'] or x['extra']) for x in v.values())
+    bare = [k for k, x in v.items() if not x['english']]
     out = [f"# {d['name']}", '', f"Post {d['post_id']}. Hebrew and rows from {source}. ODT: {html.unescape(url)}", '',
            f"- {len(v)} of {len(r['order'])} verses found; {ok} match the Hebrew mark for mark",
+           *([f'- {len(bare)} verses have no marks in Len’s file: {bare[0]} to {bare[-1]}'] if bare else []),
            f"- Marks: {sum(x['english'] for x in v.values())} in the English, {sum(x['hebrew'] for x in v.values())} in the Hebrew"]
 
     def section(title, items):
@@ -139,14 +145,15 @@ def report(d, r, url, source, links, speakers=False):
     section('Fix before publishing', [f'verse {k} has no English: its number is missing or mistyped in the ODT, so its words are inside the verse before' for k in r['absent']] + r['problems'])
     section('Download links', links)
     section('Slips in the source of the Hebrew, ' + source, r['numbering'])
+    section('Notes added where Len’s trōp differs from the Hebrew', [f"{k}: " + re.sub('<.*?>', '', convert.difference(x['differs'])[6:-7]) for k, x in v.items() if x['differs']])
     section('Notes to check', r['notes'])
     section('Left out of the table: topic headings', [f'after {k}: {t}' for k, t in r['headings']])
-    section('Speakers’ names, hidden in Len’s ODT' + ('' if speakers else ' and left out of the table'), [f'before {k}: {n}' for k, n in r['speakers']])
+    section('Speakers and melodies, shown as instructions', [f'before {k}: {n}' for k, n in r['speakers']])
     section('Left out of the table: text boxes', r['boxes'])
     section('Brackets that don’t pair up', [k for k, x in v.items() if any('brackets' in c for c in x['changes'])])
     section('Stray marks left out', r['strays'])
     section('Spacing changed', [f"{k}: {'; '.join(c for c in x['changes'] if 'brackets' not in c)}" for k, x in v.items() if any('brackets' not in c for c in x['changes'])])
-    rows = [f"| {k} | {', '.join(f'{a} {b}' for a, b in x['missing']) or '–'} | {', '.join(x['extra']) or '–'} |" for k, x in v.items() if x['missing'] or x['extra']]
+    rows = [f"| {k} | {', '.join(f'{a} {b}' for a, b in x['missing']) or '–'} | {', '.join(x['extra']) or '–'} |" for k, x in v.items() if x['english'] and (x['missing'] or x['extra'])]
     if rows:
         out += ['', '## Marks that don’t pair with the Hebrew', '', 'Usually Len’s own choice or a gloss with its own marks. Kept as he placed them.', '',
                 '| Verse | Hebrew mark with no match | Len’s mark with no match |', '|---|---|---|'] + rows
@@ -200,7 +207,6 @@ def main():
     a.add_argument('posts', nargs='+', help='post IDs, or "all"')
     a.add_argument('--out', type=Path, default=Path.home() / 'transtrop-out', help='output folder (default: transtrop-out in your home folder)')
     a.add_argument('--odt', type=Path, help='use this ODT instead of downloading (one post only)')
-    a.add_argument('--speakers', action='store_true', help='show the speakers’ names that Len typed as hidden text (Song of Songs)')
     o = a.parse_args()
     o.out.mkdir(parents=True, exist_ok=True)
     fellman, layered = load_posts()
@@ -226,11 +232,11 @@ def main():
                 odt = o.odt or fetch(url, o.out / f'{i}.odt')
             except urllib.error.HTTPError as e:
                 raise ValueError(f'the ODT link is broken ({e.code}): {html.unescape(url)}')
-            r = convert.convert(odt, source, o.speakers)
+            r = convert.convert(odt, source)
             body = compose(content, r)
             (o.out / f'{i}-post.html').write_text(body, encoding='utf-8')
             (o.out / f'{i}-preview.html').write_text(preview(d, body), encoding='utf-8')
-            (o.out / f'{i}-report.md').write_text(report(d, r, url, credit, fixed, o.speakers), encoding='utf-8')
+            (o.out / f'{i}-report.md').write_text(report(d, r, url, credit, fixed), encoding='utf-8')
             ok = sum(not (x['missing'] or x['extra']) for x in r['verses'].values())
             print(f"{i}  {len(r['verses'])}/{len(r['order'])} verses, {ok} exact  {d['name'][2:70]}")
         except (ValueError, OSError) as e:
