@@ -13,7 +13,7 @@ NAMES = {0x591: 'etnaḥta', 0x592: 'segol', 0x593: 'shalshelet', 0x594: 'zaqef 
          0x5AA: 'yeraḥ ben yomo', 0x5AE: 'zarqa', 0x5BD: 'silluq', 0x5C0: 'paseq'}
 SAME = {0x5A8: 0x599, 0x59A: 0x5A4, 0x598: 0x5AE, 0x59D: 0x59C}   # accents Len draws alike
 REPEATED = {0x599, 0x5AE, 0x592, 0x5A9, 0x5A0}                    # may be doubled to show the stress
-PLAIN = dict(size=12, italic=False, caps=False, grey=False)
+PLAIN = dict(size=12, italic=False, caps=False, grey=False, under=False)
 
 
 def shape(c):
@@ -163,10 +163,10 @@ def find_verses(lines, order):
     tokens = []
     for n, line in enumerate(lines):
         text = ''.join(c[0] for c in line)
-        for m in re.finditer(r'(?<![\d:.])(?:(\d+)\s?[:.]\s?)?(\d+)(?![\d:]|\s?lb|alt|-\d|\s?(?:to|–)\s?\d)', text):
+        for m in re.finditer(r'(?<![\d:.-])(?:(\d+)\s?[:.]\s?)?(\d+)(?:-\d+|\s?&\s?\d+)?(?![\d:]|\s?lb|alt|-\d|\s?(?:to|–)\s?\d)', text):
             first = not text[:m.start()].strip()
             if m[1] or first or re.search(r'[\s\],.;:?!”’a-z]$', text[:m.start()]):
-                tokens.append((n, m.start(), m.end(), m[1], m[2], 3 if m[1] and first else 2 if first or m[1] else 1))
+                tokens.append((n, m.start(), m.end() + len(re.match(r'(?: repeated\b)?', text[m.end():])[0]), m[1], m[2], 3 if m[1] and first else 2 if first or m[1] else 1))
     keys = [k.rstrip('*').split(':') for k in order]        # * a verse sung again at the end
     n, m = len(keys), len(tokens)
     best = [[0] * (m + 1) for _ in range(n + 1)]
@@ -216,6 +216,8 @@ def split_verses(lines, order):
     body = next((n for n, l in enumerate(lines) if any(c[2] for c in l)), 0)      # below the title
     lines = lines[body:]
     found, out, headings, cur = find_verses(lines, order), collections.OrderedDict(), [], None
+    if order[0] not in [cut[2] for cuts in found.values() for cut in cuts]:           # the first verse is often left unnumbered
+        found[0] = [(0, 0, order[0])] + found.get(0, [])
     for n, line in enumerate(lines):
         text = ''.join(c[0] for c in line)
         if not text.strip():
@@ -250,13 +252,13 @@ def split_verses(lines, order):
 
 
 def letter(ch=' ', **k):
-    return {**dict(ch=ch, marks=[], opt=False, it=False, note=False, foot=None, speaker=None, differs=None), **k}
+    return {**dict(ch=ch, marks=[], under=False, opt=False, it=False, note=False, foot=None, speaker=None, differs=None), **k}
 
 
 def tidy(chars):
     """Normalise spacing. Returns letters and a list of what was changed."""
     text = ''.join(c[0] for c in chars)
-    asides = [(m.start(), m.end()) for m in re.finditer(r'\[\s*end (?:(?:of )?aliyah|sepher melody|melody)\s*\]|\[\s*final melody\s*\]', text, re.I)]
+    asides = [(m.start(), m.end()) for m in re.finditer(r'\[\s*end (?:(?:of )?aliyah|sepher melody|melody)\s*\]|\[\s*(?:end|final)\b[^\]]*\bmelod[^\]]*\]', text, re.I)]
     out, changes = [], []
     for i, (c, st, mk) in enumerate(chars):
         if c == '\xad' or st.get('drop') or c in notes.ARROWS:
@@ -264,12 +266,14 @@ def tidy(chars):
         c = {'\t': ' ', '\xa0': ' ', '|': '׀'}.get(c, c)            # Len sometimes typed the paseq
         note = any(a <= i < b for a, b in asides)
         c = c.upper() if st['caps'] and c.isalpha() else c
-        d = letter(c, foot=st.get('foot'), speaker=st.get('speaker'), marks=list(mk), it=st['italic'] and c != ' ', note=note, opt=st['grey'] and not note and c not in '[]* ')
+        d = letter(c, foot=st.get('foot'), speaker=st.get('speaker'), marks=list(mk), under=st['under'] and c.isalpha() and not note, it=st['italic'] and c != ' ', note=note, opt=st['grey'] and not note and c not in '[]* ')
         prev = out[-1]['ch'] if out else ' '
         if c == ' ' and prev == ' ':
             continue
         if c in ',.;:' and prev == ' ' and not note and out:
             out.pop()
+        if out and out[-1]['foot'] and c.isalpha():
+            out.append(letter())
         if prev == ']' and c.isalpha() and not note:
             changes.append(f'space added after “]” before “{c}”')
             out.append(letter())
@@ -282,6 +286,23 @@ def tidy(chars):
         out.append(d)
     while out and out[-1]['ch'] == ' ':
         out.pop()
+    words = [out[m.start():m.end()] for m in re.finditer(r'[^\W\d_]+', ''.join(x['ch'] for x in out))]
+    for before, word, after in zip([[]] + words, words, words[1:] + [[]]):     # grey that overran a phrase, or fell short, by one letter
+        grey = [x['opt'] for x in word]
+        if len(word) > 1 and (grey[0] and before and before[-1]['opt'] or grey[-1] and after and after[0]['opt']) and sum(grey) in (1, len(word) - 1):
+            for x in word:
+                x['opt'] = sum(grey) > 1 or len(word) == 2 and x['opt']
+    last = None                                                      # an underline runs on over spaces and brackets
+    for i, x in enumerate(out):
+        if x['ch'].isalpha():
+            if x['under'] and last is not None:
+                for y in out[last + 1:i]:
+                    y['under'] = not y['note'] and not y['foot']
+            last = i if x['under'] else None
+    for m in re.finditer('u+', ''.join('u' if x['under'] else '-' for x in out)):      # one word underlined is only stress
+        if not any(x['ch'] == ' ' for x in out[m.start():m.end()]):
+            for x in out[m.start():m.end()]:
+                x['under'] = False
     for a, b, c in zip(out, out[1:], out[2:]):
         if b['ch'] == ' ':
             b['opt'], b['it'] = a['opt'] and c['opt'], a['it'] and c['it']
@@ -367,6 +388,11 @@ SPEAKER = '<br />\n<span class="instruction">{}</span><br />\n'
 ARROWS = {a: b + '\ufe0e' for a, b in (('↗', '↗'), ('↘', '↘'), (lamentations.UP, '↑'))}        # as text, not as emoji
 
 
+# Where the comparison pairs the wrong words. Key: a word of the reading's first verse, and the verse.
+CORRECTED = {('קֹהֶ֣לֶת', '11:3'): [(0x5A4, 'clouds', 0x5A5, 'הֶעָבִ֥ים')],
+             ('קֹהֶ֣לֶת', '12:4'): []}                              # Len leaves out "when the sound of the mill is low"
+
+
 def difference(items):
     """Our own note where Len's mark is not the one in the Hebrew."""
     def both(l):
@@ -378,16 +404,16 @@ def difference(items):
 
 def render(r):
     """HTML for one verse: optional words > italics, aliyah notes, footnotes."""
-    out, state = '', [False] * 3
-    tags = [('<span class="instruction">', '</span>'), ('<span class="optional">', '</span>'), ('<em>', '</em>')]
+    out, state = '', [False] * 4
+    tags = [('<span class="instruction">', '</span>'), ('<u>', '</u>'), ('<span class="optional">', '</span>'), ('<em>', '</em>')]
     for d in r + [letter('')]:
-        want = [d['note'], d['opt'], d['it']]
+        want = [d['note'], d['under'], d['opt'], d['it']]
         if want != state:
-            first = next(i for i in range(3) if want[i] != state[i])
-            for i in (2, 1, 0):
+            first = next(i for i in range(4) if want[i] != state[i])
+            for i in (3, 2, 1, 0):
                 if i >= first and state[i]:
                     out, state[i] = out + tags[i][1], False
-            for i in range(3):
+            for i in range(4):
                 if want[i] and not state[i]:
                     out, state[i] = out + tags[i][0], True
         if d['speaker']:
@@ -412,7 +438,7 @@ def convert(odt, source):
     lines, boxes, noted = notes.attach(lines, frames)
     lines = lift_labels(lines)
     order = list(verses)
-    if '5:21*' in verses:
+    if '3:66' in verses and '5:21*' in verses:
         lines = lamentations.divide(lines, PLAIN)
     english, headings, lead = split_verses(lines, order)
     named = [(k, spoken(n)) for k, names in lead.items() for n in names]
@@ -426,6 +452,10 @@ def convert(odt, source):
     result = collections.OrderedDict((k, match(c, verses[k])) for k, c in english.items())
     for k, names in lead.items():
         result[k]['lead'] = [spoken(n) for n in names]
+    for (first, k), items in CORRECTED.items():
+        if first in ''.join(verses[order[0]]) and result.get(k, {}).get('differs'):
+            c = next(c for c in result[k]['chars'] if c['differs'])
+            c['differs'] = result[k]['differs'] = items
     return dict(verses=result, rows=rows, order=order, headings=headings, numbering=odd, speakers=sorted(named, key=lambda n: order.index(n[0])),
                 boxes=boxes, notes=noted, problems=[p for p in problems if isinstance(p, str)],
                 strays=[f'{NAMES[p[1]]}, {p[2]} inches below the word it is attached to' for p in problems if not isinstance(p, str)], absent=[k for k in order if k not in result])

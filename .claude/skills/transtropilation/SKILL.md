@@ -32,8 +32,9 @@ Never write to the live site. Aharon pastes posts in himself. If he asks for a b
 - Len's translator's notes become `[foot]…[/foot]`. Most have an asterisk, but some are only small print at the end of a line, or a text box with an arrow (`notes.py` handles all of these). Notes must never appear in the translation. Without an asterisk the place is a best guess, listed in the report under "Notes to check": give Aharon each of those.
 - `[end aliyah]` stays where Len put it, as `<span class="instruction">`.
 - Square brackets stay: they group the English words sung to one mark.
-- Don't correct Len's wording, spelling or marks. Report egregious misspellings for review. He corrected "died" to "dyed" in Exodus 26:31, 26:36 and 27:16 himself, and approved the same change in Vayaqhel (23998, twice).
-- Where Len has a different mark from the Hebrew's, add a footnote saying so (Aharon, 23 December 2026). `build.py` writes one per verse and lists them in the report. Check each against Len's PDF before sending. It covers a mark set in place of another. Marks he left out or added, usually because of a gloss or because two Hebrew words became one phrase, stay in the report only.
+- Some of Len's words are grey in part ("divest*ment*", "sabbath year*s*"). That is deliberate: keep it.
+- Don't correct Len's wording, spelling or marks. Report egregious misspellings for review. Terumah has been published with the trōp notes; edit its live text, never a rebuild, which would undo his corrections. He corrected "died" to "dyed" in Exodus 26:31, 26:36 and 27:16 himself, and approved the same change in Vayaqhel (23998, twice).
+- Where Len has a different mark from the Hebrew's, add a footnote saying so (Aharon, 23 December 2026). `build.py` writes one per verse and lists them in the report. Check each against Len's PDF before sending. If the comparison has paired the wrong words, correct the verse in `CORRECTED` in `convert.py`. It covers a mark set in place of another. Marks he left out or added, usually because of a gloss or because two Hebrew words became one phrase, stay in the report only.
 - Credit the Hebrew to Seth (Avi) Kadish's Miqra al pi ha-Mesorah in the introduction.
 
 ## Haftarot, megillot and festival readings (Aharon, 23 December 2026)
@@ -43,6 +44,10 @@ Never write to the live site. Aharon pastes posts in himself. If he asks for a b
 - Shir haShirim (24467) was the first made this way and is the model. The others have not been built or checked yet. `build.py` reads the verses from the title; six or so titles, such as those with two rites, are refused and need their ranges given by hand.
 - In Shir haShirim Len typed the speakers' names ("THE BELOVED") as hidden text, which his PDFs don't show. Aharon wants them, each on a line of its own before the verse: `<span class="instruction">The Beloved:</span>`.
 - Eikhah (20739): `lamentations.py` divides chapter 3, which Len numbered in sets of three with a melody arrow in place of cantillation, into single verses to match the edition's paragraphs. The arrows stay. 5:21 is repeated after 5:22, as he has it. "[final melody]" and "[special melody]" are instructions. The post has four ODTs; use the English-only one, whose wording is that of the live post. The two later "stanza" files change chapter 3 to gender-neutral wording.
+- Qohelet (21753), Jonah (27471), Rut (31527) and Esther (23716) are built too. Qohelet and Rut have so few paragraph breaks in the edition that one row holds most of the book; `--chapters` also starts a row at each chapter.
+- "[end of chapter melody]" is an instruction. Qohelet repeats 12:13 at the end, as Len has it.
+- Len underlines the words that take a special melody (Esther, B'midbar, Mas'ei, the Song of the Sea): kept as `<u>`. His notes "*Special melody" become footnotes.
+- Write "Zion", as Len does, not the site's usual "Ẓíōn": these texts already carry many diacritics (Aharon, 23 December 2026).
 - A ketiv/qere is written `[ketiv] qere`, as elsewhere on the site.
 - A few readings, such as Shlaḥ (25791) and Vayishlaḥ (28445), have no break in the edition and make a single row.
 

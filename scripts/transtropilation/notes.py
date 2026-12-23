@@ -21,7 +21,7 @@ def small(chars):
 
 
 def clean(text):
-    text = re.sub(r'\s+', ' ', text).strip(' *\u200b' + ARROWS)
+    text = re.sub(r'\s+', ' ', text.replace('\\', '')).strip(' *\u200b' + ARROWS)
     if text.startswith('[') and ']' not in text or text.startswith('[') and text.endswith(']'):
         text = text[1:].strip(' *')
     if text.endswith(']') and '[' not in text:
@@ -89,7 +89,7 @@ def attach(lines, frames):
         previous = n
     for n, text, row, x in frames:
         if '*' in text and text.lstrip().startswith('*'):
-            found += [dict(line=n, stars=s, raw=t) for s, t in split_starred(re.sub(r'\s+', ' ', text).strip())]
+            found += [dict(line=row, stars=s, raw=t) for s, t in split_starred(re.sub(r'\s+', ' ', text).strip())]
         elif TROPE_BOX.search(text) or not re.search('[A-Za-z]{3}', text):
             boxes.append(text)
         else:
@@ -105,7 +105,7 @@ def attach(lines, frames):
                 j = i
                 while j < len(line) and line[j][0] == '*':
                     j += 1
-                anchors.append(dict(line=n, char=line[i], stars=j - i, used=False))
+                anchors.append(dict(line=n, char=line[i], stars=j - i, used=False, word=re.sub(r'.*\W(?=\w)', '', ''.join(c[0] for c in line[:i]))))
                 del line[i + 1:j]
             i += 1
     for note in sorted(found, key=lambda x: (x['stars'] == 0, x['line'])):
@@ -113,8 +113,9 @@ def attach(lines, frames):
         near = [a for a in anchors if not a['used'] and a['stars'] == note['stars'] and -8 <= a['line'] - note['line'] <= 3]
         if near and note['stars']:
             a = min(near, key=lambda a: (abs(a['line'] - note['line']) + (.5 if a['line'] > note['line'] else 0)))
-            a['used'] = True
-            a['char'][1] = {**a['char'][1], 'foot': text}
+            for a in [a] + [b for b in near if b is not a and b['word'] == a['word'] and abs(b['line'] - a['line']) <= 2]:   # the same word starred twice
+                a['used'] = True
+                a['char'][1] = {**a['char'][1], 'foot': text}
             continue
         n = next((k for k in range(min(note.get('row', note['line']), len(lines) - 1), -1, -1) if any(c[2] for c in lines[k])), None)
         while lines[n][-1][0].isspace() or lines[n][-1][0] in ARROWS:
@@ -130,6 +131,10 @@ def attach(lines, frames):
         lines[n].insert(at, ['*', {**lines[n][at - 1][1], 'foot': text}, []])
         report.append(f'“{text}” has no asterisk; placed after “{"".join(c[0] for c in lines[n][max(0, at - 26):at]).strip()}”')
     for a in anchors:
+        both = next((x for x in found if x['stars'] == a['stars'] and abs(x['line'] - a['line']) <= 2 and 'melodies' in x['raw']), None)
+        if not a['used'] and both:                                       # one note, "*Special melodies", for two asterisks
+            a['used'] = True
+            a['char'][1] = {**a['char'][1], 'foot': clean(both['raw'])}
         if not a['used']:
             line = ''.join(c[0] for c in lines[a['line']])
             report.append(f'asterisk without a note, taken out: “{line.strip()[:60]}”')

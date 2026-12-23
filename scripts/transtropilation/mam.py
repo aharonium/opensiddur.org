@@ -21,7 +21,7 @@ BOOKS = {'Genesis': 'A1-Genesis', 'Exodus': 'A2-Exodus', 'Leviticus': 'A3-Levit'
              'Habakkuk': 'חבקוק', 'Zechariah': 'זכריה', 'Malachi': 'מלאכי'}.items()}}
 WHOLE = {24467: 'Song of Songs', 31527: 'Ruth', 20739: 'Lamentations', 21753: 'Ecclesiastes', 23716: 'Esther', 27471: 'Jonah'}
 
-REPEAT = {'Lamentations': '5:21'}                               # sung again after the last verse
+REPEAT = {'Lamentations': '5:21', 'Ecclesiastes': '12:13'}                               # sung again after the last verse
 
 BREAKS = {'פפ', 'פפפ', 'סס', 'ססס'}
 SPACE = BREAKS | {'מ:ששש', 'ר3', 'ר4', '__'}
@@ -83,7 +83,7 @@ def load(book, cache):
     return next(b['chapters'] for b in json.loads(path.read_text(encoding='utf-8'))['book39s'] if not part or b['sub_book_name'] == part)
 
 
-def reading(book, ranges, cache):
+def reading(book, ranges, cache, by_chapter=False):
     """Verses and rows, in the same form as convert.hebrew(). ranges: [((ch, v), (ch, v)), ...] or None for the book."""
     chapters = load(book, cache)
     every = [(int(c), int(v)) for c, vs in chapters.items() for v in vs]
@@ -94,7 +94,7 @@ def reading(book, ranges, cache):
             space, _, body = chapters[str(c)][str(v)]
             line = re.sub(r'\s+', ' ', text(body)).strip()
             verses[f'{c}:{v}'] = [w for w in re.sub(r' ׀', '\x00׀', line).replace('\x00', ' ').split(' ') if w]
-            if row is None or starts_paragraph(space):
+            if row is None or starts_paragraph(space) or by_chapter and v == 1:
                 row = ([], [])
                 rows.append(row)
             row[0].append((f'{numeral(c)} ' if c != shown else '') + f'<sup>{numeral(v)}</sup>&nbsp;{line}')

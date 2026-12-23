@@ -102,6 +102,23 @@ def sections(content):
     return parts
 
 
+MELODIES = {31527: 'Len uses the cantillation system of Portnoy and Wolff in <em>The Art of Cantillation</em>.',
+            23716: 'It is sung to the <em>trōp</em> melodies in Joshua R. Jacobson\'s <em>Chanting the Hebrew Bible</em> (1st ed. 2002), '
+                   'including special melodies for some “exceptional” verses inspired by midrash.'}        # from the head of his files
+
+
+def name_sources(intro, post):
+    """Put the sources that Len's file names (sources.md) in place of the general list."""
+    listed = (REPO / '.claude/skills/transtropilation/sources.md').read_text(encoding='utf-8')
+    m = re.search(rf'^\| {post} \|[^|]*\| (This translation[^|]*?) \|', listed, re.M)
+    at = intro.find('This translation is based on')
+    if m and at >= 0:
+        intro = intro[:at] + re.sub(r'(?:the )?(Stone Edition Tanach|Jerusalem Bible|New English Bible|New King James Bible|Living Torah)', lambda t: '<em>The ' + t[1] + '</em>', m[1])
+    if post in MELODIES:
+        intro += ' ' + MELODIES[post]
+    return intro
+
+
 def table(r):
     out = ['<table style="margin-left: auto; margin-right: auto;" class="draggable toggleable-table">',
            '<thead><tr><th style="text-align: right;">Source (Hebrew)</th><th style="text-align: left;">Transtropilation (English)</th></tr></thead>', '<tbody>']
@@ -119,8 +136,9 @@ def table(r):
     return '\n'.join(out + ['</tbody></table>'])
 
 
-def compose(content, r):
+def compose(content, r, post):
     p = sections(content)
+    p['intro'] = name_sources(p['intro'], post)
     intro = p['intro'] if 'Miqra al pi ha-Mesorah' in p['intro'] else p['intro'] + ('\n\n' if '\n\n' in p['intro'] else ' ') + CREDIT
     out = [f'<div class="english" lang="eng-Latn" style="font-size: 1.2em;">\n{intro}\n</div>', '<hr />', table(r), '<hr />']
     names = sorted(p['other'], key=lambda n: ('record' not in n.lower(), 'source' not in n.lower()))
@@ -169,7 +187,7 @@ def preview(d, body):
 @font-face{{font-family:TransTrop;src:url(data:font/woff2;base64,{font('TransTrop')})}}@font-face{{font-family:Shofar;src:url(data:font/woff2;base64,{font('Shofar')})}}
 body{{max-width:1150px;margin:0 auto;padding:20px;font:16px/1.5 serif}}td{{width:50%;padding:0 12px;border-top:1px solid #ddd}}
 .liturgy{{font-family:Shofar;direction:rtl;text-align:right;font-size:1.5em;line-height:1.5}}.transtrop{{font-family:TransTrop;font-size:1.4em;line-height:2}}
-.optional{{color:#5f5f5f}}.instruction{{font-size:.7em;background:#f4efdc}}sup{{line-height:0}}</style></head><body><h1>{html.escape(d['name'])}</h1>{body}</body></html>'''
+.transtrop u{{text-underline-offset:.35em;text-decoration-thickness:1px}}.optional{{color:#5f5f5f}}.instruction{{font-size:.7em;background:#f4efdc}}sup{{line-height:0}}</style></head><body><h1>{html.escape(d['name'])}</h1>{body}</body></html>'''
 
 
 def ranges(name):
@@ -191,7 +209,7 @@ def ranges(name):
     return names.get(m[1], m[1]), out
 
 
-def hebrew_source(d, layered, cache):
+def hebrew_source(d, layered, cache, chapters=False):
     m = is_parashah(d)
     if m:
         if m.groups() not in layered:
@@ -199,7 +217,7 @@ def hebrew_source(d, layered, cache):
         p = layered[m.groups()]
         return convert.hebrew(p['content_raw'], int(m[2])), f"post {p['post_id']}"
     book, parts = (mam.WHOLE[d['post_id']], None) if d['post_id'] in mam.WHOLE else ranges(d['name'])
-    return mam.reading(book, parts, cache), 'Miqra al pi ha-Mesorah'
+    return mam.reading(book, parts, cache, chapters), 'Miqra al pi ha-Mesorah'
 
 
 def main():
@@ -207,6 +225,7 @@ def main():
     a.add_argument('posts', nargs='+', help='post IDs, or "all"')
     a.add_argument('--out', type=Path, default=Path.home() / 'transtrop-out', help='output folder (default: transtrop-out in your home folder)')
     a.add_argument('--odt', type=Path, help='use this ODT instead of downloading (one post only)')
+    a.add_argument('--chapters', action='store_true', help='start a new row at each chapter too')
     o = a.parse_args()
     o.out.mkdir(parents=True, exist_ok=True)
     fellman, layered = load_posts()
@@ -219,7 +238,7 @@ def main():
                 raise ValueError('not one of Len Fellman’s transtropilation posts')
             if 'transtrop"' in d['content_raw']:
                 raise ValueError('already converted')
-            source, credit = hebrew_source(d, layered, o.out)
+            source, credit = hebrew_source(d, layered, o.out, o.chapters)
             content, fixed = repair_links(d['content_raw'])
             broken = [n.split('“')[1][:-1] for n in fixed if n.startswith('BROKEN')]
             links = [u for u in dict.fromkeys(re.findall(r'href="([^"]+\.odt)"', content))
@@ -233,7 +252,7 @@ def main():
             except urllib.error.HTTPError as e:
                 raise ValueError(f'the ODT link is broken ({e.code}): {html.unescape(url)}')
             r = convert.convert(odt, source)
-            body = compose(content, r)
+            body = compose(content, r, i)
             (o.out / f'{i}-post.html').write_text(body, encoding='utf-8')
             (o.out / f'{i}-preview.html').write_text(preview(d, body), encoding='utf-8')
             (o.out / f'{i}-report.md').write_text(report(d, r, url, credit, fixed), encoding='utf-8')

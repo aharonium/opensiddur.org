@@ -402,6 +402,8 @@
 }
 /* optional words that fill out Len Fellman's melody (grey in the original) */
 .transtrop .optional { color: #5f5f5f; }
+/* words he underlines for a special melody: keep the line clear of the marks */
+.transtrop u { text-underline-offset: .35em; text-decoration-thickness: 1px; }
 
 
 /* RTL Languages */
