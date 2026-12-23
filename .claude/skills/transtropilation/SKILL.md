@@ -35,6 +35,16 @@ Never write to the live site. Aharon pastes posts in himself. If he asks for a b
 - Don't correct Len's wording, spelling or marks. Report egregious misspellings for review. Known: "died" for "dyed" in Exodus 26:31, 26:36, 27:16.
 - Credit the Hebrew to Seth (Avi) Kadish's Miqra al pi ha-Mesorah in the introduction.
 
+## Haftarot, megillot and festival readings (Aharon, 23 December 2026)
+
+- Hebrew: Miqra al pi ha-Mesorah. Its data, taken from Hebrew Wikisource, is on GitHub: `bdenckla/MAM-basics`, folder `MAM-parsed/plus`, one JSON file per book (CC BY-SA 4.0). Wikisource itself limits automated requests.
+- Rows: Len's own paragraph breaks (blank lines). Where his file has none, use the breaks of Miqra al pi ha-Mesorah: a verse whose first field holds the template `פפ`, `פפפ`, `סס` or `ססס` starts a paragraph.
+- Not a paragraph: a blank line before a repeated chapter number in mid-chapter ("13:9") is usually the top of one of Len's pages. Ignore it unless Miqra al pi ha-Mesorah has a break there.
+
+## The source paragraph
+
+It should name the sources that Len names in his ODT. `sources.md`, beside this file, lists them for every haftarah and megillah, with the sentence to use. The Torah parashot name no sources in their files: keep the paragraph in the post, and tell Aharon if a note cites someone it doesn't list.
+
 ## What to know about the marks
 
 - Len mirrored the marks for left-to-right text, so TransTrop's glyphs are mirrored too. In an ordinary Hebrew font merkha and tipḥa look swapped. Never use TransTrop for Hebrew.
@@ -48,7 +58,7 @@ Never write to the live site. Aharon pastes posts in himself. If he asks for a b
 ## Not settled yet
 
 - **Topic headings.** Many of Len's files have headings from the Jerusalem Bible. They are left out of the table and listed in the report. Ask Aharon.
-- **Haftarot, megillot and festival readings.** They have no Yoreh post. Len's with-Hebrew ODTs contain the Hebrew, and rows need a rule. `build.py` refuses these for now.
+- **Haftarot, megillot and festival readings.** The rules are above, but `build.py` doesn't make them yet.
 - **Exodus 20 and Deuteronomy 5.** Which accents to check against.
 
 ## Files
