@@ -86,7 +86,21 @@ The file states its sources and the live post lists different ones. The sentence
 
 ## Files that name no sources (60)
 
-All 54 weekly Torah parashot, and posts 21190, 21763, 21894, 23246, 23716 and 25791. Their paragraphs in the posts must come from another document of Len's. The Vayeḥi file (22968) refers to "translations & commentaries listed at the end", but no list is there. It also names the Genesis commentaries of Robert Alter and Victor Hamilton.
+All 54 weekly Torah parashot, and posts 21190, 21763, 21894, 23246, 23716 and 25791. The long paragraph in most of their posts follows Len's general list, from "Len's English readings with tropes--system and rationale.doc". Aharon found it at the end of an older PDF of Vayeḥi (22968), which explains why that file refers to "translations & commentaries listed at the end". The list:
+
+- Aryeh Kaplan, *The Living Torah* (also his source for proper names and transliterations)
+- Richard Elliott Friedman, *The Bible With Sources Revealed*
+- Everett Fox, *The Five Books of Moses*
+- The Stone Edition *Tanach*
+- JPS *Hebrew-English Tanach* (2nd ed. 2000), with Orlinsky, *Notes on the New Translation of the Torah*
+- The Jerusalem Bible (1966)
+- The New King James Bible
+- Occasionally, especially for haftarot: Plaut et al., *The Torah: A Modern Commentary*
+- For megillot, also H.L. Ginsberg, *The Five Megillot and Jonah*
+
+It describes his work in general. Where a file names its own sources, the file is the better guide to that reading. Robert Alter is not on the list, though 28 Torah posts add him.
+
+The Vayeḥi file also names the Genesis commentaries of Robert Alter and Victor Hamilton.
 
 Six of these files cite someone in an asterisk note whom the post's paragraph doesn't list:
 

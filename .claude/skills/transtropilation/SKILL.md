@@ -38,12 +38,12 @@ Never write to the live site. Aharon pastes posts in himself. If he asks for a b
 ## Haftarot, megillot and festival readings (Aharon, 23 December 2026)
 
 - Hebrew: Miqra al pi ha-Mesorah. Its data, taken from Hebrew Wikisource, is on GitHub: `bdenckla/MAM-basics`, folder `MAM-parsed/plus`, one JSON file per book (CC BY-SA 4.0). Wikisource itself limits automated requests.
-- Rows: Len's own paragraph breaks (blank lines). Where his file has none, use the breaks of Miqra al pi ha-Mesorah: a verse whose first field holds the template `פפ`, `פפפ`, `סס` or `ססס` starts a paragraph.
-- Not a paragraph: a blank line before a repeated chapter number in mid-chapter ("13:9") is usually the top of one of Len's pages. Ignore it unless Miqra al pi ha-Mesorah has a break there.
+- Rows: the paragraph breaks of Miqra al pi ha-Mesorah, for every reading, so that the rows match the Hebrew beside them. A verse whose first field holds the template `פפ`, `פפפ`, `סס` or `ססס` starts a paragraph. Don't use Len's own breaks: many are only the tops of his pages.
+- A few readings, such as Shlaḥ (25791) and Vayishlaḥ (28445), have no break in the edition and make a single row.
 
 ## The source paragraph
 
-It should name the sources that Len names in his ODT. `sources.md`, beside this file, lists them for every haftarah and megillah, with the sentence to use. The Torah parashot name no sources in their files: keep the paragraph in the post, and tell Aharon if a note cites someone it doesn't list.
+It should name the sources that Len names in his ODT. `sources.md`, beside this file, lists them for every haftarah and megillah, with the sentence to use. The Torah parashot name no sources in their files. The paragraph in those posts follows Len's general list (see `sources.md`), so keep it, and tell Aharon if a note cites someone it doesn't list.
 
 ## What to know about the marks
 
