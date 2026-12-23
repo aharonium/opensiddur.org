@@ -6864,8 +6864,9 @@
         "first_name": "",
         "last_name": "Unknown",
         "base_name": " unknown",
-        "post_count": 584,
+        "post_count": 585,
         "post_ids": [
+            70595,
             66227,
             63691,
             63103,
@@ -7460,7 +7461,7 @@
         "author_id": 295,
         "profile_page_link": "https:\/\/opensiddur.org\/profile\/unknown",
         "status": "inactive",
-        "last_active": "2026-12-02 15:39:10",
+        "last_active": "2026-12-22 18:13:03",
         "role_label": null,
         "sibling_ids": [
             1305
@@ -8903,8 +8904,9 @@
         "first_name": "Isaac Gantwerk",
         "last_name": "Mayer",
         "base_name": "isaac gantwerk mayer",
-        "post_count": 437,
+        "post_count": 438,
         "post_ids": [
+            70595,
             61266,
             57543,
             57463,
@@ -9352,7 +9354,7 @@
         "author_id": 342,
         "profile_page_link": "https:\/\/opensiddur.org\/profile\/isaac-gantwerk-mayer-translation",
         "status": "active",
-        "last_active": "2026-12-02 15:39:10",
+        "last_active": "2026-12-22 18:13:03",
         "role_label": "translation",
         "sibling_ids": [
             2240,
@@ -18200,8 +18202,9 @@
         "first_name": "Isaac Gantwerk",
         "last_name": "Mayer",
         "base_name": "isaac gantwerk mayer",
-        "post_count": 293,
+        "post_count": 294,
         "post_ids": [
+            70595,
             69351,
             61266,
             57543,
@@ -18505,7 +18508,7 @@
         "author_id": 820,
         "profile_page_link": "https:\/\/opensiddur.org\/profile\/isaac-gantwerk-mayer-transcription",
         "status": "active",
-        "last_active": "2026-12-02 15:39:10",
+        "last_active": "2026-12-22 18:13:03",
         "role_label": "transcription &amp; naqdanut",
         "sibling_ids": [
             2240,
@@ -41851,9 +41854,10 @@
         "first_name": "James",
         "last_name": "Moffatt",
         "base_name": "james moffatt",
-        "post_count": 1,
+        "post_count": 2,
         "post_ids": [
-            70559
+            70559,
+            70570
         ],
         "avatar_url": "https:\/\/opensiddur.org\/wp-content\/uploads\/2026\/12\/james-moffatt-96x96.jpg",
         "description": "James Moffatt (1870–1944), born in Glasgow, Scotland, was a Christian theologian, author, and translator of biblical Hebrew and Aramaic text. A graduate of the University of Glasgow, he trained at the Free Church College (also in Glasgow). He was a practising minister at the United Free Church in Dundonald, Ayrshire, in the early years of his career. He received the degree Doctor of Divinity from the University of St Andrews in April 1902. In 1907 he became minister of the Broughty Ferry United Free Church in Dundee; the new denomination had been created in 1900 when the majority of Free Church congregations merged with the United Presbyterian Church. In 1911, he was appointed Professor of Greek and New Testament Exegesis at Mansfield College, Oxford. He returned to Glasgow in 1915 as Professor of Church History at the United Free Church College. His \"new translation\" of the TaNaKh, in two volumes, was published in 1924 and 1925. In 1927 he moved to the United States, and for the next 12 years he was Washburn Professor of Church History at the Union Theological Seminary, New York.",
@@ -41864,7 +41868,7 @@
         "author_id": 2475,
         "profile_page_link": "https:\/\/opensiddur.org\/profile\/james-moffatt",
         "status": "inactive",
-        "last_active": "2026-12-21 21:00:36",
+        "last_active": "2026-12-21 21:28:42",
         "role_label": null,
         "sibling_ids": []
     }
