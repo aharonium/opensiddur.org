@@ -3,6 +3,7 @@ import re
 import html
 import collections
 import extract
+import notes
 
 NAMES = {0x591: 'etnaḥta', 0x592: 'segol', 0x593: 'shalshelet', 0x594: 'zaqef qatan', 0x595: 'zaqef gadol', 0x596: 'tipḥa',
          0x597: 'revia', 0x598: 'zarqa', 0x599: 'pashta', 0x59A: 'yetiv', 0x59B: 'tevir', 0x59C: 'geresh', 0x59D: 'geresh muqdam',
@@ -222,15 +223,15 @@ def letter(ch=' ', **k):
 def tidy(chars):
     """Normalise spacing. Returns letters and a list of what was changed."""
     text = ''.join(c[0] for c in chars)
-    notes = [(m.start(), m.end()) for m in re.finditer(r'\[\s*end (?:of )?aliyah\s*\]', text, re.I)]
+    asides = [(m.start(), m.end()) for m in re.finditer(r'\[\s*end (?:(?:of )?aliyah|sepher melody)\s*\]', text, re.I)]
     out, changes = [], []
     for i, (c, st, mk) in enumerate(chars):
-        if c == '\xad':
+        if c == '\xad' or st.get('drop') or c in notes.ARROWS:
             continue
         c = {'\t': ' ', '\xa0': ' ', '|': '׀'}.get(c, c)            # Len sometimes typed the paseq
-        note = any(a <= i < b for a, b in notes)
+        note = any(a <= i < b for a, b in asides)
         c = c.upper() if st['caps'] and c.isalpha() else c
-        d = letter(c, marks=list(mk), it=st['italic'] and c != ' ', note=note, opt=st['grey'] and not note and c not in '[]* ')
+        d = letter(c, foot=st.get('foot'), marks=list(mk), it=st['italic'] and c != ' ', note=note, opt=st['grey'] and not note and c not in '[]* ')
         prev = out[-1]['ch'] if out else ' '
         if c == ' ' and prev == ' ':
             continue
@@ -254,7 +255,7 @@ def tidy(chars):
     return out, changes
 
 
-def match(chars, words, footnotes):
+def match(chars, words):
     r, changes = tidy(chars)
     marks = [(i, m) for i, d in enumerate(r) for m in d['marks']]
     heb = hebrew_marks(words)
@@ -294,8 +295,6 @@ def match(chars, words, footnotes):
         new[i].append(cp)
     for i, d in enumerate(r):
         d['marks'] = new.get(i, [])
-        if d['ch'] == '*':
-            d['foot'] = footnotes.pop(0) if footnotes else '(note not found)'
     for i in sorted(bars, reverse=True):                 # paseq goes in the nearer gap
         w = ws[where[i]] if i in where else [i]
         if len(w) > 1 and w.index(i) >= len(w) / 2:
@@ -343,9 +342,9 @@ def render(r):
 def convert(odt, content, chapter):
     verses, rows, odd = hebrew(content, chapter)
     lines, frames, problems = extract.load(odt)
+    lines, boxes, noted = notes.attach(lines, frames)
     order = list(verses)
     english, headings = split_verses(lines, order)
-    foot = [re.sub(r'^\s*\*+\s*', '', n) for _, n in frames if n.lstrip().startswith('*')]
-    result = collections.OrderedDict((k, match(c, verses[k], foot)) for k, c in english.items())
+    result = collections.OrderedDict((k, match(c, verses[k])) for k, c in english.items())
     return dict(verses=result, rows=rows, order=order, headings=headings, numbering=odd,
-                boxes=[n for _, n in frames if not n.lstrip().startswith('*')], problems=problems, absent=[k for k in order if k not in result])
+                boxes=boxes, notes=noted, problems=problems, absent=[k for k in order if k not in result])

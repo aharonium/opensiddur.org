@@ -145,7 +145,7 @@ def load(path):
             if q(s) == 'style':
                 d = {'parent': attr(s, 'parent-style-name')}
                 for c in s:
-                    for k in ('color', 'font-size', 'font-style', 'font-variant', 'vertical-rel', 'horizontal-rel'):
+                    for k in ('color', 'font-size', 'font-style', 'font-variant', 'vertical-rel', 'horizontal-rel', 'line-height'):
                         if attr(c, k):
                             d[k] = attr(c, k)
                 styles[attr(s, 'name')] = d
@@ -172,6 +172,8 @@ def load(path):
         if q(p) not in ('p', 'h') or any(q(a) in SHAPES for a in p.iterancestors()):
             continue
         para, cur, x, first = attr(p, 'style-name'), [], 0, len(lines)
+        pct = look(para, 'line-height') or '150%'
+        pitch = .192 * float(pct[:-1]) / 100 if pct.endswith('%') else .288
 
         def add(text, st):
             nonlocal cur, x
@@ -192,12 +194,14 @@ def load(path):
                     if t == 'frame':
                         note = ''.join(c.itertext()).strip()
                         if note:
-                            frames.append((len(lines), note))
+                            y = inch(attr(c, 'y') or '0in') + inch(attr(c, 'height') or attr(c, 'min-height') or '0.2in') / 2
+                            row = first + int(max(0, y) / pitch) if look(attr(c, 'style-name'), 'vertical-rel') == 'paragraph' else len(lines)
+                            frames.append((len(lines), note, row, inch(attr(c, 'x') or '0in')))
                     else:
                         s = signature(c)
                         if s in CODE:
                             sn = attr(c, 'style-name')
-                            pending.append((len(lines), first, x, CODE[s], box(c), look(sn, 'vertical-rel'), look(sn, 'horizontal-rel')))
+                            pending.append((len(lines), first, pitch, x, CODE[s], box(c), look(sn, 'vertical-rel'), look(sn, 'horizontal-rel')))
                         elif 'rectangle' not in s and 'frame' not in s:
                             problems.append(f'unknown shape {s} near “{"".join(k[0][0] for k in cur)[-30:]}”')
                 elif t == 'line-break':
@@ -207,7 +211,7 @@ def load(path):
                 elif t == 'tab':
                     add('\t', st)
                 elif t in ('note', 'annotation'):
-                    frames.append((len(lines), ' '.join(''.join(c.itertext()).split())))
+                    frames.append((len(lines), ' '.join(''.join(c.itertext()).split()), len(lines), x))
                 elif t != 'soft-page-break':
                     walk(c, style(attr(c, 'style-name'), para) if t == 'span' else st)
                 add((c.tail or '').replace('\n', ' '), st)
@@ -215,11 +219,11 @@ def load(path):
         lines.append(cur)
 
     full = [i for i, l in enumerate(lines) if any(c[0].isalpha() for c, _, _ in l)]
-    for li, first, ax, cp, (bx, y), vrel, hrel in pending:
+    for li, first, pitch, ax, cp, (bx, y), vrel, hrel in pending:
         x = bx if hrel in ('paragraph', 'paragraph-content') else ax + bx
         target = li
         if vrel in ('paragraph', 'paragraph-content'):
-            target = first + max(0, int((y - (.1 if cp in BELOW else -.06)) / .192))
+            target = first + max(0, int((y - (.1 if cp in BELOW else -.06)) / pitch))
         elif cp == 0x5BD and y > 0:
             cp = PASEQ                               # a bar at text height
         elif cp not in BELOW and y < -.1:            # anchored on one line, drawn on the next

@@ -29,10 +29,10 @@ Never write to the live site. Aharon pastes posts in himself. If he asks for a b
 - Hebrew in one column, English in the other, using the row divisions of Tzemaḥ Yoreh's colour-coded post for the same parashah.
 - Leave out Yoreh's layers and commentary, to keep his work separate. They may be added later.
 - Len's grey words are optional words that fill out the melody: `<span class="optional">`. His glosses, such as "(perhaps 100 lb.)", stay in the text the same way.
-- Only notes that Len marks with an asterisk become `[foot]…[/foot]`.
+- Len's translator's notes become `[foot]…[/foot]`. Most have an asterisk, but some are only small print at the end of a line, or a text box with an arrow (`notes.py` handles all of these). Notes must never appear in the translation. Without an asterisk the place is a best guess, listed in the report under "Notes to check": give Aharon each of those.
 - `[end aliyah]` stays where Len put it, as `<span class="instruction">`.
 - Square brackets stay: they group the English words sung to one mark.
-- Don't correct Len's wording, spelling or marks. Report egregious misspellings for review. Known: "died" for "dyed" in Exodus 26:31, 26:36, 27:16.
+- Don't correct Len's wording, spelling or marks. Report egregious misspellings for review. He corrected "died" to "dyed" in Exodus 26:31, 26:36 and 27:16 himself.
 - Credit the Hebrew to Seth (Avi) Kadish's Miqra al pi ha-Mesorah in the introduction.
 
 ## Haftarot, megillot and festival readings (Aharon, 23 December 2026)
@@ -64,6 +64,7 @@ It should name the sources that Len names in his ODT. `sources.md`, beside this 
 ## Files
 
 - `scripts/transtropilation/extract.py`: ODT to text and marks
+- `scripts/transtropilation/notes.py`: the translator's notes
 - `scripts/transtropilation/convert.py`: matching to the Hebrew, verse division, HTML
 - `scripts/transtropilation/build.py`: the command above; also repairs renamed Archive links
 - `scripts/transtropilation/build_font.py`: makes TransTrop from LatinTrop and Liberation Serif

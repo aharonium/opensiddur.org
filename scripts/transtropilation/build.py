@@ -137,6 +137,7 @@ def report(d, r, url, source, links):
     section('Fix before publishing', [f'verse {k} has no English: its number is missing or mistyped in the ODT, so its words are inside the verse before' for k in r['absent']] + r['problems'])
     section('Download links', links)
     section('Slips in the source of the Hebrew, post ' + str(source), r['numbering'])
+    section('Notes to check', r['notes'])
     section('Left out of the table: topic headings', [f'after {k}: {t}' for k, t in r['headings']])
     section('Left out of the table: text boxes', r['boxes'])
     section('Brackets that don’t pair up', [k for k, x in v.items() if any('brackets' in c for c in x['changes'])])
