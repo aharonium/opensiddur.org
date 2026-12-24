@@ -67,7 +67,7 @@ The JSON in the repo must be the latest nightly copy when `publish.py` runs, or 
 - "[end of chapter melody]" is an instruction. Qohelet repeats 12:13 at the end, as Len has it.
 - Len underlines the words that take a special melody (Esther, B'midbar, Mas'ei, the Song of the Sea): kept as `<u>`. His notes "*Special melody" become footnotes.
 - Haftarot and festival Torah readings (24 December 2026), 78 posts, in `build.py`: `PARTS` for readings the title doesn't give plainly, `FESTIVAL` for Torah readings (Hebrew and rows from the parashah posts, with the festival's own aliyot, from Len's headings), `HEADS` for headings and his remarks on who begins and ends where, `CUT` and `ENDNOTES` in `convert.py` for files that hold more than the reading. Rows of other posts: Yom Kippur (3914), Ḥabaquq (37102), Jeremiah 1 and 2 (57379).
-- Two titles are wrong: Miqets (22856) ends at 1 Kings 4:1, not 4:5; the first day of Pesaḥ (31001) has Joshua 5:2-15, not 5:1-15.
+- Aharon corrected two titles: Miqets (22856) ends at 1 Kings 4:1, and the first day of Pesaḥ (31001) has Joshua 5:2-15.
 - Write "Zion", as Len does, not the site's usual "Ẓíōn": these texts already carry many diacritics (Aharon, 23 December 2026).
 - Layout of a whole book (Aharon's model: Shir haShirim, 24 December 2026; `build.py` reproduces it exactly):
   - Each chapter opens with a row of its own: "פרק א׳" and "Chapter 1", then `&nbsp;`, then the recording. The Hebrew recording goes in the Hebrew column, the transtropilation in the other. No separate Recordings section, and no chapter number before verse 1.

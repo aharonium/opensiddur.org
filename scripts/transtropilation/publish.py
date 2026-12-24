@@ -16,6 +16,7 @@ from pathlib import Path
 import build
 
 HERE = Path(__file__).parent
+RENAMED = {22856: [('3:15-4:5', '3:15-4:1')], 31001: [('5:1-15', '5:2-15')]}      # titles corrected on 24 December 2026
 
 
 def digest(text):
@@ -28,22 +29,23 @@ def main():
     fellman, _ = build.load_posts()
     posts = HERE / 'posts'
     posts.mkdir(exist_ok=True)
-    for old in posts.glob('*.html'):
-        old.unlink()
-    manifest = {}
+    listed = posts / 'manifest.json'
+    manifest = json.loads(listed.read_text(encoding='utf-8')) if listed.exists() else {}      # earlier runs stay, so they can be restored
     for i in ids:
         text = (out / f'{i}-post.html').read_text(encoding='utf-8')
         if re.search(r'(<span class="instruction">.</span>\s*){3}', text):
             raise SystemExit(f'{i}: a heading has been split into single letters')
         (posts / f'{i}.html').write_text(text, encoding='utf-8', newline='\n')
         name = re.sub(r'^\W+|: Chantable.*', '', build.html.unescape(fellman[i]['name']))
-        manifest[i] = dict(title=name, before=digest(fellman[i]['content_raw']), after=digest(text))
-    (posts / 'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+        for old, new in RENAMED.get(i, []):
+            name = name.replace(old, new)
+        manifest[str(i)] = dict(title=name, before=digest(fellman[i]['content_raw']), after=digest(text))
+    (posts / 'manifest.json').write_text(json.dumps(dict(sorted(manifest.items())), ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     with zipfile.ZipFile(out / 'transtropilations.zip', 'w', zipfile.ZIP_DEFLATED) as z:
         z.write(HERE.parent / 'apply-transtropilations.php', 'transtropilations/apply-transtropilations.php')
         for p in sorted(posts.iterdir()):
             z.write(p, f'transtropilations/posts/{p.name}')
-    print(len(ids), 'posts')
+    print(len(ids), 'posts,', len(manifest), 'on the list')
 
 
 if __name__ == '__main__':
