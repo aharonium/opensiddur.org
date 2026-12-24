@@ -56,7 +56,11 @@ Never write to the live site. Aharon pastes posts in himself. If he asks for a b
 - Layout of a whole book (Aharon's model: Shir haShirim, 24 December 2026; `build.py` reproduces it exactly):
   - Each chapter opens with a row of its own: "פרק א׳" and "Chapter 1", then `&nbsp;`, then the recording. The Hebrew recording goes in the Hebrew column, the transtropilation in the other. No separate Recordings section, and no chapter number before verse 1.
   - Rut's recordings hold both languages and are in the transtropilation column. Eikhah has English only; Jonah has none, so its chapter rows have headings only. Qohelet's Hebrew recordings were at the Archive but not in the old post.
-  - Parashot and haftarot keep their Recordings section for now: ask Aharon where theirs should go.
+- Recordings in parashot and haftarot (Aharon, 24 December 2026; `audio.py`):
+  - A recording of the whole reading has its own row at the top of the table.
+  - A recording of a few verses has its own row just above the first of them. If that verse is inside a row, `build.py` divides the row there.
+  - The citation goes over the link: `<span class="citation">Exodus 26:1-30</span>`, `&nbsp;`, link. The Hebrew column has the Hebrew citation, and the Hebrew recording if there is a separate one. A recording in both languages goes in the transtropilation column.
+  - Then there is no Recordings section. If a recording can't be placed, the section stays and the report says why.
 - Leave two blank lines between table rows, in every post: he finds the HTML easier to read.
 - A ketiv/qere is written `[ketiv] qere`, as elsewhere on the site.
 - A few readings, such as Shlaḥ (25791) and Vayishlaḥ (28445), have no break in the edition and make a single row.
@@ -87,6 +91,7 @@ It should name the sources that Len names in his ODT. `sources.md`, beside this 
 - `scripts/transtropilation/notes.py`: the translator's notes
 - `scripts/transtropilation/convert.py`: matching to the Hebrew, verse division, HTML
 - `scripts/transtropilation/mam.py`: Hebrew and paragraph breaks from Miqra al pi ha-Mesorah
+- `scripts/transtropilation/audio.py`: where recordings go in parashot and haftarot
 - `scripts/transtropilation/rows.py`: row breaks for the megillot
 - `scripts/transtropilation/lamentations.py`: chapter 3 of Eikhah
 - `scripts/transtropilation/build.py`: the command above; also repairs renamed Archive links

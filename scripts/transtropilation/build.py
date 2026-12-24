@@ -22,6 +22,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
+import audio as readings
 import convert
 import mam
 import rows
@@ -160,12 +161,43 @@ def chapter_row(c, audio):
     return row(f'<div class="liturgy" lang="heb-Hebr">\n{cell("פרק " + n, "Hebrew")}\n</div>', cell(f'Chapter {c}', 'English'))
 
 
-def table(r, post=None, audio=None):
+def recording_row(english, hebrew, urls):
+    """The recording of some verses, under its citation."""
+    def cell(citation, language):
+        return f'<span class="citation">{citation}</span>' + (f'\n&nbsp;\n{urls[language]}' if language in urls else '')
+    return row(f'<div class="liturgy" lang="heb-Hebr">\n{cell(hebrew, "Hebrew")}\n</div>', cell(english, 'English'))
+
+
+def start_rows(rows, starts):
+    """Divide a row wherever one of these verses is inside it."""
+    out = []
+    for heb, keys in rows:
+        cuts = [n for n, k in enumerate(keys) if n and k in starts]
+        if cuts:
+            m = re.fullmatch(r'(<div[^>]*>\s*)(.*?)(\s*</div>)', heb, re.S)
+            at = [x.start() for x in re.finditer(r'(?:<mark>[^<]*</mark>\s*)?(?:[א-ת״׳]{1,4} )?<sup>', m[2])]
+            if len(at) != len(keys):
+                raise ValueError(f'can’t divide the row that begins at {keys[0]}')
+            for a, b in zip([0] + cuts, cuts + [len(keys)]):
+                part = m[2][at[a] if a else 0:at[b] if b < len(keys) else None].strip()
+                if len(re.findall(r'<(?!br|/)', part)) != part.count('</'):
+                    raise ValueError(f'the row that begins at {keys[0]} can’t be divided at {keys[a]} without breaking a tag')
+                out.append((m[1] + part + m[3], keys[a:b]))
+        else:
+            out.append((heb, keys))
+    return out
+
+
+def table(r, post=None, audio=None, passages=()):
     """audio: recordings() for a whole book, whose chapters then have rows of their own; None for a parashah or haftarah."""
     out = ['<table style="margin-left: auto; margin-right: auto;" class="draggable toggleable-table">',
            '<thead><tr><th style="text-align: right;">Source (Hebrew)</th><th style="text-align: left;">Transtropilation (English)</th></tr></thead>', '<tbody>']
     chapter, body = None, []
-    for heb, keys in r['rows']:
+    above = collections.defaultdict(list)
+    for verse, *rest in passages:
+        above[verse].append(recording_row(*rest))
+    for heb, keys in start_rows(r['rows'], above):
+        body += above[keys[0]]
         cells = []
         for k in keys:
             divided = rows.DIVIDED.get((post, k.rstrip('b')))
@@ -193,9 +225,14 @@ def compose(content, r, post):
         audio = recordings(p['other'].get('Recordings', ''), post)
         if audio or not re.search('https?:', p['other'].get('Recordings', '')):
             p['other'].pop('Recordings', None)
+    passages, name = [], next((n for n in p['other'] if n.startswith('Recording')), None)
+    if post not in mam.WHOLE and name:
+        passages, r['audio'] = readings.find(p['other'][name], r['order'])
+        if passages:
+            del p['other'][name]
     p['intro'] = name_sources(p['intro'], post)
     intro = p['intro'] if 'Miqra al pi ha-Mesorah' in p['intro'] else p['intro'] + ('\n\n' if '\n\n' in p['intro'] else ' ') + CREDIT
-    out = [f'<div class="english" lang="eng-Latn" style="font-size: 1.2em;">\n{intro}\n</div>', '<hr />', table(r, post, audio), '<hr />']
+    out = [f'<div class="english" lang="eng-Latn" style="font-size: 1.2em;">\n{intro}\n</div>', '<hr />', table(r, post, audio, passages or ()), '<hr />']
     names = sorted(p['other'], key=lambda n: ('record' not in n.lower(), 'source' not in n.lower()))
     out += [f"<h3>{n}</h3>\n\n{p['other'][n]}" for n in names]
     if p.get('downloads'):
@@ -216,6 +253,7 @@ def report(d, r, url, source, links):
         if items:
             out.extend(['', f'## {title}', ''] + [f'- {i}' for i in items])
     section('Fix before publishing', [f'verse {k} has no English: its number is missing or mistyped in the ODT, so its words are inside the verse before' for k in r['absent']] + r['problems'])
+    section('Recordings to check', r.get('audio', []))
     section('Download links', links)
     section('Slips in the source of the Hebrew, ' + source, r['numbering'])
     section('Notes added where Len’s trōp differs from the Hebrew', [f"{k}: " + re.sub('<.*?>', '', convert.difference(x['differs'])[6:-7]) for k, x in v.items() if x['differs']])
