@@ -57,10 +57,11 @@ Never write to the live site. Aharon pastes posts in himself. If he asks for a b
   - Each chapter opens with a row of its own: "פרק א׳" and "Chapter 1", then `&nbsp;`, then the recording. The Hebrew recording goes in the Hebrew column, the transtropilation in the other. No separate Recordings section, and no chapter number before verse 1.
   - Rut's recordings hold both languages and are in the transtropilation column. Eikhah has English only; Jonah has none, so its chapter rows have headings only. Qohelet's Hebrew recordings were at the Archive but not in the old post.
 - Recordings in parashot and haftarot (Aharon, 24 December 2026; `audio.py`):
-  - A recording of the whole reading has its own row at the top of the table.
-  - A recording of a few verses has its own row just above the first of them. If that verse is inside a row, `build.py` divides the row there.
-  - The citation goes over the link: `<span class="citation">Exodus 26:1-30</span>`, `&nbsp;`, link. The Hebrew column has the Hebrew citation, and the Hebrew recording if there is a separate one. A recording in both languages goes in the transtropilation column.
-  - Then there is no Recordings section. If a recording can't be placed, the section stays and the report says why.
+  - A recording of the whole reading has its own row at the top of the table: only the link, no citation.
+  - A recording of a few verses has its own row just above the first of them, dividing a row if need be: `<span class="citation">Exodus 26:1-30</span>` and the link on the next line, with no `&nbsp;` between.
+  - A column with no recording is left empty, without a citation. Hebrew recordings go in the Hebrew column. One in both languages goes in the transtropilation column.
+  - If the Hebrew and the English are recorded separately and there is also a recording that mixes them (Shlaḥ, 25788), the mixed one stays in a Recordings section below the table.
+- Where the introduction has Len speaking in the first person, quote him: a new paragraph, `Len writes, “This translation is based on … Jonah.”`, then the credit for the Hebrew. Leave out "also my source for topic headings". `quote_len()` in `build.py` does this. Don't quote sentences we wrote from `sources.md`.
 - Leave two blank lines between table rows, in every post: he finds the HTML easier to read.
 - A ketiv/qere is written `[ketiv] qere`, as elsewhere on the site.
 - A few readings, such as Shlaḥ (25791) and Vayishlaḥ (28445), have no break in the edition and make a single row.

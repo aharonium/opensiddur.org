@@ -125,6 +125,18 @@ def name_sources(intro, post):
     return intro
 
 
+def quote_len(intro):
+    """Give Len's own words, where he says "I" or "my", as a quotation (Aharon, 24 December 2026)."""
+    m = re.search(r'\s*(This translation is based on the following translations:.*?\bI also use\b.*?Jonah</em>\.)', intro, re.S)
+    if m:
+        words = m[1].replace(', also my source for topic headings', '')          # the headings aren't in the table
+        return f'{intro[:m.start()]}\n\nLen writes, “{words}”{intro[m.end():]}'
+    m = re.search(r'\n\n(The goal was to create an English reading.*third melody\.)', intro, re.S)                # Eikhah
+    if m:
+        return f'{intro[:m.start()]}\n\nLen writes:\n\n<blockquote>{m[1]}</blockquote>{intro[m.end():]}'
+    return intro
+
+
 def halves(chars, opening):
     """Divide a verse where the English words "opening" begin."""
     text = ''.join(c['ch'] if len(c['ch']) == 1 and not c['foot'] else '\x00' for c in chars)
@@ -162,9 +174,9 @@ def chapter_row(c, audio):
 
 
 def recording_row(english, hebrew, urls):
-    """The recording of some verses, under its citation."""
+    """A recording, under the citation of its verses if it has one. A column without a recording is empty."""
     def cell(citation, language):
-        return f'<span class="citation">{citation}</span>' + (f'\n&nbsp;\n{urls[language]}' if language in urls else '')
+        return (f'<span class="citation">{citation}</span>\n' if citation else '') + urls[language] if language in urls else ''
     return row(f'<div class="liturgy" lang="heb-Hebr">\n{cell(hebrew, "Hebrew")}\n</div>', cell(english, 'English'))
 
 
@@ -227,11 +239,12 @@ def compose(content, r, post):
             p['other'].pop('Recordings', None)
     passages, name = [], next((n for n in p['other'] if n.startswith('Recording')), None)
     if post not in mam.WHOLE and name:
-        passages, r['audio'] = readings.find(p['other'][name], r['order'])
-        if passages:
+        passages, stay, r['audio'] = readings.find(p['other'][name], r['order'])
+        p['other'][name] = '\n\n'.join(stay)
+        if not stay:
             del p['other'][name]
-    p['intro'] = name_sources(p['intro'], post)
-    intro = p['intro'] if 'Miqra al pi ha-Mesorah' in p['intro'] else p['intro'] + ('\n\n' if '\n\n' in p['intro'] else ' ') + CREDIT
+    p['intro'] = quote_len(name_sources(p['intro'], post))
+    intro = p['intro'] if 'Miqra al pi ha-Mesorah' in p['intro'] else p['intro'] + ('\n\n' if '\n\n' in p['intro'] and 'Len writes, ' not in p['intro'] else ' ') + CREDIT
     out = [f'<div class="english" lang="eng-Latn" style="font-size: 1.2em;">\n{intro}\n</div>', '<hr />', table(r, post, audio, passages or ()), '<hr />']
     names = sorted(p['other'], key=lambda n: ('record' not in n.lower(), 'source' not in n.lower()))
     out += [f"<h3>{n}</h3>\n\n{p['other'][n]}" for n in names]

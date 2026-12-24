@@ -1,8 +1,10 @@
 """Recordings of a parashah or haftarah: which verses each covers, in which language.
 
-A recording has a row of its own above the verse where it starts, with the
-citation over the player. One that covers the whole reading is therefore the
-first row of the table (Aharon, 24 December 2026).
+A recording has a row of its own above the verse where it starts. One of a few
+verses has its citation over the link; one of the whole reading has none, since its
+place at the top of the table says so. A column without a recording stays empty.
+Where Hebrew and English are recorded separately, a further recording that mixes
+the two stays in the Recordings section (Aharon, 24 December 2026).
 """
 import re
 import urllib.parse
@@ -39,31 +41,45 @@ def cite(book, start, end):
 
 
 def find(text, order):
-    """[(verse, english citation, hebrew citation, {'Hebrew': url, 'English': url})], and what to check.
+    """Where each recording goes: (rows, what stays in the section, what to check).
 
-    order: the verses of the reading, as '26:1'. Returns None if some recording can't be placed."""
-    known, found, check, extra = [tuple(map(int, k.split(':'))) for k in order], {}, [], {}
+    order: the verses of the reading, as '26:1'.
+    A row: (verse, english citation, hebrew citation, {'Hebrew': url, 'English': url}); no citations if it is the whole reading."""
+    known, found, check, extra, whole = [tuple(map(int, k.split(':'))) for k in order], {}, [], {}, set()
     fits = lambda r: r and r[1] in known and r[2] in known and known.index(r[1]) <= known.index(r[2])
+    items = []
     for m in re.finditer(r'([^\n]*)\n?\s*(https?://[^\s"<]+\.mp3)', text.replace('\r', '')):
         label, name = re.sub('<[^>]*>', '', m[1]).strip(), urllib.parse.unquote(m[2]).split('/')[-1]
+        words = label + ' ' + name
+        both = 'Hebrew' in words and 'English' in words and not re.search(r'\((?:Hebrew|English)\)', words)
+        items.append((m, label, name, 'both' if both else 'Hebrew' if re.search(r'\(Hebrew\)', words) else 'English'))
+    apart = {'Hebrew', 'English'} <= {x[3] for x in items}
+    stay = [x[0][0].strip() for x in items if apart and x[3] == 'both']
+    for m, label, name, language in items:
         a, b = verses(label), verses(name)
         if a and b and a != b:
             check.append(f'the label says {cite(*a)[0]}, the file name {cite(*b)[0]}')
-        r = next((x for x in (a, b) if fits(x)), None)
+        if apart and language == 'both':
+            continue
+        r, language = next((x for x in (a, b) if fits(x)), None), language.replace('both', 'English')
         if not r:
-            return None, check + [f'can’t place “{name}”']
-        words = label + ' ' + name
-        language = 'Hebrew' if 'Hebrew' in words and 'English' not in words else 'English'
-        if re.search(r'\(English\)', words) or not re.search('Hebrew|English', words):
-            language = 'English'
+            return [], [text], check + [f'can’t place “{name}”']
         if language in found.get(r, {}):
-            return None, check + [f'two recordings of {cite(*r)[0]}']
+            return [], [text], check + [f'two recordings of {cite(*r)[0]}']
         found.setdefault(r, {})[language] = m[2]
         jump = re.search(r'\d, (\d+)v(\d+)-(\d+)\)', name)            # "Isaiah 27v6-28v13, 29v22-23"
         title = re.search(r'\((?!Hebrew|English)[^)]*\)', label)       # "(Shirat ha-Yam :: the Song of the Sea)"
+        end = r[2]
         if jump:
             c, v, w = map(int, jump.groups())
+            end = c, w
             extra[r] = f', {c}:{v}-{w}', f', {mam.numeral(c)}:{mam.numeral(v)}-{mam.numeral(w)}'
         elif title:
             extra[r] = ' ' + title[0], ''
-    return [(f'{r[1][0]}:{r[1][1]}', *(a + b for a, b in zip(cite(*r), extra.get(r, ('', '')))), urls) for r, urls in sorted(found.items(), key=lambda x: known.index(x[0][1]))], check
+        if (r[1], end) == (known[0], known[-1]):
+            whole.add(r)
+    rows = []
+    for r, urls in sorted(found.items(), key=lambda x: known.index(x[0][1])):
+        cited = ('', '') if r in whole else tuple(x + y for x, y in zip(cite(*r), extra.get(r, ('', ''))))
+        rows.append((f'{r[1][0]}:{r[1][1]}', *cited, urls))
+    return rows, stay, check

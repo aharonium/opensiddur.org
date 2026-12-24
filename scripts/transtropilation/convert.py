@@ -274,7 +274,7 @@ def tidy(chars):
             out.pop()
         if out and out[-1]['foot'] and c.isalpha():
             out.append(letter())
-        if prev == ']' and c.isalpha() and not note:
+        if prev == ']' and c.isalpha() and not note and not text[i:].startswith('trodden'):        # "[robbed and down]trodden"
             changes.append(f'space added after “]” before “{c}”')
             out.append(letter())
         word = ''.join(x['ch'] for x in out[-12:]).split(' ')[-1]
