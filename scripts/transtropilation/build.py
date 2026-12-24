@@ -13,6 +13,7 @@ Hebrew from and has not been converted yet. Nothing is sent to the site.
 """
 import argparse
 import base64
+import collections
 import html
 import json
 import re
@@ -21,7 +22,10 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
+import audio as readings
 import convert
+import mam
+import rows
 
 REPO = Path(__file__).resolve().parents[2]
 CREDIT = 'The Hebrew text is from Rabbi Dr. Seth (Avi) Kadish\'s <em><a href="/?p=7610">Miqra al pi ha-Mesorah</a></em>.'
@@ -68,6 +72,9 @@ def archive_files(item, cache={}):
 def repair_links(content):
     """Point Archive download links at files that exist. Returns content, notes."""
     notes = []
+    if 'QoheletChapter9english' in content:                  # the file is numbered 09
+        content = content.replace('QoheletChapter9english', 'QoheletChapter09english')
+        notes.append('recording of Qohelet 9: link repaired')
     for url in dict.fromkeys(re.findall(r'href="(https?://archive\.org/download/[^"]+\.(?:odt|pdf))"', content)):
         item, name = urllib.parse.unquote(html.unescape(url)).split('/download/', 1)[1].split('/', 1)
         files = archive_files(item)
@@ -86,6 +93,10 @@ def repair_links(content):
 def sections(content):
     """Pull the reusable parts out of an unconverted post."""
     parts, rest = {}, content.replace('\r\n', '\n')
+    m = re.search(r'(<h3>Recordings</h3>.*?)<hr\s*/?>\s*<div class="english"[^>]*>(.*?)</div>\s*<table.*</table>', rest, re.S)
+    if m:                                                    # an older layout, with a plain table to replace
+        before, viewer, _ = re.split(r'(\[advanced_iframe.*?\])', rest[:m.start()], maxsplit=1, flags=re.S)
+        rest = f'{before}\n<hr />\n{m[2].strip()}\n\n<hr />\n\n{m[1]}\n<h3>Source</h3>\n\n{viewer}\n{rest[m.end():]}'
     m = re.match(r'\s*(?:<style.*?</style>\s*)?(?:<strong>)?DOWNLOADS?:?(?:</strong>)?:?(.*?)<hr\s*/?>', rest, re.S | re.I)
     if m:
         parts['downloads'], rest = m[1].strip(), rest[m.end():]
@@ -97,26 +108,144 @@ def sections(content):
     return parts
 
 
-def table(r):
+MELODIES = {31527: 'Len uses the cantillation system of Portnoy and Wolff in <em>The Art of Cantillation</em>.',
+            23716: 'This megillah is sung to the <em>trōp</em> melodies in Joshua R. Jacobson\'s <em>Chanting the Hebrew Bible</em> (1st ed. 2002), '
+                   'including special melodies for some “exceptional” verses inspired by midrash.'}        # from the head of his files
+
+
+def name_sources(intro, post):
+    """Put the sources that Len's file names (sources.md) in place of the general list."""
+    listed = (REPO / '.claude/skills/transtropilation/sources.md').read_text(encoding='utf-8')
+    m = re.search(rf'^\| {post} \|[^|]*\| (This translation[^|]*?) \|', listed, re.M)
+    at = intro.find('This translation is based on')
+    if m and at >= 0:
+        intro = intro[:at] + re.sub(r'(?:the )?(Stone Edition Tanach|Jerusalem Bible|New English Bible|New King James Bible|Living Torah)', lambda t: '<em>The ' + t[1] + '</em>', m[1])
+    if post in MELODIES:
+        intro += ' ' + MELODIES[post]
+    return intro
+
+
+def quote_len(intro):
+    """Give Len's own words, where he says "I" or "my", as a quotation (Aharon, 24 December 2026)."""
+    m = re.search(r'\s*(This translation is based on the following translations:.*?\bI also use\b.*?Jonah</em>\.)', intro, re.S)
+    if m:
+        words = m[1].replace(', also my source for topic headings', '')          # the headings aren't in the table
+        return f'{intro[:m.start()]}\n\nLen writes, “{words}”{intro[m.end():]}'
+    m = re.search(r'\n\n(The goal was to create an English reading.*third melody\.)', intro, re.S)                # Eikhah
+    if m:
+        return f'{intro[:m.start()]}\n\nLen writes:\n\n<blockquote>{m[1]}</blockquote>{intro[m.end():]}'
+    return intro
+
+
+def halves(chars, opening):
+    """Divide a verse where the English words "opening" begin."""
+    text = ''.join(c['ch'] if len(c['ch']) == 1 and not c['foot'] else '\x00' for c in chars)
+    at = text.index(opening)
+    return chars[:at], chars[at:]
+
+
+def recordings(text, post):
+    """Recordings of whole chapters: {chapter: {'Hebrew': url, 'English': url}}. One in both languages counts as English."""
+    found = collections.defaultdict(dict)
+    for url in re.findall(r'https?://[^\s"<]+\.mp3', text):
+        name = urllib.parse.unquote(url).split('/')[-1]
+        m = re.search(r'ch(?:apter|\.) ?0*(\d+)', name, re.I)
+        if not m:
+            return {}
+        found[m[1]]['English' if 'english' in name.lower() else 'Hebrew'] = url
+        if post == 21753:                                    # the Archive has the Hebrew too, never linked in the post
+            folder, file = url.rsplit('/', 1)
+            found[m[1]]['Hebrew'] = f"{folder}/{file.replace('English', 'Hebrew').replace('english', 'hebrew')}"
+    return found
+
+
+def row(hebrew, english):
+    return '\n'.join(['<tr><td style="vertical-align:top;">', hebrew + '</td>', '', '<td style="vertical-align:top;">',
+                      '<div class="english transtrop" lang="eng-Latn">', english, '</div></td></tr>'])
+
+
+def chapter_row(c, audio):
+    """A chapter's heading, with its recordings: the Hebrew above the Hebrew, the transtropilation above the English."""
+    def cell(heading, language):
+        return heading + (f'\n&nbsp;\n{audio[c][language]}' if audio.get(c, {}).get(language) else '')
+    n = mam.numeral(int(c))
+    n = n + '׳' if len(n) == 1 else f'{n[:-1]}״{n[-1]}'
+    return row(f'<div class="liturgy" lang="heb-Hebr">\n{cell("פרק " + n, "Hebrew")}\n</div>', cell(f'Chapter {c}', 'English'))
+
+
+def recording_row(english, hebrew, urls):
+    """A recording, under the citation of its verses if it has one. A column without a recording is empty."""
+    def cell(citation, language):
+        return (f'<span class="citation">{citation}</span>\n' if citation else '') + urls[language] if language in urls else ''
+    return row(f'<div class="liturgy" lang="heb-Hebr">\n{cell(hebrew, "Hebrew")}\n</div>', cell(english, 'English'))
+
+
+def start_rows(rows, starts):
+    """Divide a row wherever one of these verses is inside it."""
+    out = []
+    for heb, keys in rows:
+        cuts = [n for n, k in enumerate(keys) if n and k in starts]
+        if cuts:
+            m = re.fullmatch(r'(<div[^>]*>\s*)(.*?)(\s*</div>)', heb, re.S)
+            at = [x.start() for x in re.finditer(r'(?:<mark>[^<]*</mark>\s*)?(?:[א-ת״׳]{1,4} )?<sup>', m[2])]
+            if len(at) != len(keys):
+                raise ValueError(f'can’t divide the row that begins at {keys[0]}')
+            for a, b in zip([0] + cuts, cuts + [len(keys)]):
+                part = m[2][at[a] if a else 0:at[b] if b < len(keys) else None].strip()
+                if len(re.findall(r'<(?!br|/)', part)) != part.count('</'):
+                    raise ValueError(f'the row that begins at {keys[0]} can’t be divided at {keys[a]} without breaking a tag')
+                out.append((m[1] + part + m[3], keys[a:b]))
+        else:
+            out.append((heb, keys))
+    return out
+
+
+def table(r, post=None, audio=None, passages=()):
+    """audio: recordings() for a whole book, whose chapters then have rows of their own; None for a parashah or haftarah."""
     out = ['<table style="margin-left: auto; margin-right: auto;" class="draggable toggleable-table">',
            '<thead><tr><th style="text-align: right;">Source (Hebrew)</th><th style="text-align: left;">Transtropilation (English)</th></tr></thead>', '<tbody>']
-    chapter = None
-    for heb, keys in r['rows']:
+    chapter, body = None, []
+    above = collections.defaultdict(list)
+    for verse, *rest in passages:
+        above[verse].append(recording_row(*rest))
+    for heb, keys in start_rows(r['rows'], above):
+        body += above[keys[0]]
         cells = []
         for k in keys:
-            if k in r['verses']:
-                c, v = k.split(':')
-                cells.append((f'{c} ' if c != chapter else '') + f"<sup>{v}</sup>&nbsp;{convert.render(r['verses'][k]['chars'])}")
+            divided = rows.DIVIDED.get((post, k.rstrip('b')))
+            if k[-1] == 'b':
+                cells.append(convert.render(halves(r['verses'][k[:-1]]['chars'], divided[1])[1]).removeprefix('<br />\n'))
+            elif k in r['verses']:
+                chars = r['verses'][k]['chars']
+                chars = halves(chars, divided[1])[0] if divided else chars
+                c, v = k.rstrip('*').split(':')
+                lead = ''.join(convert.SPEAKER.format(n) for n in r['verses'][k].get('lead', []))
+                cells.append((lead if cells else lead.removeprefix('<br />\n')) + (f'{c} ' if c != chapter and audio is None else '') + f"<sup>{v}</sup>&nbsp;{convert.render(chars)}")
                 chapter = c
-        out += ['<tr><td style="vertical-align:top;">', heb + '</td>', '', '<td style="vertical-align:top;">',
-                '<div class="english transtrop" lang="eng-Latn">', ' '.join(cells), '</div></td></tr>', '']
-    return '\n'.join(out + ['</tbody></table>'])
+        first = keys[0].rstrip('*b').split(':')
+        if audio is not None:
+            heb = re.sub(r'(^|\n)[א-ת״׳]+ (?=<sup>)', r'\1', heb)
+            if first[1] == '1' and keys[0][-1] != 'b':
+                body.append(chapter_row(first[0], audio))
+        body.append(row(heb, ' '.join(cells)))
+    return '\n'.join(out) + '\n' + '\n\n\n'.join(body) + '\n</tbody></table>'
 
 
-def compose(content, r):
-    p = sections(content)
-    intro = p['intro'] if 'Miqra al pi ha-Mesorah' in p['intro'] else p['intro'] + ' ' + CREDIT
-    out = [f'<div class="english" lang="eng-Latn" style="font-size: 1.2em;">\n{intro}\n</div>', '<hr />', table(r), '<hr />']
+def compose(content, r, post):
+    p, audio = sections(content), None
+    if post in mam.WHOLE:
+        audio = recordings(p['other'].get('Recordings', ''), post)
+        if audio or not re.search('https?:', p['other'].get('Recordings', '')):
+            p['other'].pop('Recordings', None)
+    passages, name = [], next((n for n in p['other'] if n.startswith('Recording')), None)
+    if post not in mam.WHOLE and name:
+        passages, stay, r['audio'] = readings.find(p['other'][name], r['order'])
+        p['other'][name] = '\n\n'.join(stay)
+        if not stay:
+            del p['other'][name]
+    p['intro'] = quote_len(name_sources(p['intro'], post))
+    intro = p['intro'] if 'Miqra al pi ha-Mesorah' in p['intro'] else p['intro'] + ('\n\n' if '\n\n' in p['intro'] and 'Len writes, ' not in p['intro'] else ' ') + CREDIT
+    out = [f'<div class="english" lang="eng-Latn" style="font-size: 1.2em;">\n{intro}\n</div>', '<hr />', table(r, post, audio, passages or ()), '<hr />']
     names = sorted(p['other'], key=lambda n: ('record' not in n.lower(), 'source' not in n.lower()))
     out += [f"<h3>{n}</h3>\n\n{p['other'][n]}" for n in names]
     if p.get('downloads'):
@@ -127,21 +256,28 @@ def compose(content, r):
 def report(d, r, url, source, links):
     v = r['verses']
     ok = sum(not (x['missing'] or x['extra']) for x in v.values())
-    out = [f"# {d['name']}", '', f"Post {d['post_id']}. Hebrew and rows from post {source}. ODT: {html.unescape(url)}", '',
+    bare = [k for k, x in v.items() if not x['english']]
+    out = [f"# {d['name']}", '', f"Post {d['post_id']}. Hebrew and rows from {source}. ODT: {html.unescape(url)}", '',
            f"- {len(v)} of {len(r['order'])} verses found; {ok} match the Hebrew mark for mark",
+           *([f'- {len(bare)} verses have no marks in Len’s file: {bare[0]} to {bare[-1]}'] if bare else []),
            f"- Marks: {sum(x['english'] for x in v.values())} in the English, {sum(x['hebrew'] for x in v.values())} in the Hebrew"]
 
     def section(title, items):
         if items:
             out.extend(['', f'## {title}', ''] + [f'- {i}' for i in items])
     section('Fix before publishing', [f'verse {k} has no English: its number is missing or mistyped in the ODT, so its words are inside the verse before' for k in r['absent']] + r['problems'])
+    section('Recordings to check', r.get('audio', []))
     section('Download links', links)
-    section('Slips in the source of the Hebrew, post ' + str(source), r['numbering'])
+    section('Slips in the source of the Hebrew, ' + source, r['numbering'])
+    section('Notes added where Len’s trōp differs from the Hebrew', [f"{k}: " + re.sub('<.*?>', '', convert.difference(x['differs'])[6:-7]) for k, x in v.items() if x['differs']])
+    section('Notes to check', r['notes'])
     section('Left out of the table: topic headings', [f'after {k}: {t}' for k, t in r['headings']])
+    section('Speakers and melodies, shown as instructions', [f'before {k}: {n}' for k, n in r['speakers']])
     section('Left out of the table: text boxes', r['boxes'])
     section('Brackets that don’t pair up', [k for k, x in v.items() if any('brackets' in c for c in x['changes'])])
+    section('Stray marks left out', r['strays'])
     section('Spacing changed', [f"{k}: {'; '.join(c for c in x['changes'] if 'brackets' not in c)}" for k, x in v.items() if any('brackets' not in c for c in x['changes'])])
-    rows = [f"| {k} | {', '.join(f'{a} {b}' for a, b in x['missing']) or '–'} | {', '.join(x['extra']) or '–'} |" for k, x in v.items() if x['missing'] or x['extra']]
+    rows = [f"| {k} | {', '.join(f'{a} {b}' for a, b in x['missing']) or '–'} | {', '.join(x['extra']) or '–'} |" for k, x in v.items() if x['english'] and (x['missing'] or x['extra'])]
     if rows:
         out += ['', '## Marks that don’t pair with the Hebrew', '', 'Usually Len’s own choice or a gloss with its own marks. Kept as he placed them.', '',
                 '| Verse | Hebrew mark with no match | Len’s mark with no match |', '|---|---|---|'] + rows
@@ -153,11 +289,42 @@ def preview(d, body):
         return base64.b64encode((REPO / f'fonts/{name}/{name}.woff2').read_bytes()).decode()
     body = re.sub(r'\[foot\](.*?)\[/foot\]', lambda m: f'<sup title="{html.escape(re.sub("<.*?>", "", m[1]))}">*</sup>', body, flags=re.S)
     body = re.sub(r'\[advanced_iframe.*?\]', '<p>(embedded viewer)</p>', body, flags=re.S)
+    body = re.sub(r'(?m)^(https?://\S+\.mp3)$', r'<audio controls src="\1"></audio>', body)
     return f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(d['name'])}</title><style>
 @font-face{{font-family:TransTrop;src:url(data:font/woff2;base64,{font('TransTrop')})}}@font-face{{font-family:Shofar;src:url(data:font/woff2;base64,{font('Shofar')})}}
 body{{max-width:1150px;margin:0 auto;padding:20px;font:16px/1.5 serif}}td{{width:50%;padding:0 12px;border-top:1px solid #ddd}}
-.liturgy{{font-family:Shofar;direction:rtl;text-align:right;font-size:1.5em;line-height:1.5}}.transtrop{{font-family:TransTrop;font-size:1.4em;line-height:2}}
-.optional{{color:#5f5f5f}}.instruction{{font-size:.7em;background:#f4efdc}}sup{{line-height:0}}</style></head><body><h1>{html.escape(d['name'])}</h1>{body}</body></html>'''
+.liturgy,.transtrop{{font-size:1.5em;line-height:2em;margin-top:28px}}.liturgy{{font-family:Shofar;direction:rtl;text-align:justify}}.transtrop{{font-family:TransTrop}}
+.transtrop u{{text-underline-offset:.4em;text-decoration-thickness:1px}}.optional{{color:#5f5f5f}}.instruction{{font-size:.7em;background:#f4efdc}}sup{{line-height:0}}</style></head><body><h1>{html.escape(d['name'])}</h1>{body}</body></html>'''
+
+
+def ranges(name):
+    """'(1 Kings 8:54-9:1)' -> '1 Kings', [((8, 54), (9, 1))]. Only plain references are understood."""
+    names = {'Ovadiah': 'Obadiah', 'Zekharyah': 'Zechariah', 'Hoshea': 'Hosea', 'Malakhi': 'Malachi', 'Mikhah': 'Micah', 'Ḥabaquq': 'Habakkuk'}
+    m = re.search(r'\((?:[^():]*?[:,] )?((?:[12] )?[^\W\d]+) (\d+:\d[^()\[\]]*)\)', name)
+    if not m or names.get(m[1], m[1]) not in mam.BOOKS:
+        raise ValueError('the reference in the title isn’t one that build.py understands')
+    out, c = [], None
+    for part in re.split(r'\s*(?:&|[,;]?\s+and\s|,|;)\s*', m[2]):
+        p = re.fullmatch(r'(?:(\d+):)?(\d+)(?:[-–](?:(\d+):)?(\d+))?', part.strip())
+        if part.strip() and not p:
+            raise ValueError(f'can’t read “{part}” in the title')
+        if p:
+            c = int(p[1] or c)
+            first = c, int(p[2])
+            c = int(p[3] or c)
+            out.append((first, (c, int(p[4] or p[2]))))
+    return names.get(m[1], m[1]), out
+
+
+def hebrew_source(d, layered, cache):
+    m = is_parashah(d)
+    if m:
+        if m.groups() not in layered:
+            raise ValueError('no colour-coded parashah post to take the Hebrew from')
+        p = layered[m.groups()]
+        return convert.hebrew(p['content_raw'], int(m[2])), f"post {p['post_id']}"
+    book, parts = (mam.WHOLE[d['post_id']], None) if d['post_id'] in mam.WHOLE else ranges(d['name'])
+    return mam.reading(book, parts, cache, d['post_id']), 'Miqra al pi ha-Mesorah'
 
 
 def main():
@@ -177,9 +344,7 @@ def main():
                 raise ValueError('not one of Len Fellman’s transtropilation posts')
             if 'transtrop"' in d['content_raw']:
                 raise ValueError('already converted')
-            m = is_parashah(d)
-            if not m or m.groups() not in layered:
-                raise ValueError('no colour-coded parashah post to take the Hebrew from')
+            source, credit = hebrew_source(d, layered, o.out)
             content, fixed = repair_links(d['content_raw'])
             broken = [n.split('“')[1][:-1] for n in fixed if n.startswith('BROKEN')]
             links = [u for u in dict.fromkeys(re.findall(r'href="([^"]+\.odt)"', content))
@@ -187,16 +352,16 @@ def main():
             if not links and not o.odt:
                 raise ValueError('no working ODT link')
             links.sort(key=lambda u: 'english only' not in urllib.parse.unquote(u).lower())
-            url, src = links[0] if links else '(given by hand)', layered[m.groups()]
+            url = links[0] if links else '(given by hand)'
             try:
                 odt = o.odt or fetch(url, o.out / f'{i}.odt')
             except urllib.error.HTTPError as e:
                 raise ValueError(f'the ODT link is broken ({e.code}): {html.unescape(url)}')
-            r = convert.convert(odt, src['content_raw'], int(m[2]))
-            body = compose(content, r)
+            r = convert.convert(odt, source)
+            body = compose(content, r, i)
             (o.out / f'{i}-post.html').write_text(body, encoding='utf-8')
             (o.out / f'{i}-preview.html').write_text(preview(d, body), encoding='utf-8')
-            (o.out / f'{i}-report.md').write_text(report(d, r, url, src['post_id'], fixed), encoding='utf-8')
+            (o.out / f'{i}-report.md').write_text(report(d, r, url, credit, fixed), encoding='utf-8')
             ok = sum(not (x['missing'] or x['extra']) for x in r['verses'].values())
             print(f"{i}  {len(r['verses'])}/{len(r['order'])} verses, {ok} exact  {d['name'][2:70]}")
         except (ValueError, OSError) as e:

@@ -3,6 +3,8 @@ import re
 import html
 import collections
 import extract
+import lamentations
+import notes
 
 NAMES = {0x591: 'etnaḥta', 0x592: 'segol', 0x593: 'shalshelet', 0x594: 'zaqef qatan', 0x595: 'zaqef gadol', 0x596: 'tipḥa',
          0x597: 'revia', 0x598: 'zarqa', 0x599: 'pashta', 0x59A: 'yetiv', 0x59B: 'tevir', 0x59C: 'geresh', 0x59D: 'geresh muqdam',
@@ -11,7 +13,7 @@ NAMES = {0x591: 'etnaḥta', 0x592: 'segol', 0x593: 'shalshelet', 0x594: 'zaqef 
          0x5AA: 'yeraḥ ben yomo', 0x5AE: 'zarqa', 0x5BD: 'silluq', 0x5C0: 'paseq'}
 SAME = {0x5A8: 0x599, 0x59A: 0x5A4, 0x598: 0x5AE, 0x59D: 0x59C}   # accents Len draws alike
 REPEATED = {0x599, 0x5AE, 0x592, 0x5A9, 0x5A0}                    # may be doubled to show the stress
-PLAIN = dict(size=12, italic=False, caps=False, grey=False)
+PLAIN = dict(size=12, italic=False, caps=False, grey=False, under=False)
 
 
 def shape(c):
@@ -161,11 +163,11 @@ def find_verses(lines, order):
     tokens = []
     for n, line in enumerate(lines):
         text = ''.join(c[0] for c in line)
-        for m in re.finditer(r'(?<![\d:.])(?:(\d+)\s?[:.]\s?)?(\d+)(?![\d:]|\s?lb|alt|-\d|\s?(?:to|–)\s?\d)', text):
+        for m in re.finditer(r'(?<![\d:.-])(?:(\d+)\s?[:.]\s?)?(\d+)(?:-\d+|\s?&\s?\d+)?(?![\d:]|\s?lb|alt|-\d|\s?(?:to|–)\s?\d)', text):
             first = not text[:m.start()].strip()
             if m[1] or first or re.search(r'[\s\],.;:?!”’a-z]$', text[:m.start()]):
-                tokens.append((n, m.start(), m.end(), m[1], m[2], 3 if m[1] and first else 2 if first or m[1] else 1))
-    keys = [k.split(':') for k in order]
+                tokens.append((n, m.start(), m.end() + len(re.match(r'(?: repeated\b)?', text[m.end():])[0]), m[1], m[2], 3 if m[1] and first else 2 if first or m[1] else 1))
+    keys = [k.rstrip('*').split(':') for k in order]        # * a verse sung again at the end
     n, m = len(keys), len(tokens)
     best = [[0] * (m + 1) for _ in range(n + 1)]
 
@@ -190,16 +192,43 @@ def find_verses(lines, order):
     return found
 
 
+LABEL = '\ufffc'
+GREEK = str.maketrans('ΑΒΔΕΗΚΛΜΝΟΡΣςΤΥ', 'ABDEHKLMNORSVTU')        # one label was typed in a Greek font
+
+
+def lift_labels(lines):
+    """Replace each speaker's name with one character that carries it."""
+    for line in lines:
+        i = 0
+        while i < len(line):
+            j = i
+            while j < len(line) and line[j][1]['size'] < 11 and not line[j][2] and (line[j][0].isupper() or line[j][0] == 'ς' or line[j][0].isspace()):
+                j += 1
+            if extract.is_label(line[i:j]):
+                name = ' '.join(''.join(c[0] for c in line[i:j]).translate(GREEK).split())
+                del line[i:j]
+                line.insert(i - 1 if i and line[i - 1][0] == '[' else i, [LABEL, {**PLAIN, 'speaker': name}, []])   # a bracket belongs to what follows
+            i += 1
+    return lines
+
+
 def split_verses(lines, order):
     body = next((n for n, l in enumerate(lines) if any(c[2] for c in l)), 0)      # below the title
     lines = lines[body:]
     found, out, headings, cur = find_verses(lines, order), collections.OrderedDict(), [], None
+    if order[0] not in [cut[2] for cuts in found.values() for cut in cuts]:           # the first verse is often left unnumbered
+        found[0] = [(0, 0, order[0])] + found.get(0, [])
     for n, line in enumerate(lines):
         text = ''.join(c[0] for c in line)
         if not text.strip():
             continue
         cuts = found.get(n, [])
         if not cuts and not any(c[2] for c in line) and any(ch.isalpha() for ch in text):
+            m = re.fullmatch(r'\s*Chapter \d+\s*(\[.*\])?\s*', text, re.I)
+            if m:
+                if m[1] and cur:                                              # "[special melody--see note below]"
+                    out[cur].append([LABEL, {**PLAIN, 'speaker': m[1]}, []])
+                continue
             if not cur or not out[cur] or any(0x5BD in c[2] for c in out[cur]):   # the last verse has ended
                 headings.append((cur, text.strip()))
                 continue
@@ -212,35 +241,44 @@ def split_verses(lines, order):
             if key:
                 cur, start = key, b
                 out[cur] = []
-    return out, headings
+    # a name at the end of a verse introduces the next one
+    lead, keys = {}, list(out)
+    for k, following in zip(keys, keys[1:]):
+        while out[k] and (out[k][-1][0] == LABEL or out[k][-1][0].isspace()):
+            c = out[k].pop()
+            if c[0] == LABEL:
+                lead.setdefault(following, []).insert(0, c[1]['speaker'])
+    return out, headings, lead
 
 
 def letter(ch=' ', **k):
-    return {**dict(ch=ch, marks=[], opt=False, it=False, note=False, foot=None), **k}
+    return {**dict(ch=ch, marks=[], under=False, opt=False, it=False, note=False, foot=None, speaker=None, differs=None), **k}
 
 
 def tidy(chars):
     """Normalise spacing. Returns letters and a list of what was changed."""
     text = ''.join(c[0] for c in chars)
-    notes = [(m.start(), m.end()) for m in re.finditer(r'\[\s*end (?:of )?aliyah\s*\]', text, re.I)]
+    asides = [(m.start(), m.end()) for m in re.finditer(r'\[\s*end (?:(?:of )?aliyah|sepher melody|melody)\s*\]|\[\s*(?:end|final)\b[^\]]*\bmelod[^\]]*\]', text, re.I)]
     out, changes = [], []
     for i, (c, st, mk) in enumerate(chars):
-        if c == '\xad':
+        if c == '\xad' or st.get('drop') or c in notes.ARROWS:
             continue
         c = {'\t': ' ', '\xa0': ' ', '|': '׀'}.get(c, c)            # Len sometimes typed the paseq
-        note = any(a <= i < b for a, b in notes)
+        note = any(a <= i < b for a, b in asides)
         c = c.upper() if st['caps'] and c.isalpha() else c
-        d = letter(c, marks=list(mk), it=st['italic'] and c != ' ', note=note, opt=st['grey'] and not note and c not in '[]* ')
+        d = letter(c, foot=st.get('foot'), speaker=st.get('speaker'), marks=list(mk), under=st['under'] and c.isalpha() and not note, it=st['italic'] and c != ' ', note=note, opt=st['grey'] and not note and c not in '[]* ')
         prev = out[-1]['ch'] if out else ' '
         if c == ' ' and prev == ' ':
             continue
         if c in ',.;:' and prev == ' ' and not note and out:
             out.pop()
-        if prev == ']' and c.isalpha() and not note:
+        if out and out[-1]['foot'] and c.isalpha():
+            out.append(letter())
+        if prev == ']' and c.isalpha() and not note and not text[i:].startswith('trodden'):        # "[robbed and down]trodden"
             changes.append(f'space added after “]” before “{c}”')
             out.append(letter())
         word = ''.join(x['ch'] for x in out[-12:]).split(' ')[-1]
-        if c == '[' and prev not in ' —–([“‘' and word != 'be':
+        if c == '[' and prev not in ' —–([“‘' + LABEL and word != 'be':
             changes.append(f'space added after “{word}”')
             out.append(letter())
         if c == ']' and note and prev == ' ':
@@ -248,13 +286,30 @@ def tidy(chars):
         out.append(d)
     while out and out[-1]['ch'] == ' ':
         out.pop()
+    words = [out[m.start():m.end()] for m in re.finditer(r'[^\W\d_]+', ''.join(x['ch'] for x in out))]
+    for before, word, after in zip([[]] + words, words, words[1:] + [[]]):     # grey that overran a phrase, or fell short, by one letter
+        grey = [x['opt'] for x in word]
+        if len(word) > 1 and (grey[0] and before and before[-1]['opt'] or grey[-1] and after and after[0]['opt']) and sum(grey) in (1, len(word) - 1):
+            for x in word:
+                x['opt'] = sum(grey) > 1 or len(word) == 2 and x['opt']
+    last = None                                                      # an underline runs on over spaces and brackets
+    for i, x in enumerate(out):
+        if x['ch'].isalpha():
+            if x['under'] and last is not None:
+                for y in out[last + 1:i]:
+                    y['under'] = not y['note'] and not y['foot']
+            last = i if x['under'] else None
+    for m in re.finditer('u+', ''.join('u' if x['under'] else '-' for x in out)):      # one word underlined is only stress
+        if not any(x['ch'] == ' ' for x in out[m.start():m.end()]):
+            for x in out[m.start():m.end()]:
+                x['under'] = False
     for a, b, c in zip(out, out[1:], out[2:]):
         if b['ch'] == ' ':
             b['opt'], b['it'] = a['opt'] and c['opt'], a['it'] and c['it']
     return out, changes
 
 
-def match(chars, words, footnotes):
+def match(chars, words):
     r, changes = tidy(chars)
     marks = [(i, m) for i, d in enumerate(r) for m in d['marks']]
     heb = hebrew_marks(words)
@@ -270,7 +325,7 @@ def match(chars, words, footnotes):
 
     def word(i):
         return ''.join(r[x]['ch'] for x in ws[where[i]]) if i in where else '?'
-    new, missing, extra, bars = collections.defaultdict(list), [], [], []
+    new, missing, extra, bars, differs = collections.defaultdict(list), [], [], [], []
     for h, e in align([m for m, _ in heb], [m for _, m in marks]):
         if e is None:
             missing.append((NAMES[heb[h][0]], words[heb[h][1]]))
@@ -281,6 +336,8 @@ def match(chars, words, footnotes):
             extra.append(f'{NAMES[m]} on “{word(i)}”')
             if h is not None:
                 missing.append((NAMES[cp], words[heb[h][1]]))
+                if extract.PASEQ not in (cp, m):
+                    differs.append((i, m, cp, words[heb[h][1]]))
             cp = m
         if cp == extract.PASEQ:
             bars.append(i)
@@ -294,8 +351,13 @@ def match(chars, words, footnotes):
         new[i].append(cp)
     for i, d in enumerate(r):
         d['marks'] = new.get(i, [])
-        if d['ch'] == '*':
-            d['foot'] = footnotes.pop(0) if footnotes else '(note not found)'
+    notable = [(m, word(j), cp, w) for j, m, cp, w in differs]
+    if differs:
+        i = max(d[0] for d in differs)
+        i = ws[where[i]][-1] if i in where else i
+        while i + 1 < len(r) and r[i + 1]['ch'] in '],.;:!?”’)':
+            i += 1
+        r[i]['differs'] = notable
     for i in sorted(bars, reverse=True):                 # paseq goes in the nearer gap
         w = ws[where[i]] if i in where else [i]
         if len(w) > 1 and w.index(i) >= len(w) / 2:
@@ -319,33 +381,81 @@ def match(chars, words, footnotes):
         bad |= depth not in (0, 1)
     if bad or depth:
         changes.append('brackets don’t pair up')
-    return dict(chars=r, missing=missing, extra=extra, changes=changes, hebrew=len(heb), english=len(marks))
+    return dict(chars=r, differs=notable, missing=missing, extra=extra, changes=changes, hebrew=len(heb), english=len(marks))
+
+
+SPEAKER = '<br />\n<span class="instruction">{}</span> '
+ARROWS = {a: b + '\ufe0e' for a, b in (('↗', '↗'), ('↘', '↘'), (lamentations.UP, '↑'))}        # as text, not as emoji
+
+
+# Where the comparison pairs the wrong words. Key: a word of the reading's first verse, and the verse.
+CORRECTED = {('קֹהֶ֣לֶת', '11:3'): [(0x5A4, 'clouds', 0x5A5, 'הֶעָבִ֥ים')],
+             ('קֹהֶ֣לֶת', '12:4'): []}                              # Len leaves out "when the sound of the mill is low"
+
+
+def difference(items):
+    """Our own note where Len's mark is not the one in the Hebrew."""
+    def both(l):
+        return ', '.join(l[:-1]) + ' and ' + l[-1] if len(l) > 1 else l[0]
+    ours = both([f'{NAMES[m]} on “{w}”' for m, w, _, _ in items])
+    theirs = both([f'{NAMES[cp]} (<span class="hebrew" lang="heb-Hebr">{h.strip("׃׀ ")}</span>)' for _, _, cp, h in items])
+    return f'[foot]Len Fellman’s trōp differs here from the masoretic Hebrew text: he has {ours}, where Miqra al pi ha-Mesorah has {theirs}.[/foot]'
 
 
 def render(r):
     """HTML for one verse: optional words > italics, aliyah notes, footnotes."""
-    out, state = '', [False] * 3
-    tags = [('<span class="instruction">', '</span>'), ('<span class="optional">', '</span>'), ('<em>', '</em>')]
+    out, state = '', [False] * 4
+    tags = [('<span class="instruction">', '</span>'), ('<u>', '</u>'), ('<span class="optional">', '</span>'), ('<em>', '</em>')]
     for d in r + [letter('')]:
-        want = [d['note'], d['opt'], d['it']]
+        want = [d['note'], d['under'], d['opt'], d['it']]
         if want != state:
-            first = next(i for i in range(3) if want[i] != state[i])
-            for i in (2, 1, 0):
+            first = next(i for i in range(4) if want[i] != state[i])
+            for i in (3, 2, 1, 0):
                 if i >= first and state[i]:
                     out, state[i] = out + tags[i][1], False
-            for i in range(3):
+            for i in range(4):
                 if want[i] and not state[i]:
                     out, state[i] = out + tags[i][0], True
-        out += f"[foot]{html.escape(d['foot'], quote=False)}[/foot]" if d['foot'] else html.escape(d['ch'], quote=False) + ''.join(map(chr, d['marks']))
+        if d['speaker']:
+            out += SPEAKER.format(d['speaker'])
+            continue
+        ch = ARROWS.get(d['ch']) or html.escape(d['ch'], quote=False)
+        out += f"[foot]{html.escape(d['foot'], quote=False)}[/foot]" if d['foot'] else ch + ''.join(map(chr, d['marks']))
+        if d['differs']:
+            out += difference(d['differs'])
     return out
 
 
-def convert(odt, content, chapter):
-    verses, rows, odd = hebrew(content, chapter)
+def spoken(name):
+    """THE DAUGHTERS OF JERUSALEM -> The Daughters of Jerusalem:"""
+    return name.replace('note below', 'note above') if name[0] == '[' else name.title().replace(' Of ', ' of ') + ':'
+
+
+def convert(odt, source):
+    """source: (verses, rows, slips), from hebrew() or mam.reading()."""
+    verses, rows, odd = source
     lines, frames, problems = extract.load(odt)
+    lines, boxes, noted = notes.attach(lines, frames)
+    lines = lift_labels(lines)
     order = list(verses)
-    english, headings = split_verses(lines, order)
-    foot = [re.sub(r'^\s*\*+\s*', '', n) for _, n in frames if n.lstrip().startswith('*')]
-    result = collections.OrderedDict((k, match(c, verses[k], foot)) for k, c in english.items())
-    return dict(verses=result, rows=rows, order=order, headings=headings, numbering=odd,
-                boxes=[n for _, n in frames if not n.lstrip().startswith('*')], problems=problems, absent=[k for k in order if k not in result])
+    if '3:66' in verses and '5:21*' in verses:
+        lines = lamentations.divide(lines, PLAIN)
+    english, headings, lead = split_verses(lines, order)
+    named = [(k, spoken(n)) for k, names in lead.items() for n in names]
+    for k, line in english.items():
+        for i in reversed([i for i, c in enumerate(line) if c[0] == LABEL]):
+            named.append((k, spoken(line[i][1]['speaker']) + ' (inside the verse)'))
+            j = i + 2 if line[i + 1:i + 2] and line[i + 1][0] == '[' else i + 1
+            while j < len(line) and line[j][0].isspace():
+                del line[j]                                      # the line break after the name
+            line[i][1]['speaker'] = spoken(line[i][1]['speaker'])
+    result = collections.OrderedDict((k, match(c, verses[k])) for k, c in english.items())
+    for k, names in lead.items():
+        result[k]['lead'] = [spoken(n) for n in names]
+    for (first, k), items in CORRECTED.items():
+        if first in ''.join(verses[order[0]]) and result.get(k, {}).get('differs'):
+            c = next(c for c in result[k]['chars'] if c['differs'])
+            c['differs'] = result[k]['differs'] = items
+    return dict(verses=result, rows=rows, order=order, headings=headings, numbering=odd, speakers=sorted(named, key=lambda n: order.index(n[0])),
+                boxes=boxes, notes=noted, problems=[p for p in problems if isinstance(p, str)],
+                strays=[f'{NAMES[p[1]]}, {p[2]} inches below the word it is attached to' for p in problems if not isinstance(p, str)], absent=[k for k in order if k not in result])
