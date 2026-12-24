@@ -350,7 +350,7 @@ def split_verses(lines, order):
 
 
 def letter(ch=' ', **k):
-    return {**dict(ch=ch, marks=[], under=False, opt=False, it=False, note=False, foot=None, speaker=None, differs=None), **k}
+    return {**dict(ch=ch, marks=[], strong=False, under=False, opt=False, it=False, note=False, foot=None, speaker=None, differs=None), **k}
 
 
 def tidy(chars):
@@ -364,7 +364,7 @@ def tidy(chars):
         c = {'\t': ' ', '\xa0': ' ', '|': '׀'}.get(c, c)            # Len sometimes typed the paseq
         note = any(a <= i < b for a, b in asides)
         c = c.upper() if st['caps'] and c.isalpha() else c
-        d = letter(c, foot=st.get('foot'), speaker=st.get('speaker'), marks=list(mk), under=st['under'] and c.isalpha() and not note, it=st['italic'] and c != ' ', note=note, opt=st['grey'] and not note and c not in '[]* ')
+        d = letter(c, strong=bool(st.get('strong')) and not note, foot=st.get('foot'), speaker=st.get('speaker'), marks=list(mk), under=st['under'] and c.isalpha() and not note, it=st['italic'] and c != ' ', note=note, opt=st['grey'] and not note and c not in '[]* ')
         prev = out[-1]['ch'] if out else ' '
         if c == ' ' and prev == ' ':
             continue
@@ -526,6 +526,7 @@ CORRECTED = {(21753, '11:3'): [(0x5A4, 'clouds', 0x5A5, 'הֶעָבִ֥ים')],
              (24194, '4:35'): [(0x5A3, 'removed', 0x5A5, 'יוּסַ֥ר')],
              (25788, '13:8'): [(0x5A3, 'tribe', 0x5A5, 'לְמַטֵּ֥ה'), (0x594, 'Ephraim', 0x596, 'אֶפְרָ֖יִם'), (0x596, 'Hoshea', 0x5A5, 'הוֹשֵׁ֥עַ')],
              (22221, '20:16'): [], (24194, '5:21'): [], (25364, '5:13'): [],               # only a mark repeated on a gloss
+             (22662, '32:23'): [(0x595, 'crossed', 0x594, 'וַֽיַּעֲבֹ֔ר')],
              # haftarot
              (28343, '1:11'): [(0x5A9, 'indeed', 0x5A3, 'כִּ֣י')],
              (28521, '37:21'): [(0x594, 'Elohim', 0x592, 'יֱהֹוִה֒')],
@@ -566,16 +567,16 @@ def difference(items):
 
 def render(r):
     """HTML for one verse: optional words > italics, aliyah notes, footnotes."""
-    out, state = '', [False] * 4
-    tags = [('<span class="instruction">', '</span>'), ('<u>', '</u>'), ('<span class="optional">', '</span>'), ('<em>', '</em>')]
+    out, state = '', [False] * 5
+    tags = [('<strong>', '</strong>'), ('<span class="instruction">', '</span>'), ('<u>', '</u>'), ('<span class="optional">', '</span>'), ('<em>', '</em>')]
     for d in r + [letter('')]:
-        want = [d['note'], d['under'], d['opt'], d['it']]
+        want = [d['strong'], d['note'], d['under'], d['opt'], d['it']]
         if want != state:
-            first = next(i for i in range(4) if want[i] != state[i])
-            for i in (3, 2, 1, 0):
+            first = next(i for i in range(5) if want[i] != state[i])
+            for i in (4, 3, 2, 1, 0):
                 if i >= first and state[i]:
                     out, state[i] = out + tags[i][1], False
-            for i in range(4):
+            for i in range(5):
                 if want[i] and not state[i]:
                     out, state[i] = out + tags[i][0], True
         if d['speaker']:
@@ -652,6 +653,25 @@ CUT = {22772: 'Second Shabbat of Chanukah', 31254: 'Reading for Sephardim', 2630
 ENDNOTES = [(30385, '[see note below] ', 'Robert Alter’s note in ‘The Hebrew Bible’ on 1 Samuel 15:31: ')]
 
 
+SUNG = {21894}                                                        # where bold is a special melody
+
+
+def two_ways(lines, source, post):
+    """Genesis 35:22 is read as one verse or as two, with a trōp for each; Len gives both. Takes the second out of the lines."""
+    verses, rows, odd = source
+    text = [''.join(c[0] for c in l) for l in lines]
+    one = next(n for n, t in enumerate(text) if t.startswith('22 ') and 'הטעמה' in t)
+    two = next(n for n, t in enumerate(text) if t.startswith('22alt'))
+    end = next(n for n, t in enumerate(text) if t.startswith('22a N'))
+    for n in one, two:
+        at = text[n].index('[And it was')
+        lines[n] = [['22 '[k], lines[n][0][1], []] for k in range(3)] + lines[n][at:]
+    verses = collections.OrderedDict(verses)
+    verses['35:22'] = 'וַיְהִ֗י בִּשְׁכֹּ֤ן יִשְׂרָאֵל֙ בָּאָ֣רֶץ הַהִ֔וא וַיֵּ֣לֶךְ רְאוּבֵ֗ן וַיִּשְׁכַּב֙ אֶת־בִּלְהָה֙ פִּילֶ֣גֶשׁ אָבִ֔יו וַיִּשְׁמַ֖ע יִשְׂרָאֵ֑ל וַיִּֽהְי֥וּ בְנֵֽי־יַעֲקֹ֖ב שְׁנֵ֥ים עָשָֽׂר׃'.split()
+    other = collections.OrderedDict({'35:22': 'וַיְהִ֗י בִּשְׁכֹּ֤ן יִשְׂרָאֵל֙ בָּאָ֣רֶץ הַהִ֔וא וַיֵּ֣לֶךְ רְאוּבֵ֔ן וַיִּשְׁכַּ֕ב אֶת־בִּלְהָ֖ה פִּילֶ֣גֶשׁ אָבִ֑יו וַיִּשְׁמַ֖ע יִשְׂרָאֵֽל׃'.split()})
+    return lines[:two] + lines[next(n for n, t in enumerate(text) if n > end and t.startswith('23 ')):], (verses, rows, odd), lines[two:end], (other, [], [])
+
+
 def cut(lines, post):
     if post in CUT:
         text = [''.join(c[0] for c in l).strip() for l in lines]
@@ -670,6 +690,8 @@ def cut(lines, post):
 def fix(lines, post):
     for line in lines:
         for c in line:
+            if post in SUNG and c[1].get('bold'):
+                c[1] = {**c[1], 'strong': True}
             if '\uf020' <= c[0] <= '\uf07e':                           # brackets and spaces typed in a symbol font
                 c[0] = chr(ord(c[0]) - 0xF000)
     for number, words, name, old, new in DOUBLE:
@@ -699,6 +721,11 @@ def convert(odt, source, post=None, cache=None):
     lines = fix(lines, post)
     lines, boxes, noted = notes.attach(lines, frames)
     lines = cut(lines, post)
+    if post == 22662:
+        lines, source, second, other = two_ways(lines, source, post)
+        r = parse(lines, source, post, boxes, noted, problems)
+        r['other way'] = parse(second, other, post, [], [], [], False)['verses']
+        return r
     if post not in COMMANDMENTS:
         return parse(lines, source, post, boxes, noted, problems)
     text = [''.join(c[0] for c in l) for l in lines]

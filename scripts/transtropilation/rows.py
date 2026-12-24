@@ -68,6 +68,7 @@ DIVIDED = {
     (22475, '27:24'): (None, 'He answered'),
     (22475, '27:25'): (None, '[He brought it to Isaac]'),
     (22475, '27:32'): (None, '[And Esau said]'),
+    (22662, '35:22'): (None, 'Now the number'),
     (22761, '40:8'): (None, 'And responding to them'),
     (22884, '45:4'): (None, '[And they came close]'),
     (22884, '47:3'): (None, 'They answered Pharaoh'),

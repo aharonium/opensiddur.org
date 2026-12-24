@@ -24,6 +24,11 @@
   "before": "891ca473833de868a309c021a0a6c16b",
   "after": "180b67711462933ddd34143b059c2030"
  },
+ "21894": {
+  "title": "Torah Reading for Simḥat Torah Morning (Genesis 1:1-2:3)",
+  "before": "dfcea849111cb6b17b97e31865fd49fd",
+  "after": "a519eada894b5e3acba645fc318af05d"
+ },
  "22033": {
   "title": "Torah Reading for Parashat Bereshit (Genesis 1:1-6:8)",
   "before": "76f8fc573ba3118d2dbc1c3aee1f373e",
@@ -63,6 +68,11 @@
   "title": "Torah Reading for Parashat Toldōt (Genesis 25:19-28:9)",
   "before": "0df6cb82b9855f27c69e2688bc707234",
   "after": "21236e862f5ff2a8d7d6533dae927a57"
+ },
+ "22662": {
+  "title": "Torah Reading for Parashat Vayishlaḥ (Genesis 32:4-36:43)",
+  "before": "16f859cf7bb79e035902822fcedc1b8c",
+  "after": "f981df789052008b8ad67f20c7c38772"
  },
  "22761": {
   "title": "Torah Reading for Parashat Vayeshev (Genesis 37:1-40:23)",

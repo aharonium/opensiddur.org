@@ -93,6 +93,10 @@ def repair_links(content):
 def sections(content):
     """Pull the reusable parts out of an unconverted post."""
     parts, rest = {}, content.replace('\r\n', '\n')
+    if 'simhat-torah-morning-torah-reading' in rest and 'transtrop"' not in rest:       # laid out unlike the others
+        rest = rest.replace('\n\nThis is an English', '\n\n<hr />\n\nThis is an English', 1)
+        m = re.search(r'\n\nPlease visit the [^\n]*', rest)
+        rest = rest.replace(m[0], '', 1).replace('<h3>Recordings</h3>', '<h3>Recordings</h3>' + m[0], 1)
     m = re.search(r'(<h3>Recordings</h3>.*?)<hr\s*/?>\s*<div class="english"[^>]*>(.*?)</div>\s*<table.*</table>', rest, re.S)
     if m:                                                    # an older layout, with a plain table to replace
         before, viewer, _ = re.split(r'(\[advanced_iframe.*?\])', rest[:m.start()], maxsplit=1, flags=re.S)
@@ -115,7 +119,9 @@ def sections(content):
     return parts
 
 
-MELODIES = {31527: 'Len uses the cantillation system of Portnoy and Wolff in <em>The Art of Cantillation</em>.',
+MELODIES = {21894: 'The words in bold are chanted to a special melody, “the cantillation of the Creation”. The last line of each section is chanted by the congregation. '
+                   'Len uses the cantillation system of Portnoy and Wolff in <em>The Art of Cantillation</em>.',
+            31527: 'Len uses the cantillation system of Portnoy and Wolff in <em>The Art of Cantillation</em>.',
             23716: 'This megillah is sung to the <em>trōp</em> melodies in Joshua R. Jacobson\'s <em>Chanting the Hebrew Bible</em> (1st ed. 2002), '
                    'including special melodies for some “exceptional” verses inspired by midrash.'}        # from the head of his files
 
@@ -270,6 +276,10 @@ def table(r, post=None, audio=None, passages=()):
                 lead = ''.join(convert.SPEAKER.format(n) for n in r['verses'][k].get('lead', []))
                 cells.append((lead if cells else lead.removeprefix('<br />\n')) + (f'{c} ' if c != chapter and audio is None else '') + f"<sup>{v}</sup>&nbsp;{convert.render(chars)}")
                 chapter = c
+                if k in r.get('other way', {}):
+                    way = '<span class="instruction">{} (<span class="hebrew" lang="heb-Hebr">{}</span>):</span> <sup>22</sup>&nbsp;'
+                    cells[-1] = '<br />\n' + cells[-1].replace('<sup>22</sup>&nbsp;', way.format('Read as one verse', 'הטעמה מדרשית'))
+                    cells.append('<br />\n' + way.format('Read as two verses', 'הטעמה פשוטה') + convert.render(r['other way'][k]['chars']))
         first = keys[0].rstrip('*b').split(':')
         if audio is not None:
             heb = re.sub(r'(^|\n)[א-ת״׳]+ (?=<sup>)', r'\1', heb)
@@ -290,7 +300,8 @@ WHO = '[<span class="optional">Who is</span> your God\u0597]'
 CHANT = '<em>Chant v. 12 to the Lamentations melody</em></span>'
 
 # Notes that ended up beside the text, and what to have instead
-MOVED = [(22856, '(I Kings 3:15-4:5)', '(I Kings 3:15-4:1)'), (31001, '(Joshua 3:5-7, 5:1-15, 6:1, and 6:27)', '(Joshua 3:5-7, 5:2-15, 6:1, and 6:27)'),
+MOVED = [(22662, 'paragraphin the', 'paragraph in the'), (22662, 'whetherthe verse', 'whether the verse'), (22662, 'separate verses.https://judaism.stackexchange.com/questions/4904/what-is-the-proper-way-to-read-genesis-3522', 'separate verses. (<a href="https://judaism.stackexchange.com/questions/4904/what-is-the-proper-way-to-read-genesis-3522">Source</a>)'),
+         (22856, '(I Kings 3:15-4:5)', '(I Kings 3:15-4:1)'), (31001, '(Joshua 3:5-7, 5:1-15, 6:1, and 6:27)', '(Joshua 3:5-7, 5:2-15, 6:1, and 6:27)'),
          (23422, ' ' + ALT, ''), (23422, WHO, WHO + '[foot]<em>alt. tr.:</em> [<em>Eloheicha</em> your God\u0597][/foot]'),
          (26289, '<span class="optional">' + CHANT, '<span class="instruction">' + CHANT),
          (26231, 'portion=43[/foot]. )', 'portion=43[/foot].')]

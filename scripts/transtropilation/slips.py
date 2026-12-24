@@ -89,4 +89,13 @@ SLIPS = [
     (32924, '2:8', 'prophesized', 'prophesied', 1),
     (32924, '4:1', 'destestable', 'detestable', 1),
     (33032, '9:10', 'jackels', 'jackals', 1),
+    # the last two: slips of the same kinds
+    (22662, '34:15', 'circumsize', 'circumcise', 1),
+    (22662, '34:17', 'circumsized', 'circumcised', 1),
+    (22662, '34:22', 'circumsized', 'circumcised', 2),
+    (22662, '34:24', 'circumsized', 'circumcised', 1),
+    (22662, '36:2', 'for for', 'for', 1),
+    (21894, '1:24', 'it it', 'it', 1),
+    (21894, '1:29', 'it it', 'it', 1),
+    (21894, '2:3', 'santified', 'sanctified', 1),
 ]
