@@ -109,7 +109,7 @@ def sections(content):
 
 
 MELODIES = {31527: 'Len uses the cantillation system of Portnoy and Wolff in <em>The Art of Cantillation</em>.',
-            23716: 'It is sung to the <em>trōp</em> melodies in Joshua R. Jacobson\'s <em>Chanting the Hebrew Bible</em> (1st ed. 2002), '
+            23716: 'This megillah is sung to the <em>trōp</em> melodies in Joshua R. Jacobson\'s <em>Chanting the Hebrew Bible</em> (1st ed. 2002), '
                    'including special melodies for some “exceptional” verses inspired by midrash.'}        # from the head of his files
 
 
