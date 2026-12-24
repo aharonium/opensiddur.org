@@ -1,4 +1,19 @@
 {
+ "18913": {
+  "title": "An Adaptation of the Megillah of Esther, an English Rendition with Trōp, by Ḥazzan Jack Kessler (1990)",
+  "before": "51f4f4c54732cc51f09e89ac5e394fc9",
+  "after": "d0bb52f18a8db0b2b7d3bb1478458b55"
+ },
+ "18946": {
+  "title": "Nevertheless She Persisted: A Modern Esther Tribute for Purim and Women's History Month, by Rabbi David Evan Markus (Bayit, 2018)",
+  "before": "e57e6e27c0fd255f5a921f9caf821850",
+  "after": "10c4714a5f70037b86fef86c61e89cb7"
+ },
+ "20649": {
+  "title": "איכה פרק ו׳ | Lamentations \"chapter 6\" in cantilized English, a supplement to public readings of Eikhah by HIAS (2018)",
+  "before": "e1168345f2add5b497266104aae28733",
+  "after": "fb583a2b9b8a62ed3840c5cf2213836c"
+ },
  "21190": {
   "title": "Torah Readings for the first day (Genesis 21:1-34) and second day (Genesis 22:1-24) of Rosh Hashanah",
   "before": "57c76107e30bf46da9e0b1a4f0961a59",
@@ -653,5 +668,10 @@
   "title": "Haftarah Reading for Tishah b'Av Morning (Jeremiah 8:13-9:23)",
   "before": "fb86693199847d2a112c492537b46e87",
   "after": "825731fd190355c2b46fd3f2a08df0b1"
+ },
+ "35786": {
+  "title": "Purim 2021: From Darkness to Light, by Rabbi Rachel Barenblat & Rabbi David Evan Markus (Bayit, 2021)",
+  "before": "05ce7f5de4f1abb005d07aff1d3a7b03",
+  "after": "5728c85038cc2d042cfe5eca34479de0"
  }
 }
