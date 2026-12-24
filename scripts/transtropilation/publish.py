@@ -27,6 +27,10 @@ def digest(text):
 def main():
     out, ids = Path(sys.argv[1]).expanduser(), sorted(map(int, sys.argv[2:]))
     fellman, _ = build.load_posts()
+    for i in ids:                                                 # texts by others, not among Len Fellman's
+        if i not in fellman:
+            d = json.loads(next((build.REPO / 'posts').rglob(f'*({i}).json')).read_text(encoding='utf-8'))
+            fellman[i] = {**d, 'name': build.html.unescape(d['title'])}
     posts = HERE / 'posts'
     posts.mkdir(exist_ok=True)
     listed = posts / 'manifest.json'
