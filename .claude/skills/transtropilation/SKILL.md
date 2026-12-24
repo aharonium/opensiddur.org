@@ -25,7 +25,7 @@ Never write to the live site. Aharon runs the bulk updates himself, with `script
 
 1. `build.py all --out ~/transtrop-out`; read the reports; check every trōp note against Len's page (render the ODT as a PDF; the pairing of words can be wrong as well as the mark, so read Len's word against the Hebrew word too; put corrections in `CORRECTED` in `convert.py`).
 2. `publish.py ~/transtrop-out ID ID ...` fills `scripts/transtropilation/posts/` and makes `transtropilations.zip`, which he uploads to his home folder on the server and extracts there.
-3. From the WordPress folder: `wp eval-file ~/transtropilations/apply-transtropilations.php` lists; `apply ID ID` or `apply all` changes; `restore ID` puts back. It skips a post that has been edited since the repo's JSON copy was made, keeps a backup, and stops if anything but the content changes.
+3. From the WordPress folder: `wp eval-file ~/transtropilations/apply-transtropilations.php` lists; `apply ID ID` or `apply all` changes; `restore ID` puts back. `replace ID` changes a post that he edited on purpose. It skips a post that has been edited since the repo's JSON copy was made, keeps a backup, and stops if anything but the content changes.
 
 The JSON in the repo must be the latest nightly copy when `publish.py` runs, or edited posts will be skipped.
 
@@ -49,7 +49,7 @@ The JSON in the repo must be the latest nightly copy when `publish.py` runs, or 
 - Yitro and va'Etḥanan: Len gives the Ten Commandments twice. The upper cantillation stands in the reading; the lower follows in rows of its own at the end of the table. Len counts "I am YHWH" and "There will not be for you" as two verses, so the Hebrew verse numbers from there to the end of the chapter are Len's, one more than in the Hebrew post. Each version is compared with the same cantillation in Miqra al pi ha-Mesorah. They are headed "The Ten Commandments, cantillation system no. 1 (Aseret haDibrot ta’amei ha-elyon)" and "no. 2 (… ha-taḥton)", with the same two remarks of Len’s (from va’Etḥanan) on a line below in both posts, and Len's note on his source as a footnote. His second set of verse numbers ("13a (14)") and his names and numbers for the commandments are left out.
 - Spelling slips Aharon approved are corrected from `slips.py`. Others in later runs: list them and ask.
 - Slips in the Hebrew posts put right in ours only: Exodus 33:4–5 in order; Leviticus 25:31 numbered once; the number of Deuteronomy 32:29.
-- Later runs: Vayishlaḥ (22662), which has an alternate trōp at Genesis 35:22; haftarot and festival readings.
+- 140 of the 142 were published by 24 December 2026; the last two, Vayishlaḥ (22662) and Simḥat Torah (21894), are ready in `posts/`. Genesis 35:22 has two trōps, one for each way of dividing it: `two_ways` in `convert.py` takes them apart and `way_rows` in `build.py` gives each its own row, with its name in the instruction class in both columns and Len's note on the first. In Simḥat Torah the words in bold take a special melody (`SUNG`); bold is ignored in every other post.
 
 ## Haftarot, megillot and festival readings (Aharon, 23 December 2026)
 
@@ -66,6 +66,8 @@ The JSON in the repo must be the latest nightly copy when `publish.py` runs, or 
 - Qohelet (21753), Jonah (27471), Rut (31527) and Esther (23716) are built too. A few rows begin in mid-verse, as in the posts they follow: see `DIVIDED` in `rows.py`.
 - "[end of chapter melody]" is an instruction. Qohelet repeats 12:13 at the end, as Len has it.
 - Len underlines the words that take a special melody (Esther, B'midbar, Mas'ei, the Song of the Sea): kept as `<u>`. His notes "*Special melody" become footnotes.
+- Haftarot and festival Torah readings (24 December 2026), 78 posts, in `build.py`: `PARTS` for readings the title doesn't give plainly, `FESTIVAL` for Torah readings (Hebrew and rows from the parashah posts, with the festival's own aliyot, from Len's headings), `HEADS` for headings and his remarks on who begins and ends where, `CUT` and `ENDNOTES` in `convert.py` for files that hold more than the reading. Rows of other posts: Yom Kippur (3914), Ḥabaquq (37102), Jeremiah 1 and 2 (57379).
+- Aharon corrected two titles: Miqets (22856) ends at 1 Kings 4:1, and the first day of Pesaḥ (31001) has Joshua 5:2-15.
 - Write "Zion", as Len does, not the site's usual "Ẓíōn": these texts already carry many diacritics (Aharon, 23 December 2026).
 - Layout of a whole book (Aharon's model: Shir haShirim, 24 December 2026; `build.py` reproduces it exactly):
   - Each chapter opens with a row of its own: "פרק א׳" and "Chapter 1", then `&nbsp;`, then the recording. The Hebrew recording goes in the Hebrew column, the transtropilation in the other. No separate Recordings section, and no chapter number before verse 1.

@@ -4,7 +4,7 @@ Aharon's rule, 23 December 2026: the parashot follow Tzemaḥ Yoreh's posts; the
 megillot follow the comparative megillah posts; where the site has none (Qohelet),
 rows follow the chapters and paragraph breaks of Miqra al pi ha-Mesorah.
 
-Post: (the post whose rows it follows, the verse that starts each row).
+Post: (the post whose rows it follows, the verse that starts each row, or None for every verse).
 "b" is the second part of a verse that is divided between two rows.
 """
 ROWS = {
@@ -33,6 +33,12 @@ ROWS = {
         4:18
     """.split()),
     # Jonah; J.R.R. Tolkien
+    # Haftarot. Yom Kippur morning; Arthur Waskow
+    21425: (3914, "57:14 57:15b 57:16 57:17 57:20 58:1 58:2b 58:3 58:4 58:5 58:6 58:6b 58:7 58:8 58:9b 58:10b 58:11b 58:13 58:14 58:14b".split()),
+    # each verse has a row: second day of Shavuot, with the Targum; two weeks of mourning, with a Spanish translation
+    31537: (37102, None),
+    32921: (57379, None),
+    32924: (57379, None),
     27471: (21311, """
         1:1 1:3 1:5 1:6 1:7 1:8 1:10 1:13 2:1 2:3b 2:11 3:1 3:3 3:4 3:6 3:10 4:1 4:2 4:4 4:5 4:6 4:9
     """.split()),
@@ -44,6 +50,13 @@ DIVIDED = {
     (31527, '2:14'): ('ותשב', '[So she sat down]'),
     (24467, '7:1'): ('מה־תחזו', '“[Why will you gaze]'),
     (24467, '8:5'): ('תחת', 'Under [the apricot'),
+    (21425, '57:15'): ('מרום', 'In a high'),
+    (21425, '58:2'): ('ישאלוני', '[they ask of Me]'),
+    (21425, '58:6'): ('פתח', 'Break open'),
+    (21425, '58:9'): ('אם־תסיר', 'If you remove'),
+    (21425, '58:10'): ('וזרח', 'then will shine'),
+    (21425, '58:11'): ('והיית', 'You shall be'),
+    (21425, '58:14'): ('כי', '[for indeed]'),
     (27471, '2:3'): ('קראתי', '“[I called out]'),
     # parashot: the Hebrew post already divides the verse, so only the English is needed, with one entry for each further row
     (22221, '21:17'): (None, '[Then called]'),
@@ -55,6 +68,7 @@ DIVIDED = {
     (22475, '27:24'): (None, 'He answered'),
     (22475, '27:25'): (None, '[He brought it to Isaac]'),
     (22475, '27:32'): (None, '[And Esau said]'),
+    (22662, '35:22'): (None, 'Now the number'),
     (22761, '40:8'): (None, 'And responding to them'),
     (22884, '45:4'): (None, '[And they came close]'),
     (22884, '47:3'): (None, 'They answered Pharaoh'),

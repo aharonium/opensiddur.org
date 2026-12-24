@@ -93,6 +93,10 @@ def repair_links(content):
 def sections(content):
     """Pull the reusable parts out of an unconverted post."""
     parts, rest = {}, content.replace('\r\n', '\n')
+    if 'simhat-torah-morning-torah-reading' in rest and 'transtrop"' not in rest:       # laid out unlike the others
+        rest = rest.replace('\n\nThis is an English', '\n\n<hr />\n\nThis is an English', 1)
+        m = re.search(r'\n\nPlease visit the [^\n]*', rest)
+        rest = rest.replace(m[0], '', 1).replace('<h3>Recordings</h3>', '<h3>Recordings</h3>' + m[0], 1)
     m = re.search(r'(<h3>Recordings</h3>.*?)<hr\s*/?>\s*<div class="english"[^>]*>(.*?)</div>\s*<table.*</table>', rest, re.S)
     if m:                                                    # an older layout, with a plain table to replace
         before, viewer, _ = re.split(r'(\[advanced_iframe.*?\])', rest[:m.start()], maxsplit=1, flags=re.S)
@@ -105,10 +109,19 @@ def sections(content):
     parts['other'] = {}
     for name, body in zip(pieces[1::2], pieces[2::2]):
         parts['other'][name] = re.sub(r'(<hr\s*/?>|&nbsp;|\s)+$', '', body).strip()
+    m = re.search(r'\s*(\[advanced_iframe[^\]]*\])', parts['intro'])
+    if m and 'Source' not in parts['other']:                 # older posts have the viewer in the introduction
+        parts['intro'], parts['other']['Source'] = parts['intro'].replace(m[0], ''), m[1]
+    m = re.search(r'\n\s*(Please visit .*? for audio recordings.*)', parts.get('downloads', '').replace('</a>for', '</a> for'), re.S)
+    if m:
+        parts['downloads'] = parts['downloads'].replace('</a>for', '</a> for').replace(m[0], '').strip()
+        parts['other'].setdefault('Recordings', f'<div class="english" lang="eng-Latn" style="font-size: 1.2em;">\n{m[1].strip()}\n</div>')
     return parts
 
 
-MELODIES = {31527: 'Len uses the cantillation system of Portnoy and Wolff in <em>The Art of Cantillation</em>.',
+MELODIES = {21894: 'The words in bold are chanted to a special melody, “the cantillation of the Creation”. The last line of each section is chanted by the congregation. '
+                   'Len uses the cantillation system of Portnoy and Wolff in <em>The Art of Cantillation</em>.',
+            31527: 'Len uses the cantillation system of Portnoy and Wolff in <em>The Art of Cantillation</em>.',
             23716: 'This megillah is sung to the <em>trōp</em> melodies in Joshua R. Jacobson\'s <em>Chanting the Hebrew Bible</em> (1st ed. 2002), '
                    'including special melodies for some “exceptional” verses inspired by midrash.'}        # from the head of his files
 
@@ -234,6 +247,20 @@ def heading_row(hebrew, english):
     return row(f'<div class="liturgy" lang="heb-Hebr">\n<span class="instruction">{hebrew}</span>\n</div>', '<br />\n'.join(f'<span class="instruction">{x}</span>' for x in english))
 
 
+WAYS = [('הטעמה מדרשית:', 'Midrashic emphasis reading (read as one verse):'),
+        ('הטעמה פשוטה:', "Alternate 'simple' reading (read as two verses):")]
+
+
+def way_rows(hebrew, english):
+    """Genesis 35:22 twice, each reading under its name. Len's note, in a box beside both, goes with the first."""
+    english = [e.strip() for e in english]
+    note = re.search(r'\[foot\]Note: Verse 22.*?\[/foot\]', english[1], re.S)[0]
+    english = [english[0] + note, english[1].replace(note, '')]
+    label = '<span class="instruction">{}</span><br />\n'
+    return [row(f'<div class="liturgy" lang="heb-Hebr">\n{label.format(names[0])}<sup>כב</sup>&nbsp;{h}\n</div>', label.format(names[1]) + e)
+            for names, h, e in zip(WAYS, hebrew, english)]
+
+
 def table(r, post=None, audio=None, passages=()):
     """audio: recordings() for a whole book, whose chapters then have rows of their own; None for a parashah or haftarah."""
     out = ['<table style="margin-left: auto; margin-right: auto;" class="draggable toggleable-table">',
@@ -242,11 +269,14 @@ def table(r, post=None, audio=None, passages=()):
     above = collections.defaultdict(list)
     if post in VERSIONS:
         above[VERSIONS[post][0]].append(heading_row('עשרת הדברות בטעם העליון', VERSIONS[post][1]))
+    for number, verse, text in HEADS:
+        if number == post:
+            above[verse].append(row('<div class="liturgy" lang="heb-Hebr">\n\n</div>', f'<span class="instruction">{text}</span>'.replace('&', '&amp;')))
     for verse, *rest in passages:
         above[verse].append(recording_row(*rest))
     for heb, keys in start_rows(r['rows'], above):
         body += above[keys[0]]
-        cells = []
+        cells, two_ways = [], None
         for k in keys:
             k, part = re.fullmatch(r'(.*?)([b-f]?)', k).groups()
             divided = rows.DIVIDED.get((post, k), ())[1:]
@@ -260,11 +290,19 @@ def table(r, post=None, audio=None, passages=()):
                 lead = ''.join(convert.SPEAKER.format(n) for n in r['verses'][k].get('lead', []))
                 cells.append((lead if cells else lead.removeprefix('<br />\n')) + (f'{c} ' if c != chapter and audio is None else '') + f"<sup>{v}</sup>&nbsp;{convert.render(chars)}")
                 chapter = c
+                if k in r.get('other way', {}):
+                    two_ways = r['hebrew ways'], [cells.pop(), f"<sup>{v}</sup>&nbsp;{convert.render(r['other way'][k]['chars'])}"]
         first = keys[0].rstrip('*b').split(':')
         if audio is not None:
             heb = re.sub(r'(^|\n)[א-ת״׳]+ (?=<sup>)', r'\1', heb)
             if first[1] == '1' and keys[0][-1] != 'b':
                 body.append(chapter_row(first[0], audio))
+        if two_ways:                                                 # each in a row of its own, after the rest of this one
+            before, sup, _ = heb.partition('<sup>כב</sup>')
+            assert sup and cells
+            body.append(row(before.strip() + '\n</div>', ' '.join(cells)))
+            body += way_rows(*two_ways)
+            continue
         body.append(row(heb, ' '.join(cells)))
     if 'lower' in r:
         body.append(heading_row('עשרת הדברות בטעם התחתון', VERSIONS[post][2]))
@@ -280,7 +318,9 @@ WHO = '[<span class="optional">Who is</span> your God\u0597]'
 CHANT = '<em>Chant v. 12 to the Lamentations melody</em></span>'
 
 # Notes that ended up beside the text, and what to have instead
-MOVED = [(23422, ' ' + ALT, ''), (23422, WHO, WHO + '[foot]<em>alt. tr.:</em> [<em>Eloheicha</em> your God\u0597][/foot]'),
+MOVED = [(22662, 'paragraphin the', 'paragraph in the'), (22662, 'whetherthe verse', 'whether the verse'), (22662, 'separate verses.https://judaism.stackexchange.com/questions/4904/what-is-the-proper-way-to-read-genesis-3522', 'separate verses. (<a href="https://judaism.stackexchange.com/questions/4904/what-is-the-proper-way-to-read-genesis-3522">Source</a>)'),
+         (22856, '(I Kings 3:15-4:5)', '(I Kings 3:15-4:1)'), (31001, '(Joshua 3:5-7, 5:1-15, 6:1, and 6:27)', '(Joshua 3:5-7, 5:2-15, 6:1, and 6:27)'),
+         (23422, ' ' + ALT, ''), (23422, WHO, WHO + '[foot]<em>alt. tr.:</em> [<em>Eloheicha</em> your God\u0597][/foot]'),
          (26289, '<span class="optional">' + CHANT, '<span class="instruction">' + CHANT),
          (26231, 'portion=43[/foot]. )', 'portion=43[/foot].')]
 
@@ -292,7 +332,7 @@ def compose(content, r, post):
         if audio or not re.search('https?:', p['other'].get('Recordings', '')):
             p['other'].pop('Recordings', None)
     passages, name = [], next((n for n in p['other'] if n.startswith('Recording')), None)
-    if post not in mam.WHOLE and name:
+    if post not in mam.WHOLE and name and '.mp3' in p['other'][name]:
         passages, stay, r['audio'] = readings.find(p['other'][name], r['order'])
         p['other'][name] = '\n\n'.join(stay)
         if not stay:
@@ -376,7 +416,86 @@ def ranges(name):
     return names.get(m[1], m[1]), out
 
 
+# Readings that build.py can't take from the title: the book and verses of each part
+PARTS = {22856: [('1 Kings', (3, 15), (4, 1))],                       # the title says 4:5; Len's text ends at 4:1
+         31001: [('Joshua', (3, 5), (3, 7)), ('Joshua', (5, 2), (5, 15)), ('Joshua', (6, 1), (6, 1)), ('Joshua', (6, 27), (6, 27))],     # not 5:1
+         27454: [('Hosea', (14, 2), (14, 10)), ('Micah', (7, 18), (7, 20)), ('Joel', (2, 15), (2, 27))],
+         28346: [('Hosea', (11, 7), (12, 12)), ('Hosea', (12, 13), (14, 10))],
+         30377: [('Isaiah', (66, 1), (66, 24))],
+         30415: [('1 Kings', (7, 13), (7, 26)), ('1 Kings', (7, 40), (7, 50))],
+         31254: [('Amos', (9, 7), (9, 15))],
+         31257: [('Ezekiel', (20, 2), (20, 20))]}
+# Headings, and Len's remarks on who begins and ends where: post, the verse below, the text
+HEADS = [(21190, '21:1', 'First day of Rosh haShanah'), (21190, '22:1', 'Second day of Rosh haShanah'), (21190, '29:1', 'Maftir for both days'),
+         (27454, '14:2', 'Hoshea 14:2-10'), (27454, '7:18', 'Mikhah 7:18-20'), (27454, '2:15', 'Yoel 2:15-27'),
+         (28346, '11:7', 'Nusaḥ Sefarad'), (28346, '12:13', 'Nusaḥ Ashkenaz'),
+         (30415, '7:13', 'Sepharadim'), (30415, '7:40', 'Ashkenazim (and for the second Shabbat of Ḥanukkah)'),
+         (30373, '12:1', 'Ashkenazim begin here.'), (30397, '36:37', 'Ashkenazim continue to verse 38.'),
+         (30400, '45:18', 'Sepharadim begin here.'), (30400, '46:16', 'Sepharadim continue to verse 18.'),
+         (31001, '5:2', 'Sepharadim begin here.'), (31004, '23:4', 'Some begin here.'), (31018, '6:20', 'Sepharadim conclude above.'),
+         (32924, '3:4', 'Ashkenazim conclude:'), (32924, '4:1', 'Sepharadim conclude:'),
+         (33032, '9:22', 'Verses 22 & 23 are chanted with regular haftarah trope.')]
+# Where Len's own headings begin a public reading other than the parashah's
+ALIYOT = {21190: {'21:1': 'ראשון', '21:5': 'שני', '21:13': 'שלישי', '21:22': 'רביעי', '21:28': 'חמישי',
+                  '22:1': 'ראשון', '22:4': 'שני', '22:9': 'שלישי', '22:15': 'רביעי', '22:20': 'חמישי', '29:1': 'מפטיר'},
+          21440: {'16:1': 'ראשון', '16:7': 'שני', '16:12': 'שלישי', '16:18': 'רביעי', '16:25': 'חמישי', '16:31': 'ששי'}}
+# Torah readings for festivals: the parashah posts that their Hebrew and rows come from
+FESTIVAL = {21190: [('Genesis', (21, 1), (21, 34)), ('Genesis', (22, 1), (22, 24)), ('Numbers', (29, 1), (29, 6))],
+            21440: [('Leviticus', (16, 1), (16, 34))],
+            21894: [('Genesis', (1, 1), (2, 3))],
+            21763: [('Exodus', (33, 12), (34, 26))]}
+
+
+def first_book(post, k, parts):
+    c = int(k.split(':')[0])
+    return next(b for b, first, last in parts if first[0] <= c <= last[0])
+
+
+def mark_aliyah(heb, n, name):
+    at = [m.start() for m in re.finditer(r'(?:[א-ת״׳]{1,4} )?<sup>', heb)][n]
+    return heb[:at] + f'<mark>{name}</mark> ' + heb[at:]
+
+
+def festival(parts, layered, cache, post):
+    """The Hebrew of some verses, with its rows, out of the colour-coded parashah posts."""
+    verses, rows, odd = collections.OrderedDict(), [], []
+    for book, first, last in parts:
+        for (name, c, _), p in layered.items():
+            if name != book or int(c) > first[0]:
+                continue
+            found, cells, notes = convert.hebrew(p['content_raw'], int(c), None, cache)
+            if '%d:%d' % first in found and '%d:%d' % last in found:
+                break
+        else:
+            raise ValueError(f'no parashah post holds {book} {first}')
+        at = lambda k: tuple(map(int, re.sub('[a-f]$', '', k).split(':')))
+        inside = [k for k in found if first <= at(k) <= last]
+        following = next((k for k in found if at(k) > last), None)
+        for heb, keys in start_rows(cells, {inside[0], following}):
+            if first <= at(keys[0]) <= last:
+                heb = re.sub(r'<mark>[^<]*</mark>\s*', '', heb)              # the aliyot of the parashah
+                if keys[0] == inside[0] and first[1] != 1:           # the chapter, where the reading starts inside one
+                    heb = re.sub(r'(?=<sup>)', mam.numeral(first[0]) + ' ', heb, count=1)
+                for k, name in ALIYOT.get(post, {}).items():
+                    if k in keys and book == first_book(post, k, parts):
+                        heb = mark_aliyah(heb, keys.index(k), name)
+                rows.append((heb, keys))
+        verses.update((k, found[k]) for k in inside)
+        odd += notes
+    return verses, rows, odd
+
+
 def hebrew_source(d, layered, cache):
+    i = d['post_id']
+    if i in FESTIVAL:
+        return festival(FESTIVAL[i], layered, cache, i), 'the parashah posts'
+    if i in PARTS:
+        verses, rows = collections.OrderedDict(), []
+        for book, first, last in PARTS[i]:
+            v, r, _ = mam.reading(book, [(first, last)], cache, i)
+            verses.update(v)
+            rows += r
+        return (verses, rows, []), 'Miqra al pi ha-Mesorah'
     m = is_parashah(d)
     if m:
         if m.groups() not in layered:

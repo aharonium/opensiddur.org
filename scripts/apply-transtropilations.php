@@ -20,6 +20,7 @@
  *   wp eval-file ~/transtropilations/apply-transtropilations.php apply 24432 27218    (changes these posts)
  *   wp eval-file ~/transtropilations/apply-transtropilations.php apply all            (changes every post on the list)
  *   wp eval-file ~/transtropilations/apply-transtropilations.php restore 24432        (puts back the old content)
+ *   wp eval-file ~/transtropilations/apply-transtropilations.php replace 22856        (changes a post even though it was edited; needs IDs)
  */
 
 if ( ! defined( 'ABSPATH' ) || ! defined( 'WP_CLI' ) ) {
@@ -38,11 +39,14 @@ $backups = "$dir/backup";
 
 $args = isset( $args ) ? array_values( $args ) : array();
 $mode = $args ? array_shift( $args ) : 'list';
-if ( ! in_array( $mode, array( 'list', 'apply', 'restore' ), true ) ) {
-    WP_CLI::error( "Use no word at all (to list), or \"apply\" or \"restore\" with post IDs, or \"apply all\"." );
+if ( ! in_array( $mode, array( 'list', 'apply', 'restore', 'replace' ), true ) ) {
+    WP_CLI::error( "Use no word at all (to list), or \"apply\", \"restore\" or \"replace\" with post IDs, or \"apply all\"." );
 }
 if ( 'list' !== $mode && ! $args ) {
     WP_CLI::error( "Which posts? Add their IDs, or \"all\"." );
+}
+if ( 'replace' === $mode && in_array( 'all', $args, true ) ) {
+    WP_CLI::error( "\"replace\" writes over edited posts, so it needs their IDs. Nothing was changed." );
 }
 $ids = ( ! $args || array( 'all' ) === $args ) ? array_keys( $manifest ) : array_map( 'intval', $args );
 foreach ( $ids as $id ) {
@@ -184,7 +188,7 @@ foreach ( $ids as $id ) {
             ++$counts['skipped'];
             continue;
         }
-        if ( $now !== $manifest[ $id ]['before'] ) {
+        if ( 'replace' !== $mode && $now !== $manifest[ $id ]['before'] ) {
             WP_CLI::warning( "$title: SKIPPED, the post has been edited since the new version was made." );
             ++$counts['skipped'];
             continue;
@@ -203,7 +207,7 @@ foreach ( $ids as $id ) {
     }
 
     $old = $post->post_content;
-    if ( 'apply' === $mode ) {
+    if ( 'restore' !== $mode ) {
         if ( ! is_dir( $backups ) && ! mkdir( $backups, 0700, true ) ) {
             WP_CLI::error( "Can't make the folder $backups. Stopped before changing post $id." );
         }

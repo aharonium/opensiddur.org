@@ -24,6 +24,7 @@ CODE = {
     'arc.V~-114': 0x596,
     'arc.HV~270': 0x5A5,                    # merkha
     'g(arc.HV~270 arc.HV~270)': 0x5A6,      # merkha kefulah
+    'g(arc.V~270 arc.V~270)': 0x5A6,
     'g(L- L|)': 0x5A3,                      # munah
     'g(dot dot)': 0x594,                    # zaqef qatan
     'g(g(dot dot) L|)': 0x595,              # zaqef gadol
@@ -155,7 +156,7 @@ def load(path):
             if q(s) == 'style':
                 d = {'parent': attr(s, 'parent-style-name')}
                 for c in s:
-                    for k in ('color', 'font-size', 'font-style', 'font-variant', 'text-underline-style', 'vertical-rel', 'horizontal-rel', 'line-height'):
+                    for k in ('color', 'font-size', 'font-weight', 'font-style', 'font-variant', 'text-underline-style', 'vertical-rel', 'horizontal-rel', 'line-height'):
                         if attr(c, k):
                             d[k] = attr(c, k)
                 styles[attr(s, 'name')] = d
@@ -173,6 +174,7 @@ def load(path):
         colour = (look(name, 'color') or look(para, 'color') or '#000000').lower()
         rgb = [int(colour[i:i + 2], 16) for i in (1, 3, 5)] if re.fullmatch('#[0-9a-f]{6}', colour) else [0, 0, 0]
         return dict(size=float(size[:-2]) if size.endswith('pt') else 12.0, italic=look(name, 'font-style') == 'italic',
+                    bold=(look(name, 'font-weight') or look(para, 'font-weight')) == 'bold',
                     caps=look(name, 'font-variant') == 'small-caps',
                     under=(look(name, 'text-underline-style') or 'none') != 'none',
                     grey=max(rgb) - min(rgb) < 24 and 0x40 <= rgb[0] <= 0xC0)

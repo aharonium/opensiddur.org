@@ -40,12 +40,16 @@ def cite(book, start, end):
     return english, hebrew
 
 
+def words_of(*parts):
+    return ' '.join(parts)
+
+
 def find(text, order):
     """Where each recording goes: (rows, what stays in the section, what to check).
 
     order: the verses of the reading, as '26:1'.
     A row: (verse, english citation, hebrew citation, {'Hebrew': url, 'English': url}); no citations if it is the whole reading."""
-    known, found, check, extra, whole = [tuple(map(int, k.split(':'))) for k in order], {}, [], {}, set()
+    known, found, check, extra, whole = [tuple(map(int, k.rstrip('*').split(':'))) for k in order], {}, [], {}, set()
     fits = lambda r: r and r[1] in known and r[2] in known and known.index(r[1]) <= known.index(r[2])
     items = []
     for m in re.finditer(r'([^\n]*)\n?\s*(https?://[^\s"<]+\.mp3)', text.replace('\r', '')):
@@ -54,12 +58,16 @@ def find(text, order):
         both = 'Hebrew' in words and 'English' in words and not re.search(r'\((?:Hebrew|English)\)', words)
         items.append((m, label, name, 'both' if both else 'Hebrew' if re.search(r'\(Hebrew\)', words) else 'English'))
     apart = {'Hebrew', 'English'} <= {x[3] for x in items}
-    stay = [x[0][0].strip() for x in items if apart and x[3] == 'both']
+    stay = re.findall(r'^\s*(Please visit [^\n]*)', text, re.M) if any('melod' in x[2] for x in items) else []
+    stay += [x[0][0].strip() for x in items if apart and x[3] == 'both']
     for m, label, name, language in items:
         a, b = verses(label), verses(name)
         if a and b and a != b:
             check.append(f'the label says {cite(*a)[0]}, the file name {cite(*b)[0]}')
         if apart and language == 'both':
+            continue
+        if not a and not b and re.search('melod', words_of(label, name), re.I):
+            stay.append(m[0].strip())                                  # a melody, not a passage
             continue
         r, language = next((x for x in (a, b) if fits(x)), None), language.replace('both', 'English')
         if not r:
