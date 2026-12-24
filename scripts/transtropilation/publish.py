@@ -33,6 +33,8 @@ def main():
     manifest = {}
     for i in ids:
         text = (out / f'{i}-post.html').read_text(encoding='utf-8')
+        if re.search(r'(<span class="instruction">.</span>\s*){3}', text):
+            raise SystemExit(f'{i}: a heading has been split into single letters')
         (posts / f'{i}.html').write_text(text, encoding='utf-8', newline='\n')
         name = re.sub(r'^\W+|: Chantable.*', '', build.html.unescape(fellman[i]['name']))
         manifest[i] = dict(title=name, before=digest(fellman[i]['content_raw']), after=digest(text))
