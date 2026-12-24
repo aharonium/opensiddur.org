@@ -17,7 +17,7 @@ MAP={'etnachta':[0x591],'segol':[0x592],'shalshalet':[0x593],'katon':[0x594],'za
 'merchachefulah':[0x5A6],'darga':[0x5A7],'kadma':[0x5A8],'tlishaketana':[0x5A9],'yarechbenyomo':[0x5AA],'sofpasuk':[0x5BD]}
 lt=TTFont(SRC); f=TTFont(BASE)
 o=subset.Options(); o.layout_features=[]; o.hinting=False; o.name_IDs=['*']; o.notdef_outline=True; o.glyph_names=True; o.legacy_kern=True; o.drop_tables+=['GSUB','GPOS','GDEF']
-s=subset.Subsetter(o); s.populate(unicodes=[*range(0x20,0x7f),*range(0xa0,0x250),*range(0x2b0,0x370),*range(0x1e00,0x1f00),*range(0x2010,0x2040),0x20ac,0x2122,0x25cc]); s.subset(f)
+s=subset.Subsetter(o); s.populate(unicodes=[*range(0x20,0x7f),*range(0xa0,0x250),0x259,*range(0x2b0,0x370),*range(0x1e00,0x1f00),*range(0x2010,0x2040),0x20ac,0x2122,0x25cc,0x5c3]); s.subset(f)
 paseq=lt.getBestCmap()[0x5C0]
 gs=lt.getGlyphSet(); cm=lt.getBestCmap(); marks=[]
 for name,cps in MAP.items():
@@ -45,19 +45,19 @@ fea.append('feature mark { lookup L {')
 bc=f.getBestCmap(); done=set()
 import unicodedata as U
 for cp,g in bc.items():
-    if g in done or U.category(chr(cp))[0] not in 'LN' or g.startswith('trop_'): continue
+    if g in done or (U.category(chr(cp))[0] not in 'LN' and cp!=0x25cc) or g.startswith('trop_'): continue
     gl=f['glyf'][g]
     if gl.numberOfContours==0: continue
     c=(gl.xMin+gl.xMax)//2; done.add(g); fea.append(f'pos base {g} <anchor {c} 0> mark @UP <anchor {c} 0> mark @DOWN;')
 fea.append('} L; } mark;')
 addOpenTypeFeaturesFromString(f,'\n'.join(fea))
 names={0:'Latin letters: digitized data copyright (c) 2010 Google Corporation; copyright (c) 2012 Red Hat, Inc. Cantillation marks: copyright (c) 2010 Jonathan Salzedo. Modifications: copyright (c) 2026 the Open Siddur Project.',
-1:'TransTrop',2:'Regular',3:'1.000;OpenSiddur;TransTrop-Regular',4:'TransTrop',5:'Version 1.000',6:'TransTrop-Regular',
+1:'TransTrop',2:'Regular',3:'1.001;OpenSiddur;TransTrop-Regular',4:'TransTrop',5:'Version 1.001',6:'TransTrop-Regular',
 10:'Latin letters with mirrored Masoretic cantillation marks at their Hebrew Unicode code points, for cantillated text in left-to-right scripts. Marks from LatinTrop by Jonathan Salzedo; letters from an SIL OFL serif font.',
 11:'https://opensiddur.org',13:'This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org',14:'https://openfontlicense.org'}
 f['name'].names=[]
 for i,v in names.items(): f['name'].setName(v,i,3,1,0x409)
-f['OS/2'].achVendID='OSPJ'; f['head'].fontRevision=1.0
+f['OS/2'].achVendID='OSPJ'; f['head'].fontRevision=1.001
 h,o2=f['hhea'],f['OS/2']; h.ascent=o2.usWinAscent=o2.sTypoAscender=2140; h.descent=o2.sTypoDescender=-800; o2.usWinDescent=800; h.lineGap=o2.sTypoLineGap=0
 f.save(OUT); print(len(f.getGlyphOrder()),'glyphs;',len(marks),'marks')
 print(f['name'].getDebugName(4),f['name'].getDebugName(5))
