@@ -22,7 +22,7 @@ BOOKS = {'Genesis': 'A1-Genesis', 'Exodus': 'A2-Exodus', 'Leviticus': 'A3-Levit'
              'Habakkuk': 'חבקוק', 'Zechariah': 'זכריה', 'Malachi': 'מלאכי'}.items()}}
 WHOLE = {24467: 'Song of Songs', 31527: 'Ruth', 20739: 'Lamentations', 21753: 'Ecclesiastes', 23716: 'Esther', 27471: 'Jonah'}
 
-REPEAT = {'Lamentations': '5:21', 'Ecclesiastes': '12:13'}                               # sung again after the last verse
+REPEAT = {'Lamentations': '5:21', 'Ecclesiastes': '12:13', 30377: '66:23', 30403: '3:23'}                               # sung again after the last verse
 
 BREAKS = {'פפ', 'פפפ', 'סס', 'ססס'}
 SPACE = BREAKS | {'מ:ששש', 'ר3', 'ר4', '__'}
@@ -105,9 +105,9 @@ def reading(book, ranges, cache, post=None):
     """Verses and rows, in the same form as convert.hebrew(). ranges: [((ch, v), (ch, v)), ...] or None for the book.
 
     A whole book takes its rows from rows.py, or failing that from its chapters and paragraphs."""
-    starts = set(templates.ROWS[post][1]) if post in templates.ROWS else None
     chapters = load(book, cache)
     every = [(int(c), int(v)) for c, vs in chapters.items() for v in vs]
+    starts = set(templates.ROWS[post][1] or ['%d:%d' % k for k in every]) if post in templates.ROWS else None
     verses, rows, shown = {}, [], None
     for first, last in ranges or [(every[0], every[-1])]:
         row = None
@@ -129,7 +129,7 @@ def reading(book, ranges, cache, post=None):
                 row = ([second], [f'{c}:{v}b'])
                 rows.append(row)
             shown = c
-    again = REPEAT.get(book)
+    again = REPEAT.get(post) or not ranges and REPEAT.get(book)
     if again in verses and list(verses)[-1] != again:
         verses[again + '*'] = verses[again]
         line = next(x for cells, keys in rows for x, k in zip(cells, keys) if k == again)

@@ -24,6 +24,7 @@ CODE = {
     'arc.V~-114': 0x596,
     'arc.HV~270': 0x5A5,                    # merkha
     'g(arc.HV~270 arc.HV~270)': 0x5A6,      # merkha kefulah
+    'g(arc.V~270 arc.V~270)': 0x5A6,
     'g(L- L|)': 0x5A3,                      # munah
     'g(dot dot)': 0x594,                    # zaqef qatan
     'g(g(dot dot) L|)': 0x595,              # zaqef gadol

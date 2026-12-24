@@ -45,7 +45,7 @@ def find(text, order):
 
     order: the verses of the reading, as '26:1'.
     A row: (verse, english citation, hebrew citation, {'Hebrew': url, 'English': url}); no citations if it is the whole reading."""
-    known, found, check, extra, whole = [tuple(map(int, k.split(':'))) for k in order], {}, [], {}, set()
+    known, found, check, extra, whole = [tuple(map(int, k.rstrip('*').split(':'))) for k in order], {}, [], {}, set()
     fits = lambda r: r and r[1] in known and r[2] in known and known.index(r[1]) <= known.index(r[2])
     items = []
     for m in re.finditer(r'([^\n]*)\n?\s*(https?://[^\s"<]+\.mp3)', text.replace('\r', '')):

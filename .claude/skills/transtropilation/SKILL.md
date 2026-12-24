@@ -49,7 +49,7 @@ The JSON in the repo must be the latest nightly copy when `publish.py` runs, or 
 - Yitro and va'Etḥanan: Len gives the Ten Commandments twice. The upper cantillation stands in the reading; the lower follows in rows of its own at the end of the table. Len counts "I am YHWH" and "There will not be for you" as two verses, so the Hebrew verse numbers from there to the end of the chapter are Len's, one more than in the Hebrew post. Each version is compared with the same cantillation in Miqra al pi ha-Mesorah. They are headed "The Ten Commandments, cantillation system no. 1 (Aseret haDibrot ta’amei ha-elyon)" and "no. 2 (… ha-taḥton)", with the same two remarks of Len’s (from va’Etḥanan) on a line below in both posts, and Len's note on his source as a footnote. His second set of verse numbers ("13a (14)") and his names and numbers for the commandments are left out.
 - Spelling slips Aharon approved are corrected from `slips.py`. Others in later runs: list them and ask.
 - Slips in the Hebrew posts put right in ours only: Exodus 33:4–5 in order; Leviticus 25:31 numbered once; the number of Deuteronomy 32:29.
-- Later runs: Vayishlaḥ (22662), which has an alternate trōp at Genesis 35:22; haftarot and festival readings.
+- Published 24 December 2026. Still to do: Vayishlaḥ (22662), which has an alternate trōp at Genesis 35:22, and Simḥat Torah (21894), where words in bold take a special melody that `extract.py` doesn't read yet.
 
 ## Haftarot, megillot and festival readings (Aharon, 23 December 2026)
 
@@ -66,6 +66,8 @@ The JSON in the repo must be the latest nightly copy when `publish.py` runs, or 
 - Qohelet (21753), Jonah (27471), Rut (31527) and Esther (23716) are built too. A few rows begin in mid-verse, as in the posts they follow: see `DIVIDED` in `rows.py`.
 - "[end of chapter melody]" is an instruction. Qohelet repeats 12:13 at the end, as Len has it.
 - Len underlines the words that take a special melody (Esther, B'midbar, Mas'ei, the Song of the Sea): kept as `<u>`. His notes "*Special melody" become footnotes.
+- Haftarot and festival Torah readings (24 December 2026), 78 posts, in `build.py`: `PARTS` for readings the title doesn't give plainly, `FESTIVAL` for Torah readings (Hebrew and rows from the parashah posts, with the festival's own aliyot, from Len's headings), `HEADS` for headings and his remarks on who begins and ends where, `CUT` and `ENDNOTES` in `convert.py` for files that hold more than the reading. Rows of other posts: Yom Kippur (3914), Ḥabaquq (37102), Jeremiah 1 and 2 (57379).
+- Two titles are wrong: Miqets (22856) ends at 1 Kings 4:1, not 4:5; the first day of Pesaḥ (31001) has Joshua 5:2-15, not 5:1-15.
 - Write "Zion", as Len does, not the site's usual "Ẓíōn": these texts already carry many diacritics (Aharon, 23 December 2026).
 - Layout of a whole book (Aharon's model: Shir haShirim, 24 December 2026; `build.py` reproduces it exactly):
   - Each chapter opens with a row of its own: "פרק א׳" and "Chapter 1", then `&nbsp;`, then the recording. The Hebrew recording goes in the Hebrew column, the transtropilation in the other. No separate Recordings section, and no chapter number before verse 1.

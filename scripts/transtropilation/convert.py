@@ -526,6 +526,13 @@ CORRECTED = {(21753, '11:3'): [(0x5A4, 'clouds', 0x5A5, 'הֶעָבִ֥ים')],
              (24194, '4:35'): [(0x5A3, 'removed', 0x5A5, 'יוּסַ֥ר')],
              (25788, '13:8'): [(0x5A3, 'tribe', 0x5A5, 'לְמַטֵּ֥ה'), (0x594, 'Ephraim', 0x596, 'אֶפְרָ֖יִם'), (0x596, 'Hoshea', 0x5A5, 'הוֹשֵׁ֥עַ')],
              (22221, '20:16'): [], (24194, '5:21'): [], (25364, '5:13'): [],               # only a mark repeated on a gloss
+             # haftarot
+             (28343, '1:11'): [(0x5A9, 'indeed', 0x5A3, 'כִּ֣י')],
+             (28521, '37:21'): [(0x594, 'Elohim', 0x592, 'יֱהֹוִה֒')],
+             (31018, '7:16'): [(0x595, 'throne', 0x594, 'כִּֽסְאֲךָ֔')],
+             (31257, '20:9'): [(0x591, 'among', 0x594, 'לְעֵינֵיהֶ֔ם')],
+             (31407, '32:14'): [(0x5A0, 'This', 0x5A9, 'כֹּה־אָמַר֩'), (0x5A0, 'the', 0x5A1, 'הָאֵ֡לֶּה'), (0x591, 'here', 0x594, 'הַזֶּ֔ה')],
+             (32921, '1:2'): [], (33032, '9:16'): [],                # a mark that slipped to another word; a gloss
              (21753, '12:4'): []}                              # Len leaves out "when the sound of the mill is low"
 
 
@@ -587,14 +594,15 @@ def spoken(name):
 
 
 # Slips in Len's files that Aharon asked to have corrected: post, the words the line begins with or holds, old, new, how many lines
-FIXES = [(23570, 'Then went up Moses', '24:19', '24:9', 1),          # Exodus 24:9 and Deuteronomy 14:22 are misnumbered
+FIXES = [(30377, '[23 repeated]', '[23 repeated]', '23', 1), (30403, '23 (repeated)', '23 (repeated)', '23', 1),       # verses sung again
+         (23570, 'Then went up Moses', '24:19', '24:9', 1),          # Exodus 24:9 and Deuteronomy 14:22 are misnumbered
          (26741, '[You shall surely] tithe', '4:22', '14:22', 1),
          (24832, 'comma◦nded', '◦n', 'n', 1),                         # a stray sign inside a word
          (23998, '[died in blue-violet]', 'died', 'dyed', 2)]
 
 
 # Two marks drawn close together that are one: post, the words on the line, the word, the mark read, the mark meant
-DOUBLE = [(24353, 'in fact never been', 'been', 0x5A5, 0x5A6)]
+DOUBLE = [(24353, 'in fact never been', 'been', 0x5A5, 0x5A6), (22772, '[For is not] [this man]', 'this man', 0x5A5, 0x5A6)]
 
 
 def plain(chars):
@@ -638,6 +646,27 @@ def respell(verse, k, old, new, times):
         raise ValueError(f'{k}: “{old}” found {done} times, not {times}')
 
 
+# Files that go on to another reading or a note: post, how that part begins
+CUT = {22772: 'Second Shabbat of Chanukah', 31254: 'Reading for Sephardim', 26306: 'From ‘Chanting the Hebrew Bible', 30385: 'Robert Alter’s note in'}
+# Notes that stand at the end of the file: post, what it replaces in the text, its title
+ENDNOTES = [(30385, '[see note below] ', 'Robert Alter’s note in ‘The Hebrew Bible’ on 1 Samuel 15:31: ')]
+
+
+def cut(lines, post):
+    if post in CUT:
+        text = [''.join(c[0] for c in l).strip() for l in lines]
+        at = next(n for n, t in enumerate(text) if t.startswith(CUT[post]))
+        for number, mark, title in ENDNOTES:
+            if number == post:
+                body = ' '.join(t for t in text[at + 1:] if t).replace('”Samuel', '“Samuel', 1)
+                line = next(l for l, t in zip(lines[:at], text) if mark.strip() in t)
+                i = ''.join(c[0] for c in line).index(mark)
+                del line[i:i + len(mark)]
+                line.append(['*', {**PLAIN, 'foot': title + body}, []])
+        lines = lines[:at]
+    return lines
+
+
 def fix(lines, post):
     for line in lines:
         for c in line:
@@ -669,6 +698,7 @@ def convert(odt, source, post=None, cache=None):
     lines, frames, problems = extract.load(odt)
     lines = fix(lines, post)
     lines, boxes, noted = notes.attach(lines, frames)
+    lines = cut(lines, post)
     if post not in COMMANDMENTS:
         return parse(lines, source, post, boxes, noted, problems)
     text = [''.join(c[0] for c in l) for l in lines]
