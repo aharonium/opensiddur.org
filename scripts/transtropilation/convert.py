@@ -4,6 +4,7 @@ import html
 import collections
 import extract
 import lamentations
+import mam
 import notes
 
 NAMES = {0x591: 'etnaḥta', 0x592: 'segol', 0x593: 'shalshelet', 0x594: 'zaqef qatan', 0x595: 'zaqef gadol', 0x596: 'tipḥa',
@@ -66,17 +67,110 @@ def sup_number(t):
     return number(w[-1]) if w and len(w[-1]) <= 3 else 0
 
 
-def hebrew(content, chapter):
-    """Verses and rows from a colour-coded parashah post; the layers are dropped."""
-    verses, rows, last, odd = collections.OrderedDict(), [], 0, []
+def written(words):
+    """A pattern that finds these unpointed words in pointed text."""
+    return ''.join(re.escape(c) + '(?:[\u0591-\u05bd\u05bf-\u05c7\u200d]|&#x200d;)*' if '\u05d0' <= c <= '\u05ea' else re.escape(c) for c in words)
+
+
+def renumber(content, post):
+    """Where the numbers in the Hebrew post are slips, or follow another system than Len's."""
+    def change(pattern, new):
+        nonlocal content
+        content, n = re.subn(pattern, new, content, flags=re.S)
+        if n != 1:
+            raise ValueError(f'the Hebrew of post {post} has changed: {n} matches where one was expected')
+    if post == 23849:                                                # Exodus 33:4 stands after 33:5, for the sake of the layers
+        change(r'(<sup>ה</sup>(?:(?!<).)*?) ?\*(<sup>ד</sup>(?:(?!<).)*?) ?\* ?(?=<sup>ו</sup>)', r'\2 \1 ')
+    if post == 24993:                                                # Leviticus 25:31 is numbered twice
+        change('<sup>לא</sup>&nbsp;(?=' + written('חמה') + ')', '')
+    if post == 27381:                                                # Deuteronomy 32:29 has run into its first word
+        change('כט(?=' + written('לו') + ')', '<sup>כט</sup>&nbsp;')
+    if post in COMMANDMENTS:                                         # "I am YHWH" and "There will not be for you" are two verses in Len's numbering
+        at = re.search(written('לא־יהיה־לך'), content).start()
+        last = number(re.findall(r'<sup>([א-ת]+)</sup>', content[:at])[-1])
+        out = [content[:at], f'<sup>{mam.numeral(last + 1)}</sup>&nbsp;']
+        for part in re.split(r'(<sup>[א-ת]+</sup>)', content[at:]):
+            if last and re.fullmatch(r'<sup>[א-ת]+</sup>', part):
+                n = number(part[5:-6])
+                last = n if n > last else 0                          # the next chapter
+                part = f'<sup>{mam.numeral(n + 1)}</sup>' if last else part
+            out.append(part)
+        content = ''.join(out)
+    return content
+
+
+COMMANDMENTS = {23422: ('Exodus', 20, 13), 26413: ('Deuteronomy', 5, 17)}
+OPEN = '\ue000'                                                      # a verse that has no silluq in the upper cantillation
+
+
+def commandments(letters, post, cache, which):
+    """The Ten Commandments in one cantillation, verse by verse in Len's numbering: words to compare, and text to show.
+
+    letters: the verses in any cantillation. Len sings the upper; the Hebrew post shows both at once, which can't be compared."""
+    book, chapter, last = COMMANDMENTS[post]
+    first = 2 if chapter == 20 else 6
+    source = iter(re.sub('\u034f', '', mam.commandments(book, chapter, first, last, cache, which)).split())
+    only = lambda s: re.sub('[^א-ת]', '', s)
+    verses, shown = collections.OrderedDict(), {}
+    for v in range(first, last + 2):
+        key, out, see = f'{chapter}:{v}', [], []
+        want = only(''.join(letters[key]))
+        while len(only(''.join(out))) < len(want):
+            w = next(source)
+            see.append(w)
+            if w == '׀':
+                out[-1] += ' ׀'
+            elif w[0] != '[':                                        # the ketiv
+                out.append(w)
+        if only(''.join(out)) != want:
+            raise ValueError(f'{key}: the Hebrew differs from Miqra al pi ha-Mesorah')
+        if '\u05bd' not in out[-1].split('־')[-1]:
+            out[-1] += OPEN
+        verses[key], shown[key] = out, ' '.join(see)
+    return verses, shown
+
+
+# The verses of the lower cantillation that share a row, one commandment to a row
+TOGETHER = {23422: ((2,), (3, 4, 5, 6), (7,), (8, 9, 10, 11), (12,), (13,), (14,)),
+            26413: ((6,), (7,), (8, 9, 10), (11,), (12, 13, 14, 15), (16,), (17,), (18,))}
+
+
+def lower(verses, post, cache):
+    """The verses and rows of the second version at the end of Len's file."""
+    chapter = COMMANDMENTS[post][1]
+    words, shown = commandments(verses, post, cache, 'א')
+    if post == 23422:                                                # Len has the other form of "I am YHWH", which ends with a silluq
+        for whole, other in zip((words, shown), commandments(verses, post, cache, 'ב')):
+            whole['20:2'] = other['20:2']
+    rows = []
+    for group in TOGETHER[post]:
+        cells = [(f'{mam.numeral(chapter)} ' if group == TOGETHER[post][0] else '') + f'<sup>{mam.numeral(v)}</sup>&nbsp;' + shown[f'{chapter}:{v}'] for v in group]
+        rows.append(('<div class="liturgy" lang="heb-Hebr">\n' + ' '.join(cells) + '\n</div>', [f'{chapter}:{v}' for v in group]))
+    return words, rows, []
+
+
+def hebrew(content, chapter, post=None, cache=None):
+    """Verses and rows from a colour-coded parashah post; the layers are dropped.
+
+    A row that goes on with the verse of the row above has "22b" and so on for its key."""
+    content = re.sub(r'↓↑ ?|(?<=>)\*|\*(?= ?<)', '', renumber(content, post))       # signs that belong to the layers
+    verses, rows, last, odd, parts = collections.OrderedDict(), [], 0, [], set()
     for r in re.findall(r'<tr>.*?</tr>', content, re.S):
         m = re.search(r'<div class="liturgy"[^>]*>(?:(?!</div>|</?td|<div).)*', r, re.S)
         if not m:
             continue
         cell = re.sub(r'[ \t]{2,}', ' ', drop_layers(own_notes_only(m[0], odd).rstrip() + '\n</div>', odd))
+        cell = re.sub(r'(?<=[\s>])(\d+)\u200f? (?=<sup>)', lambda n: mam.numeral(int(n[1])) + ' ', cell).replace('å', '')     # a chapter number in figures; a slip
         if not r[m.end():].startswith('</div>'):
             odd.append('a Hebrew cell is missing its closing tags, near “' + ' '.join(re.sub('<.*?>', '', cell).split()[:4]) + '”')
         row, key = [], None
+        body = re.sub(r'\[foot\].*?\[/foot\]|<mark>.*?</mark>|<(?!sup)[^>]*>', '', cell, flags=re.S)
+        ahead = body.split('<sup>')[0]
+        if last and re.search('[א-ת][^א-ת]*[\u0591-\u05ae\u05bd\u05be]', ahead):
+            key = f'{chapter}:{last}'                                # goes on with the verse of the row above
+            part = next(p for p in 'bcdef' if key + p not in parts)
+            parts.add(key + part)
+            row.append(key + part)
         numbers = [n for n in map(sup_number, re.findall(r'<sup>.*?</sup>', cell)) if n]
         for t in re.findall(r'<sup>[^<]*</sup>|<mark>.*?</mark>|<[^>]+>|[^<]+', re.sub(r'\[foot\].*?\[/foot\]', '', cell, flags=re.S)):
             if t.startswith('<sup'):
@@ -106,7 +200,7 @@ def hebrew(content, chapter):
                             odd.append(f'no number on {key}')
                             verses[key] = words = []
                             row.append(key)
-                        if not (words and '׃' in words[-1]) and re.search('[\u0591-\u05ae\u05bd\u05be]', w):
+                        if not (words and '׃' in words[-1] and post not in COMMANDMENTS) and re.search('[\u0591-\u05ae\u05bd\u05be]', w):
                             words.append(w)
                     elif w == '׀' and words:
                         words[-1] += ' ׀'
@@ -114,7 +208,9 @@ def hebrew(content, chapter):
             rows.append((cell, row))
     for k in [k for k, w in verses.items() if not w]:           # a chapter number set like a verse number
         del verses[k]
-    return verses, [(c, [k for k in ks if k in verses]) for c, ks in rows], odd
+    if post in COMMANDMENTS:
+        verses.update(commandments(verses, post, cache, 'ב')[0])
+    return verses, [(c, [k for k in ks if k.rstrip('bcdef') in verses]) for c, ks in rows], odd
 
 
 def hebrew_marks(words):
@@ -127,7 +223,7 @@ def hebrew_marks(words):
                     continue
                 seen.add(shape(ch))
                 out.append((0x5AE if ch == 0x598 else ch, i))
-        if i == len(words) - 1:
+        if i == len(words) - 1 and OPEN not in w:
             out.append((0x5BD, i))
     return out
 
@@ -326,14 +422,28 @@ def match(chars, words):
     def word(i):
         return ''.join(r[x]['ch'] for x in ws[where[i]]) if i in where else '?'
     new, missing, extra, bars, differs = collections.defaultdict(list), [], [], [], []
-    for h, e in align([m for m, _ in heb], [m for _, m in marks]):
+    pairs = align([m for m, _ in heb], [m for _, m in marks])
+    for h, e in pairs:                                   # an unmatched pashta before a geresh and the like is a qadma
+        if e is not None and marks[e][1] == 0x599 and (h is None or shape(heb[h][0]) != shape(0x599)):
+            if e + 1 < len(marks) and marks[e + 1][1] in (0x59C, 0x5A9, 0x5A7):
+                marks[e] = (marks[e][0], 0x5A8)
+
+    yetivs = {marks[e][0] for h, e in pairs if h is not None and e is not None and heb[h][0] == 0x59A}
+
+    def before(i, n):                                    # a pashta drawn over the start of a word belongs to the word before
+        return n and len(ws[n]) > 1 and i == ws[n][0] and not (i in yetivs and r[i - 1]['ch'] == '[')
+
+    def sits(i, m):
+        n = where.get(i)
+        return word(ws[n - 1][-1]) if m == 0x599 and before(i, n) else word(i)
+    for h, e in pairs:
         if e is None:
             missing.append((NAMES[heb[h][0]], words[heb[h][1]]))
             continue
         i, m = marks[e]
         cp = heb[h][0] if h is not None else m
         if h is None or shape(cp) != shape(m):
-            extra.append(f'{NAMES[m]} on “{word(i)}”')
+            extra.append(f'{NAMES[m]} on “{sits(i, m)}”')
             if h is not None:
                 missing.append((NAMES[cp], words[heb[h][1]]))
                 if extract.PASEQ not in (cp, m):
@@ -344,14 +454,16 @@ def match(chars, words):
             continue
         n = where.get(i)
         if n is not None:
-            if cp == 0x599 and n and len(ws[n]) > 1 and i == ws[n][0]:
+            if cp == 0x599 and before(i, n):
                 i = ws[n - 1][-1]                        # pashta closes a word
             if cp == 0x59A and n + 1 < len(ws) and i == ws[n][-1]:
                 i = ws[n + 1][0]                         # yetiv opens one
+            if cp == 0x5A0 and n + 1 < len(ws) and i == ws[n][-1] and ''.join(x['ch'] for x in r[i + 1:ws[n + 1][0]]).strip():
+                i = ws[n + 1][0]                         # and so does telisha gedolah, at the start of a phrase
         new[i].append(cp)
     for i, d in enumerate(r):
         d['marks'] = new.get(i, [])
-    notable = [(m, word(j), cp, w) for j, m, cp, w in differs]
+    notable = [(m, sits(j, m), cp, w) for j, m, cp, w in differs]
     if differs:
         i = max(d[0] for d in differs)
         i = ws[where[i]][-1] if i in where else i
@@ -388,9 +500,50 @@ SPEAKER = '<br />\n<span class="instruction">{}</span> '
 ARROWS = {a: b + '\ufe0e' for a, b in (('↗', '↗'), ('↘', '↘'), (lamentations.UP, '↑'))}        # as text, not as emoji
 
 
-# Where the comparison pairs the wrong words. Key: a word of the reading's first verse, and the verse.
-CORRECTED = {('קֹהֶ֣לֶת', '11:3'): [(0x5A4, 'clouds', 0x5A5, 'הֶעָבִ֥ים')],
-             ('קֹהֶ֣לֶת', '12:4'): []}                              # Len leaves out "when the sound of the mill is low"
+# Where the comparison pairs the wrong words. Key: the post and the verse.
+CORRECTED = {(21753, '11:3'): [(0x5A4, 'clouds', 0x5A5, 'הֶעָבִ֥ים')],
+             # "I am YHWH": Len has the upper cantillation that joins this verse to the next; Miqra's is another of the accepted ones
+             (23422, '20:2'): [], (26413, '5:6'): [],
+             (26413, '5:14'): [],                    # the same is true of the lower cantillation here
+             (22053, '8:15'): [(0x5A3, 'spoke', 0x5A5, 'וַיְדַבֵּ֥ר'), (0x594, 'Elohim', 0x596, 'אֱלֹהִ֖ים'), (0x596, 'Noah', 0x5A5, 'אֶל־נֹ֥חַ')],
+             (22123, '15:5'): [(0x594, 'heavens', 0x597, 'הַשָּׁמַ֗יְמָה'), (0x5A3, 'count', 0x599, 'וּסְפֹר֙')],
+             (22221, '18:31'): [(0x5A3, 'found', 0x5A5, 'יִמָּצְא֥וּן'), (0x596, 'said', 0x599, 'וַיֹּ֙אמֶר֙')],
+             (22761, '38:8'): [(0x596, 'marriage', 0x5A3, 'וְיַבֵּ֣ם')],
+             (22968, '50:10'): [(0x594, 'HaAtad', 0x597, 'הָאָטָ֗ד')],
+             (23241, '12:39'): [(0x5A3, 'had', 0x5A4, 'וְלֹ֤א')],
+             (23704, '29:29'): [(0x5A5, 'and', 0x596, 'וּלְמַלֵּא־בָ֖ם')],
+             (23849, '34:33'): [(0x5A5, 'When', 0x5A3, 'וַיְכַ֣ל'), (0x596, 'finished', 0x594, 'מֹשֶׁ֔ה'), (0x5A3, 'speaking', 0x596, 'מִדַּבֵּ֖ר')],
+             (23998, '36:32'): [(0x597, 'bars', 0x599, 'בְרִיחִם֙'), (0x599, 'boards', 0x5A3, 'לְקַרְשֵׁ֣י')],
+             (24432, '13:49'): [(0x594, 'woof', 0x599, 'אוֹ־בָעֵ֙רֶב֙')],
+             (25364, '4:40'): [(0x5A5, 'They', 0x599, 'וַיִּֽהְיוּ֙'), (0x596, 'number', 0x594, 'פְּקֻ֣דֵיהֶ֔ם')],
+             (26059, '27:15'): [(0x5A5, 'Then', 0x5A3, 'וַיְדַבֵּ֣ר'), (0x596, 'Moses', 0x594, 'מֹשֶׁ֔ה'), (0x5A5, 'to', 0x596, 'אֶל־יְהֹוָ֖ה')],
+             (26231, '33:9'): [(0x5A8, 'they', 0x5A3, 'שְׁתֵּ֣ים'), (0x59C, 'twelve', 0x59E, 'עֶשְׂרֵ֞ה')],
+             (26996, '21:14'): [(0x5A5, 'you', 0x5A3, 'לֹא־תִתְעַמֵּ֣ר'), (0x596, 'her', 0x594, 'בָּ֔הּ')],
+             (26996, '24:7'): [(0x5A8, 'If', 0x5A3, 'כִּי־יִמָּצֵ֣א'), (0x59C, 'man', 0x597, 'אִ֗ישׁ')],
+             (27388, '33:29'): [(0x5A5, 'your', 0x5A3, 'מָגֵ֣ן')],
+             (24194, '4:35'): [(0x5A3, 'removed', 0x5A5, 'יוּסַ֥ר')],
+             (25788, '13:8'): [(0x5A3, 'tribe', 0x5A5, 'לְמַטֵּ֥ה'), (0x594, 'Ephraim', 0x596, 'אֶפְרָ֖יִם'), (0x596, 'Hoshea', 0x5A5, 'הוֹשֵׁ֥עַ')],
+             (22221, '20:16'): [], (24194, '5:21'): [], (25364, '5:13'): [],               # only a mark repeated on a gloss
+             (21753, '12:4'): []}                              # Len leaves out "when the sound of the mill is low"
+
+
+def correct(verse, items):
+    """Put these differences in place of the ones found, with the note after the last word named."""
+    chars = verse['chars']
+    for c in chars:
+        c['differs'] = None
+    verse['differs'] = items
+    if not items:
+        return
+    mark, name = items[-1][:2]
+    text = ''.join(c['ch'] if len(c['ch']) == 1 else '\x00' for c in chars)
+    at = [m.end() for m in re.finditer(r'(?<!\w)' + re.escape(name) + r'(?!\w)', text) if any(shape(x) == shape(mark) for c in chars[m.start():m.end()] for x in c['marks'])]
+    if not at:
+        raise ValueError(f'no {NAMES[mark]} on “{name}”')
+    i = at[-1] - 1
+    while i + 1 < len(chars) and chars[i + 1]['ch'] in '],.;:!?”’)':
+        i += 1
+    chars[i]['differs'] = items
 
 
 def difference(items):
@@ -398,7 +551,7 @@ def difference(items):
     def both(l):
         return ', '.join(l[:-1]) + ' and ' + l[-1] if len(l) > 1 else l[0]
     ours = both([f'{NAMES[m]} on “{w}”' for m, w, _, _ in items])
-    theirs = both([f'{NAMES[cp]} (<span class="hebrew" lang="heb-Hebr">{h.strip("׃׀ ")}</span>)' for _, _, cp, h in items])
+    theirs = both([f'{NAMES[cp]} (<span class="hebrew" lang="heb-Hebr">{h.strip("׃׀ " + OPEN)}</span>)' for _, _, cp, h in items])
     return f'[foot]Len Fellman’s trōp differs here from the masoretic Hebrew text: he has {ours}, where Miqra al pi ha-Mesorah has {theirs}.[/foot]'
 
 
@@ -431,11 +584,60 @@ def spoken(name):
     return name.replace('note below', 'note above') if name[0] == '[' else name.title().replace(' Of ', ' of ') + ':'
 
 
-def convert(odt, source):
+# Slips in Len's files that Aharon asked to have corrected: post, the words the line begins with or holds, old, new, how many lines
+FIXES = [(23570, 'Then went up Moses', '24:19', '24:9', 1),          # Exodus 24:9 and Deuteronomy 14:22 are misnumbered
+         (26741, '[You shall surely] tithe', '4:22', '14:22', 1),
+         (24832, 'comma◦nded', '◦n', 'n', 1),                         # a stray sign inside a word
+         (23998, '[died in blue-violet]', 'died', 'dyed', 2)]
+
+
+# Two marks drawn close together that are one: post, the words on the line, the word, the mark read, the mark meant
+DOUBLE = [(24353, 'in fact never been', 'been', 0x5A5, 0x5A6)]
+
+
+def fix(lines, post):
+    for line in lines:
+        for c in line:
+            if '\uf020' <= c[0] <= '\uf07e':                           # brackets and spaces typed in a symbol font
+                c[0] = chr(ord(c[0]) - 0xF000)
+    for number, words, name, old, new in DOUBLE:
+        if number == post:
+            line = next(l for l in lines if words in ''.join(c[0] for c in l))
+            at = ''.join(c[0] for c in line).index(name)
+            c = next(c for c in line[at:at + len(name)] if old in c[2])
+            c[2] = [new if m == old else m for m in c[2]]
+    for number, words, old, new, times in FIXES:
+        if number == post:
+            texts = [''.join(c[0] for c in l) for l in lines]
+            at = [(n, t.index(old)) for n, t in enumerate(texts) if words in t and old in t]
+            if len(at) != times:
+                raise ValueError(f'expected “{old}” in {times} line(s) with “{words}”, found {len(at)}')
+            for n, i in at:
+                kept = lines[n][i:i + len(old)]
+                fresh = [[c, kept[0][1], []] for c in new]
+                for k, c in enumerate(kept):                       # keep any marks on the word
+                    fresh[min(k, len(new) - 1)][2] += c[2]
+                lines[n][i:i + len(old)] = fresh
+    return lines
+
+
+def convert(odt, source, post=None, cache=None):
     """source: (verses, rows, slips), from hebrew() or mam.reading()."""
-    verses, rows, odd = source
     lines, frames, problems = extract.load(odt)
+    lines = fix(lines, post)
     lines, boxes, noted = notes.attach(lines, frames)
+    if post not in COMMANDMENTS:
+        return parse(lines, source, post, boxes, noted, problems)
+    text = [''.join(c[0] for c in l) for l in lines]
+    second = [n for n, t in enumerate(text) if t.startswith('The Ten Commandments –')][-1]
+    topic = [re.match(r'\s*(The Ten Commandments –|[v.\d\s-]*\d(st|nd|rd|th)( to \d+th)? commandments? –)', t) for t in text]
+    r = parse([l for l, t in zip(lines[:second], topic) if not t], source, post, boxes, noted, problems)
+    r['lower'] = parse([l for l, t in zip(lines[second:], topic[second:]) if not t], lower(source[0], post, cache), post, [], [], [])
+    return r
+
+
+def parse(lines, source, post, boxes, noted, problems):
+    verses, rows, odd = source
     lines = lift_labels(lines)
     order = list(verses)
     if '3:66' in verses and '5:21*' in verses:
@@ -452,10 +654,9 @@ def convert(odt, source):
     result = collections.OrderedDict((k, match(c, verses[k])) for k, c in english.items())
     for k, names in lead.items():
         result[k]['lead'] = [spoken(n) for n in names]
-    for (first, k), items in CORRECTED.items():
-        if first in ''.join(verses[order[0]]) and result.get(k, {}).get('differs'):
-            c = next(c for c in result[k]['chars'] if c['differs'])
-            c['differs'] = result[k]['differs'] = items
+    for (number, k), items in CORRECTED.items():
+        if number == post and result.get(k, {}).get('differs'):
+            correct(result[k], items)
     return dict(verses=result, rows=rows, order=order, headings=headings, numbering=odd, speakers=sorted(named, key=lambda n: order.index(n[0])),
                 boxes=boxes, notes=noted, problems=[p for p in problems if isinstance(p, str)],
                 strays=[f'{NAMES[p[1]]}, {p[2]} inches below the word it is attached to' for p in problems if not isinstance(p, str)], absent=[k for k in order if k not in result])

@@ -26,7 +26,18 @@ REPEAT = {'Lamentations': '5:21', 'Ecclesiastes': '12:13'}                      
 
 BREAKS = {'פפ', 'פפפ', 'סס', 'ססס'}
 SPACE = BREAKS | {'מ:ששש', 'ר3', 'ר4', '__'}
+KAFUL = 'כפול'                                              # both cantillations together
 SILENT = {'מ:ספר חדש', 'מ:אין פרשה בתחילת פרק', 'מ:רווח בתרי עשר בפסוק הראשון', 'מ:אין רווח של פרשה בתחילת פרשת השבוע', 'ש'}
+
+
+def commandments(book, chapter, first, last, cache, which):
+    """The Ten Commandments in one cantillation, as one string: which is 'א' for the lower, 'ב' for the upper."""
+    global KAFUL
+    KAFUL = which
+    try:
+        return ' '.join(text(load(book, cache)[str(chapter)][str(v)][2]) for v in range(first, last + 1))
+    finally:
+        KAFUL = 'כפול'
 
 
 def text(x):
@@ -42,6 +53,8 @@ def text(x):
         return text(p['2'])
     if name == 'מ:קמץ':
         return text(p['ד'])
+    if name == 'מ:כפול':                                        # two cantillations, combined
+        return text(p[KAFUL])
     if name in ('כו״ק', 'קו״כ', 'מ:כו״ק מיוחד'):              # [ketiv] qere, as in the parashah posts
         return f"[{text(p['1'])}] {text(p['2'])}"
     if name == 'קרי ולא כתיב':
