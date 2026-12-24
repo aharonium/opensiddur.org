@@ -3,6 +3,7 @@
 Version 1.100 (December 2026) redraws all the trōp after the ones in Kerem, with `scripts/transtropilation/build_font.py`. To release a change: raise VERSION, build, put woff, woff2 and zip (TTF + OFL.txt) in `fonts/TransTrop`, and raise `?v=` in the @font-face of custom-fonts.css.
 
 - Browsers shape the Hebrew marks apart from the Latin letters and pass over the anchors. Each mark is therefore drawn 450 units back, over an average vowel; the anchors only refine that in LibreOffice.
+- Gershayim and merkha kefulah (1.101): the inner curve is a parallel of the outer one, 2 pt away, and shorter. Aharon asked that the two never touch.
 - The marks start 0.32 em below the baseline. An underline at 0.15 em fits between them and the letters.
 - Line height is 2.5em (Kerem has 2.6). The Hebrew beside it has the same.
 

@@ -9,6 +9,7 @@ article doesn't use follow Jonathan Salzedo's LatinTrop in shape. Up to version 
 
 Coordinates are in points of an 11.5 pt text, as in Kerem: x from the middle of the letter, y from the baseline.
 """
+import math
 import sys
 import unicodedata as U
 import pathops
@@ -21,7 +22,7 @@ from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib import TTFont
 
 BASE, OUT = sys.argv[1:3]
-VERSION = '1.100'
+VERSION = '1.101'
 UNIT = 2048 / 11.5
 BACK = -450 / UNIT           # browsers shape the marks apart from the Latin letters and pass over the anchors: this alone puts them
                              # over the middle of an average vowel
@@ -29,11 +30,15 @@ BACK = -450 / UNIT           # browsers shape the marks apart from the Latin let
 
 def line(width, *points, cap=skia.Paint.kButt_Cap):
     """A stroke. Points are (x, y), or six numbers for a curve: two handles and an end."""
+    return stroke(line_path(points), width, cap)
+
+
+def line_path(points):
     p = skia.Path()
     p.moveTo(*points[0])
     for q in points[1:]:
         p.lineTo(*q) if len(q) == 2 else p.cubicTo(*q)
-    return stroke(p, width, cap)
+    return p
 
 
 def stroke(p, width, cap=skia.Paint.kButt_Cap):
@@ -73,11 +78,30 @@ def move(paths, dx, dy=0):
     return out
 
 
+def nested(points, apart=2.0, pieces=6):
+    """A curve with a shorter one inside it, the same distance away all along: for gershayim and merkha kefulah."""
+    m = skia.PathMeasure(line_path(points), False)
+    full = m.getLength()
+    at = [m.getPosTan(full * (0.07 + 0.86 * i / pieces)) for i in range(pieces + 1)]
+    (a, u), (b, v) = at[0], at[-1]
+    side = math.copysign(1, u.x() * v.y() - u.y() * v.x())                              # the hollow side
+    inner = [((p.x() - side * apart * t.y(), p.y() + side * apart * t.x()), (t.x(), t.y())) for p, t in at]
+    curve = [inner[0][0]]
+    for (p, t), (q, w) in zip(inner, inner[1:]):
+        h = math.dist(p, q) / 3
+        curve.append((p[0] + h * t[0], p[1] + h * t[1], q[0] - h * w[0], q[1] - h * w[1], *q))
+    both = [line(1, *points), line(1, *curve)]
+    left, right = min(p.getBounds().left() for p in both), max(p.getBounds().right() for p in both)
+    return move(both, -(left + right) / 2)
+
+
 # the four curved strokes
 PASHTA = [line(1, (2.28, 14.23), (2.28, 14.23, -0.42, 13.27, -1.26, 11.87), (-1.99, 10.66, -2.28, 9.25, -2.28, 9.25))]
-GERESH = [line(1, (2.49, 9.65), (2.49, 9.65, 1.52, 12.34, 0.13, 13.19), (-1.08, 13.92, -2.49, 14.21, -2.49, 14.21))]
+GERESH_LINE = [(2.49, 9.65), (2.49, 9.65, 1.52, 12.34, 0.13, 13.19), (-1.08, 13.92, -2.49, 14.21, -2.49, 14.21)]
+GERESH = [line(1, *GERESH_LINE)]
 TIPHA = [line(1, (-2.28, -9), (-2.28, -9, 0.42, -8.03, 1.26, -6.64), (1.99, -5.42, 2.28, -4.02, 2.28, -4.02))]
-MERKHA = [line(1, (-2.49, -4.2), (-2.49, -4.2, -1.52, -6.9, -0.13, -7.74), (1.08, -8.48, 2.49, -8.77, 2.49, -8.77))]
+MERKHA_LINE = [(-2.49, -4.2), (-2.49, -4.2, -1.52, -6.9, -0.13, -7.74), (1.08, -8.48, 2.49, -8.77, 2.49, -8.77)]
+MERKHA = [line(1, *MERKHA_LINE)]
 MAHPAKH = [line(0.75, (-2.84, -4.05), (2.84, -5.82), (-2.84, -7.7))]
 TELISHA = [ring(-0.37, 12.35, 1.77, 1.023), line(1.075, (0.5, 11.1), (2.14, 8.5))]                     # gedolah
 TRIPLE = [(-1.75, 10.31), (1.75, 10.31), (0, 13.4)]
@@ -97,7 +121,7 @@ MARKS = {
     0x599: PASHTA, 0x5A8: PASHTA,                                                                       # and qadma
     0x59A: MAHPAKH, 0x5A4: MAHPAKH,                                                                     # yetiv, mahpakh
     0x59C: GERESH,
-    0x59E: move(GERESH, -1.05) + move(GERESH, 1.05),                                                    # gershayim
+    0x59E: nested(GERESH_LINE),                                                   # gershayim
     0x5AE: [line(1, (-3, 13.6), (-2.7, 9.6, -0.9, 10.1, 0, 11.7), (0.9, 13.3, 2.7, 13.8, 3, 9.8))],     # zarqa
     0x598: None,                                                                                        # the same
     0x59F: move(TELISHA, -1.95) + move(flip(TELISHA), 1.95),                                            # qarnei farah
@@ -107,7 +131,7 @@ MARKS = {
             line(1.075, (-1.28, 13.25), (-1.28, 8.75))],                                                # pazer
     0x5A3: [line(0.9, (-1.9, -3.75), (-1.9, -7.48), (1.9, -7.48))],                                     # munaḥ
     0x5A5: MERKHA,
-    0x5A6: move(MERKHA, -1.05) + move(MERKHA, 1.05),                                                    # merkha kefulah
+    0x5A6: nested(MERKHA_LINE),                                                   # merkha kefulah
     0x5A7: [shape(*Z)],                                                                                 # darga
     0x5AA: [line(1.02, (-2.25, -3.7), (-2.0, -5.2, -1.1, -6.3, 0, -6.3), (1.1, -6.3, 2.0, -5.2, 2.25, -3.7)),
             line(1.075, (0, -6.3), (0, -8.6))],                                                         # yeraḥ ben yomo
