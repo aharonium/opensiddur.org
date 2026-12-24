@@ -56,18 +56,20 @@ $digest = function ( $text ) {
     return md5( trim( str_replace( "\r\n", "\n", $text ) ) );
 };
 
-/** All of a post but its content and the time it was last changed. */
+/** All of a post but its content and the times it was last changed. */
 $rest = function ( $id ) {
     clean_post_cache( $id );
     $post = get_post( $id, ARRAY_A );
     unset( $post['post_content'], $post['post_modified'], $post['post_modified_gmt'], $post['post_content_filtered'] );
     unset( $post['ancestors'], $post['page_template'], $post['comment_count'] );
+    unset( $post['tags_input'], $post['post_category'] );         // lists of names; the tags and categories themselves are compared below
     $meta = get_post_meta( $id );
     foreach ( array_keys( $meta ) as $key ) {
         if ( preg_match( '/^_(edit_|oembed_|encloseme|pingme|wp_old_)|view|hits|cache/', $key ) ) {
             unset( $meta[ $key ] );                               // these come and go by themselves
         }
     }
+    unset( $meta['content_modified_gmt'] );                       // the site's "Last revised" date, which follows the content
     ksort( $meta );
     $terms = array();
     foreach ( get_object_taxonomies( get_post_type( $id ) ) as $taxonomy ) {
