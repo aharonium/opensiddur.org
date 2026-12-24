@@ -25,7 +25,7 @@ Never write to the live site. Aharon runs the bulk updates himself, with `script
 
 1. `build.py all --out ~/transtrop-out`; read the reports; check every trōp note against Len's page (render the ODT as a PDF; the pairing of words can be wrong as well as the mark, so read Len's word against the Hebrew word too; put corrections in `CORRECTED` in `convert.py`).
 2. `publish.py ~/transtrop-out ID ID ...` fills `scripts/transtropilation/posts/` and makes `transtropilations.zip`, which he uploads to his home folder on the server and extracts there.
-3. From the WordPress folder: `wp eval-file ~/transtropilations/apply-transtropilations.php` lists; `apply ID ID` or `apply all` changes; `restore ID` puts back. It skips a post that has been edited since the repo's JSON copy was made, keeps a backup, and stops if anything but the content changes.
+3. From the WordPress folder: `wp eval-file ~/transtropilations/apply-transtropilations.php` lists; `apply ID ID` or `apply all` changes; `restore ID` puts back. `replace ID` changes a post that he edited on purpose. It skips a post that has been edited since the repo's JSON copy was made, keeps a backup, and stops if anything but the content changes.
 
 The JSON in the repo must be the latest nightly copy when `publish.py` runs, or edited posts will be skipped.
 

@@ -290,7 +290,8 @@ WHO = '[<span class="optional">Who is</span> your God\u0597]'
 CHANT = '<em>Chant v. 12 to the Lamentations melody</em></span>'
 
 # Notes that ended up beside the text, and what to have instead
-MOVED = [(23422, ' ' + ALT, ''), (23422, WHO, WHO + '[foot]<em>alt. tr.:</em> [<em>Eloheicha</em> your God\u0597][/foot]'),
+MOVED = [(22856, '(I Kings 3:15-4:5)', '(I Kings 3:15-4:1)'), (31001, '(Joshua 3:5-7, 5:1-15, 6:1, and 6:27)', '(Joshua 3:5-7, 5:2-15, 6:1, and 6:27)'),
+         (23422, ' ' + ALT, ''), (23422, WHO, WHO + '[foot]<em>alt. tr.:</em> [<em>Eloheicha</em> your God\u0597][/foot]'),
          (26289, '<span class="optional">' + CHANT, '<span class="instruction">' + CHANT),
          (26231, 'portion=43[/foot]. )', 'portion=43[/foot].')]
 
