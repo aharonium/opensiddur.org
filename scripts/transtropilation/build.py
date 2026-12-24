@@ -212,17 +212,23 @@ def start_rows(rows, starts):
 
 # Len gives the Ten Commandments twice; the headings, and his notes on his sources (Aharon, 24 December 2026)
 HASCHEL = 'http://bible.ort.org/books/torahd5.asp?action=displaypage&amp;book=2&amp;chapter=20&amp;verse=2&amp;portion=17'
-VERSIONS = {23422: ('20:2', 'Cantillation system no. 1: <em>ta’amei ha’elyon</em> (<em>siluk</em> only at the end of commandments 2-10)'
-                    '[foot]This cantillation is taken from the Stone Edition Tanach. It is also used in ‘Navigating the Bible II’. (A recording in English by Len accompanies this file. '
-                    f'It is modelled on the reading by Cantor Moshe Haschel in ‘Navigating the Bible II’: <a href="{HASCHEL}">{HASCHEL}</a>)[/foot]',
-                    'Cantillation system no. 2: <em>ta’amei ha’taḥton</em> (a <em>siluk</em> at the end of each conventionally-numbered short <em>pasuk</em>)'),
-            26413: ('5:6', 'Cantillation system no. 1: <em>ta’amei ha’elyon</em> (used for public reading)',
-                    'Cantillation system no. 2: <em>ta’amei ha’taḥton</em> (sung to the written <em>pasukim</em>, used for private reading)'
-                    '[foot]Cantillation from the Stone Edition Tanach, Sefer Devarim p. 441.[/foot]')}
+NAME = 'The Ten Commandments, cantillation system no. {} (<em>Aseret haDibrot ta’amei ha-{}</em>)'
+ONE, TWO = NAME.format(1, 'elyon'), NAME.format(2, 'taḥton')
+# post: the first verse, then for each system its heading and the line below it
+SYSTEM = {1: 'The Ten Commandments, cantillation system no. 1 (<em>Aseret haDibrot ta’amei ha-elyon</em>)',
+          2: 'The Ten Commandments, cantillation system no. 2 (<em>Aseret haDibrot ta’amei ha-taḥton</em>)'}
+BELOW = '</span><br />\n<span class="instruction">'
+VERSIONS = {23422: ('20:2', SYSTEM[1] + '[foot]This cantillation is taken from the Stone Edition Tanach. It is also used in ‘Navigating the Bible II’. (A recording in English by Len accompanies this file. '
+                    f'It is modelled on the reading by Cantor Moshe Haschel in ‘Navigating the Bible II’: <a href="{HASCHEL}">{HASCHEL}</a>)[/foot]'
+                    + BELOW + 'Siluq only at the end of commandments 2-10.',
+                    SYSTEM[2] + BELOW + 'A siluq at the end of each conventionally-numbered short <em>pasuk</em>.'),
+            26413: ('5:6', SYSTEM[1] + BELOW + 'Used for public reading. Siluq at (and only at) the end of each of the commandments 2 to 10.',
+                    SYSTEM[2] + '[foot]Cantillation from the Stone Edition Tanach, Sefer Devarim p. 441.[/foot]'
+                    + BELOW + 'Sung to the written <em>pasukim</em>, used for private reading.')}
 
 
 def heading_row(hebrew, english):
-    return row(f'<div class="liturgy" lang="heb-Hebr">\n<span class="instruction">{hebrew}</span>\n</div>', f'<span class="instruction">{english}</span>')
+    return row(f'<div class="liturgy" lang="heb-Hebr">\n<span class="instruction">{hebrew}</span>\n</div>', '\n'.join(f'<span class="instruction">{x}</span>' for x in english))
 
 
 def table(r, post=None, audio=None, passages=()):
