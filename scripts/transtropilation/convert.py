@@ -2,10 +2,12 @@
 import re
 import html
 import collections
+import difflib
 import extract
 import lamentations
 import mam
 import notes
+import slips
 
 NAMES = {0x591: 'etnaḥta', 0x592: 'segol', 0x593: 'shalshelet', 0x594: 'zaqef qatan', 0x595: 'zaqef gadol', 0x596: 'tipḥa',
          0x597: 'revia', 0x598: 'zarqa', 0x599: 'pashta', 0x59A: 'yetiv', 0x59B: 'tevir', 0x59C: 'geresh', 0x59D: 'geresh muqdam',
@@ -595,6 +597,47 @@ FIXES = [(23570, 'Then went up Moses', '24:19', '24:9', 1),          # Exodus 24
 DOUBLE = [(24353, 'in fact never been', 'been', 0x5A5, 0x5A6)]
 
 
+def plain(chars):
+    return ''.join(c['ch'] if len(c['ch']) == 1 and not c['foot'] else '\x00' for c in chars)
+
+
+def one_numbering(chars):
+    """Take out Len's second set of verse numbers, "13a (14)", and his note on it (Aharon, 24 December 2026)."""
+    chars[:] = [c for c in chars if not (c['foot'] and 'verse-numbering systems' in c['foot'])]
+    for m in reversed(list(re.finditer(r'(?<!\S)(?:\d+[a-d]\s*)?\(-?\d+\)\s*', plain(chars)))):
+        if any(c['marks'] for c in chars[m.start():m.end()]):
+            raise ValueError(f'“{m[0]}” carries trōp')
+        del chars[m.start():m.end()]
+
+
+def respell(verse, k, old, new, times):
+    """Correct a slip in a verse or its notes. The marks keep their letters."""
+    chars, pattern, done = verse['chars'], r'(?<!\w)' + re.escape(old) + r'(?!\w)', 0
+    for m in reversed(list(re.finditer(pattern, plain(chars)))):
+        part, fresh = chars[m.start():m.end()], []
+        for op, a, b, c, d in difflib.SequenceMatcher(None, old, new, autojunk=False).get_opcodes():
+            if op == 'equal':
+                fresh += part[a:b]
+                continue
+            like = part[min(a, len(part) - 1)]
+            fresh += [{**like, 'ch': x, 'marks': [], 'foot': None, 'differs': None} for x in new[c:d]]
+            lost = [y for x in part[a:b] for y in x['marks']]
+            if lost:
+                (fresh[-1] if d > c else fresh[-1] if fresh else part[b])['marks'] += lost
+            if any(x['differs'] for x in part[a:b]):
+                fresh[-1]['differs'] = next(x['differs'] for x in part[a:b] if x['differs'])
+        chars[m.start():m.end()] = fresh
+        done += 1
+    for c in chars:
+        if c['foot']:
+            c['foot'], n = re.subn(pattern, new, c['foot'])
+            done += n
+        if c['differs']:
+            c['differs'] = [(a, new if w == old else w, b, h) for a, w, b, h in c['differs']]
+    if done != times:
+        raise ValueError(f'{k}: “{old}” found {done} times, not {times}')
+
+
 def fix(lines, post):
     for line in lines:
         for c in line:
@@ -632,11 +675,11 @@ def convert(odt, source, post=None, cache=None):
     second = [n for n, t in enumerate(text) if t.startswith('The Ten Commandments –')][-1]
     topic = [re.match(r'\s*(The Ten Commandments –|[v.\d\s-]*\d(st|nd|rd|th)( to \d+th)? commandments? –)', t) for t in text]
     r = parse([l for l, t in zip(lines[:second], topic) if not t], source, post, boxes, noted, problems)
-    r['lower'] = parse([l for l, t in zip(lines[second:], topic[second:]) if not t], lower(source[0], post, cache), post, [], [], [])
+    r['lower'] = parse([l for l, t in zip(lines[second:], topic[second:]) if not t], lower(source[0], post, cache), post, [], [], [], False)
     return r
 
 
-def parse(lines, source, post, boxes, noted, problems):
+def parse(lines, source, post, boxes, noted, problems, whole=True):
     verses, rows, odd = source
     lines = lift_labels(lines)
     order = list(verses)
@@ -652,6 +695,12 @@ def parse(lines, source, post, boxes, noted, problems):
                 del line[j]                                      # the line break after the name
             line[i][1]['speaker'] = spoken(line[i][1]['speaker'])
     result = collections.OrderedDict((k, match(c, verses[k])) for k, c in english.items())
+    if post in COMMANDMENTS:
+        for k in result:
+            one_numbering(result[k]['chars'])
+    for number, k, old, new, times in slips.SLIPS:
+        if number == post and whole and k in result:
+            respell(result[k], k, old, new, times)
     for k, names in lead.items():
         result[k]['lead'] = [spoken(n) for n in names]
     for (number, k), items in CORRECTED.items():

@@ -65,7 +65,7 @@ DIVIDED = {
     (25837, '20:20'): (None, '[And there came out]'),
     (25837, '21:18'): (None, '[Then from the desert]'),
     (25933, '22:4'): (None, '[Now it happened that Balak]'),
-    (26413, '5:17'): (None, '17a', '17b', '17c'),
+    (26413, '5:17'): (None, '[You must not commit]', '[You must not] steal', 'Do not testify'),
     (26413, '5:18'): (None, 'and do not desire the house'),
     (27388, '33:2'): (None, 'YHWH—[from Sinai]'),
 }
