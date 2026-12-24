@@ -13,6 +13,7 @@ Hebrew from and has not been converted yet. Nothing is sent to the site.
 """
 import argparse
 import base64
+import collections
 import html
 import json
 import re
@@ -130,10 +131,40 @@ def halves(chars, opening):
     return chars[:at], chars[at:]
 
 
-def table(r, post=None):
+def recordings(text, post):
+    """Recordings of whole chapters: {chapter: {'Hebrew': url, 'English': url}}. One in both languages counts as English."""
+    found = collections.defaultdict(dict)
+    for url in re.findall(r'https?://[^\s"<]+\.mp3', text):
+        name = urllib.parse.unquote(url).split('/')[-1]
+        m = re.search(r'ch(?:apter|\.) ?0*(\d+)', name, re.I)
+        if not m:
+            return {}
+        found[m[1]]['English' if 'english' in name.lower() else 'Hebrew'] = url
+        if post == 21753:                                    # the Archive has the Hebrew too, never linked in the post
+            folder, file = url.rsplit('/', 1)
+            found[m[1]]['Hebrew'] = f"{folder}/{file.replace('English', 'Hebrew').replace('english', 'hebrew')}"
+    return found
+
+
+def row(hebrew, english):
+    return '\n'.join(['<tr><td style="vertical-align:top;">', hebrew + '</td>', '', '<td style="vertical-align:top;">',
+                      '<div class="english transtrop" lang="eng-Latn">', english, '</div></td></tr>'])
+
+
+def chapter_row(c, audio):
+    """A chapter's heading, with its recordings: the Hebrew above the Hebrew, the transtropilation above the English."""
+    def cell(heading, language):
+        return heading + (f'\n&nbsp;\n{audio[c][language]}' if audio.get(c, {}).get(language) else '')
+    n = mam.numeral(int(c))
+    n = n + '׳' if len(n) == 1 else f'{n[:-1]}״{n[-1]}'
+    return row(f'<div class="liturgy" lang="heb-Hebr">\n{cell("פרק " + n, "Hebrew")}\n</div>', cell(f'Chapter {c}', 'English'))
+
+
+def table(r, post=None, audio=None):
+    """audio: recordings() for a whole book, whose chapters then have rows of their own; None for a parashah or haftarah."""
     out = ['<table style="margin-left: auto; margin-right: auto;" class="draggable toggleable-table">',
            '<thead><tr><th style="text-align: right;">Source (Hebrew)</th><th style="text-align: left;">Transtropilation (English)</th></tr></thead>', '<tbody>']
-    chapter = None
+    chapter, body = None, []
     for heb, keys in r['rows']:
         cells = []
         for k in keys:
@@ -145,18 +176,26 @@ def table(r, post=None):
                 chars = halves(chars, divided[1])[0] if divided else chars
                 c, v = k.rstrip('*').split(':')
                 lead = ''.join(convert.SPEAKER.format(n) for n in r['verses'][k].get('lead', []))
-                cells.append((lead if cells else lead.removeprefix('<br />\n')) + (f'{c} ' if c != chapter else '') + f"<sup>{v}</sup>&nbsp;{convert.render(chars)}")
+                cells.append((lead if cells else lead.removeprefix('<br />\n')) + (f'{c} ' if c != chapter and audio is None else '') + f"<sup>{v}</sup>&nbsp;{convert.render(chars)}")
                 chapter = c
-        out += ['<tr><td style="vertical-align:top;">', heb + '</td>', '', '<td style="vertical-align:top;">',
-                '<div class="english transtrop" lang="eng-Latn">', ' '.join(cells), '</div></td></tr>', '']
-    return '\n'.join(out + ['</tbody></table>'])
+        first = keys[0].rstrip('*b').split(':')
+        if audio is not None:
+            heb = re.sub(r'(^|\n)[א-ת״׳]+ (?=<sup>)', r'\1', heb)
+            if first[1] == '1' and keys[0][-1] != 'b':
+                body.append(chapter_row(first[0], audio))
+        body.append(row(heb, ' '.join(cells)))
+    return '\n'.join(out) + '\n' + '\n\n\n'.join(body) + '\n</tbody></table>'
 
 
 def compose(content, r, post):
-    p = sections(content)
+    p, audio = sections(content), None
+    if post in mam.WHOLE:
+        audio = recordings(p['other'].get('Recordings', ''), post)
+        if audio or not re.search('https?:', p['other'].get('Recordings', '')):
+            p['other'].pop('Recordings', None)
     p['intro'] = name_sources(p['intro'], post)
     intro = p['intro'] if 'Miqra al pi ha-Mesorah' in p['intro'] else p['intro'] + ('\n\n' if '\n\n' in p['intro'] else ' ') + CREDIT
-    out = [f'<div class="english" lang="eng-Latn" style="font-size: 1.2em;">\n{intro}\n</div>', '<hr />', table(r, post), '<hr />']
+    out = [f'<div class="english" lang="eng-Latn" style="font-size: 1.2em;">\n{intro}\n</div>', '<hr />', table(r, post, audio), '<hr />']
     names = sorted(p['other'], key=lambda n: ('record' not in n.lower(), 'source' not in n.lower()))
     out += [f"<h3>{n}</h3>\n\n{p['other'][n]}" for n in names]
     if p.get('downloads'):
@@ -199,6 +238,7 @@ def preview(d, body):
         return base64.b64encode((REPO / f'fonts/{name}/{name}.woff2').read_bytes()).decode()
     body = re.sub(r'\[foot\](.*?)\[/foot\]', lambda m: f'<sup title="{html.escape(re.sub("<.*?>", "", m[1]))}">*</sup>', body, flags=re.S)
     body = re.sub(r'\[advanced_iframe.*?\]', '<p>(embedded viewer)</p>', body, flags=re.S)
+    body = re.sub(r'(?m)^(https?://\S+\.mp3)$', r'<audio controls src="\1"></audio>', body)
     return f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(d['name'])}</title><style>
 @font-face{{font-family:TransTrop;src:url(data:font/woff2;base64,{font('TransTrop')})}}@font-face{{font-family:Shofar;src:url(data:font/woff2;base64,{font('Shofar')})}}
 body{{max-width:1150px;margin:0 auto;padding:20px;font:16px/1.5 serif}}td{{width:50%;padding:0 12px;border-top:1px solid #ddd}}

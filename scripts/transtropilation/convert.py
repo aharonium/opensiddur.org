@@ -384,7 +384,7 @@ def match(chars, words):
     return dict(chars=r, differs=notable, missing=missing, extra=extra, changes=changes, hebrew=len(heb), english=len(marks))
 
 
-SPEAKER = '<br />\n<span class="instruction">{}</span><br />\n'
+SPEAKER = '<br />\n<span class="instruction">{}</span> '
 ARROWS = {a: b + '\ufe0e' for a, b in (('↗', '↗'), ('↘', '↘'), (lamentations.UP, '↑'))}        # as text, not as emoji
 
 

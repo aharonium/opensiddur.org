@@ -47,12 +47,17 @@ Never write to the live site. Aharon pastes posts in himself. If he asks for a b
   - Before converting a haftarah, look for another post of the same reading with a Hebrew table.
   - Don't use Len's own breaks: many are only the tops of his pages.
 - Shir haShirim (24467) was the first made this way and is the model. The others have not been built or checked yet. `build.py` reads the verses from the title; six or so titles, such as those with two rites, are refused and need their ranges given by hand.
-- In Shir haShirim Len typed the speakers' names ("THE BELOVED") as hidden text, which his PDFs don't show. Aharon wants them, each on a line of its own before the verse: `<span class="instruction">The Beloved:</span>`.
+- In Shir haShirim Len typed the speakers' names ("THE BELOVED") as hidden text, which his PDFs don't show. Aharon wants them, just before the verse number on the same line: `<span class="instruction">The Beloved:</span> <sup>8</sup>`.
 - Eikhah (20739): `lamentations.py` divides chapter 3, which Len numbered in sets of three with a melody arrow in place of cantillation, into single verses. The rows keep his sets of three, as the site's other Eikhah posts do. The arrows stay. 5:21 is repeated after 5:22, as he has it. "[final melody]" and "[special melody]" are instructions. The post has four ODTs; use the English-only one, whose wording is that of the live post. The two later "stanza" files change chapter 3 to gender-neutral wording.
 - Qohelet (21753), Jonah (27471), Rut (31527) and Esther (23716) are built too. A few rows begin in mid-verse, as in the posts they follow: see `DIVIDED` in `rows.py`.
 - "[end of chapter melody]" is an instruction. Qohelet repeats 12:13 at the end, as Len has it.
 - Len underlines the words that take a special melody (Esther, B'midbar, Mas'ei, the Song of the Sea): kept as `<u>`. His notes "*Special melody" become footnotes.
 - Write "Zion", as Len does, not the site's usual "Ẓíōn": these texts already carry many diacritics (Aharon, 23 December 2026).
+- Layout of a whole book (Aharon's model: Shir haShirim, 24 December 2026; `build.py` reproduces it exactly):
+  - Each chapter opens with a row of its own: "פרק א׳" and "Chapter 1", then `&nbsp;`, then the recording. The Hebrew recording goes in the Hebrew column, the transtropilation in the other. No separate Recordings section, and no chapter number before verse 1.
+  - Rut's recordings hold both languages and are in the transtropilation column. Eikhah has English only; Jonah has none, so its chapter rows have headings only. Qohelet's Hebrew recordings were at the Archive but not in the old post.
+  - Parashot and haftarot keep their Recordings section for now: ask Aharon where theirs should go.
+- Leave two blank lines between table rows, in every post: he finds the HTML easier to read.
 - A ketiv/qere is written `[ketiv] qere`, as elsewhere on the site.
 - A few readings, such as Shlaḥ (25791) and Vayishlaḥ (28445), have no break in the edition and make a single row.
 
