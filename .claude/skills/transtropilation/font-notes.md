@@ -1,6 +1,14 @@
-# For the next version of TransTrop
+# TransTrop 1.1 and the trōp in Kerem
 
-Aharon wants the shapes and spacing of the trōp in Jack Kessler's "English Leyning" (Kerem, Fall 2014, pp. 25-28; PDF at archive.org, item english-leyning-bringing-new-meaning-to-the-torah-service-jack-kessler-2014) emulated closely in the next version. The trōp there are vector drawings, so they can be read exactly (pdfplumber: curves, lines, rects). He has other changes in mind too: ask before releasing a version.
+Version 1.100 (December 2026) redraws all the trōp after the ones in Kerem, with `scripts/transtropilation/build_font.py`. To release a change: raise VERSION, build, put woff, woff2 and zip (TTF + OFL.txt) in `fonts/TransTrop`, and raise `?v=` in the @font-face of custom-fonts.css.
+
+- Browsers shape the Hebrew marks apart from the Latin letters and pass over the anchors. Each mark is therefore drawn 450 units back, over an average vowel; the anchors only refine that in LibreOffice.
+- The marks start 0.32 em below the baseline. An underline at 0.15 em fits between them and the letters.
+- Line height is 2.5em (Kerem has 2.6). The Hebrew beside it has the same.
+
+The rest of these notes was written before that version and describes 1.001.
+
+Aharon wanted the shapes and spacing of the trōp in Jack Kessler's "English Leyning" (Kerem, Fall 2014, pp. 25-28; PDF at archive.org, item english-leyning-bringing-new-meaning-to-the-torah-service-jack-kessler-2014) emulated closely in the next version. The trōp there are vector drawings, so they can be read exactly (pdfplumber: curves, lines, rects).
 
 Measured in x-heights of the text font (Kerem: Minion 11.5 pt; TransTrop: marks on "o"). Position is from the baseline, up is positive. Number of examples in brackets.
 
