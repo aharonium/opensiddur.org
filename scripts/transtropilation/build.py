@@ -247,6 +247,20 @@ def heading_row(hebrew, english):
     return row(f'<div class="liturgy" lang="heb-Hebr">\n<span class="instruction">{hebrew}</span>\n</div>', '<br />\n'.join(f'<span class="instruction">{x}</span>' for x in english))
 
 
+WAYS = [('הטעמה מדרשית:', 'Midrashic emphasis reading (read as one verse):'),
+        ('הטעמה פשוטה:', "Alternate 'simple' reading (read as two verses):")]
+
+
+def way_rows(hebrew, english):
+    """Genesis 35:22 twice, each reading under its name. Len's note, in a box beside both, goes with the first."""
+    english = [e.strip() for e in english]
+    note = re.search(r'\[foot\]Note: Verse 22.*?\[/foot\]', english[1], re.S)[0]
+    english = [english[0] + note, english[1].replace(note, '')]
+    label = '<span class="instruction">{}</span><br />\n'
+    return [row(f'<div class="liturgy" lang="heb-Hebr">\n{label.format(names[0])}<sup>כב</sup>&nbsp;{h}\n</div>', label.format(names[1]) + e)
+            for names, h, e in zip(WAYS, hebrew, english)]
+
+
 def table(r, post=None, audio=None, passages=()):
     """audio: recordings() for a whole book, whose chapters then have rows of their own; None for a parashah or haftarah."""
     out = ['<table style="margin-left: auto; margin-right: auto;" class="draggable toggleable-table">',
@@ -262,7 +276,7 @@ def table(r, post=None, audio=None, passages=()):
         above[verse].append(recording_row(*rest))
     for heb, keys in start_rows(r['rows'], above):
         body += above[keys[0]]
-        cells = []
+        cells, two_ways = [], None
         for k in keys:
             k, part = re.fullmatch(r'(.*?)([b-f]?)', k).groups()
             divided = rows.DIVIDED.get((post, k), ())[1:]
@@ -277,14 +291,18 @@ def table(r, post=None, audio=None, passages=()):
                 cells.append((lead if cells else lead.removeprefix('<br />\n')) + (f'{c} ' if c != chapter and audio is None else '') + f"<sup>{v}</sup>&nbsp;{convert.render(chars)}")
                 chapter = c
                 if k in r.get('other way', {}):
-                    way = '<span class="instruction">{} (<span class="hebrew" lang="heb-Hebr">{}</span>):</span> <sup>22</sup>&nbsp;'
-                    cells[-1] = '<br />\n' + cells[-1].replace('<sup>22</sup>&nbsp;', way.format('Read as one verse', 'הטעמה מדרשית'))
-                    cells.append('<br />\n' + way.format('Read as two verses', 'הטעמה פשוטה') + convert.render(r['other way'][k]['chars']))
+                    two_ways = r['hebrew ways'], [cells.pop(), f"<sup>{v}</sup>&nbsp;{convert.render(r['other way'][k]['chars'])}"]
         first = keys[0].rstrip('*b').split(':')
         if audio is not None:
             heb = re.sub(r'(^|\n)[א-ת״׳]+ (?=<sup>)', r'\1', heb)
             if first[1] == '1' and keys[0][-1] != 'b':
                 body.append(chapter_row(first[0], audio))
+        if two_ways:                                                 # each in a row of its own, after the rest of this one
+            before, sup, _ = heb.partition('<sup>כב</sup>')
+            assert sup and cells
+            body.append(row(before.strip() + '\n</div>', ' '.join(cells)))
+            body += way_rows(*two_ways)
+            continue
         body.append(row(heb, ' '.join(cells)))
     if 'lower' in r:
         body.append(heading_row('עשרת הדברות בטעם התחתון', VERSIONS[post][2]))

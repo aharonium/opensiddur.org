@@ -725,6 +725,7 @@ def convert(odt, source, post=None, cache=None):
         lines, source, second, other = two_ways(lines, source, post)
         r = parse(lines, source, post, boxes, noted, problems)
         r['other way'] = parse(second, other, post, [], [], [], False)['verses']
+        r['hebrew ways'] = [' '.join(source[0]['35:22']).split(' וַיִּֽהְי֥וּ')[0], ' '.join(other[0]['35:22'])]
         return r
     if post not in COMMANDMENTS:
         return parse(lines, source, post, boxes, noted, problems)
