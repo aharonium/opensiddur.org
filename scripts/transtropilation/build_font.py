@@ -1,63 +1,255 @@
-"""Build TransTrop.ttf: Latin letters plus the mirrored LatinTrop marks at their Hebrew code points.
+"""Build TransTrop.ttf: Latin letters plus trōp mirrored for left-to-right text, at their Hebrew code points.
 
-    python3 build_font.py LatinTrop.ttf LiberationSerif-Regular.ttf TransTrop.ttf
+    pip install fonttools brotli skia-python skia-pathops
+    python3 build_font.py LiberationSerif-Regular.ttf TransTrop.ttf
 
-Only the marks come from LatinTrop; its Latin letters are Times New Roman and must not be used.
+The trōp are drawn here as strokes. Their shapes, weight and distance from the letters follow the ones printed in
+Jack Kessler's "English Leyning" (Kerem, 2014); see font-notes.md in the transtropilation skill. The ones that the
+article doesn't use follow Jonathan Salzedo's LatinTrop in shape. Up to version 1.001 all came from LatinTrop.
+
+Coordinates are in points of an 11.5 pt text, as in Kerem: x from the middle of the letter, y from the baseline.
 """
+import math
 import sys
-from fontTools.ttLib import TTFont
+import unicodedata as U
+import pathops
+import skia
 from fontTools import subset
-from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
-SRC,BASE,OUT=sys.argv[1:4]
-# LatinTrop glyph -> Unicode code point(s). U+05AE is the code point Hebrew Bible texts use for zarqa.
-MAP={'etnachta':[0x591],'segol':[0x592],'shalshalet':[0x593],'katon':[0x594],'zakefgadol':[0x595],'tipcha':[0x596],
-'revii':[0x597],'zarka':[0x5AE,0x598],'pashta':[0x599],'ytiv':[0x59A],'tevir':[0x59B],'veazla':[0x59C],'gershayim':[0x59E],
-'karneifarah':[0x59F],'tlishagedala':[0x5A0],'pazer':[0x5A1],'munach':[0x5A3],'mapach':[0x5A4],'mercha':[0x5A5],
-'merchachefulah':[0x5A6],'darga':[0x5A7],'kadma':[0x5A8],'tlishaketana':[0x5A9],'yarechbenyomo':[0x5AA],'sofpasuk':[0x5BD]}
-lt=TTFont(SRC); f=TTFont(BASE)
-o=subset.Options(); o.layout_features=[]; o.hinting=False; o.name_IDs=['*']; o.notdef_outline=True; o.glyph_names=True; o.legacy_kern=True; o.drop_tables+=['GSUB','GPOS','GDEF']
-s=subset.Subsetter(o); s.populate(unicodes=[*range(0x20,0x7f),*range(0xa0,0x250),0x259,*range(0x2b0,0x370),*range(0x1e00,0x1f00),*range(0x2010,0x2040),0x20ac,0x2122,0x25cc,0x5c3]); s.subset(f)
-paseq=lt.getBestCmap()[0x5C0]
-gs=lt.getGlyphSet(); cm=lt.getBestCmap(); marks=[]
-for name,cps in MAP.items():
-    pen=TTGlyphPen(None); src=gs[name]
-    from fontTools.pens.transformPen import TransformPen
-    g=lt['glyf'][name]; w=lt['hmtx'][name][0]
-    # give every mark zero width; the two that LatinTrop made spacing are pulled back over the letter
-    dx=-(g.xMin+g.xMax)//2-450 if w>10 else 0
-    from fontTools.pens.recordingPen import DecomposingRecordingPen
-    r=DecomposingRecordingPen(gs); src.draw(r); r.replay(TransformPen(pen,(1,0,0,1,dx,0)))
-    n='trop_'+name; gl=pen.glyph(); f.setGlyphOrder(f.getGlyphOrder()+[n] if n not in f.getGlyphOrder() else f.getGlyphOrder())
-    f['glyf'][n]=gl; gl.recalcBounds(f['glyf']); f['hmtx'][n]=(0,gl.xMin)
-    marks.append((n,(gl.xMin+gl.xMax)//2,gl.yMin>0))
+from fontTools.pens.cu2quPen import Cu2QuPen
+from fontTools.pens.reverseContourPen import ReverseContourPen
+from fontTools.pens.ttGlyphPen import TTGlyphPen
+from fontTools.ttLib import TTFont
+
+BASE, OUT = sys.argv[1:3]
+VERSION = '1.101'
+UNIT = 2048 / 11.5
+BACK = -450 / UNIT           # browsers shape the marks apart from the Latin letters and pass over the anchors: this alone puts them
+                             # over the middle of an average vowel
+
+
+def line(width, *points, cap=skia.Paint.kButt_Cap):
+    """A stroke. Points are (x, y), or six numbers for a curve: two handles and an end."""
+    return stroke(line_path(points), width, cap)
+
+
+def line_path(points):
+    p = skia.Path()
+    p.moveTo(*points[0])
+    for q in points[1:]:
+        p.lineTo(*q) if len(q) == 2 else p.cubicTo(*q)
+    return p
+
+
+def stroke(p, width, cap=skia.Paint.kButt_Cap):
+    q = skia.Path()
+    skia.Paint(Style=skia.Paint.kStroke_Style, StrokeWidth=width, StrokeCap=cap, StrokeMiter=10).getFillPath(p, q, None, 40)
+    return q
+
+
+def ring(x, y, r, width):
+    return stroke(skia.Path().addCircle(x, y, r), width)
+
+
+def dot(x, y, r):
+    return skia.Path().addCircle(x, y, r)
+
+
+def shape(*points):
+    p = skia.Path()
+    p.addPoly([skia.Point(*q) for q in points], True)
+    return p
+
+
+def diamond(x, y, r):
+    return shape((x, y + r), (x + r, y), (x, y - r), (x - r, y))
+
+
+def flip(paths):
+    return [q for p in paths for q in [skia.Path(p)] if q.transform(skia.Matrix().setScale(-1, 1)) or True]
+
+
+def move(paths, dx, dy=0):
+    out = []
+    for p in paths:
+        q = skia.Path(p)
+        q.offset(dx, dy)
+        out.append(q)
+    return out
+
+
+def nested(points, apart=2.0, pieces=6):
+    """A curve with a shorter one inside it, the same distance away all along: for gershayim and merkha kefulah."""
+    m = skia.PathMeasure(line_path(points), False)
+    full = m.getLength()
+    at = [m.getPosTan(full * (0.07 + 0.86 * i / pieces)) for i in range(pieces + 1)]
+    (a, u), (b, v) = at[0], at[-1]
+    side = math.copysign(1, u.x() * v.y() - u.y() * v.x())                              # the hollow side
+    inner = [((p.x() - side * apart * t.y(), p.y() + side * apart * t.x()), (t.x(), t.y())) for p, t in at]
+    curve = [inner[0][0]]
+    for (p, t), (q, w) in zip(inner, inner[1:]):
+        h = math.dist(p, q) / 3
+        curve.append((p[0] + h * t[0], p[1] + h * t[1], q[0] - h * w[0], q[1] - h * w[1], *q))
+    both = [line(1, *points), line(1, *curve)]
+    left, right = min(p.getBounds().left() for p in both), max(p.getBounds().right() for p in both)
+    return move(both, -(left + right) / 2)
+
+
+# the four curved strokes
+PASHTA = [line(1, (2.28, 14.23), (2.28, 14.23, -0.42, 13.27, -1.26, 11.87), (-1.99, 10.66, -2.28, 9.25, -2.28, 9.25))]
+GERESH_LINE = [(2.49, 9.65), (2.49, 9.65, 1.52, 12.34, 0.13, 13.19), (-1.08, 13.92, -2.49, 14.21, -2.49, 14.21)]
+GERESH = [line(1, *GERESH_LINE)]
+TIPHA = [line(1, (-2.28, -9), (-2.28, -9, 0.42, -8.03, 1.26, -6.64), (1.99, -5.42, 2.28, -4.02, 2.28, -4.02))]
+MERKHA_LINE = [(-2.49, -4.2), (-2.49, -4.2, -1.52, -6.9, -0.13, -7.74), (1.08, -8.48, 2.49, -8.77, 2.49, -8.77)]
+MERKHA = [line(1, *MERKHA_LINE)]
+MAHPAKH = [line(0.75, (-2.84, -4.05), (2.84, -5.82), (-2.84, -7.7))]
+TELISHA = [ring(-0.37, 12.35, 1.77, 1.023), line(1.075, (0.5, 11.1), (2.14, 8.5))]                     # gedolah
+TRIPLE = [(-1.75, 10.31), (1.75, 10.31), (0, 13.4)]
+Z = [(0.35, -4.79), (-1.96, -4.79), (-1.95, -3.98), (2.06, -4.01), (-0.3, -7.38), (2.09, -7.38), (2.03, -8.19), (-2.09, -8.19)]
+
+MARKS = {
+    0x591: [line(1.02, (2.25, -8.75), (2.25, -7.5, 1.24, -6.13, 0, -6.13), (-1.24, -6.13, -2.25, -7.5, -2.25, -8.75)),
+            line(1.075, (0, -3.93), (0, -6.2))],                                                        # etnaḥta
+    0x592: [dot(x, y, 0.91) for x, y in TRIPLE],                                                        # segol
+    0x593: [line(0.8, (-0.9, 14.6), (0.9, 13.5), (-0.9, 12.4), (0.9, 11.3), (-0.9, 10.2), (0.9, 9.1))],  # shalshelet
+    0x594: [dot(0, 14.48, 0.91), dot(0, 10.31, 0.91)],                                                  # zaqef qatan
+    0x595: [dot(0.95, 13.59, 0.8), dot(0.95, 10.16, 0.8), line(0.62, (-1.35, 9.4), (-1.35, 14.35))],    # zaqef gadol
+    0x596: TIPHA,
+    0x597: [diamond(0, 11.0, 1.6)],                                                                     # revia
+    0x59B: [line(0.9, (-2.01, -3.7), (-2.01, -3.7, -2.13, -5.76, -0.98, -6.76), (0.13, -7.72, 2.01, -7.76, 2.01, -7.76)),
+            dot(0.7, -4.95, 0.75)],                                                                     # tevir
+    0x599: PASHTA, 0x5A8: PASHTA,                                                                       # and qadma
+    0x59A: MAHPAKH, 0x5A4: MAHPAKH,                                                                     # yetiv, mahpakh
+    0x59C: GERESH,
+    0x59E: nested(GERESH_LINE),                                                   # gershayim
+    0x5AE: [line(1, (-3, 13.6), (-2.7, 9.6, -0.9, 10.1, 0, 11.7), (0.9, 13.3, 2.7, 13.8, 3, 9.8))],     # zarqa
+    0x598: None,                                                                                        # the same
+    0x59F: move(TELISHA, -1.95) + move(flip(TELISHA), 1.95),                                            # qarnei farah
+    0x5A0: TELISHA,
+    0x5A9: flip(TELISHA),                                                                               # telisha qetanah
+    0x5A1: [line(1.02, (1.53, 13.22), (1.56, 12.53), (1.53, 11.43, 1.2, 10.85, 0.65, 10.46), (0.11, 10.06, -1.56, 10.31, -1.56, 10.31)),
+            line(1.075, (-1.28, 13.25), (-1.28, 8.75))],                                                # pazer
+    0x5A3: [line(0.9, (-1.9, -3.75), (-1.9, -7.48), (1.9, -7.48))],                                     # munaḥ
+    0x5A5: MERKHA,
+    0x5A6: nested(MERKHA_LINE),                                                   # merkha kefulah
+    0x5A7: [shape(*Z)],                                                                                 # darga
+    0x5AA: [line(1.02, (-2.25, -3.7), (-2.0, -5.2, -1.1, -6.3, 0, -6.3), (1.1, -6.3, 2.0, -5.2, 2.25, -3.7)),
+            line(1.075, (0, -6.3), (0, -8.6))],                                                         # yeraḥ ben yomo
+    0x5BD: [line(1.075, (0, -3.75), (0, -8.2))],                                                        # siluq
+}
+MARKS[0x598] = MARKS[0x5AE]
+HEAD = 0.9                                                                                              # arrowheads
+SPACING = {                                                                                             # and their widths
+    0x5C0: ([line(0.95, (1.4, -0.9), (1.4, 7.6))], 2.8),                                                # paseq
+    0x5C3: ([diamond(2.0, 6.5, 1.55), diamond(2.0, 0.75, 1.55)], 4.0),                                  # sof pasuq
+    0x2197: ([line(HEAD, (0.8, 0.6), (5.6, 5.4)), line(HEAD, (2.0, 5.7), (5.9, 5.7), (5.9, 1.8))], 6.8),
+    0x2198: ([line(HEAD, (0.8, 6.0), (5.6, 1.2)), line(HEAD, (2.0, 0.9), (5.9, 0.9), (5.9, 4.8))], 6.8),
+}
+
+
+def glyph(paths):
+    """The union of the paths, as one TrueType glyph."""
+    whole = pathops.Path()
+    for p in paths:
+        one = pathops.Path()
+        pen = one.getPen()
+        here = None
+        for verb, pts in p:
+            pts = [(q.x() * UNIT, q.y() * UNIT) for q in pts]
+            if verb == skia.Path.kMove_Verb:
+                if here:
+                    pen.closePath()
+                pen.moveTo(pts[0]); here = True
+            elif verb == skia.Path.kLine_Verb:
+                pen.lineTo(pts[1])
+            elif verb == skia.Path.kQuad_Verb:
+                pen.qCurveTo(*pts[1:])
+            elif verb == skia.Path.kConic_Verb:                      # quarter circles: two quadratics each
+                a, b, c = pts
+                w = p_weight
+                m1 = ((a[0] + w * b[0]) / (1 + w), (a[1] + w * b[1]) / (1 + w))
+                m2 = ((c[0] + w * b[0]) / (1 + w), (c[1] + w * b[1]) / (1 + w))
+                pen.qCurveTo(m1, ((m1[0] + m2[0]) / 2, (m1[1] + m2[1]) / 2))
+                pen.qCurveTo(m2, c)
+            elif verb == skia.Path.kCubic_Verb:
+                pen.curveTo(*pts[1:])
+            elif verb == skia.Path.kClose_Verb:
+                pen.closePath(); here = None
+        if here:
+            pen.closePath()
+        one.simplify(fix_winding=True)
+        whole.addPath(one)
+    whole.simplify(fix_winding=True)
+    tt = TTGlyphPen(None)
+    whole.draw(Cu2QuPen(tt, 1.0, reverse_direction=False))
+    return tt.glyph()
+
+
+p_weight = 2 ** 0.5 / 2                                                                                 # of a quarter circle
+
+f = TTFont(BASE)
+o = subset.Options()
+o.layout_features = []; o.hinting = False; o.name_IDs = ['*']; o.notdef_outline = True; o.glyph_names = True
+o.legacy_kern = True; o.drop_tables += ['GSUB', 'GPOS', 'GDEF']
+s = subset.Subsetter(o)
+s.populate(unicodes=[*range(0x20, 0x7f), *range(0xa0, 0x250), 0x259, *range(0x2b0, 0x370), *range(0x1e00, 0x1f00),
+                     *range(0x2010, 0x2040), 0x20ac, 0x2122, 0x2191, 0x25cc])
+s.subset(f)
+
+
+def add(cp, name, gl, width):
+    f.setGlyphOrder(f.getGlyphOrder() + [name])
+    f['glyf'][name] = gl
+    gl.recalcBounds(f['glyf'])
+    f['hmtx'][name] = (width, gl.xMin)
     for t in f['cmap'].tables:
         if t.isUnicode():
-            for cp in cps: t.cmap[cp]=n
-pen=TTGlyphPen(None); r=DecomposingRecordingPen(gs); gs[paseq].draw(r); r.replay(pen); gl=pen.glyph()
-f.setGlyphOrder(f.getGlyphOrder()+['paseq']); f['glyf']['paseq']=gl; gl.recalcBounds(f['glyf']); f['hmtx']['paseq']=(420,gl.xMin)
-for t in f['cmap'].tables:
-    if t.isUnicode(): t.cmap[0x5C0]='paseq'
-# anchors: centre each mark on the letter it follows
-fea=['languagesystem DFLT dflt;','languagesystem latn dflt;','languagesystem hebr dflt;']
-for n,x,up in marks: fea.append(f'markClass {n} <anchor {x} 0> @{"UP" if up else "DOWN"};')
+            t.cmap[cp] = name
+
+
+for cp, paths in MARKS.items():
+    add(cp, f'trop_{cp:04X}', glyph(move(paths, BACK)), 0)
+for cp, (paths, width) in SPACING.items():
+    add(cp, f'uni{cp:04X}', glyph(paths), round(width * UNIT))
+
+# Each mark is centred on the letter it follows, at the same height for all; only a very tall or deep letter pushes it away.
+fea = ['languagesystem DFLT dflt;', 'languagesystem latn dflt;', 'languagesystem hebr dflt;']
+fea += [f'markClass trop_{cp:04X} <anchor -450 0> @{"UP" if paths_y > 0 else "DOWN"};'
+        for cp in MARKS for paths_y in [f['glyf'][f'trop_{cp:04X}'].yMin]]
 fea.append('feature mark { lookup L {')
-bc=f.getBestCmap(); done=set()
-import unicodedata as U
-for cp,g in bc.items():
-    if g in done or (U.category(chr(cp))[0] not in 'LN' and cp!=0x25cc) or g.startswith('trop_'): continue
-    gl=f['glyf'][g]
-    if gl.numberOfContours==0: continue
-    c=(gl.xMin+gl.xMax)//2; done.add(g); fea.append(f'pos base {g} <anchor {c} 0> mark @UP <anchor {c} 0> mark @DOWN;')
+done = set()
+for cp, g in f.getBestCmap().items():
+    if g in done or (U.category(chr(cp))[0] not in 'LN' and cp != 0x25cc) or g.startswith('trop_'):
+        continue
+    gl = f['glyf'][g]
+    if gl.numberOfContours == 0:
+        continue
+    done.add(g)
+    c = (gl.xMin + gl.xMax) // 2
+    fea.append(f'pos base {g} <anchor {c} {max(0, gl.yMax - 1480)}> mark @UP <anchor {c} {min(0, gl.yMin + 480)}> mark @DOWN;')
 fea.append('} L; } mark;')
-addOpenTypeFeaturesFromString(f,'\n'.join(fea))
-names={0:'Latin letters: digitized data copyright (c) 2010 Google Corporation; copyright (c) 2012 Red Hat, Inc. Cantillation marks: copyright (c) 2010 Jonathan Salzedo. Modifications: copyright (c) 2026 the Open Siddur Project.',
-1:'TransTrop',2:'Regular',3:'1.001;OpenSiddur;TransTrop-Regular',4:'TransTrop',5:'Version 1.001',6:'TransTrop-Regular',
-10:'Latin letters with mirrored Masoretic cantillation marks at their Hebrew Unicode code points, for cantillated text in left-to-right scripts. Marks from LatinTrop by Jonathan Salzedo; letters from an SIL OFL serif font.',
-11:'https://opensiddur.org',13:'This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org',14:'https://openfontlicense.org'}
-f['name'].names=[]
-for i,v in names.items(): f['name'].setName(v,i,3,1,0x409)
-f['OS/2'].achVendID='OSPJ'; f['head'].fontRevision=1.001
-h,o2=f['hhea'],f['OS/2']; h.ascent=o2.usWinAscent=o2.sTypoAscender=2140; h.descent=o2.sTypoDescender=-800; o2.usWinDescent=800; h.lineGap=o2.sTypoLineGap=0
-f.save(OUT); print(len(f.getGlyphOrder()),'glyphs;',len(marks),'marks')
-print(f['name'].getDebugName(4),f['name'].getDebugName(5))
+addOpenTypeFeaturesFromString(f, '\n'.join(fea))
+
+names = {
+    0: 'Latin letters: digitized data copyright (c) 2010 Google Corporation; copyright (c) 2012 Red Hat, Inc. Cantillation marks: '
+       'copyright (c) 2026 the Open Siddur Project.',
+    1: 'TransTrop', 2: 'Regular', 3: VERSION + ';OpenSiddur;TransTrop-Regular', 4: 'TransTrop', 5: 'Version ' + VERSION, 6: 'TransTrop-Regular',
+    10: 'Latin letters with mirrored Masoretic cantillation marks at their Hebrew Unicode code points, for cantillated text in left-to-right '
+        'scripts. The marks are modeled on those in Jack Kessler\'s "English Leyning" (Kerem, 2014) and on LatinTrop by Jonathan Salzedo; '
+        'letters from an SIL OFL serif font.',
+    11: 'https://opensiddur.org',
+    13: 'This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org',
+    14: 'https://openfontlicense.org'}
+f['name'].names = []
+for i, v in names.items():
+    f['name'].setName(v, i, 3, 1, 0x409)
+f['OS/2'].achVendID = 'OSPJ'
+f['head'].fontRevision = float(VERSION)
+# tall enough that lines of trōp don't run into each other in a word processor
+h, o2 = f['hhea'], f['OS/2']
+h.ascent = o2.usWinAscent = o2.sTypoAscender = 3140
+h.descent = o2.sTypoDescender = -1800
+o2.usWinDescent = 1800
+h.lineGap = o2.sTypoLineGap = 0
+f.save(OUT)
+print(len(f.getGlyphOrder()), 'glyphs;', len(MARKS), 'marks; version', VERSION)

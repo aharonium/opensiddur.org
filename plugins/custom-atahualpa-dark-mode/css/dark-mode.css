@@ -674,6 +674,18 @@ html[data-theme="dark"] .cfd-details-grid {
    needed here. */
 
 /******************************************************************************
+ * TransTrop (cantillated English: .transtrop in the theme's custom-fonts.css)
+ ******************************************************************************/
+
+html[data-theme="dark"] .transtrop {
+    --melody: #4a3d08;
+}
+
+html[data-theme="dark"] .transtrop .optional {
+    color: #a8a8a8;
+}
+
+/******************************************************************************
  * DARK MODE TOGGLE
  ******************************************************************************/
 
