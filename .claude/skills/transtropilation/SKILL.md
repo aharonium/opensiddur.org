@@ -21,7 +21,13 @@ Then, for every post:
 2. Look at the preview, especially rows with verses named in the report.
 3. Give Aharon the post file, plus a short list of what needs his eye. Don't paste the whole report.
 
-Never write to the live site. Aharon pastes posts in himself. If he asks for a bulk update, write a WP-CLI script like `scripts/apply-lifespans.php`: it lists changes by default and needs `apply` to make them, touches only listed post IDs, saves each post's content first, and skips a post whose content has changed since its file was built.
+Never write to the live site. Aharon runs the bulk updates himself, with `scripts/apply-transtropilations.php`:
+
+1. `build.py all --out ~/transtrop-out`; read the reports; check every trōp note against Len's page (render the ODT as a PDF; the pairing of words can be wrong as well as the mark, so read Len's word against the Hebrew word too; put corrections in `CORRECTED` in `convert.py`).
+2. `publish.py ~/transtrop-out ID ID ...` fills `scripts/transtropilation/posts/` and makes `transtropilations.zip`, which he uploads to his home folder on the server and extracts there.
+3. From the WordPress folder: `wp eval-file ~/transtropilations/apply-transtropilations.php` lists; `apply ID ID` or `apply all` changes; `restore ID` puts back. It skips a post that has been edited since the repo's JSON copy was made, keeps a backup, and stops if anything but the content changes.
+
+The JSON in the repo must be the latest nightly copy when `publish.py` runs, or edited posts will be skipped.
 
 ## Decisions already made (Aharon, December 2026)
 
@@ -36,6 +42,14 @@ Never write to the live site. Aharon pastes posts in himself. If he asks for a b
 - Don't correct Len's wording, spelling or marks. Report egregious misspellings for review. Terumah has been published with the trōp notes; edit its live text, never a rebuild, which would undo his corrections. He corrected "died" to "dyed" in Exodus 26:31, 26:36 and 27:16 himself, and approved the same change in Vayaqhel (23998, twice).
 - Where Len has a different mark from the Hebrew's, add a footnote ("Len Fellman’s trōp differs here from the masoretic Hebrew text: he has …") (Aharon, 23 December 2026). `build.py` writes one per verse and lists them in the report. Check each against Len's PDF before sending. If the comparison has paired the wrong words, correct the verse in `CORRECTED` in `convert.py`. It covers a mark set in place of another. Marks he left out or added, usually because of a gloss or because two Hebrew words became one phrase, stay in the report only.
 - Credit the Hebrew to Seth (Avi) Kadish's Miqra al pi ha-Mesorah in the introduction.
+
+### Parashot (24 December 2026)
+
+- Where Tzemaḥ Yoreh's post divides a verse between rows, Len's English is divided at the same place (`DIVIDED` in `rows.py`).
+- Yitro and va'Etḥanan: Len gives the Ten Commandments twice. The upper cantillation stands in the reading; the lower follows in rows of its own at the end of the table. Len counts "I am YHWH" and "There will not be for you" as two verses, so the Hebrew verse numbers from there to the end of the chapter are Len's, one more than in the Hebrew post. Each version is compared with the same cantillation in Miqra al pi ha-Mesorah. They are headed "The Ten Commandments, cantillation system no. 1 (Aseret haDibrot ta’amei ha-elyon)" and "no. 2 (… ha-taḥton)", with the same two remarks of Len’s (from va’Etḥanan) on a line below in both posts, and Len's note on his source as a footnote. His second set of verse numbers ("13a (14)") and his names and numbers for the commandments are left out.
+- Spelling slips Aharon approved are corrected from `slips.py`. Others in later runs: list them and ask.
+- Slips in the Hebrew posts put right in ours only: Exodus 33:4–5 in order; Leviticus 25:31 numbered once; the number of Deuteronomy 32:29.
+- Later runs: Vayishlaḥ (22662), which has an alternate trōp at Genesis 35:22; haftarot and festival readings.
 
 ## Haftarot, megillot and festival readings (Aharon, 23 December 2026)
 
@@ -96,6 +110,8 @@ It should name the sources that Len names in his ODT. `sources.md`, beside this 
 - `scripts/transtropilation/rows.py`: row breaks for the megillot
 - `scripts/transtropilation/lamentations.py`: chapter 3 of Eikhah
 - `scripts/transtropilation/build.py`: the command above; also repairs renamed Archive links
+- `scripts/transtropilation/publish.py`, `posts/`: the finished posts for the next bulk update, and the zip for the server
+- `scripts/apply-transtropilations.php`: the WP-CLI script that puts them in the database
 - `scripts/transtropilation/build_font.py`: makes TransTrop from LatinTrop and Liberation Serif
 - `.transtrop` styles: `theme/atahualpa-opensiddur/css/custom-fonts.css`
 

@@ -144,6 +144,14 @@ def halves(chars, opening):
     return chars[:at], chars[at:]
 
 
+def portion(chars, openings, part):
+    """Part '', 'b', 'c' ... of a verse that is divided between rows; openings are the words that begin b, c ..."""
+    n = ' bcdef'.index(part or ' ')
+    for words in openings[:n]:
+        chars = halves(chars, words)[1]
+    return halves(chars, openings[n])[0] if n < len(openings) else chars
+
+
 def recordings(text, post):
     """Recordings of whole chapters: {chapter: {'Hebrew': url, 'English': url}}. One in both languages counts as English."""
     found = collections.defaultdict(dict)
@@ -188,6 +196,8 @@ def start_rows(rows, starts):
         if cuts:
             m = re.fullmatch(r'(<div[^>]*>\s*)(.*?)(\s*</div>)', heb, re.S)
             at = [x.start() for x in re.finditer(r'(?:<mark>[^<]*</mark>\s*)?(?:[א-ת״׳]{1,4} )?<sup>', m[2])]
+            if keys[0][-1] in 'bcdef':
+                at.insert(0, 0)
             if len(at) != len(keys):
                 raise ValueError(f'can’t divide the row that begins at {keys[0]}')
             for a, b in zip([0] + cuts, cuts + [len(keys)]):
@@ -200,24 +210,52 @@ def start_rows(rows, starts):
     return out
 
 
+# Len gives the Ten Commandments twice; the headings, and his notes on his sources (Aharon, 24 December 2026)
+HASCHEL = 'http://bible.ort.org/books/torahd5.asp?action=displaypage&amp;book=2&amp;chapter=20&amp;verse=2&amp;portion=17'
+NAME = 'The Ten Commandments, cantillation system no. {} (<em>Aseret haDibrot ta’amei ha-{}</em>)'
+ONE, TWO = NAME.format(1, 'elyon'), NAME.format(2, 'taḥton')
+PUBLIC = 'Used for public reading. Siluq at (and only at) the end of each of the commandments 2 to 10.'
+PRIVATE = 'Sung to the written <em>pasukim</em>, used for private reading. A siluq at the end of each conventionally-numbered short <em>pasuk</em>.'
+# post: the first verse, then for each system its heading and the line below it
+VERSIONS = {
+    23422: ('20:2',
+            (ONE + '[foot]This cantillation is taken from the Stone Edition Tanach. It is also used in ‘Navigating the Bible II’. (A recording in English by Len accompanies this file. '
+             f'It is modelled on the reading by Cantor Moshe Haschel in ‘Navigating the Bible II’: <a href="{HASCHEL}">{HASCHEL}</a>)[/foot]',
+             PUBLIC),
+            (TWO, PRIVATE)),
+    26413: ('5:6',
+            (ONE, PUBLIC),
+            (TWO + '[foot]Cantillation from the Stone Edition Tanach, Sefer Devarim p. 441.[/foot]',
+             PRIVATE)),
+}
+
+
+def heading_row(hebrew, english):
+    return row(f'<div class="liturgy" lang="heb-Hebr">\n<span class="instruction">{hebrew}</span>\n</div>', '<br />\n'.join(f'<span class="instruction">{x}</span>' for x in english))
+
+
 def table(r, post=None, audio=None, passages=()):
     """audio: recordings() for a whole book, whose chapters then have rows of their own; None for a parashah or haftarah."""
     out = ['<table style="margin-left: auto; margin-right: auto;" class="draggable toggleable-table">',
            '<thead><tr><th style="text-align: right;">Source (Hebrew)</th><th style="text-align: left;">Transtropilation (English)</th></tr></thead>', '<tbody>']
     chapter, body = None, []
     above = collections.defaultdict(list)
+    if post in VERSIONS:
+        above[VERSIONS[post][0]].append(heading_row('עשרת הדברות בטעם העליון', VERSIONS[post][1]))
     for verse, *rest in passages:
         above[verse].append(recording_row(*rest))
     for heb, keys in start_rows(r['rows'], above):
         body += above[keys[0]]
         cells = []
         for k in keys:
-            divided = rows.DIVIDED.get((post, k.rstrip('b')))
-            if k[-1] == 'b':
-                cells.append(convert.render(halves(r['verses'][k[:-1]]['chars'], divided[1])[1]).removeprefix('<br />\n'))
+            k, part = re.fullmatch(r'(.*?)([b-f]?)', k).groups()
+            divided = rows.DIVIDED.get((post, k), ())[1:]
+            if part:
+                if divided:                                          # otherwise the whole verse is in the row above
+                    cells.append(convert.render(portion(r['verses'][k]['chars'], divided, part)).removeprefix('<br />\n').strip())
             elif k in r['verses']:
                 chars = r['verses'][k]['chars']
-                chars = halves(chars, divided[1])[0] if divided else chars
+                chars = portion(chars, divided, '') if divided else chars
                 c, v = k.rstrip('*').split(':')
                 lead = ''.join(convert.SPEAKER.format(n) for n in r['verses'][k].get('lead', []))
                 cells.append((lead if cells else lead.removeprefix('<br />\n')) + (f'{c} ' if c != chapter and audio is None else '') + f"<sup>{v}</sup>&nbsp;{convert.render(chars)}")
@@ -228,7 +266,23 @@ def table(r, post=None, audio=None, passages=()):
             if first[1] == '1' and keys[0][-1] != 'b':
                 body.append(chapter_row(first[0], audio))
         body.append(row(heb, ' '.join(cells)))
-    return '\n'.join(out) + '\n' + '\n\n\n'.join(body) + '\n</tbody></table>'
+    if 'lower' in r:
+        body.append(heading_row('עשרת הדברות בטעם התחתון', VERSIONS[post][2]))
+        for n, (heb, keys) in enumerate(r['lower']['rows']):
+            c = keys[0].split(':')[0]
+            body.append(row(heb, ' '.join(('' if n or k != keys[0] else c + ' ') + f"<sup>{k.split(':')[1]}</sup>&nbsp;{convert.render(r['lower']['verses'][k]['chars'])}" for k in keys)))
+    body = '\n\n\n'.join(body).replace('[ end ', '[end ')
+    return '\n'.join(out) + '\n' + body + '\n</tbody></table>'
+
+
+ALT = '<span class="optional"><em>alt. tr.:</em></span> [<span class="optional"><em>Eloheicha</em> your God\u0597</span>]'
+WHO = '[<span class="optional">Who is</span> your God\u0597]'
+CHANT = '<em>Chant v. 12 to the Lamentations melody</em></span>'
+
+# Notes that ended up beside the text, and what to have instead
+MOVED = [(23422, ' ' + ALT, ''), (23422, WHO, WHO + '[foot]<em>alt. tr.:</em> [<em>Eloheicha</em> your God\u0597][/foot]'),
+         (26289, '<span class="optional">' + CHANT, '<span class="instruction">' + CHANT),
+         (26231, 'portion=43[/foot]. )', 'portion=43[/foot].')]
 
 
 def compose(content, r, post):
@@ -250,7 +304,13 @@ def compose(content, r, post):
     out += [f"<h3>{n}</h3>\n\n{p['other'][n]}" for n in names]
     if p.get('downloads'):
         out.append('<h3>Legacy downloads</h3>\n\n' + p['downloads'])
-    return '\n\n'.join(out) + '\n\n&nbsp;'
+    text = '\n\n'.join(out) + '\n\n&nbsp;'
+    for number, old, new in MOVED:
+        if number == post:
+            if text.count(old) != 1:
+                raise ValueError(f'“{old[:40]}” is not where it was')
+            text = text.replace(old, new)
+    return text
 
 
 def report(d, r, url, source, links):
@@ -322,7 +382,7 @@ def hebrew_source(d, layered, cache):
         if m.groups() not in layered:
             raise ValueError('no colour-coded parashah post to take the Hebrew from')
         p = layered[m.groups()]
-        return convert.hebrew(p['content_raw'], int(m[2])), f"post {p['post_id']}"
+        return convert.hebrew(p['content_raw'], int(m[2]), d['post_id'], cache), f"post {p['post_id']}"
     book, parts = (mam.WHOLE[d['post_id']], None) if d['post_id'] in mam.WHOLE else ranges(d['name'])
     return mam.reading(book, parts, cache, d['post_id']), 'Miqra al pi ha-Mesorah'
 
@@ -357,7 +417,7 @@ def main():
                 odt = o.odt or fetch(url, o.out / f'{i}.odt')
             except urllib.error.HTTPError as e:
                 raise ValueError(f'the ODT link is broken ({e.code}): {html.unescape(url)}')
-            r = convert.convert(odt, source)
+            r = convert.convert(odt, source, i, o.out)
             body = compose(content, r, i)
             (o.out / f'{i}-post.html').write_text(body, encoding='utf-8')
             (o.out / f'{i}-preview.html').write_text(preview(d, body), encoding='utf-8')
