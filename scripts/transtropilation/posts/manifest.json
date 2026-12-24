@@ -1,4 +1,14 @@
 {
+ "18599": {
+  "title": "I have a Dream\" by Rev. Dr. Martin Luther King Jr. (1963), cantillated by Rabbi David Evan Markus",
+  "before": "d1b989271199a72fe1d11536027287ea",
+  "after": "9d5c7fa286ccc9aad1f2978f7054cd58"
+ },
+ "18621": {
+  "title": "Excerpts from speeches by Rev. Dr. Martin Luther King Jr. (1956-1968) selected by Rabbi Marcia Prager, cantillated by Ḥazzan Jack Kessler",
+  "before": "0a8f5dc255301ae517e82964d470ce9c",
+  "after": "eb1cd1ca99f4efa96722280981b68dc6"
+ },
  "18913": {
   "title": "An Adaptation of the Megillah of Esther, an English Rendition with Trōp, by Ḥazzan Jack Kessler (1990)",
   "before": "51f4f4c54732cc51f09e89ac5e394fc9",
@@ -218,6 +228,11 @@
   "title": "Torah Reading for Parashat Qedoshim (Leviticus 19:1-20:27)",
   "before": "1047fbd2b69dc585c43b6d29573177c9",
   "after": "cf580903d02cc6ce2c4123a2f6fcb969"
+ },
+ "24841": {
+  "title": "קִינָה עַל חֻרְבָּן הָאַחֲרוֹן | Lamentation on the Holocaust, by Shimon Zuker (1980)",
+  "before": "52a2f1b55cd38b44fbb96308ad810cf6",
+  "after": "59ca635c66d2e8dc63bab1b3c6c0b7e2"
  },
  "24986": {
   "title": "Torah Reading for Parashat Emor (Leviticus 21:1-24:23)",

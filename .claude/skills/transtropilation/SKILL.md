@@ -99,7 +99,7 @@ It should name the sources that Len names in his ODT. `sources.md`, beside this 
 
 ## Cantillated English by others
 
-Purim 2021 (35786), Nevertheless She Persisted (18946), Jack Kessler's Esther (18913) and Lamentations "chapter 6" (20649) were converted from the marks already in the posts. 35786 used LatinTrop's codes. In the other three the marks had been chosen by their look in a Hebrew font, so mirrored pairs were exchanged: merkha/tipḥa, pashta or qadma/geresh, the two telishas. 18946 and 18913 were read again from the scans at archive.org. Still without trōp on the English: "I Have a Dream" (18599), the King excerpts (18621) and Len's Lamentation on the Holocaust (24841).
+Purim 2021 (35786), Nevertheless She Persisted (18946), Jack Kessler's Esther (18913) and Lamentations "chapter 6" (20649) were converted from the marks already in the posts. 35786 used LatinTrop's codes. In the other three the marks had been chosen by their look in a Hebrew font, so mirrored pairs were exchanged: merkha/tipḥa, pashta or qadma/geresh, the two telishas. 18946 and 18913 were read again from the scans at archive.org. "I Have a Dream" (18599) was read from Rabbi Markus's marked pages, the King excerpts (18621) from the vector drawings in Kerem, and Len's Lamentation on the Holocaust (24841) from his PDF, in the wording of his ODT. Notes for the next version of the font are in `font-notes.md`.
 
 ## Not settled yet
 
