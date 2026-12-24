@@ -13,7 +13,7 @@
  *    script. A backup is never overwritten.
  *  - After saving, the post is read back. If the content did not go in
  *    exactly, or anything else about the post changed, the post is put back
- *    as it was and the script stops.
+ *    as it was and the script stops. The same if another plugin fails.
  *
  * Run from the WordPress folder:
  *   wp eval-file ~/transtropilations/apply-transtropilations.php                      (lists what would change)
@@ -95,7 +95,12 @@ $differences = function ( $a, $b ) {
 
 /** Saves the content. Returns an error message, or ''. */
 $save = function ( $id, $content ) {
-    $done = wp_update_post( wp_slash( array( 'ID' => $id, 'post_content' => $content ) ), true );
+    try {
+        $done = wp_update_post( wp_slash( array( 'ID' => $id, 'post_content' => $content ) ), true );
+    } catch ( Throwable $e ) {
+        clean_post_cache( $id );
+        return 'another plugin failed while the post was being saved: ' . $e->getMessage() . ' (' . basename( $e->getFile() ) . ', line ' . $e->getLine() . ')';
+    }
     if ( is_wp_error( $done ) ) {
         return $done->get_error_message();
     }
@@ -130,6 +135,15 @@ $undo = function ( $id, $old, $before, $changed ) use ( $differences, $rest ) {
 
 // With no one logged in, WordPress would strip classes and other markup from the content as it is saved.
 kses_remove_filters();
+
+// Some plugins (Yoast SEO) draw the whole page as a post is saved, and Advanced iFrame fails when it is
+// drawn from the Terminal. Leave its frames out, for this run of the script only; the site isn't affected.
+foreach ( $GLOBALS['shortcode_tags'] as $tag => $callback ) {
+    $owner = is_array( $callback ) ? ( is_object( $callback[0] ) ? get_class( $callback[0] ) : $callback[0] ) : '';
+    if ( 0 === strpos( $tag, 'advanced_iframe' ) || 0 === stripos( (string) $owner, 'advancediframe' ) ) {
+        add_shortcode( $tag, '__return_empty_string' );
+    }
+}
 
 $counts = array( 'changed' => 0, 'ready' => 0, 'already done' => 0, 'skipped' => 0 );
 foreach ( $ids as $id ) {
