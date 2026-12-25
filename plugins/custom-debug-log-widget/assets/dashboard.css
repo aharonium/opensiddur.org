@@ -1,13 +1,27 @@
-.opensiddur-debug-log {
-    background:#111;
-    color:#ddd;
-    padding:12px;
-    max-height:500px;
-    overflow:auto;
-    font-size:12px;
-    line-height:1.4;
-    white-space:pre-wrap;
-    word-break:break-word;
-    border:1px solid #ccd0d4;
-    font-family: Consolas, Monaco, monospace;
+#os-jobs p { margin: 0; }
+#os-jobs .os-jobs-bar { display: flex; gap: 8px; margin-bottom: 12px; }
+.os-overall, .os-job { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; }
+.os-overall { align-items: center; font-size: 14px; }
+.os-job { border-top: 1px solid rgba(128, 128, 128, .3); }
+.os-job-text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.os-light {
+	flex: none; width: 28px; height: 28px; border-radius: 50%;
+	display: inline-flex; align-items: center; justify-content: center;
+	font-size: 15px; line-height: 1; color: #fff; background: #787c82;
 }
+.os-light-ok { background: #00892f; font-weight: 700; }
+.os-light-warn { background: #ffc825; color: #1d2327; }
+.os-light-down { background: #c9252b; font-size: 18px; }
+#os-jobs .os-job-facts { font-size: 12px; opacity: .8; margin-top: 2px; }
+#os-jobs .os-job-notes { margin: 6px 0 0; padding-left: 16px; list-style: disc; font-size: 12px; }
+#os-jobs .os-extras { list-style: none; margin: 0; padding: 10px 0 6px; border-top: 1px solid rgba(128, 128, 128, .3); font-size: 12px; }
+#os-jobs .os-extras li { margin: 0 0 2px; }
+#os-jobs .os-bad { font-weight: 600; }
+.os-log { padding: 0 0 12px; font-size: 12px; overflow-wrap: anywhere; }
+.os-log pre {
+	background: #111; color: #ddd; padding: 12px; margin: 6px 0 0; max-height: 400px; overflow: auto;
+	font: 12px/1.4 Consolas, Monaco, monospace; white-space: pre-wrap; overflow-wrap: anywhere; border: 1px solid #ccd0d4;
+}
+.os-details { padding: 8px 0; border-top: 1px solid rgba(128, 128, 128, .3); }
+.os-details summary { cursor: pointer; }
+.os-details .os-log { padding: 8px 0 0; }
