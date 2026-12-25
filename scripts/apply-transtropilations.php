@@ -188,7 +188,7 @@ foreach ( $ids as $id ) {
             ++$counts['skipped'];
             continue;
         }
-        if ( 'replace' !== $mode && $now !== $manifest[ $id ]['before'] ) {
+        if ( 'replace' !== $mode && ! in_array( $now, (array) $manifest[ $id ]['before'], true ) ) {
             WP_CLI::warning( "$title: SKIPPED, the post has been edited since the new version was made." );
             ++$counts['skipped'];
             continue;
