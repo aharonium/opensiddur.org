@@ -37,6 +37,14 @@ are left out. A week with no resources gives a feed with no items, and no email 
 - `media:thumbnail`, `media:content` and `enclosure` for the same image, for templates that
   place the image themselves (Zoho's `$[RI:IMAGE]$`).
 
+## Dates heading
+
+The first item gives the digest's dates in the civil and Jewish calendars, e.g.
+"18–25 December 2026 | 8–15 Tevet 5787" (or "24 Kislev – 1 Tevet 5787" across a change of
+month). The email template shows it as a heading linked to the month's date page
+(`/2026/12/`); below it, a line gives the week's number of resources and links the date page
+of each civil month in the week. It can be turned off in the settings.
+
 ## Resources from last week
 
 An optional item after the week's resources lists the resources of the week before, each with
@@ -81,7 +89,9 @@ ending on a chosen date, with a button to download that week's feed file.
 
 ## Email template
 
-The Open Siddur template's item loop shows the title itself, then the description:
+In the Open Siddur template, everything between the two thin orange lines comes from the
+feed, item by item, in the feed's order; what is above and below them is fixed in the
+template. The item loop shows the title itself, then the description:
 
     $[RSSITEMS:START:20]$
     <h2><a href="http://$[RI:LINK]$">$[RI:TITLE]$</a></h2>

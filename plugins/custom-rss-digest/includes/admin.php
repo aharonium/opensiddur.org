@@ -38,6 +38,7 @@ function crd_sanitize_settings( $in ) {
     $out['thumb_size']  = in_array( $in['thumb_size'] ?? '', get_intermediate_image_sizes(), true ) || ( $in['thumb_size'] ?? '' ) === 'full' ? $in['thumb_size'] : $d['thumb_size'];
     $out['thumb_px']    = min( 300, max( 40, (int) ( $in['thumb_px'] ?? $d['thumb_px'] ) ) );
     $out['desc_title']  = empty( $in['desc_title'] ) ? 0 : 1;
+    $out['heading_on']  = empty( $in['heading_on'] ) ? 0 : 1;
     $out['fallback_image'] = esc_url_raw( trim( $in['fallback_image'] ?? '' ) );
     $out['prev_mode']      = in_array( $in['prev_mode'] ?? '', array( 'off', 'once', 'always' ), true ) ? $in['prev_mode'] : 'off';
     $out['prev_once_end']  = preg_match( '/^\d{4}-\d{2}-\d{2}$/', $in['prev_once_end'] ?? '' ) ? $in['prev_once_end'] : '';
@@ -135,6 +136,9 @@ function crd_admin_page() {
                     <p><label>Image for posts without a featured image (leave empty for none):<br>
                         <input type="url" class="large-text" name="<?php echo $name; ?>[fallback_image]" value="<?php echo esc_attr( $s['fallback_image'] ); ?>"></label></p>
                 </td></tr>
+                <tr><th scope="row">Dates heading</th><td><label><input type="checkbox" name="<?php echo $name; ?>[heading_on]" value="1" <?php checked( ! empty( $s['heading_on'] ) ); ?>>
+                    Begin with an item giving the digest's dates, e.g. "18–25 December 2026 | 8–15 Tevet 5787"</label>
+                    <p class="description">Its title links to the month's date page; below it, a line with the week's number of resources links each month's date page.</p></td></tr>
                 <tr><th scope="row">Titles</th><td><label><input type="checkbox" name="<?php echo $name; ?>[desc_title]" value="1" <?php checked( ! empty( $s['desc_title'] ) ); ?>>
                     Put each title inside its description, beside the thumbnail</label>
                     <p class="description">Leave this off when the email template shows <code>$[RI:TITLE]$</code> itself, as the Open Siddur template does, or each title appears twice.

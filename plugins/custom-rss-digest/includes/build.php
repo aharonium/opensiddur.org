@@ -327,6 +327,88 @@ function crd_upcoming_title( $groups ) {
     return false !== strpos( $s['upcoming_title'], '%s' ) ? str_replace( '%s', $months, $s['upcoming_title'] ) : trim( $s['upcoming_title'] . ' ' . $months );
 }
 
+/**
+ * A range of dates in one calendar: "18–25 December 2026",
+ * "27 November – 4 December 2026", "29 December 2026 – 5 January 2027".
+ * Each date is array( 'name' => month, 'year' => …, 'day' => … ).
+ */
+function crd_date_range_text( $a, $b ) {
+    if ( $a['year'] !== $b['year'] ) {
+        return "{$a['day']} {$a['name']} {$a['year']} – {$b['day']} {$b['name']} {$b['year']}";
+    }
+    if ( $a['name'] !== $b['name'] ) {
+        return "{$a['day']} {$a['name']} – {$b['day']} {$b['name']} {$b['year']}";
+    }
+    return "{$a['day']}–{$b['day']} {$b['name']} {$b['year']}";
+}
+
+/** The digest's first and last days, as arrays( 'civil' => …, 'jewish' => … ). */
+function crd_window_days( $window ) {
+    $first = $window['start']->format( 'Y-m-d' ); // the day the week starts (after the cutoff)
+    $last  = $window['end']->format( 'Y-m-d' );
+    $civil = function ( $ymd ) {
+        $d = new DateTime( $ymd . ' 12:00:00', new DateTimeZone( 'UTC' ) );
+        return array( 'name' => $d->format( 'F' ), 'year' => (int) $d->format( 'Y' ), 'day' => (int) $d->format( 'j' ), 'ymd' => $ymd );
+    };
+    return array(
+        'civil'  => array( $civil( $first ), $civil( $last ) ),
+        'jewish' => array( crd_jewish_date_of( $first ), crd_jewish_date_of( $last ) ),
+    );
+}
+
+/** The heading's text: "18–25 December 2026 | 8–15 Tevet 5787". */
+function crd_heading_text( $window ) {
+    $days = crd_window_days( $window );
+    $text = crd_date_range_text( $days['civil'][0], $days['civil'][1] );
+    if ( $days['jewish'][0] && $days['jewish'][1] ) {
+        $text .= ' | ' . crd_date_range_text( $days['jewish'][0], $days['jewish'][1] );
+    }
+    return $text;
+}
+
+/**
+ * The first item: the digest's dates as its title (the email template shows
+ * it as a heading, linked to the month's date page), and a line linking the
+ * date page of each civil month in the week, with the number of resources.
+ */
+function crd_heading_item( $window, $s, $count, $prev_count ) {
+    if ( empty( $s['heading_on'] ) ) {
+        return null;
+    }
+    $days   = crd_window_days( $window );
+    $color  = crd_link_color( $s );
+    $months = array();
+    foreach ( $days['civil'] as $d ) {
+        list( $y, $m ) = array_map( 'intval', explode( '-', $d['ymd'] ) );
+        $months[ sprintf( '%04d-%02d', $y, $m ) ] = '<a href="' . esc_url( get_month_link( $y, $m ) ) . '" style="color:' . $color . ';text-decoration:none;">'
+            . esc_html( $d['name'] . ' ' . $d['year'] ) . '</a>';
+    }
+    $line = $count . ' new resource' . ( 1 === $count ? '' : 's' ) . ' this week';
+    if ( $prev_count ) {
+        $line .= ', and ' . $prev_count . ' from last week';
+    }
+    $line = esc_html( $line ) . '. See everything published in ' . implode( ' and ', $months ) . '.';
+
+    $title = crd_heading_text( $window );
+    $html  = '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;width:100%;"><tr><td style="font-family:Arial,Helvetica,sans-serif;">';
+    if ( ! empty( $s['desc_title'] ) ) {
+        $html .= '<p style="margin:0 0 6px 0;font-size:17px;line-height:1.3;font-weight:bold;color:#222222;">' . esc_html( $title ) . '</p>';
+    }
+    $html .= '<p style="margin:0;font-size:14px;line-height:1.45;color:#666666;">' . $line . '</p></td></tr></table>';
+
+    list( $y, $m ) = array_map( 'intval', explode( '-', $days['civil'][1]['ymd'] ) );
+    return array(
+        'title'   => $title,
+        'link'    => get_month_link( $y, $m ),
+        'guid'    => home_url( '/?weekly-digest=' . $window['end']->format( 'Y-m-d' ) . '-dates' ),
+        'date'    => $window['end'],
+        'html'    => $html,
+        'creator' => array(),
+        'cats'    => array(),
+        'thumb'   => null,
+    );
+}
+
 /** "the week ending 18 December 2026" */
 function crd_range_label( $window ) {
     return 'the week ending ' . $window['end']->format( 'j F Y' );
@@ -366,10 +448,15 @@ function crd_build_feed( $end = null ) {
         $items[] = $previous;
     }
 
+    $heading = $items ? crd_heading_item( $window, $s, count( $posts ), $previous ? $previous['count'] : 0 ) : null;
+    if ( $heading ) {
+        array_unshift( $items, $heading );
+    }
+
     $upcoming = crd_upcoming_item( $window, $s );
     if ( $upcoming && $items ) {
         if ( 'first' === $s['upcoming_pos'] ) {
-            array_unshift( $items, $upcoming );
+            array_splice( $items, $heading ? 1 : 0, 0, array( $upcoming ) );
         } else {
             $items[] = $upcoming;
         }
