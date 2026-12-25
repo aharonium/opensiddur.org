@@ -9,6 +9,7 @@
  * It changes the content of the listed posts and nothing else. For each post:
  *  - It is skipped if its content on the site is no longer the content that
  *    the new version was made from, or if it is open in the editor.
+ *  - A post named in posts/by-hand.json is never touched, not even by "replace".
  *  - The old content is saved first, in the "backup" folder beside this
  *    script. A backup is never overwritten.
  *  - After saving, the post is read back. If the content did not go in
@@ -48,6 +49,17 @@ if ( 'list' !== $mode && ! $args ) {
 if ( 'replace' === $mode && in_array( 'all', $args, true ) ) {
     WP_CLI::error( "\"replace\" writes over edited posts, so it needs their IDs. Nothing was changed." );
 }
+// Posts that are now kept by hand on the site. The script never touches them, whatever it is asked and whatever is on the list.
+$by_hand = is_file( "$dir/posts/by-hand.json" ) ? json_decode( file_get_contents( "$dir/posts/by-hand.json" ), true ) : null;
+if ( ! is_array( $by_hand ) ) {
+    WP_CLI::error( "posts/by-hand.json is missing or damaged. Upload the zip again. Nothing was changed." );
+}
+foreach ( array_map( 'intval', $args ) as $id ) {
+    if ( isset( $by_hand[ $id ] ) ) {
+        WP_CLI::error( "Post $id ({$by_hand[ $id ]}) is kept by hand on the site, so this script leaves it alone. Nothing was changed." );
+    }
+}
+$manifest = array_diff_key( $manifest, $by_hand );
 $ids = ( ! $args || array( 'all' ) === $args ) ? array_keys( $manifest ) : array_map( 'intval', $args );
 foreach ( $ids as $id ) {
     if ( ! isset( $manifest[ $id ] ) ) {
