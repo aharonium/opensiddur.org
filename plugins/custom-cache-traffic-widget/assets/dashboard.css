@@ -1,0 +1,22 @@
+#os-cache p { margin: 0 0 6px; }
+#os-cache h3 { font-size: 13px; font-weight: 600; margin: 0 0 6px; }
+#os-cache section { padding: 12px 0; border-top: 1px solid rgba(128, 128, 128, .3); }
+#os-cache section:first-child { border-top: 0; padding-top: 0; }
+#os-cache .os-small { font-size: 12px; opacity: .85; }
+#os-cache .os-note { border-left: 4px solid #dba617; background: rgba(219, 166, 23, .12); padding: 8px 10px; margin: 0 0 8px; }
+#os-cache .os-row { display: flex; gap: 8px; align-items: center; margin: 0 0 6px; flex-wrap: wrap; }
+#os-cache code { overflow-wrap: anywhere; }
+#os-cache table { width: 100%; border-collapse: collapse; font-size: 12px; }
+#os-cache th { text-align: left; font-weight: 600; }
+#os-cache th, #os-cache td { padding: 4px 8px 4px 0; vertical-align: top; overflow-wrap: anywhere; }
+#os-cache tbody tr { border-top: 1px solid rgba(128, 128, 128, .2); }
+#os-cache .os-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#os-cache summary { cursor: pointer; }
+#os-cache details { margin-top: 8px; }
+#os-cache details > :not(summary) { margin-top: 8px; }
+#os-cache pre {
+	background: #111; color: #ddd; padding: 12px; margin: 6px 0 0; max-height: 300px; overflow: auto;
+	font: 12px/1.4 Consolas, Monaco, monospace; white-space: pre-wrap; overflow-wrap: anywhere; border: 1px solid #ccd0d4;
+}
+#os-cache table a { color: inherit; }
+#os-cache table + p { margin-top: 8px; }
