@@ -26,13 +26,16 @@ def digest(text):
 
 def main():
     out, ids = Path(sys.argv[1]).expanduser(), sorted(map(int, sys.argv[2:]))
+    posts = HERE / 'posts'
+    posts.mkdir(exist_ok=True)
+    by_hand = json.loads((posts / 'by-hand.json').read_text(encoding='utf-8'))      # Aharon keeps these on the site himself
+    if set(by_hand) & set(map(str, ids)):
+        raise SystemExit('Kept by hand on the site, not to be published again: ' + ', '.join(sorted(set(by_hand) & set(map(str, ids)))))
     fellman, _ = build.load_posts()
     for i in ids:                                                 # texts by others, not among Len Fellman's
         if i not in fellman:
             d = json.loads(next((build.REPO / 'posts').rglob(f'*({i}).json')).read_text(encoding='utf-8'))
             fellman[i] = {**d, 'name': build.html.unescape(d['title'])}
-    posts = HERE / 'posts'
-    posts.mkdir(exist_ok=True)
     listed = posts / 'manifest.json'
     manifest = json.loads(listed.read_text(encoding='utf-8')) if listed.exists() else {}      # earlier runs stay, so they can be restored
     for i in ids:

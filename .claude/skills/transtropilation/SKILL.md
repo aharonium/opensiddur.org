@@ -27,6 +27,8 @@ Never write to the live site. Aharon runs the bulk updates himself, with `script
 2. `publish.py ~/transtrop-out ID ID ...` fills `scripts/transtropilation/posts/` and makes `transtropilations.zip`, which he uploads to his home folder on the server and extracts there.
 3. From the WordPress folder: `wp eval-file ~/transtropilations/apply-transtropilations.php` lists; `apply ID ID` or `apply all` changes; `restore ID` puts back. `replace ID` changes a post that he edited on purpose. It skips a post that has been edited since the repo's JSON copy was made, keeps a backup, and stops if anything but the content changes.
 
+Posts named in `posts/by-hand.json` (9567, 41865, 55551, 70810, 70829) are kept by Aharon on the site. Never put them in a zip: `publish.py` refuses them, and the script on the server refuses them too, even with `replace`. For a correction to one of them, give him the passage to change. Add a post to that file when he says that he has revised it himself.
+
 The JSON in the repo must be the latest nightly copy when `publish.py` runs, or edited posts will be skipped.
 
 ## Decisions already made (Aharon, December 2026)
@@ -102,6 +104,8 @@ It should name the sources that Len names in his ODT. `sources.md`, beside this 
 Purim 2021 (35786), Nevertheless She Persisted (18946), Jack Kessler's Esther (18913) and Lamentations "chapter 6" (20649) were converted from the marks already in the posts. 35786 used LatinTrop's codes. In the other three the marks had been chosen by their look in a Hebrew font, so mirrored pairs were exchanged: merkha/tipḥa, pashta or qadma/geresh, the two telishas. 18946 and 18913 were read again from the scans at archive.org. "I Have a Dream" (18599) was read from Rabbi Markus's marked pages, the King excerpts (18621) from the vector drawings in Kerem, and Len's Lamentation on the Holocaust (24841) from his PDF, in the wording of his ODT. Notes for the next version of the font are in `font-notes.md`.
 
 Six files in `posts/` were corrected by hand on 24 December 2026, so building them again would lose it: 23314, 25637, 26231 and 23716 (underlines that began or ended a letter short), 21440 (Len's aliyah labels, taken for verse numbers) and 23055 (his "2, 3, & 4").
+
+The Birmingham letter (41865), the Rainbow Haftarah (9567, Kessler's marks added to the English already in the post) and the Scroll of Happenings from Nightwords (published by hand as its own post, 70829, so not in `posts/`) were read from the scans at archive.org on 24 December 2026. The marks in Nightwords are characters of a font, TeamimForNightwords, so they can be read exactly. Its Genesis passage is Everett Fox's; he has given the project permission. Rabbi Markus's two bars under a last word are siluq. By Kessler and Prager a double curve open to the right is gershayim. In all of these the telisha with its tail to the right is gedolah. The Declaration of Independence (70810) was pasted in as a new post and is not in `posts/`.
 
 ## Not settled yet
 
