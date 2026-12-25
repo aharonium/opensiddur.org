@@ -728,8 +728,9 @@
         "first_name": "Arthur",
         "last_name": "Waskow",
         "base_name": "arthur waskow",
-        "post_count": 28,
+        "post_count": 29,
         "post_ids": [
+            70848,
             35124,
             38586,
             36865,
@@ -759,7 +760,7 @@
             18340,
             38178
         ],
-        "avatar_url": "https:\/\/opensiddur.org\/wp-content\/uploads\/2013\/07\/arthur-waskow-96x96.jpg",
+        "avatar_url": "https:\/\/opensiddur.org\/wp-content\/uploads\/2026\/12\/arthur-waskow-96x96.jpg",
         "description": "Rabbi Arthur Waskow (1933-2025) was the director of <a href=\"http:\/\/www.theshalomcenter.org\">The Shalom Center<\/a>. In 2013, Rabbi Waskow received T’ruah’s first Lifetime Achievement Award as a “Human Rights Hero.” His chapter, “Jewish Environmental Ethics: Adam and Adamah,” appears in Oxford Handbook of Jewish Ethics and Morality (Dorff &amp; Crane, eds.; Oxford Univ. Press, 2013). Rabbi Waskow is the author of 22 books including <em>Godwrestling<\/em>, <em>Seasons of Our Joy<\/em> (JPS, 2012), and <em>Down-to-Earth Judaism: Food, Money, Sex, and the Rest of Life<\/em>. With Sister Joan Chittister and Murshid Saadi Shakur Chisht he co-authored <em>The Tent of Abraham: Stories of Hope and Peace for Jews, Christians, and Muslims<\/em>, and with with Rabbi Phyllis Berman wrote <em>Freedom Journeys: Exodus &amp; Wilderness Across Millennia<\/em> (Jewish Lts, 2011). He edited <em>Torah of the Earth<\/em> (two volumes, eco-Jewish thought from earliest Torah to our own generation).  These pioneering books on eco-Judaism are available at discount from “<a href=\"https:\/\/salsa.democracyinaction.org\/o\/602\/t\/4180\/shop\/shop.jsp?storefront_KEY=698\">Shouk Shalom<\/a>,” The Shalom center's online bookstore.",
         "birth_date": "1933-00-00",
         "death_date": "2025-10-20",
@@ -768,7 +769,7 @@
         "author_id": 41,
         "profile_page_link": "https:\/\/opensiddur.org\/profile\/arthur-waskow",
         "status": "inactive",
-        "last_active": "2023-08-05 17:45:43",
+        "last_active": "2026-12-24 19:50:17",
         "role_label": null,
         "sibling_ids": []
     },
@@ -2483,8 +2484,11 @@
         "first_name": "Aharon N.",
         "last_name": "Varady",
         "base_name": "aharon n. varady",
-        "post_count": 1736,
+        "post_count": 1738,
         "post_ids": [
+            70848,
+            70829,
+            70810,
             70455,
             70374,
             70370,
@@ -2512,7 +2516,6 @@
             48688,
             42858,
             39019,
-            35573,
             33563,
             30602,
             29916,
@@ -4231,7 +4234,7 @@
         "author_id": 131,
         "profile_page_link": "https:\/\/opensiddur.org\/profile\/aharon-varady-transcription",
         "status": "active",
-        "last_active": "2026-12-13 09:46:12",
+        "last_active": "2026-12-24 19:50:17",
         "role_label": "transcription",
         "sibling_ids": [
             455,
@@ -6864,8 +6867,9 @@
         "first_name": "",
         "last_name": "Unknown",
         "base_name": " unknown",
-        "post_count": 585,
+        "post_count": 586,
         "post_ids": [
+            70867,
             70595,
             66227,
             63691,
@@ -7461,7 +7465,7 @@
         "author_id": 295,
         "profile_page_link": "https:\/\/opensiddur.org\/profile\/unknown",
         "status": "inactive",
-        "last_active": "2026-12-22 18:13:03",
+        "last_active": "2026-12-24 20:44:47",
         "role_label": null,
         "sibling_ids": [
             1305
@@ -7516,8 +7520,9 @@
         "first_name": "Yaakov",
         "last_name": "ben Yehudah Ḥazzan of London",
         "base_name": "yaakov ben yehudah Ḥazzan of london",
-        "post_count": 2,
+        "post_count": 3,
         "post_ids": [
+            70867,
             59002,
             13834
         ],
@@ -7530,7 +7535,7 @@
         "author_id": 299,
         "profile_page_link": "https:\/\/opensiddur.org\/profile\/jacob-ben-jehudah-hazzan-of-london",
         "status": "inactive",
-        "last_active": "2024-12-04 17:40:45",
+        "last_active": "2026-12-24 20:44:47",
         "role_label": null,
         "sibling_ids": []
     },
@@ -8904,8 +8909,9 @@
         "first_name": "Isaac Gantwerk",
         "last_name": "Mayer",
         "base_name": "isaac gantwerk mayer",
-        "post_count": 438,
+        "post_count": 439,
         "post_ids": [
+            70867,
             70595,
             61266,
             57543,
@@ -9354,7 +9360,7 @@
         "author_id": 342,
         "profile_page_link": "https:\/\/opensiddur.org\/profile\/isaac-gantwerk-mayer-translation",
         "status": "active",
-        "last_active": "2026-12-22 18:13:03",
+        "last_active": "2026-12-24 20:44:47",
         "role_label": "translation",
         "sibling_ids": [
             2240,
@@ -10988,8 +10994,9 @@
         "first_name": "Martin Luther",
         "last_name": "King, Jr.",
         "base_name": "martin luther king, jr.",
-        "post_count": 4,
+        "post_count": 5,
         "post_ids": [
+            70848,
             41865,
             18599,
             14943,
@@ -11004,7 +11011,7 @@
         "author_id": 395,
         "profile_page_link": "https:\/\/opensiddur.org\/profile\/martin-luther-king-jr",
         "status": "inactive",
-        "last_active": "2022-01-16 23:25:04",
+        "last_active": "2026-12-24 19:50:17",
         "role_label": null,
         "sibling_ids": []
     },
@@ -11039,8 +11046,9 @@
         "first_name": "Jack",
         "last_name": "Kessler",
         "base_name": "jack kessler",
-        "post_count": 3,
+        "post_count": 4,
         "post_ids": [
+            70810,
             9567,
             18913,
             18621
@@ -11054,7 +11062,7 @@
         "author_id": 397,
         "profile_page_link": "https:\/\/opensiddur.org\/profile\/yakov-kessler",
         "status": "inactive",
-        "last_active": "2018-02-24 20:50:09",
+        "last_active": "2026-12-24 15:29:42",
         "role_label": "trōpification",
         "sibling_ids": []
     },
@@ -14129,6 +14137,28 @@
         "role_label": "translation",
         "sibling_ids": []
     },
+    "503": {
+        "display_name": "Abbe Lyons",
+        "first_name": "Abbe",
+        "last_name": "Lyons",
+        "base_name": "abbe lyons",
+        "post_count": 1,
+        "post_ids": [
+            70848
+        ],
+        "avatar_url": "https:\/\/opensiddur.org\/wp-content\/uploads\/2018\/09\/Abbe-Lyons-96x96.jpg",
+        "description": "Abbe Lyons was one of the first three American women to be ordained as cantors in the Jewish Renewal, along with Susan Wehle and Michal Rubin. They were ordained on January 10, 2010. She now works for the Congregation Tikkun v’Or in Ithaca, New York, where in addition to being a cantor she leads the bar and bat mitzvahs. Prior to becoming a cantor, Lyons earned a degree in voice performance from Ithaca College, then moved to California to study the Feldenkrais Method of Somatic Education. It was there that she became involved in Jewish Renewal.",
+        "birth_date": "",
+        "death_date": "",
+        "website": "https:\/\/en.wikipedia.org\/wiki\/Abbe_Lyons",
+        "author_slug": "abbe-lyons",
+        "author_id": 503,
+        "profile_page_link": "https:\/\/opensiddur.org\/profile\/abbe-lyons",
+        "status": "active",
+        "last_active": "2026-12-24 19:50:17",
+        "role_label": null,
+        "sibling_ids": []
+    },
     "504": {
         "display_name": "Noam Sienna",
         "first_name": "Noam",
@@ -16117,8 +16147,9 @@
         "first_name": "Thomas",
         "last_name": "Jefferson",
         "base_name": "thomas jefferson",
-        "post_count": 1,
+        "post_count": 2,
         "post_ids": [
+            70810,
             25901
         ],
         "avatar_url": "https:\/\/opensiddur.org\/wp-content\/uploads\/2019\/07\/thomas-jefferson-96x96.jpg",
@@ -16130,7 +16161,7 @@
         "author_id": 657,
         "profile_page_link": "https:\/\/opensiddur.org\/profile\/thomas-jefferson",
         "status": "inactive",
-        "last_active": "2019-07-03 19:49:19",
+        "last_active": "2026-12-24 15:29:42",
         "role_label": null,
         "sibling_ids": []
     },
@@ -18202,8 +18233,9 @@
         "first_name": "Isaac Gantwerk",
         "last_name": "Mayer",
         "base_name": "isaac gantwerk mayer",
-        "post_count": 294,
+        "post_count": 295,
         "post_ids": [
+            70867,
             70595,
             69351,
             61266,
@@ -18508,7 +18540,7 @@
         "author_id": 820,
         "profile_page_link": "https:\/\/opensiddur.org\/profile\/isaac-gantwerk-mayer-transcription",
         "status": "active",
-        "last_active": "2026-12-22 18:13:03",
+        "last_active": "2026-12-24 20:44:47",
         "role_label": "transcription &amp; naqdanut",
         "sibling_ids": [
             2240,
@@ -33970,8 +34002,9 @@
         "first_name": "David",
         "last_name": "Roskies",
         "base_name": "david roskies",
-        "post_count": 1,
+        "post_count": 2,
         "post_ids": [
+            70829,
             55551
         ],
         "avatar_url": "https:\/\/opensiddur.org\/wp-content\/uploads\/2024\/04\/david-roskies-96x96.jpg",
@@ -33983,7 +34016,7 @@
         "author_id": 2128,
         "profile_page_link": "https:\/\/opensiddur.org\/profile\/daivd-roskies",
         "status": "active",
-        "last_active": "2024-04-22 07:50:48",
+        "last_active": "2026-12-24 18:01:48",
         "role_label": null,
         "sibling_ids": []
     },
@@ -41869,6 +41902,28 @@
         "profile_page_link": "https:\/\/opensiddur.org\/profile\/james-moffatt",
         "status": "inactive",
         "last_active": "2026-12-21 21:28:42",
+        "role_label": null,
+        "sibling_ids": []
+    },
+    "2476": {
+        "display_name": "Nathan Nata (Note) ben Moses Hannover",
+        "first_name": "Nathan Nata (Note) ben Moses",
+        "last_name": "Hannover",
+        "base_name": "nathan nata (note) ben moses hannover",
+        "post_count": 1,
+        "post_ids": [
+            70829
+        ],
+        "avatar_url": "https:\/\/opensiddur.org\/wp-content\/uploads\/2014\/11\/Keith-Evans-Green-Tree-Yellow-Field-CC-BY-SA-250x250.jpg",
+        "description": "Nathan Nata ben Moses Hannover (<span class=\"hebrew\">נתן נטע הנובר<\/span>; ca. 1610–1683) was a Ruthenian Jewish historian, Talmudist, and Ḳabbalist. He is best known as the author of Yeven Metzulah (The Abyss of Despair), a primary historical chronicle of the 1648–1649 Khmelnytsky massacres.",
+        "birth_date": "",
+        "death_date": "",
+        "website": "https:\/\/en.wikipedia.org\/wiki\/Nathan_ben_Moses_Hannover",
+        "author_slug": "nathan-hannover",
+        "author_id": 2476,
+        "profile_page_link": "https:\/\/opensiddur.org\/profile\/nathan-hannover",
+        "status": "inactive",
+        "last_active": "2026-12-24 18:01:48",
         "role_label": null,
         "sibling_ids": []
     }
