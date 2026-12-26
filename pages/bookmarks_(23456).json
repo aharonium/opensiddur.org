@@ -23,7 +23,7 @@
     "date": "2019-01-23",
     "last_updated": "2026-08-17",
     "excerpt": "",
-    "content": "<ul class=\"favorites-list \" data-userid=\"\" data-siteid=\"1\" data-includebuttons=\"true\" data-includelinks=\"true\" data-includethumbnails=\"true\" data-includeexcerpts=\"true\" data-thumbnailsize=\"thumbnail\" data-nofavoritestext=\"No Favorites Selected Yet. Go Choose Some Favorites\" data-posttypes=\"post,page,attachment\"><ul data-postid=\"0\" data-nofavorites class=\"no-favorites\">No Favorites Selected Yet. Go Choose Some Favorites</ul></ul>\n<button class=\"simplefavorites-clear\" data-siteid=\"1\">Clear Favorites</button>\n",
+    "content": "<ul class=\"favorites-list \" data-userid=\"\" data-siteid=\"1\" data-includebuttons=\"true\" data-includelinks=\"true\" data-includethumbnails=\"true\" data-includeexcerpts=\"true\" data-thumbnailsize=\"thumbnail\" data-nofavoritestext=\"No Favorites Selected Yet. Go Choose Some Favorites\" data-posttypes=\"post,page,attachment\"><li data-postid=\"0\" data-nofavorites class=\"no-favorites\">No Favorites Selected Yet. Go Choose Some Favorites</li></ul>\n<button class=\"simplefavorites-clear\" data-siteid=\"1\">Clear Favorites</button>\n",
     "categories": [],
     "tags": [],
     "custom_fields": {
