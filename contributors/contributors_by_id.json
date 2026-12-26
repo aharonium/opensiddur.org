@@ -6867,8 +6867,9 @@
         "first_name": "",
         "last_name": "Unknown",
         "base_name": " unknown",
-        "post_count": 586,
+        "post_count": 587,
         "post_ids": [
+            70872,
             70867,
             70595,
             66227,
@@ -7465,7 +7466,7 @@
         "author_id": 295,
         "profile_page_link": "https:\/\/opensiddur.org\/profile\/unknown",
         "status": "inactive",
-        "last_active": "2026-12-24 20:44:47",
+        "last_active": "2026-12-24 21:38:24",
         "role_label": null,
         "sibling_ids": [
             1305
@@ -9909,8 +9910,9 @@
         "first_name": "Hillel",
         "last_name": "Farḥi",
         "base_name": "hillel farḥi",
-        "post_count": 2,
+        "post_count": 3,
         "post_ids": [
+            70872,
             12938,
             15816
         ],
@@ -9923,7 +9925,7 @@
         "author_id": 351,
         "profile_page_link": "https:\/\/opensiddur.org\/profile\/hillel-farhi",
         "status": "inactive",
-        "last_active": "2017-07-10 16:33:05",
+        "last_active": "2026-12-24 21:38:24",
         "role_label": "translation",
         "sibling_ids": []
     },
@@ -36614,9 +36616,9 @@
         "post_count": 171,
         "post_ids": [
             70521,
+            70540,
             70516,
             70535,
-            70540,
             177,
             64490,
             63025,
@@ -41880,6 +41882,28 @@
         "status": "active",
         "last_active": "2026-12-13 08:38:02",
         "role_label": null,
+        "sibling_ids": []
+    },
+    "2474": {
+        "display_name": "Hina Haneef (transcription)",
+        "first_name": "Hina",
+        "last_name": "Haneef",
+        "base_name": "hina haneef",
+        "post_count": 1,
+        "post_ids": [
+            70872
+        ],
+        "avatar_url": "https:\/\/opensiddur.org\/wp-content\/uploads\/2026\/12\/hina-haneef-96x96.jpg",
+        "description": "Hina Haneef is a Master's student in Comparative Religion at the International Islamic University Malaysia (IIUM). Her research explores human nature in Islam and Judaism through the concepts of Fitrah and Yetzer Ha-Ra \/ Yetzer Ha-Tov. She speaks Urdu, Punjabi, English and Arabic, and is learning Hebrew. She is interested in Muslim-Jewish dialogue and in the shared moral language of the two traditions.",
+        "birth_date": "",
+        "death_date": "",
+        "website": "",
+        "author_slug": "hina-haneef",
+        "author_id": 2474,
+        "profile_page_link": "https:\/\/opensiddur.org\/profile\/hina-haneef",
+        "status": "active",
+        "last_active": "2026-12-24 21:38:24",
+        "role_label": "transcription",
         "sibling_ids": []
     },
     "2475": {

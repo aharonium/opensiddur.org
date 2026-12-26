@@ -1,6 +1,6 @@
 {
     "version": 1,
-    "updated": "2026-12-18T03:03:52+00:00",
+    "updated": "2026-12-26T06:14:09+00:00",
     "next_id": 336,
     "categories": [
         {
@@ -153,9 +153,9 @@
         {
             "id": 331,
             "order": 5,
-            "status": "queued",
+            "status": "done",
             "date_added": "2026-12-14T01:59:26+00:00",
-            "date_completed": null,
+            "date_completed": "2026-12-26T06:14:09+00:00",
             "request_id": null,
             "title": "Image HaMadrikh, a rabbis manual by Hyman Goldin (1939)",
             "description": "HaMadrikh by Hyman Goldin (revised edition, 1956) has been imaged, but the first edition has not yet been. Additionally, the revised edition scans suffered from having been created by imaging with a flatbed scanner instead of overhead scanning equipment.",
@@ -168,7 +168,7 @@
             "requested_by": "",
             "related_url": "",
             "date_submitted": "2026-12-14T01:54:50+00:00",
-            "date_updated": "2026-12-14T02:02:37+00:00"
+            "date_updated": "2026-12-26T06:14:09+00:00"
         },
         {
             "id": 330,
@@ -953,9 +953,9 @@
         {
             "id": 291,
             "order": 45,
-            "status": "queued",
+            "status": "done",
             "date_added": "2026-12-13T21:06:30+00:00",
-            "date_completed": null,
+            "date_completed": "2026-12-26T06:14:09+00:00",
             "request_id": null,
             "title": "Convert Len Fellman's transtropilations from ODT to Unicode text, preserving images of trōp into Unicode t'amim for Latin text",
             "description": "Len Fellman's English translations of parashot and haftarot are currently preserved in ODT files where the text of his translations are set opposite to the Masoretic Hebrew text (Miqra al pi-hamesora). Images of the t'amim were manually placed by Len over the portions of words in his translation that might be chanted using those t'amim. The t'amim are stylistically similar to those that are offered in the Hebrew Unicode range, however, since English uses the Left-to-Right Latin script, some of these diacritics are displayed in their mirror image. The t'amim images are also larger and bolder than they normally appear over or under Hebrew text. A new Latin+Hebrew script font should be developed that has Len's cantillated images set in the Unicode Hebrew code range for use over letters in the Latin code range. The content of the ODT files with the positioning of the t'amim will need to be carefully converted to Unicode text, so that the translation and the t'amim will be displayed as intended with that Unicode Hebrew+Latin script font.",
@@ -968,7 +968,7 @@
             "requested_by": "",
             "related_url": "",
             "date_submitted": "2026-12-13T19:15:09+00:00",
-            "date_updated": "2026-12-13T21:06:30+00:00"
+            "date_updated": "2026-12-26T06:14:09+00:00"
         },
         {
             "id": 285,
@@ -1098,9 +1098,9 @@
         {
             "id": 290,
             "order": 52,
-            "status": "queued",
+            "status": "done",
             "date_added": "2026-12-13T16:51:46+00:00",
-            "date_completed": null,
+            "date_completed": "2026-12-26T06:14:09+00:00",
             "request_id": null,
             "title": "The Old Testament: A New Translation by James Moffatt, vol. 1 (Genesis to Esther)",
             "description": "A new digital edition of James Moffatt's pioneering idiomatic translation of the Tanakh. Volume II is already imaged at the Internet Archive. Volume I has not (but should be rechecked in case it has since this volume was first requested). ",
@@ -1113,14 +1113,14 @@
             "requested_by": "",
             "related_url": "",
             "date_submitted": "2026-12-13T16:47:11+00:00",
-            "date_updated": "2026-12-14T02:52:28+00:00"
+            "date_updated": "2026-12-26T06:14:09+00:00"
         },
         {
             "id": 288,
             "order": 53,
-            "status": "in_progress",
+            "status": "done",
             "date_added": "2026-12-13T16:45:26+00:00",
-            "date_completed": null,
+            "date_completed": "2026-12-26T06:14:09+00:00",
             "request_id": null,
             "title": "La Ley De Moises: Exodo, by Meir Matsliaḥ Melamed (1970)",
             "description": "A new digital edition of Exodus in its Spanish translation by Rabbi Melamed",
@@ -1133,14 +1133,14 @@
             "requested_by": "",
             "related_url": "",
             "date_submitted": "2026-12-13T16:44:38+00:00",
-            "date_updated": "2026-12-14T02:53:52+00:00"
+            "date_updated": "2026-12-26T06:14:09+00:00"
         },
         {
             "id": 287,
             "order": 54,
-            "status": "queued",
+            "status": "done",
             "date_added": "2026-12-13T16:43:11+00:00",
-            "date_completed": null,
+            "date_completed": "2026-12-26T06:14:09+00:00",
             "request_id": null,
             "title": "La Ley De Moises: Levítico, by Meir Matsliaḥ Melamed (1970)",
             "description": "A new digital edition of Leviticus in its Spanish translation by Rabbi Melamed.",
@@ -1153,14 +1153,14 @@
             "requested_by": "",
             "related_url": "",
             "date_submitted": "2026-12-13T16:40:42+00:00",
-            "date_updated": "2026-12-14T02:53:52+00:00"
+            "date_updated": "2026-12-26T06:14:09+00:00"
         },
         {
             "id": 289,
             "order": 55,
-            "status": "queued",
+            "status": "done",
             "date_added": "2026-12-13T16:46:33+00:00",
-            "date_completed": null,
+            "date_completed": "2026-12-26T06:14:09+00:00",
             "request_id": null,
             "title": "La Ley De Moises: Deuteronomio, by Meir Matsliaḥ Melamed (1970)",
             "description": "A new digital edition of Deuteronomy in its Spanish translation by Rabbi Melamed.",
@@ -1173,7 +1173,7 @@
             "requested_by": "",
             "related_url": "",
             "date_submitted": "2026-12-13T16:45:37+00:00",
-            "date_updated": "2026-12-14T02:53:52+00:00"
+            "date_updated": "2026-12-26T06:14:09+00:00"
         },
         {
             "id": 17,

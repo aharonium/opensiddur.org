@@ -42,8 +42,8 @@
         "20th century C.E.",
         "58th century A.M.",
         "Cantillated readings in English",
-        "Chmielnicki massacres of 1648–1649",
         "English vernacular prayer",
+        "Khmelnytsky massacres of 1648–1649",
         "the Holocaust"
     ],
     "custom_fields": {
@@ -110,12 +110,12 @@
             "name": "Cantillated readings in English"
         },
         {
-            "id": 3459,
-            "name": "Chmielnicki massacres of 1648–1649"
-        },
-        {
             "id": 2051,
             "name": "English vernacular prayer"
+        },
+        {
+            "id": 3459,
+            "name": "Khmelnytsky massacres of 1648–1649"
         },
         {
             "id": 2346,
