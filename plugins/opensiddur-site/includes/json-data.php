@@ -674,6 +674,11 @@ function generate_tags_json() {
         ];
     }
 
+    // Always in the same order, so that a backup shows only what really changed
+    usort($tags_data, function ($a, $b) {
+        return (int) $a['tag_id'] <=> (int) $b['tag_id'];
+    });
+
     $json_data = json_encode($tags_data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
 
     $upload_dir = wp_upload_dir();
