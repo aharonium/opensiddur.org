@@ -2,7 +2,7 @@
 /*
  * Plugin Name: Contributor Activity Heatmap
  * Description: Displays a GitHub-style SVG heatmap of post publishing activity.
- * Version: 1.3
+ * Version: 1.3.1
  * Author: Aharon Varady (for the Open Siddur Project)
  * Author URI: https://github.com/aharonium/
  * Plugin URI: https://github.com/aharonium/opensiddur.org/plugins/contributor-activity-heatmap
@@ -20,7 +20,7 @@
 */
 
 
-define('CONTRIBUTOR_HEATMAP_VERSION', '1.3');
+define('CONTRIBUTOR_HEATMAP_VERSION', '1.3.1');
 
 add_shortcode('contributor_activity_heatmap', 'contributor_activity_heatmap_shortcode');
 add_action('wp_enqueue_scripts', 'contributor_heatmap_enqueue_scripts');
@@ -53,9 +53,15 @@ function contributor_activity_heatmap_shortcode() {
     // The drawing script, loaded by js/heatmap-loader.js; versioned so caches pick up changes.
     $script_url = add_query_arg('ver', CONTRIBUTOR_HEATMAP_VERSION, plugin_dir_url(__FILE__) . 'js/heatmap-multi.js');
 
+    // The size of the finished heatmap, reserved so that what sits beside and
+    // below it doesn't move when it appears. It is written here because the
+    // stylesheet loads too late to help. Must match svgWidth and svgHeight in
+    // js/heatmap-multi.js.
+    $size = 'min-width: 312px; min-height: 390px;';
+
     ob_start();
     ?>
-    <div id="contributor-activity-heatmap" class="contributor-activity-heatmap" data-json-url="<?php echo esc_url($json_url); ?>" data-script-url="<?php echo esc_url($script_url); ?>">
+    <div id="contributor-activity-heatmap" class="contributor-activity-heatmap" style="<?php echo esc_attr($size); ?>" data-json-url="<?php echo esc_url($json_url); ?>" data-script-url="<?php echo esc_url($script_url); ?>">
         <div class="heatmap-container">
             <div class="heatmap-loading">Loading...</div>
         </div>
