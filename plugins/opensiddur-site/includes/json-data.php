@@ -383,6 +383,8 @@ function export_contributors_by_id_json() {
             'author_id' => $author_id,
             'profile_page_link' => $profile_page_link,
             'status' => $status,
+            // Organizations and publications also have the role "subscriber"
+            'type' => in_array('subscriber', $author->roles, true) ? 'organization' : 'person',
             'last_active' => $last_active,
             'role_label' => $role_label,
             'sibling_ids' => $sibling_ids,
