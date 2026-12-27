@@ -108,9 +108,15 @@ function opensiddur_filter_footer_scripts($content) {
 }
 
 
-// Function to load Sefaria's linker script last
+// Load Sefaria's linker script last, and only on single posts: elsewhere it is
+// the slowest script on the page. This stays on v2 on purpose. Both v2 and v3
+// link words that aren't references, and in v2 that can be prevented in a post
+// by breaking up the word with an entity such as a zero-width space.
 
 add_action('wp_footer', function () {
+    if (!is_single()) {
+        return;
+    }
     ?>
     <script src="https://www.sefaria.org/linker.v2.js" charset="utf-8"></script>
     <script>
