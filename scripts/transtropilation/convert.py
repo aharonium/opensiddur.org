@@ -13,7 +13,7 @@ NAMES = {0x591: 'etnaḥta', 0x592: 'segol', 0x593: 'shalshelet', 0x594: 'zaqef 
          0x597: 'revia', 0x598: 'zarqa', 0x599: 'pashta', 0x59A: 'yetiv', 0x59B: 'tevir', 0x59C: 'geresh', 0x59D: 'geresh muqdam',
          0x59E: 'gershayim', 0x59F: 'qarnei farah', 0x5A0: 'telisha gedolah', 0x5A1: 'pazer', 0x5A3: 'munaḥ', 0x5A4: 'mahpakh',
          0x5A5: 'merkha', 0x5A6: 'merkha kefulah', 0x5A7: 'darga', 0x5A8: 'qadma', 0x5A9: 'telisha qetanah',
-         0x5AA: 'yeraḥ ben yomo', 0x5AE: 'zarqa', 0x5BD: 'silluq', 0x5C0: 'paseq'}
+         0x5AA: 'yeraḥ ben yomo', 0x5AE: 'zarqa', 0x5BD: 'siluq', 0x5C0: 'paseq'}
 SAME = {0x5A8: 0x599, 0x59A: 0x5A4, 0x598: 0x5AE, 0x59D: 0x59C}   # accents Len draws alike
 REPEATED = {0x599, 0x5AE, 0x592, 0x5A9, 0x5A0}                    # may be doubled to show the stress
 PLAIN = dict(size=12, italic=False, caps=False, grey=False, under=False)
@@ -102,7 +102,7 @@ def renumber(content, post):
 
 
 COMMANDMENTS = {23422: ('Exodus', 20, 13), 26413: ('Deuteronomy', 5, 17)}
-OPEN = '\ue000'                                                      # a verse that has no silluq in the upper cantillation
+OPEN = '\ue000'                                                      # a verse that has no siluq in the upper cantillation
 
 
 def commandments(letters, post, cache, which):
@@ -141,7 +141,7 @@ def lower(verses, post, cache):
     """The verses and rows of the second version at the end of Len's file."""
     chapter = COMMANDMENTS[post][1]
     words, shown = commandments(verses, post, cache, 'א')
-    if post == 23422:                                                # Len has the other form of "I am YHWH", which ends with a silluq
+    if post == 23422:                                                # Len has the other form of "I am YHWH", which ends with a siluq
         for whole, other in zip((words, shown), commandments(verses, post, cache, 'ב')):
             whole['20:2'] = other['20:2']
     rows = []

@@ -22,7 +22,7 @@ from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib import TTFont
 
 BASE, OUT = sys.argv[1:3]
-VERSION = '1.101'
+VERSION = '1.200'
 UNIT = 2048 / 11.5
 BACK = -450 / UNIT           # browsers shape the marks apart from the Latin letters and pass over the anchors: this alone puts them
                              # over the middle of an average vowel
@@ -96,13 +96,18 @@ def nested(points, apart=2.0, pieces=6):
 
 
 # the four curved strokes
-PASHTA = [line(1, (2.28, 14.23), (2.28, 14.23, -0.42, 13.27, -1.26, 11.87), (-1.99, 10.66, -2.28, 9.25, -2.28, 9.25))]
+QADMA = [line(1, (2.28, 14.23), (2.28, 14.23, -0.42, 13.27, -1.26, 11.87), (-1.99, 10.66, -2.28, 9.25, -2.28, 9.25))]
 GERESH_LINE = [(2.49, 9.65), (2.49, 9.65, 1.52, 12.34, 0.13, 13.19), (-1.08, 13.92, -2.49, 14.21, -2.49, 14.21)]
 GERESH = [line(1, *GERESH_LINE)]
 TIPHA = [line(1, (-2.28, -9), (-2.28, -9, 0.42, -8.03, 1.26, -6.64), (1.99, -5.42, 2.28, -4.02, 2.28, -4.02))]
 MERKHA_LINE = [(-2.49, -4.2), (-2.49, -4.2, -1.52, -6.9, -0.13, -7.74), (1.08, -8.48, 2.49, -8.77, 2.49, -8.77)]
 MERKHA = [line(1, *MERKHA_LINE)]
 MAHPAKH = [line(0.75, (-2.84, -4.05), (2.84, -5.82), (-2.84, -7.7))]
+# Mahpakh and pashta have forms of their own, so that they can be told from yetiv and qadma. The idea is from the marks in Abbe Lyons's
+# "Beyond Vietnam" haftarah (2018): a narrow, open triangle, and an upright stem with a hook. They are as tall as yetiv and qadma.
+# Qadma keeps the long curve, since it is the mirror image of its partner, azla (geresh).
+SHORT_MAHPAKH = [line(0.9, (-1.36, -4.05), (1.36, -5.875), (-1.36, -7.7))]
+HOOK_PASHTA = [line(1, (1.27, 14.21), (-0.33, 13.9, -1.02, 12.85, -1.02, 11.4), (-1.02, 10.6, -0.87, 9.92, -0.79, 9.21))]
 TELISHA = [ring(-0.37, 12.35, 1.77, 1.023), line(1.075, (0.5, 11.1), (2.14, 8.5))]                     # gedolah
 TRIPLE = [(-1.75, 10.31), (1.75, 10.31), (0, 13.4)]
 Z = [(0.35, -4.79), (-1.96, -4.79), (-1.95, -3.98), (2.06, -4.01), (-0.3, -7.38), (2.09, -7.38), (2.03, -8.19), (-2.09, -8.19)]
@@ -118,8 +123,8 @@ MARKS = {
     0x597: [diamond(0, 11.0, 1.6)],                                                                     # revia
     0x59B: [line(0.9, (-2.01, -3.7), (-2.01, -3.7, -2.13, -5.76, -0.98, -6.76), (0.13, -7.72, 2.01, -7.76, 2.01, -7.76)),
             dot(0.7, -4.95, 0.75)],                                                                     # tevir
-    0x599: PASHTA, 0x5A8: PASHTA,                                                                       # and qadma
-    0x59A: MAHPAKH, 0x5A4: MAHPAKH,                                                                     # yetiv, mahpakh
+    0x599: HOOK_PASHTA, 0x5A8: QADMA,                                                                   # pashta, qadma
+    0x59A: MAHPAKH, 0x5A4: SHORT_MAHPAKH,                                                                    # yetiv, mahpakh
     0x59C: GERESH,
     0x59E: nested(GERESH_LINE),                                                   # gershayim
     0x5AE: [line(1, (-3, 13.6), (-2.7, 9.6, -0.9, 10.1, 0, 11.7), (0.9, 13.3, 2.7, 13.8, 3, 9.8))],     # zarqa

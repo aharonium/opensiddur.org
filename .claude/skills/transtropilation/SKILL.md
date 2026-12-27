@@ -42,7 +42,7 @@ The JSON in the repo must be the latest nightly copy when `publish.py` runs, or 
 - Square brackets stay: they group the English words sung to one mark.
 - Some of Len's words are grey in part ("divest*ment*", "sabbath year*s*"). That is deliberate: keep it.
 - Don't correct Len's wording, spelling or marks. Report egregious misspellings for review. Terumah has been published with the trōp notes; edit its live text, never a rebuild, which would undo his corrections. He corrected "died" to "dyed" in Exodus 26:31, 26:36 and 27:16 himself, and approved the same change in Vayaqhel (23998, twice).
-- Where Len has a different mark from the Hebrew's, add a footnote ("Len Fellman’s trōp differs here from the masoretic Hebrew text: he has …") (Aharon, 23 December 2026). `build.py` writes one per verse and lists them in the report. Check each against Len's PDF before sending. If the comparison has paired the wrong words, correct the verse in `CORRECTED` in `convert.py`. It covers a mark set in place of another. Marks he left out or added, usually because of a gloss or because two Hebrew words became one phrase, stay in the report only.
+- Where Len has a different mark from the Hebrew's, add a footnote ("Len Fellman’s trōp differs here from the masoretic Hebrew text: he has …") (Aharon, 23 December 2026). `build.py` writes one per verse and lists them in the report. Check each against Len's PDF before sending. If the comparison has paired the wrong words, correct the verse in `CORRECTED` in `convert.py`. It covers a mark set in place of another. Aharon also wants a note where a mark can't be settled (27 December 2026). Marks he left out or added, usually because of a gloss or because two Hebrew words became one phrase, stay in the report only.
 - Credit the Hebrew to Seth (Avi) Kadish's Miqra al pi ha-Mesorah in the introduction.
 
 ### Parashot (24 December 2026)
@@ -91,8 +91,10 @@ It should name the sources that Len names in his ODT. `sources.md`, beside this 
 ## What to know about the marks
 
 - Len mirrored the marks for left-to-right text, so TransTrop's glyphs are mirrored too. In an ordinary Hebrew font merkha and tipḥa look swapped. Never use TransTrop for Hebrew.
-- He draws pashta and qadma alike, and mahpakh and yetiv alike. The Hebrew decides which one it is.
-- An upright bar below the line is silluq; at text height it is a paseq (U+05C0).
+- He draws pashta and qadma alike, and mahpakh and yetiv alike. The Hebrew decides which one it is, except that before a geresh, darga or telisha qetanah the curve is a qadma. Since TransTrop 1.200 (27 December 2026) the font tells them apart: mahpakh and pashta have narrower shapes, after Abbe Lyons. Qadma keeps the long curve, the mirror image of azla.
+- Where the Hebrew does not settle it (a mark that the Hebrew has as yetiv, but Len has a pashta next; or as mahpakh, but no pashta follows), the Hebrew's character stays and a note says that it can be read either way.
+- An upright bar below the line is siluq; at text height it is a paseq (U+05C0).
+- **Don't rebuild a published post.** On 27 December 2026 the texts in `posts/` were corrected by hand against Len's pages: marks that had slid past the end of a line or down to the next one were put back on their words; tipḥa, geresh, gershayim and telisha qetanah drawn in the gap after a word were moved back to that word (mostly Numbers 19–25, Isaiah 54 and Lamentations); copies outside the margins were dropped. `extract.py` still attaches such marks to the nearest letter, so a rebuild would undo this. Edit the live text instead.
 - Len's files hold stray marks: copies lying exactly on top of another, which are dropped silently, and marks attached to one word but drawn inches down the page, which are listed in the report under "Stray marks left out".
 - Zarqa is U+05AE, not U+0598.
 - The list of shapes is `CODE` in `extract.py`. An unknown shape is reported, never guessed: identify it from the Hebrew, then add it. The rare ones (shalshelet, qarnei farah, yeraḥ ben yomo, merkha kefulah) were identified from where they fall.
