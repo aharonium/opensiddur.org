@@ -17,7 +17,19 @@ function opensiddur_cache_widget_request(): void {
 add_action( 'wp_ajax_opensiddur_cache_status', function () {
 	opensiddur_cache_widget_request();
 	$now = time();
-	wp_send_json_success( array( 'now' => $now, 'cache' => OpenSiddur_Cache_Info::status( $now ), 'aios' => OpenSiddur_AIOS_Info::status( $now ), 'tests' => array_keys( OpenSiddur_Cache_Info::test_pages() ) ) );
+	wp_send_json_success( array( 'now' => $now, 'cache' => OpenSiddur_Cache_Info::status( $now ), 'tests' => array_keys( OpenSiddur_Cache_Info::test_pages() ) ) );
+} );
+
+// Asked for separately, so a slow answer from Cloudflare doesn't hold up the rest
+add_action( 'wp_ajax_opensiddur_cache_traffic', function () {
+	opensiddur_cache_widget_request();
+	wp_send_json_success( OpenSiddur_Traffic::status( time() ) );
+} );
+
+// Only asked for when that section is opened
+add_action( 'wp_ajax_opensiddur_cache_aios', function () {
+	opensiddur_cache_widget_request();
+	wp_send_json_success( OpenSiddur_AIOS_Info::status( time() ) );
 } );
 
 add_action( 'wp_ajax_opensiddur_cache_done', function () {

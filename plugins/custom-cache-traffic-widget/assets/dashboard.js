@@ -76,15 +76,18 @@
 			box.append(el('p', 'os-note', 'W3TC is set to empty all of Cloudflare each time a post is saved. Unless Cloudflare caches your pages, turn off “Flush Cloudflare on Post Modifications” in W3TC’s General Settings.'));
 		}
 		box.append(c.full
-			? el('p', '', el('strong', '', what(c.full)), ': ', when(c.full.time), `, by ${c.full.by}.`)
+			? el('p', '', el('strong', '', what(c.full)), ': ', when(c.full.time), `, by ${c.full.by}.`, c.full.why ? ` Cause: ${c.full.why}.` : '')
 			: el('p', '', 'Nothing has been emptied in full since this record began, ', when(c.since), '.'));
 		box.append(c.cf
 			? el('p', '', el('strong', '', 'Cloudflare, by W3TC'), ': ', when(c.cf.time), ', ', c.cf.cf === 'ok' ? 'worked.' : el('strong', '', `failed: ${c.cf.cf}`))
 			: el('p', '', 'W3TC hasn’t emptied Cloudflare since then.'));
 
+		if (c.spared.count) {
+			box.append(el('p', 'os-small', `Unneeded purges prevented: ${c.spared.count.toLocaleString()}, the last one `, when(c.spared.time), '. Co-Authors Plus had only updated its own search notes on a contributor.'));
+		}
 		const days = Object.entries(c.edits);
 		if (c.entries.length || days.length) {
-			const rows = c.entries.map((e) => el('tr', '', el('td', '', when(e.time)), el('td', '', what(e)), el('td', '', cloudflare(e)), el('td', '', e.by)));
+			const rows = c.entries.map((e) => el('tr', '', el('td', '', when(e.time)), el('td', '', what(e), e.why ? `. Cause: ${e.why}` : '', e.posts && e.emptied.length ? '. A post was saved in the same request' : ''), el('td', '', cloudflare(e)), el('td', '', e.by)));
 			box.append(el('details', '', el('summary', '', 'History'),
 				rows.length ? el('table', '', el('thead', '', el('tr', '', ...['When', 'Emptied', 'Cloudflare', 'By'].map((h) => el('th', '', h)))), el('tbody', '', ...rows)) : null,
 				days.length ? el('p', 'os-small', 'Requests that cleared single posts, by day (UTC): ', days.map(([d, n]) => `${d.slice(5)}: ${n}`).join(', ')) : null));
@@ -117,7 +120,7 @@
 			const label = c.urls.length > CF_LIMIT ? `Copy ${i + 1} to ${Math.min(i + CF_LIMIT, c.urls.length)}` : 'Copy all';
 			list.append(el('div', '', copyButton(label, part, pre), pre));
 		}
-		if (c.urls.length) list.append(el('p', 'os-small', `For Custom Purge > URL, which takes ${CF_LIMIT} at a time. Includes files that were there just before the last time the folder was emptied.`));
+		if (c.urls.length) list.append(el('p', 'os-small', `For Custom Purge > URL, which takes ${CF_LIMIT} at a time. Includes files that were there just before the last time the folder was emptied. The Prefix line above is surer, since it also clears copies with an older “?x” number.`));
 		box.append(list);
 		return box;
 	};
@@ -154,8 +157,21 @@
 	};
 
 	const EVENTS = { failed_login: 'Failed logins', successful_login: 'Successful logins', rule_triggered: 'Firewall rules triggered', user_registration: 'Registrations', successful_logout: 'Logouts', plugin_updated: 'Plugin updates', password_reset: 'Password resets' };
-	const security = (a) => {
-		const box = el('section', '', el('h3', '', 'All In One Security'));
+	const security = () => {
+		const out = el('div', '', el('p', '', 'Looking…'));
+		const fold = el('details', '', el('summary', '', 'All In One Security: logins and firewall'), out);
+		fold.addEventListener('toggle', async () => {
+			if (!fold.open) return;
+			try {
+				out.replaceChildren(records(await ask('opensiddur_cache_aios')));
+			} catch (error) {
+				out.replaceChildren(el('p', '', error.message));
+			}
+		});
+		return el('section', '', fold);
+	};
+	const records = (a) => {
+		const box = el('div', '');
 		if (!a.active && a.events === null) {
 			box.append(el('p', '', 'The plugin isn’t active, and there are no records of its own to read.'));
 			return box;
@@ -181,8 +197,36 @@
 		return box;
 	};
 
+	const traffic = () => {
+		const out = el('div', '', el('p', '', 'Asking Cloudflare…'));
+		const box = el('section', '', el('h3', '', 'Traffic, as Cloudflare counts it'), out);
+		(async () => {
+			try {
+				const t = await ask('opensiddur_cache_traffic');
+				if (t.error) throw new Error(t.error);
+				const change = (a, b) => (b ? `${a > b ? '+' : a < b ? '−' : ''}${Math.abs(Math.round((a / b - 1) * 100))}%` : '–');
+				const n = (x) => Math.round(x).toLocaleString();
+				const hours = (s) => `${(s / 3600).toFixed(1)} h`;
+				const row = (name, key, show = n) => el('tr', '', el('td', '', name), el('td', 'os-num', show(t.now[key])), el('td', 'os-num', show(t.before[key])), el('td', 'os-num', change(t.now[key], t.before[key])));
+				out.replaceChildren(
+					el('table', '',
+						el('thead', '', el('tr', '', el('th', '', 'Requests'), ...['Last 24 h', '24 h before', 'Change'].map((h) => el('th', 'os-num', h)))),
+						el('tbody', '',
+							row('Reached your server', 'server'),
+							row('Time your server spent on them', 'seconds', hours),
+							row('Blocked or challenged', 'stopped'),
+							row('Answered by Cloudflare’s cache', 'cached'),
+							row('All requests', 'all'))),
+					el('p', 'os-small', 'Up to ', when(t.to), '. The first two rows are the load on your site.', ...(t.busiest ? [` Busiest hour: ${n(t.busiest.count)} from `, when(t.busiest.time), '.'] : []), ' Figures are estimates, and don’t add up to the total, since some requests fit no row or more than one.'));
+			} catch (error) {
+				out.replaceChildren(el('p', '', error.message));
+			}
+		})();
+		return box;
+	};
+
 	const YES = { true: 'on', false: 'off', null: 'can’t tell' };
-	const details = ({ now, cache: c, aios: a }) => {
+	const details = ({ now, cache: c }) => {
 		const times = (s) => [site(s) && `WordPress: ${site(s)}`, `yours: ${mine(s)}`, `server: ${utc(s)}`].filter(Boolean).map((t) => `    ${t}`);
 		const f = c.details.files;
 		const lines = ['Checked', ...times(now), '',
@@ -195,8 +239,7 @@
 			`    Minify: ${YES[c.settings.minify]}`,
 			`    Flush Cloudflare on Post Modifications: ${YES[c.settings.cf_on_edit]}`,
 			`    Do not process 404 errors for static objects with WordPress: ${YES[c.settings.no404]}`, '',
-			...Object.entries(c.details.lines).map(([k, v]) => `${k}: ${v}`),
-			`All In One Security: ${a.version || 'not active'}`];
+			...Object.entries(c.details.lines).map(([k, v]) => `${k}: ${v}`)];
 		const text = lines.join('\n');
 		const pre = el('pre', '', text);
 		pre.tabIndex = 0;
@@ -206,7 +249,7 @@
 	const load = async () => {
 		try {
 			const data = await ask('opensiddur_cache_status');
-			body.replaceChildren(purges(data.cache), minified(data.cache), pageCache(data.cache, data.tests), security(data.aios), details(data),
+			body.replaceChildren(traffic(), purges(data.cache), minified(data.cache), pageCache(data.cache, data.tests), security(), details(data),
 				el('p', 'os-small', 'Checked ', when(data.now), ' on your clock', site(data.now) ? `, ${site(data.now)} on WordPress’s (${OpenSiddurCache.zone})` : '', '. Point at any time to see the others.'));
 		} catch (error) {
 			body.replaceChildren(el('p', '', error.message));

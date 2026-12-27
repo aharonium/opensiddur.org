@@ -2,8 +2,8 @@
 /**
  * Plugin Name: Custom Cache & Traffic Widget
  * Plugin URI: https://opensiddur.org
- * Description: A Dashboard widget that shows when W3 Total Cache and Cloudflare were last emptied, what to paste into Cloudflare to clear the minified files, whether pages are really served from the page cache, and what All In One Security has recorded.
- * Version: 1.0.1
+ * Description: A Dashboard widget that shows when W3 Total Cache and Cloudflare were last emptied, what to paste into Cloudflare to clear the minified files, whether pages are really served from the page cache, how much traffic Cloudflare is stopping, and what All In One Security has recorded.
+ * Version: 1.2.2
  * Requires PHP: 8.0
  * Author: Aharon Varady (for the Open Siddur Project)
  * License: LGPL-3.0+
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const OPENSIDDUR_CACHE_WIDGET_VERSION = '1.0.1';
+const OPENSIDDUR_CACHE_WIDGET_VERSION = '1.2.2';
 
 // How long after everything is emptied the widget says to expect extra load.
 // This is a guess: change the 2 if the site settles sooner or later.
@@ -27,6 +27,7 @@ OpenSiddur_Purge_Log::listen();
 if ( is_admin() ) {
 	require_once __DIR__ . '/includes/class-cache-info.php';
 	require_once __DIR__ . '/includes/class-aios-info.php';
+	require_once __DIR__ . '/includes/class-traffic.php';
 	require_once __DIR__ . '/includes/admin-ajax.php';
 }
 
