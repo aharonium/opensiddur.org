@@ -2,7 +2,7 @@
 /*
 Plugin Name: Custom Contributors Index
 Description: Display an alphabetical index of contributors and authors using data from contributors.json.
-Version: 1.1
+Version: 1.2
 Author: Aharon Varady 
 Requires Plugins: opensiddur-site
 */
@@ -106,10 +106,7 @@ function cci_enqueue_assets() {
 // add_action('wp_head', 'cci_enqueue_assets');
 
 function cci_render_contributors_index() {
-    
-    ob_start();
-    cci_enqueue_assets();
-    
+
     // Transient check (early return if cached)
     $cache_key = 'cci_rendered_index_html';
     $cached_html = get_transient($cache_key);
@@ -162,6 +159,12 @@ function cci_render_contributors_index() {
 
     // Alphabet array
     $alphabet = range('A', 'Z');
+
+    // Start capturing only here, after every early return above: a capture left
+    // open is printed on its own, which broke the page's JSON backup. The saved
+    // copy includes these styles and scripts.
+    ob_start();
+    cci_enqueue_assets();
 
     echo '<div class="contributors-index">';
     
