@@ -8,6 +8,8 @@
  *   .os-btn.is-selected     the chosen option in a group (also set
  *                           aria-current="true", aria-checked="true" or
  *                           aria-pressed="true" for screen readers)
+ *   .os-btn.os-action       the main button of a page or form: Send, Donate,
+ *                           Become a patron
  *   .os-seg                 a joined group of options (segmented control):
  *                           <span class="os-seg" role="group">…buttons…</span>
  *
@@ -22,7 +24,8 @@
  *             dark theme (blue is too dim against the dark background).
  *
  * White text on the orange would be only 2.2:1, so the text stays dark in
- * both themes, matching the dark theme's category menu.
+ * both themes, matching the dark theme's category menu. Action buttons use a
+ * deeper orange (#C25700), on which white text is readable (4.5:1).
  *
  * The dark theme is switched by the Custom Atahualpa Dark Mode plugin,
  * which sets html[data-theme="dark"]. Its link and focus colors use
@@ -33,6 +36,8 @@
 :root {
     --os-orange: #F8991D;
     --os-blue: #3F32DF;
+    --os-action: #C25700;
+    --os-action-hover: #9C4600;
 
     --os-btn-text: #222222;
     --os-btn-bg: transparent;
@@ -98,6 +103,27 @@ html .os-btn.os-btn.is-selected:hover {
     border-color: var(--os-btn-selected-outline) !important;
     font-weight: bold;
     cursor: default;
+}
+
+/* Action: white on deep orange */
+
+html .os-btn.os-btn.os-action.os-action,
+html .os-btn.os-btn.os-action.os-action:hover {
+    padding: 0.6em 1.4em;
+    font-weight: bold;
+    color: #FFFFFF !important;
+    background: var(--os-action) !important;
+    border-color: var(--os-action) !important;
+}
+
+html .os-btn.os-btn.os-action.os-action:hover {
+    background: var(--os-action-hover) !important;
+    border-color: var(--os-action-hover) !important;
+}
+
+/* Atahualpa fixes form buttons at 24px high, which cuts off their text */
+html input.os-btn.os-btn {
+    height: auto;
 }
 
 /* Keyboard focus */

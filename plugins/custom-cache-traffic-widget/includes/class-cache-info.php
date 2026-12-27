@@ -42,12 +42,23 @@ final class OpenSiddur_Cache_Info {
 			'stale'      => (bool) ( $minify && $minify['time'] > $cleared ),
 			'entries'    => $log['entries'],
 			'edits'      => $log['edits'],
+			'spared'     => $log['spared'],
 			// One line that clears the whole folder: a host and path, without https://
 			'prefix'     => preg_replace( '~^https?://~', '', untrailingslashit( $base ) ),
-			'urls'       => array_map( fn( $n ) => $base . $n, $names ),
+			'urls'       => array_map( fn( $n ) => $base . $n . self::suffix(), $names ),
 			'settings'   => self::settings(),
 			'details'    => self::details( $current ),
 		);
+	}
+
+	/**
+	 * W3TC may end each address with a number, such as ?x63873, that changes when
+	 * everything is emptied. Cloudflare files its copy under the whole address,
+	 * so clearing the address without it would clear nothing.
+	 */
+	private static function suffix(): string {
+		$id = substr( (string) get_option( 'w3tc_browsercache_flush_timestamp' ), 0, 5 );
+		return '' !== $id && self::on( 'browsercache.enabled' ) && self::on( 'browsercache.cssjs.replace' ) ? '?x' . $id : '';
 	}
 
 	private static function config() {
@@ -93,6 +104,7 @@ final class OpenSiddur_Cache_Info {
 				'Plugin'             => OPENSIDDUR_CACHE_WIDGET_VERSION . ', ' . dirname( __DIR__ ),
 				'Record kept in'     => 'the option ' . OpenSiddur_Purge_Log::OPTION,
 				'W3 Total Cache'     => defined( 'W3TC_VERSION' ) ? W3TC_VERSION : 'not active',
+				'All In One Security' => defined( 'AIO_WP_SECURITY_VERSION' ) ? AIO_WP_SECURITY_VERSION : 'not active',
 				'WordPress'          => get_bloginfo( 'version' ),
 				'PHP'                => PHP_VERSION,
 				'WordPress time zone' => wp_timezone_string(),

@@ -8,7 +8,7 @@
 #os-cache code { overflow-wrap: anywhere; }
 #os-cache table { width: 100%; border-collapse: collapse; font-size: 12px; }
 #os-cache th { text-align: left; font-weight: 600; }
-#os-cache th, #os-cache td { padding: 4px 8px 4px 0; vertical-align: top; overflow-wrap: anywhere; }
+#os-cache th, #os-cache td { padding: 4px 8px 4px 0; vertical-align: top; overflow-wrap: break-word; }
 #os-cache tbody tr { border-top: 1px solid rgba(128, 128, 128, .2); }
 #os-cache .os-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 #os-cache summary { cursor: pointer; }

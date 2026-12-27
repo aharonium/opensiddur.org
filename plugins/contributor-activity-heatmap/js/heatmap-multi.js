@@ -59,6 +59,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const svg = document.createElementNS(svgNS, 'svg');
         svg.classList.add('heatmap-svg');
+        svg.style.display = 'block'; // or a line of text's worth of space is added below it
 
         const tooltip = document.createElement('div');
         tooltip.className = 'heatmap-tooltip';
@@ -193,6 +194,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
         yearLinkEl.innerHTML = `<a href="https://opensiddur.org/${year}/">${year}</a>`;
 
+        // The shortcode reserves this much space (312 x 390) in advance, in
+        // contributor-activity-heatmap.php: change both together.
         const svgWidth = leftOffset + weeksInRow * (daySize + 2) + 20;
         const svgHeight = topOffset + 3 * (daySize * daysInWeek + rowGap);
         svg.setAttribute('width', svgWidth);
