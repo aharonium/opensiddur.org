@@ -33,7 +33,7 @@ Measured in x-heights of the text font (Kerem: Minion 11.5 pt; TransTrop: marks 
 - Kerem's marks stand clear of the letters, including below descenders. Those of 1.001 touch them, and mahpakh runs into the tail of y.
 - Kerem's are heavier. Pashta, geresh, merkha and tipḥa are thick strokes with a slight bend, not hairline arcs.
 - Pazer and telisha gedolah are bold; munaḥ has a heavier upright; the sof pasuq is two diamonds.
-- Not in the article: gershayim, zarqa, segol, telisha qetanah, siluq, paseq, and the rare ones. Kessler's Megillah (post 18913) shows the first four in the same style.
+- Not in the article: gershayim, zarqa, segol, telisha qetanah, silluq, paseq, and the rare ones. Kessler's Megillah (post 18913) shows the first four in the same style.
 - Marks that stand higher and lower need more line height (.transtrop is 2em now).
 - TransTrop has no ↗ ↑ ↘, which Len's Lamentation (post 24841) uses.
 

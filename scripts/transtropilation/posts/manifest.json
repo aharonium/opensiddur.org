@@ -14,8 +14,11 @@
  },
  "18913": {
   "title": "An Adaptation of the Megillah of Esther, an English Rendition with Trōp, by Ḥazzan Jack Kessler (1990)",
-  "before": "51f4f4c54732cc51f09e89ac5e394fc9",
-  "after": "d0bb52f18a8db0b2b7d3bb1478458b55"
+  "before": [
+   "51f4f4c54732cc51f09e89ac5e394fc9",
+   "d0bb52f18a8db0b2b7d3bb1478458b55"
+  ],
+  "after": "e4d223293d74061a55a5f4a362c84e90"
  },
  "18946": {
   "title": "Nevertheless She Persisted: A Modern Esther Tribute for Purim and Women's History Month, by Rabbi David Evan Markus (Bayit, 2018)",
@@ -74,8 +77,10 @@
  },
  "22053": {
   "title": "Torah Reading for Parashat Noaḥ (Genesis 6:9-11:32)",
-  "before": "e711aeb6f79a4a8ebc32958742f3aa2d",
-  "after": "f878fe7af9647f36b91b03b66f986e4b"
+  "before": [
+   "f878fe7af9647f36b91b03b66f986e4b"
+  ],
+  "after": "e711aeb6f79a4a8ebc32958742f3aa2d"
  },
  "22106": {
   "title": "Haftarah Reading for Parashat Lekh Lekha (Isaiah 40:27-41:16)",
@@ -129,8 +134,11 @@
  },
  "22849": {
   "title": "Torah Reading for Parashat Miqets (Genesis 41:1-44:17)",
-  "before": "5d729f2a4c24664e70db98b25cf8e6f2",
-  "after": "d3d989ed35db8c9bb2d20c6c70b419e0"
+  "before": [
+   "5d729f2a4c24664e70db98b25cf8e6f2",
+   "d3d989ed35db8c9bb2d20c6c70b419e0"
+  ],
+  "after": "be43efb88e1efba76817382bd0440e63"
  },
  "22856": {
   "title": "Haftarah Reading for Parashat Miqets (1 Kings 3:15-4:1)",
@@ -149,13 +157,19 @@
  },
  "23055": {
   "title": "Torah Reading for Parashat Shemot (Exodus 1:1-6:1)",
-  "before": "599a9bcc7c352663cd56c69c71be2fff",
-  "after": "ab827fb39042b20bf314481acf958b03"
+  "before": [
+   "599a9bcc7c352663cd56c69c71be2fff",
+   "ab827fb39042b20bf314481acf958b03"
+  ],
+  "after": "78142d242f1bc187dc7d48c2c3fe5d19"
  },
  "23182": {
   "title": "Torah Reading for Parashat Va'era (Exodus 6:2-9:35)",
-  "before": "e24c3bae192783f96b9322206b5e03de",
-  "after": "e079c85b1ff1c1e071be97cfda5c37bb"
+  "before": [
+   "e24c3bae192783f96b9322206b5e03de",
+   "e079c85b1ff1c1e071be97cfda5c37bb"
+  ],
+  "after": "e17c1464b26eeee8af47c8dd7b729d6a"
  },
  "23241": {
   "title": "Torah Reading for Parashat Bo (Exodus 10:1-13:16)",
@@ -174,23 +188,33 @@
  },
  "23422": {
   "title": "Torah Reading for Parashat Yitro (Exodus 18:1-20:22)",
-  "before": "14ef30ebec14824115f1a39bc4c2707e",
-  "after": "2bf1ec24ad76d0428b1916ebbb697926"
+  "before": [
+   "14ef30ebec14824115f1a39bc4c2707e",
+   "2bf1ec24ad76d0428b1916ebbb697926"
+  ],
+  "after": "85b4686d6776635e28dd1bf70121a7df"
  },
  "23570": {
   "title": "Torah Reading for Parashat Mishpatim (Exodus 21:1-24:18)",
-  "before": "f4b9350ea89e3b12edd7321bb91e6924",
-  "after": "8173ce21b22f1ec00e4a02f309155549"
+  "before": [
+   "f4b9350ea89e3b12edd7321bb91e6924",
+   "8173ce21b22f1ec00e4a02f309155549"
+  ],
+  "after": "b1b706744b206ade212b17f3922e586e"
  },
  "23622": {
   "title": "Torah Reading for Parashat Terumah (Exodus 25:1-27:19): Chantable English translation with trōp, by Len Fellman",
-  "before": "18a9bb8c5262548744d26457863e72e4",
-  "after": "d97974900ed333ad87f06860a5aa4713"
+  "before": [
+   "d97974900ed333ad87f06860a5aa4713"
+  ],
+  "after": "18a9bb8c5262548744d26457863e72e4"
  },
  "23704": {
   "title": "Torah Reading for Parashat T'tsavveh (Exodus 27:20-30:10)",
-  "before": "d72084bf915e008021a69a198210b976",
-  "after": "aa035228bfb8f4ad9e7ce025ca3310e5"
+  "before": [
+   "aa035228bfb8f4ad9e7ce025ca3310e5"
+  ],
+  "after": "d72084bf915e008021a69a198210b976"
  },
  "23716": {
   "title": "Megillat Esther",
@@ -204,13 +228,19 @@
  },
  "23852": {
   "title": "Haftarah Reading for Parashat Ki Tissa (1 Kings 18:1-39)",
-  "before": "80303a13643fa192ce391e25e33c0639",
-  "after": "afe5d9b888e069fe7931cb7a001384f0"
+  "before": [
+   "80303a13643fa192ce391e25e33c0639",
+   "afe5d9b888e069fe7931cb7a001384f0"
+  ],
+  "after": "1ffaf30cdc5093c4979f561ba96271fa"
  },
  "23998": {
   "title": "Torah Reading for Parashat Vayaqhel (Exodus 35:1-38:20)",
-  "before": "7569a910810bb6e82eb00ce0c8105395",
-  "after": "466c7f399a1a6c9ef85e594f5d1a7e07"
+  "before": [
+   "7569a910810bb6e82eb00ce0c8105395",
+   "466c7f399a1a6c9ef85e594f5d1a7e07"
+  ],
+  "after": "0d5c6d8db3307feb33379ee6e4b036fa"
  },
  "24100": {
   "title": "Torah Reading for Parashat Ph'qudei (Exodus 38:21-40:38)",
@@ -219,8 +249,11 @@
  },
  "24194": {
   "title": "Torah Reading for Parashat Vayiqra (Leviticus 1:1-5:26)",
-  "before": "4a0fc0f1c5b8503bc4cfcb7a44932ad1",
-  "after": "e65c3f8acb76ab6fd610e0b6a44670a0"
+  "before": [
+   "4a0fc0f1c5b8503bc4cfcb7a44932ad1",
+   "e65c3f8acb76ab6fd610e0b6a44670a0"
+  ],
+  "after": "5a222e96a080768366830651b985fbfb"
  },
  "24262": {
   "title": "Torah Reading for Parashat Tsav (Leviticus 6:1-8:36)",
@@ -244,8 +277,11 @@
  },
  "24492": {
   "title": "Torah Reading for Parashat Metsora (Leviticus 14:1-15:33)",
-  "before": "fb0d5ce0828d0e91470776a3e664a120",
-  "after": "22bc1b867f83705a45adc083e81cbf33"
+  "before": [
+   "fb0d5ce0828d0e91470776a3e664a120",
+   "22bc1b867f83705a45adc083e81cbf33"
+  ],
+  "after": "c024e374a4dcac7dc454fb465a1565ec"
  },
  "24832": {
   "title": "Torah Reading for Parashat Aḥarei Mōt (Leviticus 16:1-18:30)",
@@ -259,13 +295,18 @@
  },
  "24841": {
   "title": "קִינָה עַל חֻרְבָּן הָאַחֲרוֹן | Lamentation on the Holocaust, by Shimon Zuker (1980)",
-  "before": "52a2f1b55cd38b44fbb96308ad810cf6",
-  "after": "59ca635c66d2e8dc63bab1b3c6c0b7e2"
+  "before": [
+   "52a2f1b55cd38b44fbb96308ad810cf6",
+   "59ca635c66d2e8dc63bab1b3c6c0b7e2"
+  ],
+  "after": "885d6540d811c6e992a470bbfb33cbbe"
  },
  "24986": {
   "title": "Torah Reading for Parashat Emor (Leviticus 21:1-24:23)",
-  "before": "9a48bb02896a47c587b8eea5d6c9047c",
-  "after": "d95046575d8653b0f8955bebeeb6c94e"
+  "before": [
+   "d95046575d8653b0f8955bebeeb6c94e"
+  ],
+  "after": "9a48bb02896a47c587b8eea5d6c9047c"
  },
  "24993": {
   "title": "Torah Reading for Parashat b'Har (Leviticus 25:1-26:2)",
@@ -279,8 +320,10 @@
  },
  "25359": {
   "title": "Torah Reading for Parashat Bamidbar (Numbers 1:1-4:20)",
-  "before": "17788cc4d2174fea2c7751fcbb5886d2",
-  "after": "a414706984f8abeafd16196162055d6b"
+  "before": [
+   "a414706984f8abeafd16196162055d6b"
+  ],
+  "after": "17788cc4d2174fea2c7751fcbb5886d2"
  },
  "25364": {
   "title": "Torah Reading for Parashat Naso (Numbers 4:21-7:89)",
@@ -289,8 +332,10 @@
  },
  "25637": {
   "title": "Torah Reading for Parashat Beha'alotekha (Numbers 8:1-12:16)",
-  "before": "830c2c0f7e5f60e870eca6e022fccdc5",
-  "after": "c114ce0b2191d3eddcba8bee77afb591"
+  "before": [
+   "c114ce0b2191d3eddcba8bee77afb591"
+  ],
+  "after": "830c2c0f7e5f60e870eca6e022fccdc5"
  },
  "25788": {
   "title": "Torah Reading for Parashat Shlaḥ (Numbers 13:1-15:41)",
@@ -319,8 +364,11 @@
  },
  "25933": {
   "title": "Torah Reading for Parashat Balaq (Numbers 22:2-25:9)",
-  "before": "8fe3b2517067996e831a3419cc92a6e9",
-  "after": "3bd7d4fef5f7469654f4b163572c7abc"
+  "before": [
+   "8fe3b2517067996e831a3419cc92a6e9",
+   "3bd7d4fef5f7469654f4b163572c7abc"
+  ],
+  "after": "ed46565fe33b1273397a0aecd5e25222"
  },
  "26059": {
   "title": "Torah Reading for Parashat Pinḥas (Numbers 25:10-30:1)",
@@ -329,13 +377,18 @@
  },
  "26162": {
   "title": "Torah Reading for Parashat Matōt (Numbers 30:2-32:42)",
-  "before": "714a6dd8e0d8082a2564cd938ddab4b1",
-  "after": "05695125ea8a1e2ce6265b3362c1f868"
+  "before": [
+   "05695125ea8a1e2ce6265b3362c1f868"
+  ],
+  "after": "714a6dd8e0d8082a2564cd938ddab4b1"
  },
  "26231": {
   "title": "Torah Reading for Parashat Mas'ei (Numbers 33:1-36:13)",
-  "before": "6abe513a14279a9a68b3582b99625a9f",
-  "after": "98feb68ca66da2ae60f40d684692af00"
+  "before": [
+   "6abe513a14279a9a68b3582b99625a9f",
+   "98feb68ca66da2ae60f40d684692af00"
+  ],
+  "after": "d6e7d056d5bc67f262b0a82669fc4f18"
  },
  "26289": {
   "title": "Torah Reading for Parashat Devarim (Deuteronomy 1:1-3:22)",
@@ -349,8 +402,11 @@
  },
  "26413": {
   "title": "Torah Reading for Parashat va'Etḥanan (Deuteronomy 3:23-7:11)",
-  "before": "26aa69910090afd286028a8555f4b37b",
-  "after": "f325d8f644b1e1072b89391f16b8e447"
+  "before": [
+   "26aa69910090afd286028a8555f4b37b",
+   "f325d8f644b1e1072b89391f16b8e447"
+  ],
+  "after": "d7bbd537be8671d197dd9777a5816ee7"
  },
  "26417": {
   "title": "Haftarah Reading for Parashat va'Etḥanan (Shabbat Naḥamu, Isaiah 40:1-26)",
@@ -359,13 +415,17 @@
  },
  "26509": {
   "title": "Torah Reading for Parashat Éqev (Deuteronomy 7:12-11:25)",
-  "before": "b395889b766d22edf7d47b4dc2022eab",
-  "after": "99bd04360c6374dcf125f2882bfbeace"
+  "before": [
+   "99bd04360c6374dcf125f2882bfbeace"
+  ],
+  "after": "b395889b766d22edf7d47b4dc2022eab"
  },
  "26513": {
   "title": "Haftarah Reading for Parashat Éqev (Isaiah 49:14-51:3)",
-  "before": "440ccc478ccf05d61603e3d912cb5085",
-  "after": "8d0d548fb9a26d99c68f11c13968de65"
+  "before": [
+   "8d0d548fb9a26d99c68f11c13968de65"
+  ],
+  "after": "440ccc478ccf05d61603e3d912cb5085"
  },
  "26736": {
   "title": "Haftarah Reading for Parashat R'éh (Isaiah 54:11-55:5)",
@@ -389,8 +449,10 @@
  },
  "26996": {
   "title": "Torah Reading for Parashat Ki Tetsei (Deuteronomy 21:10-25:19)",
-  "before": "9365b18afbf0d73b813a30669edeabd6",
-  "after": "a5550d137c8e722da683accd91649470"
+  "before": [
+   "a5550d137c8e722da683accd91649470"
+  ],
+  "after": "9365b18afbf0d73b813a30669edeabd6"
  },
  "27000": {
   "title": "Haftarah Reading for Parashat Ki Tetsei (Isaiah 54:1-10)",
@@ -424,8 +486,10 @@
  },
  "27381": {
   "title": "Torah Reading for Parashat Ha'Azinu (Deuteronomy 32:1-52)",
-  "before": "c93f80ccda1ef37d295a9c5f8dcd1fad",
-  "after": "e962b1da9642fb2f6689485992c5e4be"
+  "before": [
+   "e962b1da9642fb2f6689485992c5e4be"
+  ],
+  "after": "c93f80ccda1ef37d295a9c5f8dcd1fad"
  },
  "27388": {
   "title": "Torah Reading for Parashat v'Zōt haBrakhah (Deuteronomy 33:1-34:12)",
@@ -444,8 +508,10 @@
  },
  "27484": {
   "title": "Haftarah Reading for Parashat ha'Azinu & the Seventh Day of Pesaḥ (2 Samuel 22:1-51)",
-  "before": "c706a612fe0f30bfede6d924acd5d630",
-  "after": "5776f9a8adccef2ef620c8c2f4a7df36"
+  "before": [
+   "5776f9a8adccef2ef620c8c2f4a7df36"
+  ],
+  "after": "c706a612fe0f30bfede6d924acd5d630"
  },
  "27553": {
   "title": "Haftarah Reading for the First Day of Sukkot (Zekharyah 14:1-21)",
@@ -479,8 +545,10 @@
  },
  "28346": {
   "title": "Haftarah Reading for Parashat Vayetsei (Nusaḥ Sefarad: Hosea 11:7-12:12; Ashkenaz: Hosea 12:13-14:10)",
-  "before": "7830954ed34a5f0de4e29082b5773ac4",
-  "after": "254018a34123a6ab8579ccf1cf7c865b"
+  "before": [
+   "254018a34123a6ab8579ccf1cf7c865b"
+  ],
+  "after": "7830954ed34a5f0de4e29082b5773ac4"
  },
  "28445": {
   "title": "Haftarah Reading for Parashat Vayishlaḥ (Ovadiah 1:1-21)",
@@ -499,8 +567,10 @@
  },
  "28526": {
   "title": "Haftarah Reading for Parashat Vayeḥi (1 Kings 2:1-12)",
-  "before": "95e323bb55c7719fe0ef31f5010820bc",
-  "after": "ac0eeb81bb5442cc78148b7807c48a8d"
+  "before": [
+   "ac0eeb81bb5442cc78148b7807c48a8d"
+  ],
+  "after": "95e323bb55c7719fe0ef31f5010820bc"
  },
  "28537": {
   "title": "Haftarah Reading for Parashat b'Shalaḥ (Judges 4:4-5:31)",
@@ -724,7 +794,10 @@
  },
  "35786": {
   "title": "Purim 2021: From Darkness to Light, by Rabbi Rachel Barenblat & Rabbi David Evan Markus (Bayit, 2021)",
-  "before": "05ce7f5de4f1abb005d07aff1d3a7b03",
-  "after": "5728c85038cc2d042cfe5eca34479de0"
+  "before": [
+   "05ce7f5de4f1abb005d07aff1d3a7b03",
+   "5728c85038cc2d042cfe5eca34479de0"
+  ],
+  "after": "93a0194b3d1b2ddd6541565950751ce5"
  }
 }
