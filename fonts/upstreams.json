@@ -2,15 +2,14 @@
   "sources": [
     {
       "id": "sofer",
-      "fonts": "Vilna Sofer, Vilna Classic, Frank Sofer, Hadassah, Mekorot Rashi, Sofer Stam Ashkenaz, Sofer Stam Sefarad, and the Sofer versions of Keter Aram Tsova, Keter YG, Shofar, Taamey Ashkenaz, Taamey David, Frank Ruehl, David Libre, Noto Serif Hebrew, Noto Rashi Hebrew and DejaVu Sans",
+      "fonts": "Vilna Sofer, Vilna Classic, Frank Sofer, Hadassah, Mekorot Rashi, Sofer Stam Ashkenaz, Sofer Stam Sefarad, Sofer Stam Sefarad Classic, and the Sofer versions of Keter Aram Tsova, Keter YG, Shofar, Taamey Ashkenaz, Taamey David, Frank Ruehl, David Libre, Noto Serif Hebrew, Noto Rashi Hebrew and DejaVu Sans",
       "repo": "https://github.com/soferbooks/sofer-fonts",
       "policy": "sync",
       "reviewed": "6d63a3c4abadc658da7b93ad6f3fafa21cfda26a",
       "activity": "Active (Dec 2026)",
       "versions": "version numbers are not raised; compared by file",
-      "notes": "Maintained by Mordechai Shaliehsaboo. Names are sometimes reused for new letters, so look at the fonts before merging. Fonts under \"skip\" are ones this folder does not carry: Sofer Stam Sefarad Classic, and the Sofer versions of Simple CLM (merged by hand into the Open Siddur build).",
+      "notes": "Maintained by Mordechai Shaliehsaboo. Names are sometimes reused for new letters, so look at the fonts before merging. Fonts under \"skip\" are ones this folder does not carry: the Sofer versions of Simple CLM (merged by hand into the Open Siddur build).",
       "skip": [
-        "fonts/SoferStamSefaradClassic.ttf",
         "modified/SimpleCLM-Bold.ttf",
         "modified/SimpleCLM-BoldOblique.ttf",
         "modified/SimpleCLM-Medium.ttf",
@@ -88,6 +87,16 @@
             "LICENSE": "LICENSE",
             "README.md": "README.md",
             "SoferStamSefarad.ttf": "fonts/SoferStamSefarad.ttf",
+            "licenses/TAAMEY-D-LICENSE.txt": "licenses/TAAMEY-D-LICENSE.txt",
+            "licenses/CULMUS-copyright.txt": "licenses/CULMUS-copyright.txt"
+          }
+        },
+        "SoferStamSefaradClassic": {
+          "web": "SoferStamSefaradClassic.ttf",
+          "zip": {
+            "LICENSE": "LICENSE",
+            "README.md": "README.md",
+            "SoferStamSefaradClassic.ttf": "fonts/SoferStamSefaradClassic.ttf",
             "licenses/TAAMEY-D-LICENSE.txt": "licenses/TAAMEY-D-LICENSE.txt",
             "licenses/CULMUS-copyright.txt": "licenses/CULMUS-copyright.txt"
           }
