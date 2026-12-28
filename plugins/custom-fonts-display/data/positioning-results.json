@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T05:19:10.273Z",
+  "generatedAt": "2026-12-28T05:59:05.038Z",
   "browser": "Firefox 164",
   "browserUnicode": "17.0",
   "checkerVersion": "2026.11.29h",
@@ -41553,15 +41553,17 @@
     },
     "Heebo": {
       "counts": {
-        "missing": 183,
-        "position": 8,
+        "missing": 182,
+        "position": 3,
         "uncheckedUnicode18": 0,
         "uncheckedShape": 0,
         "ownPrecomposed": 0
       },
       "summary": [
-        "niqqud w/ resh",
-        "Yiddish yud yud w/ pataḥ"
+        "vav w/ ḥolam ḥaser for vav",
+        "Yiddish yud w/ ḥiriq",
+        "Yiddish yud yud w/ pataḥ",
+        "qamats qatan shape"
       ],
       "findings": [
         {
@@ -41900,9 +41902,14 @@
           "why": "HEBREW POINT JUDEO-SPANISH VARIKA (U+FB1E)"
         },
         {
-          "kind": "missing",
+          "kind": "position",
           "text": "יִ",
-          "why": "HEBREW LETTER YOD WITH HIRIQ (U+FB1D)"
+          "letter": 1497,
+          "mark": 1460,
+          "yiddish": true,
+          "why": [
+            "the hiriq sits 0.15 em below the baseline, like a Hebrew hiriq"
+          ]
         },
         {
           "kind": "position",
@@ -41910,7 +41917,6 @@
           "special": "Yiddish yud yud w/ pataḥ",
           "why": [
             "the patah sits 0.14 em below the baseline, like a Hebrew patah under a single yod; in U+FB1F it sits just under the two yods, above the baseline",
-            "the patah is 0.10 em left of center under the two yods",
             "the patah is too short to reach from the leg of one yod to the leg of the other (0.19 em wide; the legs are 0.30 em apart)"
           ]
         },
@@ -42490,92 +42496,27 @@
           "why": "HEBREW MARK LOWER DOT (U+05C5)"
         },
         {
-          "kind": "position",
-          "text": "רְ",
-          "letter": 1512,
-          "mark": 1456,
-          "sin": false,
+          "kind": "shape",
+          "special": "qamats qatan shape",
           "why": [
-            "not centered under the stem (off by 0.13 em, limit 0.12 em)"
-          ],
-          "letterName": "resh",
-          "letterKey": "resh"
+            "qamats qatan’s bar is no shorter than qamats’s (0.19 em wide; qamats 0.19 em)"
+          ]
         },
         {
           "kind": "position",
-          "text": "רִ",
-          "letter": 1512,
-          "mark": 1460,
+          "text": "וֺ",
+          "letter": 1493,
+          "mark": 1466,
           "sin": false,
           "why": [
-            "not centered under the stem (off by 0.13 em, limit 0.12 em)"
+            "the holam haser sits 0.03 em left of the vav’s stem; it belongs to the left of the stem, at least 0.05 em, so it isn’t read as a holam male (mitsvot, not mitsot)"
           ],
-          "letterName": "resh",
-          "letterKey": "resh"
-        },
-        {
-          "kind": "position",
-          "text": "רֵ",
-          "letter": 1512,
-          "mark": 1461,
-          "sin": false,
-          "why": [
-            "not centered under the stem (off by 0.13 em, limit 0.12 em)"
-          ],
-          "letterName": "resh",
-          "letterKey": "resh"
-        },
-        {
-          "kind": "position",
-          "text": "רֶ",
-          "letter": 1512,
-          "mark": 1462,
-          "sin": false,
-          "why": [
-            "not centered under the stem (off by 0.13 em, limit 0.12 em)"
-          ],
-          "letterName": "resh",
-          "letterKey": "resh"
-        },
-        {
-          "kind": "position",
-          "text": "רַ",
-          "letter": 1512,
-          "mark": 1463,
-          "sin": false,
-          "why": [
-            "not centered under the stem (off by 0.13 em, limit 0.12 em)"
-          ],
-          "letterName": "resh",
-          "letterKey": "resh"
-        },
-        {
-          "kind": "position",
-          "text": "רָ",
-          "letter": 1512,
-          "mark": 1464,
-          "sin": false,
-          "why": [
-            "not centered under the stem (off by 0.13 em, limit 0.12 em)"
-          ],
-          "letterName": "resh",
-          "letterKey": "resh"
-        },
-        {
-          "kind": "position",
-          "text": "רׇ",
-          "letter": 1512,
-          "mark": 1479,
-          "sin": false,
-          "why": [
-            "not centered under the stem (off by 0.13 em, limit 0.12 em)"
-          ],
-          "letterName": "resh",
-          "letterKey": "resh"
+          "letterName": "vav",
+          "letterKey": "vav"
         }
       ],
       "font": "Heebo",
-      "checkedAt": "2026-12-28T05:15:37.382Z",
+      "checkedAt": "2026-12-28T05:58:46.105Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
