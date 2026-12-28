@@ -42,3 +42,11 @@ Measured in x-heights of the text font (Kerem: Minion 11.5 pt; TransTrop: marks 
 - Mahpakh (U+05A4) is a narrow open triangle and pashta (U+0599) an upright stem with a hook, after the marks in Abbe Lyons's haftarah from "Beyond Vietnam" (2018), at Aharon's request. Until then they had the glyphs of yetiv and qadma.
 - They are exactly as tall as yetiv and qadma, which are unchanged. Qadma must keep its curve, because it is paired with azla (geresh).
 - `?v=` in `custom-fonts.css` goes up with the version.
+
+## Version 1.400 (28 December 2026)
+
+- Qadma–azla and merkha–tipḥa are pairs that wrap a phrase, drawn as long curves. A geresh, merkha or tipḥa outside such a pair has a shorter shape: pashta in the mirror (`geresh.alone`), and the same below the line (`merkha.alone`, `tipeha.alone`). The idea is Aharon's. (1.300, with the geresh alone, was in the repository only.)
+- The characters stay the same. Aharon and Claude decided against U+059D (geresh muqdam) for the single geresh, because that is another accent, of Psalms, Proverbs and Job.
+- Two ways to the shapes. `calt` finds them from the marks before and after, but Chrome and LibreOffice shape the text after each mark on its own, so it doesn't work there yet; the curve stays. `ss01` asks for them: `includes/trop.php` of the plugin opensiddur-site puts `<span class="unpaired">` round the letter when a page is displayed, and `custom-fonts.css` sets `ss01` on it. In LibreOffice, choose the font as `TransTrop:ss01` for that letter.
+- Never put the span in a post. To show a long curve alone, as in the table of post 35573, use `class="transtrop paired"`.
+- Gershayim and merkha kefulah stay as they are.

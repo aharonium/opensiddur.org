@@ -88,14 +88,9 @@
 	font-display: swap;
 }
 
-@font-face { font-family: 'LatinTrop';
-	src: url('/wp-content/uploads/fonts/LatinTrop/LatinTrop.woff2') format('woff2'), 
-	     url('/wp-content/uploads/fonts/LatinTrop/LatinTrop.woff') format('woff');
-	}
-
 @font-face { font-family: 'TransTrop';
-	src: url('/wp-content/uploads/fonts/TransTrop/TransTrop.woff2?v=1.200') format('woff2'), 
-	     url('/wp-content/uploads/fonts/TransTrop/TransTrop.woff?v=1.200') format('woff');
+	src: url('/wp-content/uploads/fonts/TransTrop/TransTrop.woff2?v=1.400') format('woff2'), 
+	     url('/wp-content/uploads/fonts/TransTrop/TransTrop.woff?v=1.400') format('woff');
 	}
 
 @font-face { font-family: 'LinuxLibertine';
@@ -405,6 +400,8 @@
 .transtrop .optional { color: #5f5f5f; }
 /* italic words keep the font of their marks */
 .transtrop em, .transtrop i { font-family: 'TransTrop'; font-style: italic !important; }
+/* a geresh, merkha or tipḥa outside a pair (the plugin opensiddur-site finds them): TransTrop's shorter shape */
+.transtrop .unpaired { font-feature-settings: 'ss01'; }
 /* the Hebrew beside a transtropilation: line for line with it */
 tr:has(.transtrop) .liturgy { line-height: 2.5em; }
 /* underlined headings */
@@ -419,7 +416,6 @@ tr:has(.transtrop) .liturgy { line-height: 2.5em; }
 	print-color-adjust: exact;
 }
 /* the dark mode colors are in the plugin custom-atahualpa-dark-mode, css/dark-mode.css */
-
 
 /* RTL Languages */
 
