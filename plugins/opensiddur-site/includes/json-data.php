@@ -229,36 +229,7 @@ function export_categories_json_menu() {
 }
 
 function export_categories_json_page() {
-    // Get the upload directory path and the JSON file URL
-    $upload_dir = wp_upload_dir();
-    $json_file_path = trailingslashit($upload_dir['basedir']) . 'categories.json';
-    $json_file_url = trailingslashit($upload_dir['baseurl']) . 'categories.json';
-
-    // Check if the "regenerate" action was requested and handle regeneration
-    if (isset($_POST['regenerate_json'])) {
-        generate_categories_json(); // Manually regenerate the JSON file
-        echo '<div class="notice notice-success is-dismissible"><p>Categories JSON file regenerated successfully.</p></div>';
-    }
-
-    // Display the admin page content with regenerate and download buttons
-    echo '<div class="wrap">';
-    echo '<h1>Export Categories JSON</h1>';
-    echo '<p>Click the button below to download the latest categories JSON file, or regenerate it if needed.</p>';
-    
-    // Regenerate JSON button
-    echo '<form method="POST" style="margin-bottom: 10px;">';
-    echo '<input type="hidden" name="regenerate_json" value="1">';
-    echo '<button type="submit" class="button button-secondary">Regenerate JSON</button>';
-    echo '</form>';
-    
-    // Download JSON button
-    if (file_exists($json_file_path)) {
-        echo '<a href="' . esc_url($json_file_url) . '" class="button button-primary" download>Download JSON</a>';
-    } else {
-        echo '<p><em>JSON file not found. Please regenerate the file first.</em></p>';
-    }
-
-    echo '</div>';
+    opensiddur_json_page('categories'); // in json-regenerate.php
 }
 
 
@@ -383,6 +354,8 @@ function export_contributors_by_id_json() {
             'author_id' => $author_id,
             'profile_page_link' => $profile_page_link,
             'status' => $status,
+            // Organizations and publications also have the role "subscriber"
+            'type' => in_array('subscriber', $author->roles, true) ? 'organization' : 'person',
             'last_active' => $last_active,
             'role_label' => $role_label,
             'sibling_ids' => $sibling_ids,
@@ -436,27 +409,7 @@ add_action('admin_menu', 'export_contributors_by_id_json_menu');
 
 // Create the download page
 function download_contributors_by_id_json_page() {
-    $upload_dir = wp_upload_dir();
-    $json_file_url = trailingslashit($upload_dir['baseurl']) . 'contributors_by_id.json';
-
-    if (isset($_POST['regenerate_contributors_by_id_json'])) {
-        export_contributors_by_id_json();
-        echo '<div class="notice notice-success is-dismissible"><p>contributors_by_id.json regenerated successfully.</p></div>';
-    }
-
-    echo '<div class="wrap">';
-    echo '<h1>Contributors by ID JSON</h1>';
-    echo '<p>This JSON file is keyed by author ID for improved plugin performance and key-based access.</p>';
-    
-    // Regenerate JSON button
-    echo '<form method="POST" style="margin-bottom: 10px;">';
-    echo '<input type="hidden" name="regenerate_contributors_by_id_json" value="1">';
-    echo '<button type="submit" class="button button-secondary">Regenerate JSON</button>';
-    echo '</form>';
-
-    // Download JSON button
-    echo '<a href="' . esc_url($json_file_url) . '" class="button button-primary" download>Download JSON</a>';
-    echo '</div>';
+    opensiddur_json_page('contributors'); // in json-regenerate.php
 }
 
 
@@ -596,27 +549,7 @@ function export_posts_json_menu() {
 }
 
 function export_posts_json_page() {
-    $upload_dir = wp_upload_dir();
-    $json_file_path = trailingslashit($upload_dir['basedir']) . 'posts.json';
-    $json_file_url = trailingslashit($upload_dir['baseurl']) . 'posts.json';
-
-    if (isset($_POST['regenerate_json'])) {
-        generate_posts_json();
-        echo '<div class="notice notice-success is-dismissible"><p>Posts JSON file regenerated successfully.</p></div>';
-    }
-
-    echo '<div class="wrap">';
-    echo '<h1>Export Posts JSON</h1>';
-    echo '<form method="POST"><input type="hidden" name="regenerate_json" value="1">';
-    echo '<button type="submit" class="button button-secondary">Regenerate JSON</button></form>';
-
-    if (file_exists($json_file_path)) {
-        echo '<a href="' . esc_url($json_file_url) . '" class="button button-primary" download>Download JSON</a>';
-    } else {
-        echo '<p><em>JSON file not found. Please regenerate the file first.</em></p>';
-    }
-
-    echo '</div>';
+    opensiddur_json_page('posts'); // in json-regenerate.php
 }
 
 
@@ -634,27 +567,7 @@ add_action('admin_menu', function () {
 
 // Callback to export the tags JSON
 function export_tags_json_page() {
-    $upload_dir = wp_upload_dir();
-    $json_file_path = trailingslashit($upload_dir['basedir']) . 'tags.json';
-    $json_file_url = trailingslashit($upload_dir['baseurl']) . 'tags.json';
-
-    if (isset($_POST['regenerate_json'])) {
-        generate_tags_json();
-        echo '<div class="notice notice-success is-dismissible"><p>Tags JSON file regenerated successfully.</p></div>';
-    }
-
-    echo '<div class="wrap">';
-    echo '<h1>Export Tags JSON</h1>';
-    echo '<form method="POST"><input type="hidden" name="regenerate_json" value="1">';
-    echo '<button type="submit" class="button button-secondary">Regenerate JSON</button></form>';
-
-    if (file_exists($json_file_path)) {
-        echo '<a href="' . esc_url($json_file_url) . '" class="button button-primary" download>Download Tags JSON</a>';
-    } else {
-        echo '<p><em>JSON file not found. Please regenerate the file first.</em></p>';
-    }
-
-    echo '</div>';
+    opensiddur_json_page('tags'); // in json-regenerate.php
 }
 
 
@@ -673,6 +586,11 @@ function generate_tags_json() {
             'post_ids' => $post_ids,
         ];
     }
+
+    // Always in the same order, so that a backup shows only what really changed
+    usort($tags_data, function ($a, $b) {
+        return (int) $a['tag_id'] <=> (int) $b['tag_id'];
+    });
 
     $json_data = json_encode($tags_data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
 

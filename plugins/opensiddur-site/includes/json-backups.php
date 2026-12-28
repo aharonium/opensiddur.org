@@ -569,6 +569,31 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
         }
 
         /**
+         * Some plugins put a new random number in a page each time it is shown
+         * (Akismet in every form, a 'styles-copier' script in others). Fixed
+         * values keep those pages from looking changed in every backup.
+         */
+        private function steady_content( $content ) {
+            $steady = preg_replace(
+                array( '/(name="_wpcf7_ak_js" value=")\d+/', '/\bstyles-copier-[0-9a-f]+/' ),
+                array( '${1}0', 'styles-copier-0' ),
+                $content
+            );
+            return null === $steady ? $content : $steady;
+        }
+
+        /** What came back instead of JSON: its size, and how it starts and ends. */
+        private function describe_body( $body ) {
+            if ( '' === trim( $body ) ) {
+                return 'the answer was empty (PHP probably ran out of memory or time; see the debug log)';
+            }
+            $brief = function ( $text ) {
+                return trim( preg_replace( '/\s+/', ' ', wp_check_invalid_utf8( $text, true ) ) );
+            };
+            return sprintf( '%s bytes, starting "%s" and ending "%s"', number_format( strlen( $body ) ), $brief( substr( $body, 0, 150 ) ), $brief( substr( $body, -150 ) ) );
+        }
+
+        /**
          * One post's export from admin-post.php?action=export2json, decoded.
          * Returns array( data or null, reason ). Stops the run if access is refused.
          */
@@ -604,11 +629,13 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
                     if ( 404 === $code ) {
                         return array( null, 'not found or not published (HTTP 404)' );
                     }
-                    $data = json_decode( wp_remote_retrieve_body( $response ), true );
+                    $body = wp_remote_retrieve_body( $response );
+                    $data = json_decode( $body, true );
                     if ( 200 === $code && is_array( $data ) && isset( $data['post_id'], $data['content'] ) ) {
+                        $data['content'] = $this->steady_content( (string) $data['content'] );
                         return array( $data, '' );
                     }
-                    $why = "HTTP $code, " . ( is_array( $data ) ? 'unexpected JSON' : 'not JSON (a plugin error or block page?)' );
+                    $why = "HTTP $code, " . ( is_array( $data ) ? 'unexpected JSON' : 'not JSON; ' . $this->describe_body( $body ) );
                 }
                 sleep( 5 * $attempt );
             }

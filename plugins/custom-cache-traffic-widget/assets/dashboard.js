@@ -75,9 +75,16 @@
 		if (c.settings.cf_on_edit) {
 			box.append(el('p', 'os-note', 'W3TC is set to empty all of Cloudflare each time a post is saved. Unless Cloudflare caches your pages, turn off “Flush Cloudflare on Post Modifications” in W3TC’s General Settings.'));
 		}
+		const r = c.rate;
+		if (r.often) {
+			box.append(el('p', 'os-note', el('strong', '', `Every page was emptied ${r.day} times in the last 24 hours.`), ' Each time, the server has to build the pages again. Most often: ', `${r.cause} (${count(r.times, 'time')}).`));
+		}
 		box.append(c.full
 			? el('p', '', el('strong', '', what(c.full)), ': ', when(c.full.time), `, by ${c.full.by}.`, c.full.why ? ` Cause: ${c.full.why}.` : '')
 			: el('p', '', 'Nothing has been emptied in full since this record began, ', when(c.since), '.'));
+		if (c.full) {
+			box.append(el('p', 'os-small', `Every page emptied: ${count(r.day, 'time')} in the last 24 hours, ${r.partial ? 'at least ' : ''}${r.week} in the last 7 days.`));
+		}
 		box.append(c.cf
 			? el('p', '', el('strong', '', 'Cloudflare, by W3TC'), ': ', when(c.cf.time), ', ', c.cf.cf === 'ok' ? 'worked.' : el('strong', '', `failed: ${c.cf.cf}`))
 			: el('p', '', 'W3TC hasn’t emptied Cloudflare since then.'));
@@ -88,7 +95,7 @@
 		const days = Object.entries(c.edits);
 		if (c.entries.length || days.length) {
 			const rows = c.entries.map((e) => el('tr', '', el('td', '', when(e.time)), el('td', '', what(e), e.why ? `. Cause: ${e.why}` : '', e.posts && e.emptied.length ? '. A post was saved in the same request' : ''), el('td', '', cloudflare(e)), el('td', '', e.by)));
-			box.append(el('details', '', el('summary', '', 'History'),
+			box.append(el('details', '', el('summary', '', c.entries.length > 1 ? `History (the last ${c.entries.length})` : 'History'),
 				rows.length ? el('table', '', el('thead', '', el('tr', '', ...['When', 'Emptied', 'Cloudflare', 'By'].map((h) => el('th', '', h)))), el('tbody', '', ...rows)) : null,
 				days.length ? el('p', 'os-small', 'Requests that cleared single posts, by day (UTC): ', days.map(([d, n]) => `${d.slice(5)}: ${n}`).join(', ')) : null));
 		}

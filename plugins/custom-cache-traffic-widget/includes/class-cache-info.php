@@ -32,6 +32,7 @@ final class OpenSiddur_Cache_Info {
 		}
 
 		return array(
+			'rate'       => self::rate( $log['entries'], $now ),
 			'since'      => $log['since'],
 			'full'       => $full,
 			'busy_until' => $full && $full['time'] + OPENSIDDUR_CACHE_WIDGET_BUSY > $now ? $full['time'] + OPENSIDDUR_CACHE_WIDGET_BUSY : null,
@@ -40,7 +41,7 @@ final class OpenSiddur_Cache_Info {
 			'done'       => (int) $log['done'],
 			// The minified files changed, and Cloudflare hasn't been cleared since
 			'stale'      => (bool) ( $minify && $minify['time'] > $cleared ),
-			'entries'    => $log['entries'],
+			'entries'    => array_slice( $log['entries'], 0, OPENSIDDUR_CACHE_WIDGET_SHOW ),
 			'edits'      => $log['edits'],
 			'spared'     => $log['spared'],
 			// One line that clears the whole folder: a host and path, without https://
@@ -48,6 +49,35 @@ final class OpenSiddur_Cache_Info {
 			'urls'       => array_map( fn( $n ) => $base . $n . self::suffix(), $names ),
 			'settings'   => self::settings(),
 			'details'    => self::details( $current ),
+		);
+	}
+
+	/** How often every page was emptied lately, and what did it most in the last day. */
+	private static function rate( array $entries, int $now ): array {
+		$day    = $week = 0;
+		$causes = array();
+		foreach ( $entries as $e ) {
+			if ( ! array_intersect( array( 'all', 'pages' ), $e['emptied'] ) ) {
+				continue;
+			}
+			$age   = $now - $e['time'];
+			$week += (int) ( $age < WEEK_IN_SECONDS );
+			if ( $age < DAY_IN_SECONDS ) {
+				++$day;
+				$cause            = $e['by'] . ( empty( $e['why'] ) ? '' : ': ' . $e['why'] );
+				$causes[ $cause ] = ( $causes[ $cause ] ?? 0 ) + 1;
+			}
+		}
+		arsort( $causes );
+		$oldest = $entries ? (int) end( $entries )['time'] : $now;
+		return array(
+			'day'     => $day,
+			'week'    => $week,
+			// The log is full and doesn't reach back a whole week
+			'partial' => count( $entries ) >= OpenSiddur_Purge_Log::KEEP && $now - $oldest < WEEK_IN_SECONDS,
+			'often'   => $day > OPENSIDDUR_CACHE_WIDGET_OFTEN,
+			'cause'   => (string) ( array_key_first( $causes ) ?? '' ),
+			'times'   => $causes ? reset( $causes ) : 0,
 		);
 	}
 
