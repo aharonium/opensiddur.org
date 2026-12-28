@@ -297,7 +297,7 @@
       "policy": "watch",
       "reviewed": "3d639736161377dd9acf51441dd17e44daea0da4",
       "activity": "Active (Oct 2026)",
-      "versions": "Sans 2.000 / 3.001; Serif 2.004 / 2.004; Rashi 1.007 / 1.007",
+      "versions": "Sans 3.001 / 3.001; Serif 2.004 / 2.004; Rashi 1.007 / 1.007",
       "notes": "Sources only; finished fonts are attached to its releases. Serif and Rashi are here in the Sofer version.",
       "watch": [
         "sources/"
@@ -310,7 +310,7 @@
       "policy": "watch",
       "reviewed": "22e482e2ce0ebb2e6f88ba49d029d60f558d5d67",
       "activity": "Active (Nov 2026)",
-      "versions": "1.23 / 1.33",
+      "versions": "1.33 / 1.33",
       "notes": "",
       "watch": [
         "fonts/ttf/"
@@ -324,7 +324,7 @@
       "reviewed": "4106aab86ddefe26d58a69745e04ae9479d22993",
       "activity": "Active (Nov 2026)",
       "versions": "1.23 / 1.340",
-      "notes": "",
+      "notes": "Held at 1.23: in 1.340 the vowels and other marks are drawn off their letters (checked Dec 2026).",
       "watch": [
         "fonts/ttf/"
       ]
@@ -336,7 +336,7 @@
       "policy": "watch",
       "reviewed": "c0fbdb438443968c884a5c13f5f9bee916a7f89b",
       "activity": "Active (Jun 2026)",
-      "versions": "1.21 / 1.241",
+      "versions": "1.241 / 1.241",
       "notes": "",
       "watch": [
         "fonts/ttf/"
@@ -349,7 +349,7 @@
       "policy": "watch",
       "reviewed": "2372d1998e51dc011f86554c0d23f1ccf44afddf",
       "activity": "Quiet (Feb 2024)",
-      "versions": "5.000 / 6.004",
+      "versions": "6.004 / 6.004",
       "notes": "",
       "watch": [
         "fonts/"
@@ -388,7 +388,7 @@
       "policy": "watch",
       "reviewed": "fc1dbbb7ef6f331b10771c22d33b4bf7543efbd8",
       "activity": "Quiet (Apr 2024)",
-      "versions": "1.000 / 2.000",
+      "versions": "2.000 / 2.000",
       "notes": "The version Google Fonts uses. Michal Sahar's original (MichalSahar/Miriam-Libre) stopped at 1.000.",
       "watch": [
         "fonts/"
@@ -401,8 +401,8 @@
       "policy": "watch",
       "reviewed": "e337a5f69a9bea30e58d05bd40184d79cc099628",
       "activity": "Quiet (Jun 2023)",
-      "versions": "2.000 / 2.300",
-      "notes": "Now one variable font instead of ten files.",
+      "versions": "2.300 / 2.300",
+      "notes": "Upstream ships only variable fonts. The separate weights in the ZIP and the web font are made from them.",
       "watch": [
         "fonts/"
       ]
@@ -414,7 +414,7 @@
       "policy": "watch",
       "reviewed": "8b06138d4db20ddf4436d25717e9e6fe0be7ed7f",
       "activity": "Active; Hebrew unchanged since Jun 2024",
-      "versions": "1.1 / 1.3",
+      "versions": "1.3 / 1.3",
       "notes": "",
       "watch": [
         "packages/plex-sans-hebrew/fonts/"
@@ -427,7 +427,7 @@
       "policy": "watch",
       "reviewed": "b383a9c00863837b1b88b4d0365f43a304007dae",
       "activity": "Quiet (Nov 2025)",
-      "versions": "1.000 / 2.000",
+      "versions": "2.000 / 2.000",
       "notes": "Published by AlefAlefAlef itself.",
       "watch": [
         "fonts/"
@@ -440,7 +440,7 @@
       "policy": "watch",
       "reviewed": "73583aa22697dbc8b797ad8300c4eeb322141b5c",
       "activity": "Quiet (font files); maintained",
-      "versions": "2.001 / 3.000",
+      "versions": "3.000 / 3.000",
       "notes": "The version Google Fonts uses. Ben Nathan's original (hafontia-zz/Assistant) stopped at 2.001.",
       "watch": [
         "fonts/"
@@ -453,7 +453,7 @@
       "policy": "watch",
       "reviewed": "308846136d2dcfb6aef2160d7e927698cdaf9c05",
       "activity": "Quiet (Feb 2025)",
-      "versions": "2.000 / 2.505",
+      "versions": "SC 2.505 / 2.505; Amatica SC 2.000 (discontinued)",
       "notes": "",
       "watch": [
         "fonts/"
@@ -466,7 +466,7 @@
       "policy": "watch",
       "reviewed": "acfa070b9e1c74bf8589c9b2e81cafae16f65173",
       "activity": "Dormant (2020)",
-      "versions": "3.000 / 3.010",
+      "versions": "3.010 / 3.010",
       "notes": "",
       "watch": [
         "fonts/"
@@ -479,7 +479,7 @@
       "policy": "watch",
       "reviewed": "876882c34f37865c4486ee6b06d46764e863f843",
       "activity": "Quiet (font from Jun 2023)",
-      "versions": "1.000 / 1.002",
+      "versions": "1.002 / 1.002",
       "notes": "",
       "watch": [
         "fonts/"
@@ -493,7 +493,7 @@
       "reviewed": "35c584ff23450c9bcdf8819706e12fcdeefe1712",
       "activity": "Dormant (2022)",
       "versions": "2.000 / 2.001",
-      "notes": "Renamed Fredoka, with more weights.",
+      "notes": "Renamed Fredoka, with more weights. Held at 2.000: Fredoka is a redrawn, differently named font (checked Dec 2026).",
       "watch": [
         "fonts/"
       ]
@@ -506,7 +506,7 @@
       "reviewed": "6cbc400d4855abee59d85c4ed871d510399bce7b",
       "activity": "Quiet (font from Nov 2023)",
       "versions": "2.001 / 3.003",
-      "notes": "The Hebrew is now part of Open Sans itself. The old separate Open Sans Hebrew is finished.",
+      "notes": "The Hebrew is now part of Open Sans itself. The old separate Open Sans Hebrew is finished. Held at 2.001: 3.003 lacks geresh and gershayim and places vowels less well (checked Dec 2026).",
       "watch": [
         "fonts/"
       ]
