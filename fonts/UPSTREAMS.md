@@ -23,23 +23,23 @@ Every week a GitHub job compares this folder with the projects below and, if som
 | Aharoni, Caladings, David, Drugulin, Ellinia, Hadasim, Miriam, Miriam Mono, Nachlieli, Simple, Stam Ashkenaz, Stam Sefarad, Yehuda (all CLM); originals of Frank Ruehl, Keter YG and Shofar | [Culmus/hebrew-fonts](https://github.com/Culmus/hebrew-fonts) | Occasional (Aug 2024) | 0.140 / 0.140 (Caladings 0.133; Stam Ashkenaz and Sefarad 0.110) | Maxim Iorsh's own repository. It holds FontForge sources, not finished fonts, so take the fonts from the SourceForge release. Improvements to Simple CLM can be offered here as a pull request. |
 | Anka, Comix No2, Dorian, Farissol, Gan, Gladia, Hillel, Horev, Journal, Ktav Yad, Lulav, Ozrad, Trashim (all CLM) | [Culmus/fancy-fonts](https://github.com/Culmus/fancy-fonts) | Empty so far (May 2025) |  | Set up by Maxim Iorsh, with only a licence file in it. Watched in case fonts arrive. |
 | Taamey Frank CLM, and the marks of every Sofer font | [bdenckla/MAM-basics](https://github.com/bdenckla/MAM-basics) | Active (Dec 2026) | 0.110 / not compared | Ben Denckla's Taamey D, a corrected Taamey Frank CLM. Frank Sofer is made from it. |
-| Noto Sans Hebrew, Noto Serif Hebrew, Noto Rashi Hebrew | [notofonts/hebrew](https://github.com/notofonts/hebrew) | Active (Oct 2026) | Sans 2.000 / 3.001; Serif 2.004 / 2.004; Rashi 1.007 / 1.007 | Sources only; finished fonts are attached to its releases. Serif and Rashi are here in the Sofer version. |
-| Arimo | [googlefonts/arimo](https://github.com/googlefonts/arimo) | Active (Nov 2026) | 1.23 / 1.33 |  |
-| Tinos | [googlefonts/tinos](https://github.com/googlefonts/tinos) | Active (Nov 2026) | 1.23 / 1.340 |  |
-| Cousine | [googlefonts/cousine](https://github.com/googlefonts/cousine) | Active (Jun 2026) | 1.21 / 1.241 |  |
-| Frank Ruhl Libre | [Fontef/frankruhllibre](https://github.com/Fontef/frankruhllibre) | Quiet (Feb 2024) | 5.000 / 6.004 |  |
+| Noto Sans Hebrew, Noto Serif Hebrew, Noto Rashi Hebrew | [notofonts/hebrew](https://github.com/notofonts/hebrew) | Active (Oct 2026) | Sans 3.001 / 3.001; Serif 2.004 / 2.004; Rashi 1.007 / 1.007 | Sources only; finished fonts are attached to its releases. Serif and Rashi are here in the Sofer version. |
+| Arimo | [googlefonts/arimo](https://github.com/googlefonts/arimo) | Active (Nov 2026) | 1.33 / 1.33 |  |
+| Tinos | [googlefonts/tinos](https://github.com/googlefonts/tinos) | Active (Nov 2026) | 1.23 / 1.340 | Held at 1.23: in 1.340 the vowels and other marks are drawn off their letters (checked Dec 2026). |
+| Cousine | [googlefonts/cousine](https://github.com/googlefonts/cousine) | Active (Jun 2026) | 1.241 / 1.241 |  |
+| Frank Ruhl Libre | [Fontef/frankruhllibre](https://github.com/Fontef/frankruhllibre) | Quiet (Feb 2024) | 6.004 / 6.004 |  |
 | David Libre | [meirsadan/david-hofshi](https://github.com/meirsadan/david-hofshi) | Quiet (Feb 2024) | 1.100 / 1.100 | Here in the Sofer version. |
 | Heebo | [OdedEzer/heebo](https://github.com/OdedEzer/heebo) | Quiet (Nov 2023) | 3.100 / 3.100 |  |
-| Miriam Libre | [simoncozens/miriam-libre](https://github.com/simoncozens/miriam-libre) | Quiet (Apr 2024) | 1.000 / 2.000 | The version Google Fonts uses. Michal Sahar's original (MichalSahar/Miriam-Libre) stopped at 1.000. |
-| Rubik | [googlefonts/rubik](https://github.com/googlefonts/rubik) | Quiet (Jun 2023) | 2.000 / 2.300 | Now one variable font instead of ten files. |
-| IBM Plex Sans Hebrew | [IBM/plex](https://github.com/IBM/plex) | Active; Hebrew unchanged since Jun 2024 | 1.1 / 1.3 |  |
-| Gveret Levin | [AlefAlefAlef/gveret-levin](https://github.com/AlefAlefAlef/gveret-levin) | Quiet (Nov 2025) | 1.000 / 2.000 | Published by AlefAlefAlef itself. |
-| Assistant | [TypeNetwork/Assistant](https://github.com/TypeNetwork/Assistant) | Quiet (font files); maintained | 2.001 / 3.000 | The version Google Fonts uses. Ben Nathan's original (hafontia-zz/Assistant) stopped at 2.001. |
-| Amatic SC, Amatica SC | [googlefonts/AmaticSC](https://github.com/googlefonts/AmaticSC) | Quiet (Feb 2025) | 2.000 / 2.505 |  |
-| Varela Round | [avrahamcornfeld/Varela-Round-Hebrew](https://github.com/avrahamcornfeld/Varela-Round-Hebrew) | Dormant (2020) | 3.000 / 3.010 |  |
-| Secular One | [googlefonts/secular](https://github.com/googlefonts/secular) | Quiet (font from Jun 2023) | 1.000 / 1.002 |  |
-| Fredoka One | [googlefonts/Fredoka-One](https://github.com/googlefonts/Fredoka-One) | Dormant (2022) | 2.000 / 2.001 | Renamed Fredoka, with more weights. |
-| Open Sans Hebrew | [googlefonts/opensans](https://github.com/googlefonts/opensans) | Quiet (font from Nov 2023) | 2.001 / 3.003 | The Hebrew is now part of Open Sans itself. The old separate Open Sans Hebrew is finished. |
+| Miriam Libre | [simoncozens/miriam-libre](https://github.com/simoncozens/miriam-libre) | Quiet (Apr 2024) | 2.000 / 2.000 | The version Google Fonts uses. Michal Sahar's original (MichalSahar/Miriam-Libre) stopped at 1.000. |
+| Rubik | [googlefonts/rubik](https://github.com/googlefonts/rubik) | Quiet (Jun 2023) | 2.300 / 2.300 | Upstream ships only variable fonts. The separate weights in the ZIP and the web font are made from them. |
+| IBM Plex Sans Hebrew | [IBM/plex](https://github.com/IBM/plex) | Active; Hebrew unchanged since Jun 2024 | 1.3 / 1.3 |  |
+| Gveret Levin | [AlefAlefAlef/gveret-levin](https://github.com/AlefAlefAlef/gveret-levin) | Quiet (Nov 2025) | 2.000 / 2.000 | Published by AlefAlefAlef itself. |
+| Assistant | [TypeNetwork/Assistant](https://github.com/TypeNetwork/Assistant) | Quiet (font files); maintained | 3.000 / 3.000 | The version Google Fonts uses. Ben Nathan's original (hafontia-zz/Assistant) stopped at 2.001. |
+| Amatic SC, Amatica SC | [googlefonts/AmaticSC](https://github.com/googlefonts/AmaticSC) | Quiet (Feb 2025) | SC 2.505 / 2.505; Amatica SC 2.000 (discontinued) |  |
+| Varela Round | [avrahamcornfeld/Varela-Round-Hebrew](https://github.com/avrahamcornfeld/Varela-Round-Hebrew) | Dormant (2020) | 3.010 / 3.010 |  |
+| Secular One | [googlefonts/secular](https://github.com/googlefonts/secular) | Quiet (font from Jun 2023) | 1.002 / 1.002 |  |
+| Fredoka One | [googlefonts/Fredoka-One](https://github.com/googlefonts/Fredoka-One) | Dormant (2022) | 2.000 / 2.001 | Renamed Fredoka, with more weights. Held at 2.000: Fredoka is a redrawn, differently named font (checked Dec 2026). |
+| Open Sans Hebrew | [googlefonts/opensans](https://github.com/googlefonts/opensans) | Quiet (font from Nov 2023) | 2.001 / 3.003 | The Hebrew is now part of Open Sans itself. The old separate Open Sans Hebrew is finished. Held at 2.001: 3.003 lacks geresh and gershayim and places vowels less well (checked Dec 2026). |
 | FiraGO | [bBoxType/FiraGO](https://github.com/bBoxType/FiraGO) | Quiet (Nov 2025) | 1.001 / 1.001 |  |
 | Hatkafa | [profesyonal/hatkafa-font](https://github.com/profesyonal/hatkafa-font) | Active, new (Sep 2026) | 1.003 / 1.003 |  |
 | Solitreo | [ladinoprojects/solitreo](https://github.com/ladinoprojects/solitreo) | Dormant (2022) | 1.100 / 1.100 |  |
