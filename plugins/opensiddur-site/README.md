@@ -24,6 +24,7 @@ Other plugins can test for `defined( 'OPENSIDDUR_SITE_VERSION' )`.
 | `includes/search.php` | Hebrew-aware indexing and query cleaning for Ajax Search Pro | |
 | `includes/integrations.php` | Contact Form 7, YARPP, Jetpack, Scriptless Social Sharing, Sefaria linker | |
 | `includes/frontend.php` | Trims block-library CSS and dashicons for visitors; allows HTML in category descriptions | |
+| `includes/trop.php` | In cantillated English (class `transtrop`), marks each geresh without a qadma, and each merkha or tipḥa outside a merkha–tipḥa pair, so that the font TransTrop can draw them differently. Posts themselves don't change. To show the long curve by itself, use `class="transtrop paired"` | |
 | `includes/admin.php` | Default admin colour scheme; more memory for WordPress exports | |
 
 The modules load in the same order the code had in `functions.php`, so hooks

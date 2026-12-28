@@ -22,7 +22,7 @@ from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib import TTFont
 
 BASE, OUT = sys.argv[1:3]
-VERSION = '1.101'
+VERSION = '1.400'
 UNIT = 2048 / 11.5
 BACK = -450 / UNIT           # browsers shape the marks apart from the Latin letters and pass over the anchors: this alone puts them
                              # over the middle of an average vowel
@@ -96,13 +96,24 @@ def nested(points, apart=2.0, pieces=6):
 
 
 # the four curved strokes
-PASHTA = [line(1, (2.28, 14.23), (2.28, 14.23, -0.42, 13.27, -1.26, 11.87), (-1.99, 10.66, -2.28, 9.25, -2.28, 9.25))]
+QADMA = [line(1, (2.28, 14.23), (2.28, 14.23, -0.42, 13.27, -1.26, 11.87), (-1.99, 10.66, -2.28, 9.25, -2.28, 9.25))]
 GERESH_LINE = [(2.49, 9.65), (2.49, 9.65, 1.52, 12.34, 0.13, 13.19), (-1.08, 13.92, -2.49, 14.21, -2.49, 14.21)]
 GERESH = [line(1, *GERESH_LINE)]
 TIPHA = [line(1, (-2.28, -9), (-2.28, -9, 0.42, -8.03, 1.26, -6.64), (1.99, -5.42, 2.28, -4.02, 2.28, -4.02))]
 MERKHA_LINE = [(-2.49, -4.2), (-2.49, -4.2, -1.52, -6.9, -0.13, -7.74), (1.08, -8.48, 2.49, -8.77, 2.49, -8.77)]
 MERKHA = [line(1, *MERKHA_LINE)]
 MAHPAKH = [line(0.75, (-2.84, -4.05), (2.84, -5.82), (-2.84, -7.7))]
+# Mahpakh and pashta have forms of their own, so that they can be told from yetiv and qadma. The idea is from the marks in Abbe Lyons's
+# "Beyond Vietnam" haftarah (2018): a narrow, open triangle, and an upright stem with a hook. They are as tall as yetiv and qadma.
+# Qadma keeps the long curve, since it is the mirror image of its partner, azla (geresh).
+SHORT_MAHPAKH = [line(0.9, (-1.36, -4.05), (1.36, -5.875), (-1.36, -7.7))]
+HOOK_PASHTA = [line(1, (1.27, 14.21), (-0.33, 13.9, -1.02, 12.85, -1.02, 11.4), (-1.02, 10.6, -0.87, 9.92, -0.79, 9.21))]
+# Qadma and azla, and merkha and tipḥa, wrap a phrase between two long curves. A geresh, merkha or tipḥa that is not in such a pair has a
+# shorter shape: pashta in the mirror, and the same below the line. The character is the same for both shapes.
+SINGLE = [(-1.27, 14.21), (0.33, 13.9, 1.02, 12.85, 1.02, 11.4), (1.02, 10.6, 0.87, 9.92, 0.79, 9.21)]
+def below(side):
+    return [line(1, *[tuple(side * v if k % 2 == 0 else 5.23 - v for k, v in enumerate(p)) for p in SINGLE])]
+ALONE = {0x59C: ('geresh.alone', [line(1, *SINGLE)]), 0x5A5: ('merkha.alone', below(-1)), 0x596: ('tipeha.alone', below(1))}
 TELISHA = [ring(-0.37, 12.35, 1.77, 1.023), line(1.075, (0.5, 11.1), (2.14, 8.5))]                     # gedolah
 TRIPLE = [(-1.75, 10.31), (1.75, 10.31), (0, 13.4)]
 Z = [(0.35, -4.79), (-1.96, -4.79), (-1.95, -3.98), (2.06, -4.01), (-0.3, -7.38), (2.09, -7.38), (2.03, -8.19), (-2.09, -8.19)]
@@ -118,8 +129,8 @@ MARKS = {
     0x597: [diamond(0, 11.0, 1.6)],                                                                     # revia
     0x59B: [line(0.9, (-2.01, -3.7), (-2.01, -3.7, -2.13, -5.76, -0.98, -6.76), (0.13, -7.72, 2.01, -7.76, 2.01, -7.76)),
             dot(0.7, -4.95, 0.75)],                                                                     # tevir
-    0x599: PASHTA, 0x5A8: PASHTA,                                                                       # and qadma
-    0x59A: MAHPAKH, 0x5A4: MAHPAKH,                                                                     # yetiv, mahpakh
+    0x599: HOOK_PASHTA, 0x5A8: QADMA,                                                                   # pashta, qadma
+    0x59A: MAHPAKH, 0x5A4: SHORT_MAHPAKH,                                                                    # yetiv, mahpakh
     0x59C: GERESH,
     0x59E: nested(GERESH_LINE),                                                   # gershayim
     0x5AE: [line(1, (-3, 13.6), (-2.7, 9.6, -0.9, 10.1, 0, 11.7), (0.9, 13.3, 2.7, 13.8, 3, 9.8))],     # zarqa
@@ -135,7 +146,7 @@ MARKS = {
     0x5A7: [shape(*Z)],                                                                                 # darga
     0x5AA: [line(1.02, (-2.25, -3.7), (-2.0, -5.2, -1.1, -6.3, 0, -6.3), (1.1, -6.3, 2.0, -5.2, 2.25, -3.7)),
             line(1.075, (0, -6.3), (0, -8.6))],                                                         # yeraḥ ben yomo
-    0x5BD: [line(1.075, (0, -3.75), (0, -8.2))],                                                        # siluq
+    0x5BD: [line(1.075, (0, -3.75), (0, -8.2))],                                                        # silluq
 }
 MARKS[0x598] = MARKS[0x5AE]
 HEAD = 0.9                                                                                              # arrowheads
@@ -212,10 +223,17 @@ for cp, paths in MARKS.items():
 for cp, (paths, width) in SPACING.items():
     add(cp, f'uni{cp:04X}', glyph(paths), round(width * UNIT))
 
+for name, paths in ALONE.values():
+    f.setGlyphOrder(f.getGlyphOrder() + [name])
+    f['glyf'][name] = gl = glyph(move(paths, BACK))
+    gl.recalcBounds(f['glyf'])
+    f['hmtx'][name] = (0, gl.xMin)
+
 # Each mark is centred on the letter it follows, at the same height for all; only a very tall or deep letter pushes it away.
 fea = ['languagesystem DFLT dflt;', 'languagesystem latn dflt;', 'languagesystem hebr dflt;']
 fea += [f'markClass trop_{cp:04X} <anchor -450 0> @{"UP" if paths_y > 0 else "DOWN"};'
         for cp in MARKS for paths_y in [f['glyf'][f'trop_{cp:04X}'].yMin]]
+fea += ['markClass geresh.alone <anchor -450 0> @UP;', 'markClass merkha.alone <anchor -450 0> @DOWN;', 'markClass tipeha.alone <anchor -450 0> @DOWN;']
 fea.append('feature mark { lookup L {')
 done = set()
 for cp, g in f.getBestCmap().items():
@@ -228,6 +246,24 @@ for cp, g in f.getBestCmap().items():
     c = (gl.xMin + gl.xMax) // 2
     fea.append(f'pos base {g} <anchor {c} {max(0, gl.yMax - 1480)}> mark @UP <anchor {c} {min(0, gl.yMin + 480)}> mark @DOWN;')
 fea.append('} L; } mark;')
+
+# The shapes for marks outside a pair, in two ways:
+# ss01  whoever sets the text asks for them (on opensiddur.org, includes/trop.php of the plugin opensiddur-site)
+# calt  the font finds them, looking up to 60 letters away: the mark before a geresh is not a qadma, the mark before a tipḥa is not a
+#       merkha, the mark after a merkha is not a tipḥa. In December 2026 Chrome and LibreOffice shape the text after each mark on its own,
+#       so that the font sees no other mark and the curve stays. That is why the rules look for another mark, not for the lack of a
+#       partner: where they can't work, nothing is drawn wrongly.
+marks = [f'trop_{cp:04X}' for cp in MARKS] + [n for n, _ in ALONE.values()] + ['uni05C3']
+for name, partner in (('QADMA', 'trop_05A8'), ('MERKHA', 'trop_05A5'), ('TIPHA', 'trop_0596')):
+    fea.append(f'@NOT_{name} = [' + ' '.join(g for g in marks if g != partner) + '];')
+fea.append('@LETTER = [' + ' '.join(g for g in f.getGlyphOrder() if g not in marks and g != '.notdef') + '];')
+fea.append('lookup ALONE { ' + ' '.join(f'sub trop_{cp:04X} by {n};' for cp, (n, _) in ALONE.items()) + ' } ALONE;')
+fea.append('feature calt {')
+fea += ['lookup G {'] + ['sub @NOT_QADMA ' + '@LETTER ' * n + "trop_059C' lookup ALONE;" for n in range(61)] + ['} G;']
+fea += ['lookup T {'] + ['sub @NOT_MERKHA ' + '@LETTER ' * n + "trop_0596' lookup ALONE;" for n in range(61)] + ['} T;']
+fea += ['lookup M {'] + ["sub trop_05A5' lookup ALONE " + '@LETTER ' * n + '@NOT_TIPHA;' for n in range(61)] + ['} M;']
+fea.append('} calt;')
+fea.append('feature ss01 { featureNames { name "Geresh, merkha and tipha outside a pair"; }; lookup ALONE; } ss01;')
 addOpenTypeFeaturesFromString(f, '\n'.join(fea))
 
 names = {
@@ -240,7 +276,7 @@ names = {
     11: 'https://opensiddur.org',
     13: 'This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org',
     14: 'https://openfontlicense.org'}
-f['name'].names = []
+f['name'].names = [n for n in f['name'].names if n.nameID > 255]                                    # keep the name of ss01
 for i, v in names.items():
     f['name'].setName(v, i, 3, 1, 0x409)
 f['OS/2'].achVendID = 'OSPJ'

@@ -227,8 +227,8 @@ def start_rows(rows, starts):
 HASCHEL = 'http://bible.ort.org/books/torahd5.asp?action=displaypage&amp;book=2&amp;chapter=20&amp;verse=2&amp;portion=17'
 NAME = 'The Ten Commandments, cantillation system no. {} (<em>Aseret haDibrot ta’amei ha-{}</em>)'
 ONE, TWO = NAME.format(1, 'elyon'), NAME.format(2, 'taḥton')
-PUBLIC = 'Used for public reading. Siluq at (and only at) the end of each of the commandments 2 to 10.'
-PRIVATE = 'Sung to the written <em>pasukim</em>, used for private reading. A siluq at the end of each conventionally-numbered short <em>pasuk</em>.'
+PUBLIC = 'Used for public reading. Silluq at (and only at) the end of each of the commandments 2 to 10.'
+PRIVATE = 'Sung to the written <em>pasukim</em>, used for private reading. A silluq at the end of each conventionally-numbered short <em>pasuk</em>.'
 # post: the first verse, then for each system its heading and the line below it
 VERSIONS = {
     23422: ('20:2',

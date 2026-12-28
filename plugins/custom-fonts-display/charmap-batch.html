@@ -17,9 +17,15 @@
     &results=<url of positioning-results.json> default: data/positioning-results.json
     &viewer=<url of the viewer>                default: display-font-charmap.php (same folder)
 
-  The check measures what THIS browser draws, so run it in a browser whose Unicode data includes
-  the newest marks (e.g. Firefox Nightly for Unicode 18.0); otherwise sheva na and dagesh hazaq
-  are left unchecked, and the results say so.
+  The check measures what THIS browser draws, and each browser carries its own copy of Unicode's
+  character data. Sheva na (U+05C8) and dagesh hazaq (U+05C9) need Unicode 18.0; an older browser
+  can't attach them to their letters, so they are left unchecked. The page therefore tests this
+  browser when it opens, says at the top whether it is up to date, and compares it with the browser
+  behind the saved results. Once a browser has 18.0, "Select fonts to recheck" picks exactly the
+  fonts whose sheva na and dagesh hazaq were skipped before.
+  (28 December 2026: Chrome 159 and Firefox 162 to 164, Nightly included, all have Unicode 17.0.)
+  When Unicode adds more Hebrew marks: add that version to UNICODE_SAMPLES here and in
+  display-font-charmap.php, and change NEEDED.
 
   By Aharon Varady for the Open Siddur Project, shared under an LGPL 3.0 Free Software license.
 -->
@@ -39,11 +45,16 @@
   td.running { background-color: #cfe3f5 !important; }
   .muted { color: #666666; }
   .small { font-size: 0.85em; }
+  #browser { max-width: 46em; margin: 0 auto 1em; padding: 0.6em 1em; border: 1px solid #000000; }
+  #browser p { margin: 0.3em 0; }
+  #browser.old { background-color: #f6d98b; }
+  #browser.current { background-color: #cfe8c9; }
   #runner { position: absolute; left: -10000px; top: 0; width: 1600px; height: 1200px; border: 0; }
 </style>
 </head>
 <body>
 <h1>Batch diacritic-positioning check</h1>
+<div id="browser" role="status"></div>
 <div id="controls">
   <span id="categories"></span><br>
   <button id="start" disabled>Start</button>
@@ -85,6 +96,64 @@
   function boxes() { return Array.prototype.slice.call(tbody.querySelectorAll('input.pick')); }
   function chosen() { return boxes().filter(function (b) { return b.checked; }).map(function (b) { return b.value; }); }
 
+  // ---- Which Unicode version does this browser know? ----
+  var NEEDED = '18.0'; // the newest version with Hebrew marks that the check covers
+  // One character first added in each version (keep in step with display-font-charmap.php)
+  var UNICODE_SAMPLES = [['18.0', 0x05C8], ['17.0', 0x10940], ['16.0', 0x10D40], ['15.1', 0x2EBF0],
+                         ['15.0', 0x11F00], ['14.0', 0x1E290], ['13.0', 0x10FB0]];
+  var MY_UNICODE = (function () {
+    try {
+      var unassigned = new RegExp('\\p{Cn}', 'u');
+      for (var i = 0; i < UNICODE_SAMPLES.length; i++)
+        if (!unassigned.test(String.fromCodePoint(UNICODE_SAMPLES[i][1]))) return UNICODE_SAMPLES[i][0];
+    } catch (e) {}
+    return null;
+  })();
+  var UP_TO_DATE = parseFloat(MY_UNICODE || 0) >= parseFloat(NEEDED);
+  function myBrowser() {
+    var ua = navigator.userAgent, m;
+    var known = [['Edg', 'Edge'], ['OPR', 'Opera'], ['Firefox', 'Firefox'], ['HeadlessChrome', 'Chromium (headless)'], ['Chrome', 'Chrome']];
+    for (var i = 0; i < known.length; i++) {
+      m = new RegExp(known[i][0] + '/(\\d+)').exec(ua);
+      if (m) return known[i][1] + ' ' + m[1];
+    }
+    m = /Version\/(\d+).*Safari/.exec(ua);
+    return m ? 'Safari ' + m[1] : 'This browser';
+  }
+  function skipped(res) { return !!(res && res.counts && res.counts.uncheckedUnicode18); }
+  // Families whose saved result comes from a browser that knew a newer Unicode than this one
+  function wouldLose(families) {
+    return families.filter(function (k) {
+      var res = saved.fonts[k];
+      return checked(res) && !res.error && parseFloat(res.browserUnicode || 0) > parseFloat(MY_UNICODE || 0);
+    });
+  }
+  function showBrowser() {
+    var box = $('browser'), have = MY_UNICODE ? 'Unicode ' + MY_UNICODE : 'a Unicode version older than 13.0', html;
+    var waiting = fontsJson ? fontsJson.fonts.filter(function (f) { return skipped(saved.fonts[f.family]); }).length : 0;
+    box.className = UP_TO_DATE ? 'current' : 'old';
+    html = '<p><strong>' + esc(myBrowser()) + ' has ' + have + (UP_TO_DATE ? ': up to date for this check.' : ', and this check needs ' + NEEDED + '.') + '</strong></p>';
+    if (UP_TO_DATE) {
+      html += '<p>Every mark can be checked, sheva na and dagesh ḥazaq included.</p>';
+      if (waiting) html += '<p><button type="button" id="recheck">Select fonts to recheck (' + waiting + ')</button> ' +
+        'Their sheva na and dagesh ḥazaq were skipped last time.</p>';
+    } else {
+      html += '<p>You can still check everything else, but sheva na (U+05C8) and dagesh ḥazaq (U+05C9) will be skipped' +
+        (waiting ? ', as they were for ' + waiting + ' fonts last time' : '') + '. ' +
+        'To check them, update this browser, or open this page in a preview version (Chrome Canary, Firefox Nightly) and see what this box says there.</p>';
+    }
+    if (saved.browser) {
+      html += '<p class="small">Saved results: ' + esc(saved.browser) + ', Unicode ' + esc(saved.browserUnicode || 'unknown') + '.</p>';
+    }
+    box.innerHTML = html;
+    if ($('recheck')) $('recheck').onclick = function () {
+      if (running) return;
+      fontsJson.fonts.forEach(function (f) { rows[f.family].querySelector('input.pick').checked = skipped(saved.fonts[f.family]); });
+      refresh();
+    };
+  }
+  showBrowser();
+
   function checked(res) { return res && (res.summary || res.error); }
   function describe(res) {
     if (!checked(res)) return '<span class="muted">not checked</span>';
@@ -108,6 +177,7 @@
     fontsJson = both[0];
     if (both[1] && both[1].fonts) saved = both[1];
     buildTable();
+    showBrowser();
     var n = Object.keys(saved.fonts).filter(function (k) { return checked(saved.fonts[k]); }).length;
     $('loaded').textContent = fontsJson.fonts.length + ' fonts in ' + JSON_URL + '; ' +
       (n ? n + ' with saved results in ' + RESULTS_URL + (saved.generatedAt ? ' (last saved ' + saved.generatedAt.slice(0, 10) + ')' : '')
@@ -163,7 +233,9 @@
   }
 
   $('start').onclick = function () {
-    var pick = chosen();
+    var pick = chosen(), lose = wouldLose(pick);
+    if (lose.length && !confirm(lose.length + ' of the selected fonts were last checked in a browser with newer Unicode data than this one (' +
+        (MY_UNICODE || 'older than 13.0') + '). Checking them here would replace those results with less complete ones.\n\nContinue anyway?')) return;
     queue = fontsJson.fonts.filter(function (f) { return pick.indexOf(f.family) >= 0; });
     queue.forEach(function (f) {
       var tr = rows[f.family];
