@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T05:59:05.038Z",
+  "generatedAt": "2026-12-28T06:40:00.510Z",
   "browser": "Firefox 164",
   "browserUnicode": "17.0",
   "checkerVersion": "2026.11.29h",
@@ -1477,7 +1477,7 @@
         }
       ],
       "font": "ShlomoSemiStam",
-      "checkedAt": "2026-12-28T05:12:08.219Z",
+      "checkedAt": "2026-12-28T06:30:23.491Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -3399,7 +3399,7 @@
         }
       ],
       "font": "ShlomoStam",
-      "checkedAt": "2026-12-28T05:12:14.718Z",
+      "checkedAt": "2026-12-28T06:30:28.198Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -4168,7 +4168,7 @@
         }
       ],
       "font": "SoferStamAshkenaz",
-      "checkedAt": "2026-12-28T05:12:20.536Z",
+      "checkedAt": "2026-12-28T06:30:32.815Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -5023,7 +5023,7 @@
         }
       ],
       "font": "SoferStamSefarad",
-      "checkedAt": "2026-12-28T05:12:25.817Z",
+      "checkedAt": "2026-12-28T06:30:37.562Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -5947,7 +5947,7 @@
         }
       ],
       "font": "SoferStamSefaradClassic",
-      "checkedAt": "2026-12-28T05:12:30.865Z",
+      "checkedAt": "2026-12-28T06:30:42.008Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -6686,7 +6686,7 @@
         }
       ],
       "font": "KeterAramTsova",
-      "checkedAt": "2026-12-28T05:12:36.707Z",
+      "checkedAt": "2026-12-28T06:30:46.757Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -7091,7 +7091,7 @@
         }
       ],
       "font": "KeterYG",
-      "checkedAt": "2026-12-28T05:12:44.638Z",
+      "checkedAt": "2026-12-28T06:30:53.892Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -7821,7 +7821,7 @@
         }
       ],
       "font": "Shofar",
-      "checkedAt": "2026-12-28T05:12:50.552Z",
+      "checkedAt": "2026-12-28T06:30:59.244Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -8551,7 +8551,7 @@
         }
       ],
       "font": "TaameyAshkenaz",
-      "checkedAt": "2026-12-28T05:12:55.918Z",
+      "checkedAt": "2026-12-28T06:31:04.652Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -9263,7 +9263,7 @@
         }
       ],
       "font": "FrankSofer",
-      "checkedAt": "2026-12-28T05:13:00.855Z",
+      "checkedAt": "2026-12-28T06:31:09.722Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -10947,7 +10947,7 @@
         }
       ],
       "font": "FrankRuehlCLM",
-      "checkedAt": "2026-12-28T05:13:08.611Z",
+      "checkedAt": "2026-12-28T06:31:17.700Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -11730,7 +11730,7 @@
         }
       ],
       "font": "VilnaSofer",
-      "checkedAt": "2026-12-28T05:13:17.023Z",
+      "checkedAt": "2026-12-28T06:31:25.557Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -12477,7 +12477,7 @@
         }
       ],
       "font": "VilnaClassic",
-      "checkedAt": "2026-12-28T05:13:24.755Z",
+      "checkedAt": "2026-12-28T06:31:33.352Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -14102,7 +14102,7 @@
         }
       ],
       "font": "Cardo",
-      "checkedAt": "2026-12-28T05:13:29.324Z",
+      "checkedAt": "2026-12-28T06:31:37.970Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -15141,7 +15141,7 @@
         }
       ],
       "font": "NotoSerifHebrew",
-      "checkedAt": "2026-12-28T05:13:34.031Z",
+      "checkedAt": "2026-12-28T06:31:42.531Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -16468,7 +16468,7 @@
         }
       ],
       "font": "EzraSIL-SR",
-      "checkedAt": "2026-12-28T05:13:38.867Z",
+      "checkedAt": "2026-12-28T06:31:47.257Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -17795,7 +17795,7 @@
         }
       ],
       "font": "Shlomo",
-      "checkedAt": "2026-12-28T05:13:44.547Z",
+      "checkedAt": "2026-12-28T06:31:52.456Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -18558,7 +18558,7 @@
         }
       ],
       "font": "Hadassah",
-      "checkedAt": "2026-12-28T05:13:48.920Z",
+      "checkedAt": "2026-12-28T06:31:57.044Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -19923,7 +19923,7 @@
         }
       ],
       "font": "NotoRashiHebrew",
-      "checkedAt": "2026-12-28T05:13:53.360Z",
+      "checkedAt": "2026-12-28T06:32:01.259Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -21288,7 +21288,7 @@
         }
       ],
       "font": "MiriamMonoCLM",
-      "checkedAt": "2026-12-28T05:13:57.535Z",
+      "checkedAt": "2026-12-28T06:32:05.564Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -22616,7 +22616,7 @@
         }
       ],
       "font": "DyslexiaHebrew",
-      "checkedAt": "2026-12-28T05:14:02.171Z",
+      "checkedAt": "2026-12-28T06:32:09.840Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -23008,7 +23008,7 @@
         }
       ],
       "font": "TaameyDavidCLM",
-      "checkedAt": "2026-12-28T05:14:10.390Z",
+      "checkedAt": "2026-12-28T06:32:17.776Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -24294,7 +24294,7 @@
         }
       ],
       "font": "FiraGOHebrew",
-      "checkedAt": "2026-12-28T05:14:18.467Z",
+      "checkedAt": "2026-12-28T06:32:25.716Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -25676,7 +25676,7 @@
         }
       ],
       "font": "NachlieliCLM",
-      "checkedAt": "2026-12-28T05:14:27.844Z",
+      "checkedAt": "2026-12-28T06:32:33.378Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -26768,7 +26768,7 @@
         }
       ],
       "font": "FrankCurledLamed",
-      "checkedAt": "2026-12-28T05:14:31.764Z",
+      "checkedAt": "2026-12-28T06:32:37.590Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -28158,27 +28158,31 @@
         }
       ],
       "font": "LinuxLibertine",
-      "checkedAt": "2026-12-28T05:14:35.555Z",
+      "checkedAt": "2026-12-28T06:32:41.555Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
     },
     "FrankRuhlLibre": {
       "counts": {
-        "missing": 161,
-        "position": 38,
+        "missing": 159,
+        "position": 29,
         "uncheckedUnicode18": 0,
         "uncheckedShape": 0,
         "ownPrecomposed": 0
       },
       "summary": [
+        "qof w/ ḥataf segol",
+        "qof w/ ḥataf pataḥ",
+        "qof w/ ḥataf qamats",
         "mem sofit w/ ḥiriq",
         "nun sofit w/ qamats",
         "ḥet w/ dagesh",
         "ayin w/ dagesh",
         "meteg",
-        "rafé",
-        "qamats qatan shape"
+        "lamed w/ rafé",
+        "shin/sin w/ rafé",
+        "Yiddish yud yud w/ pataḥ"
       ],
       "findings": [
         {
@@ -28467,14 +28471,12 @@
           "why": "HEBREW POINT JUDEO-SPANISH VARIKA (U+FB1E)"
         },
         {
-          "kind": "missing",
-          "text": "יִ",
-          "why": "HEBREW LETTER YOD WITH HIRIQ (U+FB1D)"
-        },
-        {
-          "kind": "missing",
+          "kind": "position",
           "text": "ײַ",
-          "why": "HEBREW LIGATURE YIDDISH YOD YOD PATAH (U+FB1F)"
+          "special": "Yiddish yud yud w/ pataḥ",
+          "why": [
+            "the patah is too short to reach from the leg of one yod to the leg of the other (0.21 em wide; the legs are 0.27 em apart)"
+          ]
         },
         {
           "kind": "missing",
@@ -28987,14 +28989,6 @@
           "why": "HEBREW MARK LOWER DOT (U+05C5)"
         },
         {
-          "kind": "shape",
-          "special": "qamats qatan shape",
-          "why": [
-            "qamats qatan’s stem is no longer than qamats’s (0.16 em tall; qamats 0.16 em)",
-            "qamats qatan’s bar is no shorter than qamats’s (0.20 em wide; qamats 0.18 em)"
-          ]
-        },
-        {
           "kind": "position",
           "text": "אֽ",
           "letter": 1488,
@@ -29002,19 +28996,6 @@
           "sin": false,
           "why": [
             "not centered under the letter (off by 0.18 em, limit 0.12 em)"
-          ],
-          "letterName": "alef",
-          "letterKey": "alef"
-        },
-        {
-          "kind": "position",
-          "text": "אֿ",
-          "letter": 1488,
-          "mark": 1471,
-          "sin": false,
-          "why": [
-            "the mark touches the letter (1 of its 1 piece joins the letter’s ink)",
-            "not centered over the top of the letter (off by 0.28 em)"
           ],
           "letterName": "alef",
           "letterKey": "alef"
@@ -29033,36 +29014,12 @@
         },
         {
           "kind": "position",
-          "text": "גֿ",
-          "letter": 1490,
-          "mark": 1471,
-          "sin": false,
-          "why": [
-            "not centered over the top of the letter (off by 0.15 em)"
-          ],
-          "letterName": "gimel",
-          "letterKey": "gimel"
-        },
-        {
-          "kind": "position",
           "text": "דֽ",
           "letter": 1491,
           "mark": 1469,
           "sin": false,
           "why": [
-            "not centered under the stem (off by 0.25 em, limit 0.12 em)"
-          ],
-          "letterName": "dalet",
-          "letterKey": "dalet"
-        },
-        {
-          "kind": "position",
-          "text": "דֿ",
-          "letter": 1491,
-          "mark": 1471,
-          "sin": false,
-          "why": [
-            "not centered over the top of the letter (off by 0.21 em)"
+            "not centered under the stem (off by 0.24 em, limit 0.12 em)"
           ],
           "letterName": "dalet",
           "letterKey": "dalet"
@@ -29074,20 +29031,7 @@
           "mark": 1469,
           "sin": false,
           "why": [
-            "not centered under the letter (off by 0.19 em, limit 0.12 em)"
-          ],
-          "letterName": "he",
-          "letterKey": "he"
-        },
-        {
-          "kind": "position",
-          "text": "הֿ",
-          "letter": 1492,
-          "mark": 1471,
-          "sin": false,
-          "why": [
-            "the mark touches the letter (1 of its 1 piece joins the letter’s ink)",
-            "not centered over the top of the letter (off by 0.27 em)"
+            "not centered under the letter (off by 0.18 em, limit 0.12 em)"
           ],
           "letterName": "he",
           "letterKey": "he"
@@ -29099,7 +29043,7 @@
           "mark": 1468,
           "sin": false,
           "why": [
-            "the dot falls outside the letter"
+            "the mark touches the letter (1 of its 1 piece joins the letter’s ink)"
           ],
           "letterName": "ḥet",
           "letterKey": "ḥet"
@@ -29118,19 +29062,6 @@
         },
         {
           "kind": "position",
-          "text": "חֿ",
-          "letter": 1495,
-          "mark": 1471,
-          "sin": false,
-          "why": [
-            "the mark touches the letter (1 of its 1 piece joins the letter’s ink)",
-            "not centered over the top of the letter (off by 0.27 em)"
-          ],
-          "letterName": "ḥet",
-          "letterKey": "ḥet"
-        },
-        {
-          "kind": "position",
           "text": "טֽ",
           "letter": 1496,
           "mark": 1469,
@@ -29143,25 +29074,12 @@
         },
         {
           "kind": "position",
-          "text": "טֿ",
-          "letter": 1496,
-          "mark": 1471,
-          "sin": false,
-          "why": [
-            "the mark touches the letter (1 of its 1 piece joins the letter’s ink)",
-            "not centered over the top of the letter (off by 0.26 em)"
-          ],
-          "letterName": "tet",
-          "letterKey": "tet"
-        },
-        {
-          "kind": "position",
           "text": "כֽ",
           "letter": 1499,
           "mark": 1469,
           "sin": false,
           "why": [
-            "not centered under the letter (off by 0.16 em, limit 0.12 em)"
+            "not centered under the letter (off by 0.15 em, limit 0.12 em)"
           ],
           "letterName": "kaf",
           "letterKey": "kaf"
@@ -29173,7 +29091,19 @@
           "mark": 1469,
           "sin": false,
           "why": [
-            "not centered under the letter (off by 0.16 em, limit 0.12 em)"
+            "not centered under the letter (off by 0.15 em, limit 0.12 em)"
+          ],
+          "letterName": "lamed",
+          "letterKey": "lamed"
+        },
+        {
+          "kind": "position",
+          "text": "לֿ",
+          "letter": 1500,
+          "mark": 1471,
+          "sin": false,
+          "why": [
+            "the mark touches the letter (1 of its 1 piece joins the letter’s ink)"
           ],
           "letterName": "lamed",
           "letterKey": "lamed"
@@ -29192,19 +29122,6 @@
         },
         {
           "kind": "position",
-          "text": "מֿ",
-          "letter": 1502,
-          "mark": 1471,
-          "sin": false,
-          "why": [
-            "the mark touches the letter (1 of its 1 piece joins the letter’s ink)",
-            "not centered over the top of the letter (off by 0.26 em)"
-          ],
-          "letterName": "mem",
-          "letterKey": "mem"
-        },
-        {
-          "kind": "position",
           "text": "םִ",
           "letter": 1501,
           "mark": 1460,
@@ -29214,18 +29131,6 @@
           ],
           "letterName": "mem sofit",
           "letterKey": "mem sofit"
-        },
-        {
-          "kind": "position",
-          "text": "נֿ",
-          "letter": 1504,
-          "mark": 1471,
-          "sin": false,
-          "why": [
-            "not centered over the top of the letter (off by 0.15 em)"
-          ],
-          "letterName": "nun",
-          "letterKey": "nun"
         },
         {
           "kind": "position",
@@ -29253,25 +29158,12 @@
         },
         {
           "kind": "position",
-          "text": "סֿ",
-          "letter": 1505,
-          "mark": 1471,
-          "sin": false,
-          "why": [
-            "the mark touches the letter (1 of its 1 piece joins the letter’s ink)",
-            "not centered over the top of the letter (off by 0.25 em)"
-          ],
-          "letterName": "samekh",
-          "letterKey": "samekh"
-        },
-        {
-          "kind": "position",
           "text": "עּ",
           "letter": 1506,
           "mark": 1468,
           "sin": false,
           "why": [
-            "the dot falls outside the letter"
+            "the mark touches the letter (1 of its 1 piece joins the letter’s ink)"
           ],
           "letterName": "ayin",
           "letterKey": "ayin"
@@ -29292,24 +29184,12 @@
         },
         {
           "kind": "position",
-          "text": "עֿ",
-          "letter": 1506,
-          "mark": 1471,
-          "sin": false,
-          "why": [
-            "not centered over the top of the letter (off by 0.24 em)"
-          ],
-          "letterName": "ayin",
-          "letterKey": "ayin"
-        },
-        {
-          "kind": "position",
           "text": "פֽ",
           "letter": 1508,
           "mark": 1469,
           "sin": false,
           "why": [
-            "not centered under the letter (off by 0.18 em, limit 0.12 em)"
+            "not centered under the letter (off by 0.17 em, limit 0.12 em)"
           ],
           "letterName": "pe",
           "letterKey": "pe"
@@ -29328,15 +29208,39 @@
         },
         {
           "kind": "position",
-          "text": "צֿ",
-          "letter": 1510,
-          "mark": 1471,
+          "text": "קֱ",
+          "letter": 1511,
+          "mark": 1457,
           "sin": false,
           "why": [
-            "not centered over the top of the letter (off by 0.23 em)"
+            "the mark touches the letter (1 of its 5 pieces join the letter’s ink)"
           ],
-          "letterName": "tsadi",
-          "letterKey": "tsadi"
+          "letterName": "qof",
+          "letterKey": "qof"
+        },
+        {
+          "kind": "position",
+          "text": "קֲ",
+          "letter": 1511,
+          "mark": 1458,
+          "sin": false,
+          "why": [
+            "the mark touches the letter (1 of its 3 pieces join the letter’s ink)"
+          ],
+          "letterName": "qof",
+          "letterKey": "qof"
+        },
+        {
+          "kind": "position",
+          "text": "קֳ",
+          "letter": 1511,
+          "mark": 1459,
+          "sin": false,
+          "why": [
+            "the mark touches the letter (1 of its 3 pieces join the letter’s ink)"
+          ],
+          "letterName": "qof",
+          "letterKey": "qof"
         },
         {
           "kind": "position",
@@ -29353,37 +29257,12 @@
         },
         {
           "kind": "position",
-          "text": "קֿ",
-          "letter": 1511,
-          "mark": 1471,
-          "sin": false,
-          "why": [
-            "the mark touches the letter (1 of its 1 piece joins the letter’s ink)",
-            "not centered over the top of the letter (off by 0.26 em)"
-          ],
-          "letterName": "qof",
-          "letterKey": "qof"
-        },
-        {
-          "kind": "position",
           "text": "רֽ",
           "letter": 1512,
           "mark": 1469,
           "sin": false,
           "why": [
             "not centered under the stem (off by 0.30 em, limit 0.12 em)"
-          ],
-          "letterName": "resh",
-          "letterKey": "resh"
-        },
-        {
-          "kind": "position",
-          "text": "רֿ",
-          "letter": 1512,
-          "mark": 1471,
-          "sin": false,
-          "why": [
-            "not centered over the top of the letter (off by 0.20 em)"
           ],
           "letterName": "resh",
           "letterKey": "resh"
@@ -29407,7 +29286,7 @@
           "mark": 1471,
           "sin": false,
           "why": [
-            "not centered over the top of the letter (off by 0.18 em)"
+            "not centered over the top of the letter (off by 0.14 em)"
           ],
           "letterName": "shin",
           "letterKey": "shin/sin"
@@ -29432,7 +29311,7 @@
           "sin": true,
           "why": [
             "the mark touches the letter (1 of its 1 piece joins the letter’s ink)",
-            "not centered over the top of the letter (off by 0.18 em)"
+            "not centered over the top of the letter (off by 0.14 em)"
           ],
           "letterName": "sin",
           "letterKey": "shin/sin"
@@ -29444,26 +29323,14 @@
           "mark": 1469,
           "sin": false,
           "why": [
-            "not centered under the letter (off by 0.19 em, limit 0.12 em)"
-          ],
-          "letterName": "tav",
-          "letterKey": "tav"
-        },
-        {
-          "kind": "position",
-          "text": "תֿ",
-          "letter": 1514,
-          "mark": 1471,
-          "sin": false,
-          "why": [
-            "not centered over the top of the letter (off by 0.26 em)"
+            "not centered under the letter (off by 0.18 em, limit 0.12 em)"
           ],
           "letterName": "tav",
           "letterKey": "tav"
         }
       ],
       "font": "FrankRuhlLibre",
-      "checkedAt": "2026-12-28T05:14:39.710Z",
+      "checkedAt": "2026-12-28T06:32:45.742Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -30498,7 +30365,7 @@
         }
       ],
       "font": "LiberationSerif",
-      "checkedAt": "2026-12-28T05:14:44.409Z",
+      "checkedAt": "2026-12-28T06:32:50.369Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -31882,7 +31749,7 @@
         }
       ],
       "font": "FreeSerif",
-      "checkedAt": "2026-12-28T05:14:48.908Z",
+      "checkedAt": "2026-12-28T06:32:54.792Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -32917,7 +32784,7 @@
         }
       ],
       "font": "Tinos",
-      "checkedAt": "2026-12-28T05:14:53.608Z",
+      "checkedAt": "2026-12-28T06:32:59.139Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -33972,15 +33839,15 @@
         }
       ],
       "font": "ShmulikCLM",
-      "checkedAt": "2026-12-28T05:14:58.041Z",
+      "checkedAt": "2026-12-28T06:33:03.322Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
     },
     "FreeMono": {
       "counts": {
-        "missing": 141,
-        "position": 71,
+        "missing": 81,
+        "position": 101,
         "uncheckedUnicode18": 0,
         "uncheckedShape": 0,
         "ownPrecomposed": 0
@@ -33991,12 +33858,15 @@
         "qof w/ ḥataf qamats",
         "yud w/ ḥiriq",
         "nun sofit w/ qamats",
+        "vav w/ ḥolam ḥaser for vav",
         "qof w/ qubutz",
         "dagesh",
         "varika",
         "upper dot",
+        "lower dot",
         "niqqud w/ resh",
-        "Yiddish yud yud w/ pataḥ"
+        "Yiddish yud yud w/ pataḥ",
+        "qamats qatan shape"
       ],
       "findings": [
         {
@@ -34006,18 +33876,8 @@
         },
         {
           "kind": "missing",
-          "text": "אׇ",
-          "why": "HEBREW POINT QAMATS QATAN (U+05C7)"
-        },
-        {
-          "kind": "missing",
           "text": "א׉",
           "why": "HEBREW POINT DAGESH HAZAQ MUDGASH (U+05C9)"
-        },
-        {
-          "kind": "form",
-          "text": "ﬡ",
-          "why": "HEBREW LETTER WIDE ALEF (U+FB21) is drawn no wider than the regular letter"
         },
         {
           "kind": "missing",
@@ -34026,18 +33886,8 @@
         },
         {
           "kind": "missing",
-          "text": "אׅ",
-          "why": "HEBREW MARK LOWER DOT (U+05C5)"
-        },
-        {
-          "kind": "missing",
           "text": "ב׈",
           "why": "HEBREW POINT SHEVA NA MUDGASH (U+05C8)"
-        },
-        {
-          "kind": "missing",
-          "text": "בׇ",
-          "why": "HEBREW POINT QAMATS QATAN (U+05C7)"
         },
         {
           "kind": "missing",
@@ -34051,18 +33901,8 @@
         },
         {
           "kind": "missing",
-          "text": "בׅ",
-          "why": "HEBREW MARK LOWER DOT (U+05C5)"
-        },
-        {
-          "kind": "missing",
           "text": "ג׈",
           "why": "HEBREW POINT SHEVA NA MUDGASH (U+05C8)"
-        },
-        {
-          "kind": "missing",
-          "text": "גׇ",
-          "why": "HEBREW POINT QAMATS QATAN (U+05C7)"
         },
         {
           "kind": "missing",
@@ -34076,28 +33916,13 @@
         },
         {
           "kind": "missing",
-          "text": "גׅ",
-          "why": "HEBREW MARK LOWER DOT (U+05C5)"
-        },
-        {
-          "kind": "missing",
           "text": "ד׈",
           "why": "HEBREW POINT SHEVA NA MUDGASH (U+05C8)"
         },
         {
           "kind": "missing",
-          "text": "דׇ",
-          "why": "HEBREW POINT QAMATS QATAN (U+05C7)"
-        },
-        {
-          "kind": "missing",
           "text": "ד׉",
           "why": "HEBREW POINT DAGESH HAZAQ MUDGASH (U+05C9)"
-        },
-        {
-          "kind": "form",
-          "text": "ﬢ",
-          "why": "HEBREW LETTER WIDE DALET (U+FB22) is drawn no wider than the regular letter"
         },
         {
           "kind": "missing",
@@ -34106,28 +33931,13 @@
         },
         {
           "kind": "missing",
-          "text": "דׅ",
-          "why": "HEBREW MARK LOWER DOT (U+05C5)"
-        },
-        {
-          "kind": "missing",
           "text": "ה׈",
           "why": "HEBREW POINT SHEVA NA MUDGASH (U+05C8)"
         },
         {
           "kind": "missing",
-          "text": "הׇ",
-          "why": "HEBREW POINT QAMATS QATAN (U+05C7)"
-        },
-        {
-          "kind": "missing",
           "text": "ה׉",
           "why": "HEBREW POINT DAGESH HAZAQ MUDGASH (U+05C9)"
-        },
-        {
-          "kind": "form",
-          "text": "ﬣ",
-          "why": "HEBREW LETTER WIDE HE (U+FB23) is drawn no wider than the regular letter"
         },
         {
           "kind": "missing",
@@ -34136,23 +33946,8 @@
         },
         {
           "kind": "missing",
-          "text": "הׅ",
-          "why": "HEBREW MARK LOWER DOT (U+05C5)"
-        },
-        {
-          "kind": "missing",
           "text": "ו׈",
           "why": "HEBREW POINT SHEVA NA MUDGASH (U+05C8)"
-        },
-        {
-          "kind": "missing",
-          "text": "וׇ",
-          "why": "HEBREW POINT QAMATS QATAN (U+05C7)"
-        },
-        {
-          "kind": "missing",
-          "text": "וֺ",
-          "why": "HEBREW POINT HOLAM HASER FOR VAV (U+05BA)"
         },
         {
           "kind": "missing",
@@ -34166,18 +33961,8 @@
         },
         {
           "kind": "missing",
-          "text": "וׅ",
-          "why": "HEBREW MARK LOWER DOT (U+05C5)"
-        },
-        {
-          "kind": "missing",
           "text": "ז׈",
           "why": "HEBREW POINT SHEVA NA MUDGASH (U+05C8)"
-        },
-        {
-          "kind": "missing",
-          "text": "זׇ",
-          "why": "HEBREW POINT QAMATS QATAN (U+05C7)"
         },
         {
           "kind": "missing",
@@ -34191,18 +33976,8 @@
         },
         {
           "kind": "missing",
-          "text": "זׅ",
-          "why": "HEBREW MARK LOWER DOT (U+05C5)"
-        },
-        {
-          "kind": "missing",
           "text": "ח׈",
           "why": "HEBREW POINT SHEVA NA MUDGASH (U+05C8)"
-        },
-        {
-          "kind": "missing",
-          "text": "חׇ",
-          "why": "HEBREW POINT QAMATS QATAN (U+05C7)"
         },
         {
           "kind": "missing",
@@ -34216,18 +33991,8 @@
         },
         {
           "kind": "missing",
-          "text": "חׅ",
-          "why": "HEBREW MARK LOWER DOT (U+05C5)"
-        },
-        {
-          "kind": "missing",
           "text": "ט׈",
           "why": "HEBREW POINT SHEVA NA MUDGASH (U+05C8)"
-        },
-        {
-          "kind": "missing",
-          "text": "טׇ",
-          "why": "HEBREW POINT QAMATS QATAN (U+05C7)"
         },
         {
           "kind": "missing",
@@ -34241,18 +34006,8 @@
         },
         {
           "kind": "missing",
-          "text": "טׅ",
-          "why": "HEBREW MARK LOWER DOT (U+05C5)"
-        },
-        {
-          "kind": "missing",
           "text": "י׈",
           "why": "HEBREW POINT SHEVA NA MUDGASH (U+05C8)"
-        },
-        {
-          "kind": "missing",
-          "text": "יׇ",
-          "why": "HEBREW POINT QAMATS QATAN (U+05C7)"
         },
         {
           "kind": "missing",
@@ -34279,18 +34034,8 @@
         },
         {
           "kind": "missing",
-          "text": "יׅ",
-          "why": "HEBREW MARK LOWER DOT (U+05C5)"
-        },
-        {
-          "kind": "missing",
           "text": "כ׈",
           "why": "HEBREW POINT SHEVA NA MUDGASH (U+05C8)"
-        },
-        {
-          "kind": "missing",
-          "text": "כׇּ",
-          "why": "HEBREW POINT QAMATS QATAN (U+05C7)"
         },
         {
           "kind": "missing",
@@ -34298,19 +34043,9 @@
           "why": "HEBREW POINT DAGESH HAZAQ MUDGASH (U+05C9)"
         },
         {
-          "kind": "form",
-          "text": "ﬤ",
-          "why": "HEBREW LETTER WIDE KAF (U+FB24) is drawn no wider than the regular letter"
-        },
-        {
           "kind": "missing",
           "text": "כ֯",
           "why": "HEBREW MARK MASORA CIRCLE (U+05AF)"
-        },
-        {
-          "kind": "missing",
-          "text": "כׅ",
-          "why": "HEBREW MARK LOWER DOT (U+05C5)"
         },
         {
           "kind": "missing",
@@ -34329,28 +34064,13 @@
         },
         {
           "kind": "missing",
-          "text": "ךׅ",
-          "why": "HEBREW MARK LOWER DOT (U+05C5)"
-        },
-        {
-          "kind": "missing",
           "text": "ל׈",
           "why": "HEBREW POINT SHEVA NA MUDGASH (U+05C8)"
         },
         {
           "kind": "missing",
-          "text": "לׇ",
-          "why": "HEBREW POINT QAMATS QATAN (U+05C7)"
-        },
-        {
-          "kind": "missing",
           "text": "ל׉",
           "why": "HEBREW POINT DAGESH HAZAQ MUDGASH (U+05C9)"
-        },
-        {
-          "kind": "form",
-          "text": "ﬥ",
-          "why": "HEBREW LETTER WIDE LAMED (U+FB25) is drawn no wider than the regular letter"
         },
         {
           "kind": "missing",
@@ -34359,18 +34079,8 @@
         },
         {
           "kind": "missing",
-          "text": "לׅ",
-          "why": "HEBREW MARK LOWER DOT (U+05C5)"
-        },
-        {
-          "kind": "missing",
           "text": "מ׈",
           "why": "HEBREW POINT SHEVA NA MUDGASH (U+05C8)"
-        },
-        {
-          "kind": "missing",
-          "text": "מׇ",
-          "why": "HEBREW POINT QAMATS QATAN (U+05C7)"
         },
         {
           "kind": "missing",
@@ -34384,23 +34094,8 @@
         },
         {
           "kind": "missing",
-          "text": "מׅ",
-          "why": "HEBREW MARK LOWER DOT (U+05C5)"
-        },
-        {
-          "kind": "form",
-          "text": "ﬦ",
-          "why": "HEBREW LETTER WIDE FINAL MEM (U+FB26) is drawn no wider than the regular letter"
-        },
-        {
-          "kind": "missing",
           "text": "ם֯",
           "why": "HEBREW MARK MASORA CIRCLE (U+05AF)"
-        },
-        {
-          "kind": "missing",
-          "text": "םׅ",
-          "why": "HEBREW MARK LOWER DOT (U+05C5)"
         },
         {
           "kind": "missing",
@@ -34409,18 +34104,8 @@
         },
         {
           "kind": "missing",
-          "text": "נׇ",
-          "why": "HEBREW POINT QAMATS QATAN (U+05C7)"
-        },
-        {
-          "kind": "missing",
           "text": "נ׉",
           "why": "HEBREW POINT DAGESH HAZAQ MUDGASH (U+05C9)"
-        },
-        {
-          "kind": "missing",
-          "text": "׆",
-          "why": "HEBREW PUNCTUATION NUN HAFUKHA (U+05C6)"
         },
         {
           "kind": "missing",
@@ -34429,28 +34114,13 @@
         },
         {
           "kind": "missing",
-          "text": "נׅ",
-          "why": "HEBREW MARK LOWER DOT (U+05C5)"
-        },
-        {
-          "kind": "missing",
           "text": "ן֯",
           "why": "HEBREW MARK MASORA CIRCLE (U+05AF)"
         },
         {
           "kind": "missing",
-          "text": "ןׅ",
-          "why": "HEBREW MARK LOWER DOT (U+05C5)"
-        },
-        {
-          "kind": "missing",
           "text": "ס׈",
           "why": "HEBREW POINT SHEVA NA MUDGASH (U+05C8)"
-        },
-        {
-          "kind": "missing",
-          "text": "סׇ",
-          "why": "HEBREW POINT QAMATS QATAN (U+05C7)"
         },
         {
           "kind": "missing",
@@ -34464,18 +34134,8 @@
         },
         {
           "kind": "missing",
-          "text": "סׅ",
-          "why": "HEBREW MARK LOWER DOT (U+05C5)"
-        },
-        {
-          "kind": "missing",
           "text": "ע׈",
           "why": "HEBREW POINT SHEVA NA MUDGASH (U+05C8)"
-        },
-        {
-          "kind": "missing",
-          "text": "עׇ",
-          "why": "HEBREW POINT QAMATS QATAN (U+05C7)"
         },
         {
           "kind": "missing",
@@ -34494,18 +34154,8 @@
         },
         {
           "kind": "missing",
-          "text": "עׅ",
-          "why": "HEBREW MARK LOWER DOT (U+05C5)"
-        },
-        {
-          "kind": "missing",
           "text": "פ׈",
           "why": "HEBREW POINT SHEVA NA MUDGASH (U+05C8)"
-        },
-        {
-          "kind": "missing",
-          "text": "פׇ",
-          "why": "HEBREW POINT QAMATS QATAN (U+05C7)"
         },
         {
           "kind": "missing",
@@ -34516,11 +34166,6 @@
           "kind": "missing",
           "text": "פ֯",
           "why": "HEBREW MARK MASORA CIRCLE (U+05AF)"
-        },
-        {
-          "kind": "missing",
-          "text": "פׅ",
-          "why": "HEBREW MARK LOWER DOT (U+05C5)"
         },
         {
           "kind": "missing",
@@ -34539,18 +34184,8 @@
         },
         {
           "kind": "missing",
-          "text": "ףׅ",
-          "why": "HEBREW MARK LOWER DOT (U+05C5)"
-        },
-        {
-          "kind": "missing",
           "text": "צ׈",
           "why": "HEBREW POINT SHEVA NA MUDGASH (U+05C8)"
-        },
-        {
-          "kind": "missing",
-          "text": "צׇ",
-          "why": "HEBREW POINT QAMATS QATAN (U+05C7)"
         },
         {
           "kind": "missing",
@@ -34564,28 +34199,13 @@
         },
         {
           "kind": "missing",
-          "text": "צׅ",
-          "why": "HEBREW MARK LOWER DOT (U+05C5)"
-        },
-        {
-          "kind": "missing",
           "text": "ץ֯",
           "why": "HEBREW MARK MASORA CIRCLE (U+05AF)"
         },
         {
           "kind": "missing",
-          "text": "ץׅ",
-          "why": "HEBREW MARK LOWER DOT (U+05C5)"
-        },
-        {
-          "kind": "missing",
           "text": "ק׈",
           "why": "HEBREW POINT SHEVA NA MUDGASH (U+05C8)"
-        },
-        {
-          "kind": "missing",
-          "text": "קׇ",
-          "why": "HEBREW POINT QAMATS QATAN (U+05C7)"
         },
         {
           "kind": "missing",
@@ -34599,28 +34219,13 @@
         },
         {
           "kind": "missing",
-          "text": "קׅ",
-          "why": "HEBREW MARK LOWER DOT (U+05C5)"
-        },
-        {
-          "kind": "missing",
           "text": "ר׈",
           "why": "HEBREW POINT SHEVA NA MUDGASH (U+05C8)"
         },
         {
           "kind": "missing",
-          "text": "רׇ",
-          "why": "HEBREW POINT QAMATS QATAN (U+05C7)"
-        },
-        {
-          "kind": "missing",
           "text": "ר׉",
           "why": "HEBREW POINT DAGESH HAZAQ MUDGASH (U+05C9)"
-        },
-        {
-          "kind": "form",
-          "text": "ﬧ",
-          "why": "HEBREW LETTER WIDE RESH (U+FB27) is drawn no wider than the regular letter"
         },
         {
           "kind": "missing",
@@ -34629,18 +34234,8 @@
         },
         {
           "kind": "missing",
-          "text": "רׅ",
-          "why": "HEBREW MARK LOWER DOT (U+05C5)"
-        },
-        {
-          "kind": "missing",
           "text": "שׁ׈",
           "why": "HEBREW POINT SHEVA NA MUDGASH (U+05C8)"
-        },
-        {
-          "kind": "missing",
-          "text": "שׇׁ",
-          "why": "HEBREW POINT QAMATS QATAN (U+05C7)"
         },
         {
           "kind": "missing",
@@ -34654,18 +34249,8 @@
         },
         {
           "kind": "missing",
-          "text": "שׁׅ",
-          "why": "HEBREW MARK LOWER DOT (U+05C5)"
-        },
-        {
-          "kind": "missing",
           "text": "שׂ׈",
           "why": "HEBREW POINT SHEVA NA MUDGASH (U+05C8)"
-        },
-        {
-          "kind": "missing",
-          "text": "שׇׂ",
-          "why": "HEBREW POINT QAMATS QATAN (U+05C7)"
         },
         {
           "kind": "missing",
@@ -34679,18 +34264,8 @@
         },
         {
           "kind": "missing",
-          "text": "שׂׅ",
-          "why": "HEBREW MARK LOWER DOT (U+05C5)"
-        },
-        {
-          "kind": "missing",
           "text": "ת׈",
           "why": "HEBREW POINT SHEVA NA MUDGASH (U+05C8)"
-        },
-        {
-          "kind": "missing",
-          "text": "תׇ",
-          "why": "HEBREW POINT QAMATS QATAN (U+05C7)"
         },
         {
           "kind": "missing",
@@ -34708,9 +34283,11 @@
           "why": "HEBREW MARK MASORA CIRCLE (U+05AF)"
         },
         {
-          "kind": "missing",
-          "text": "תׅ",
-          "why": "HEBREW MARK LOWER DOT (U+05C5)"
+          "kind": "shape",
+          "special": "qamats qatan shape",
+          "why": [
+            "qamats qatan is drawn exactly like qamats"
+          ]
         },
         {
           "kind": "position",
@@ -34750,6 +34327,18 @@
         },
         {
           "kind": "position",
+          "text": "אׅ",
+          "letter": 1488,
+          "mark": 1477,
+          "sin": false,
+          "why": [
+            "not low enough to clear the vowels below letters (-0.12 em below the lowest vowel; minimum 0.03 em)"
+          ],
+          "letterName": "alef",
+          "letterKey": "alef"
+        },
+        {
+          "kind": "position",
           "text": "בﬞ",
           "letter": 1489,
           "mark": 64286,
@@ -34768,6 +34357,18 @@
           "sin": false,
           "why": [
             "among the vowels above letters, not above them (its bottom is 0.09 em below the top of the highest of holam, rafe and varika in FreeMono)"
+          ],
+          "letterName": "bet",
+          "letterKey": "bet"
+        },
+        {
+          "kind": "position",
+          "text": "בׅ",
+          "letter": 1489,
+          "mark": 1477,
+          "sin": false,
+          "why": [
+            "not low enough to clear the vowels below letters (-0.12 em below the lowest vowel; minimum 0.03 em)"
           ],
           "letterName": "bet",
           "letterKey": "bet"
@@ -34798,6 +34399,18 @@
         },
         {
           "kind": "position",
+          "text": "גׅ",
+          "letter": 1490,
+          "mark": 1477,
+          "sin": false,
+          "why": [
+            "not low enough to clear the vowels below letters (-0.12 em below the lowest vowel; minimum 0.03 em)"
+          ],
+          "letterName": "gimel",
+          "letterKey": "gimel"
+        },
+        {
+          "kind": "position",
           "text": "דﬞ",
           "letter": 1491,
           "mark": 64286,
@@ -34816,6 +34429,18 @@
           "sin": false,
           "why": [
             "among the vowels above letters, not above them (its bottom is 0.09 em below the top of the highest of holam, rafe and varika in FreeMono)"
+          ],
+          "letterName": "dalet",
+          "letterKey": "dalet"
+        },
+        {
+          "kind": "position",
+          "text": "דׅ",
+          "letter": 1491,
+          "mark": 1477,
+          "sin": false,
+          "why": [
+            "not low enough to clear the vowels below letters (-0.12 em below the lowest vowel; minimum 0.03 em)"
           ],
           "letterName": "dalet",
           "letterKey": "dalet"
@@ -34843,6 +34468,30 @@
           ],
           "letterName": "he",
           "letterKey": "he"
+        },
+        {
+          "kind": "position",
+          "text": "הׅ",
+          "letter": 1492,
+          "mark": 1477,
+          "sin": false,
+          "why": [
+            "not low enough to clear the vowels below letters (-0.12 em below the lowest vowel; minimum 0.03 em)"
+          ],
+          "letterName": "he",
+          "letterKey": "he"
+        },
+        {
+          "kind": "position",
+          "text": "וֺ",
+          "letter": 1493,
+          "mark": 1466,
+          "sin": false,
+          "why": [
+            "the holam haser sits 0.01 em left of the vav’s stem; it belongs to the left of the stem, at least 0.05 em, so it isn’t read as a holam male (mitsvot, not mitsot)"
+          ],
+          "letterName": "vav",
+          "letterKey": "vav"
         },
         {
           "kind": "position",
@@ -34876,6 +34525,18 @@
           "sin": false,
           "why": [
             "among the vowels above letters, not above them (its bottom is 0.09 em below the top of the highest of holam, rafe and varika in FreeMono)"
+          ],
+          "letterName": "vav",
+          "letterKey": "vav"
+        },
+        {
+          "kind": "position",
+          "text": "וׅ",
+          "letter": 1493,
+          "mark": 1477,
+          "sin": false,
+          "why": [
+            "not low enough to clear the vowels below letters (-0.12 em below the lowest vowel; minimum 0.03 em)"
           ],
           "letterName": "vav",
           "letterKey": "vav"
@@ -34918,6 +34579,18 @@
         },
         {
           "kind": "position",
+          "text": "זׅ",
+          "letter": 1494,
+          "mark": 1477,
+          "sin": false,
+          "why": [
+            "not low enough to clear the vowels below letters (-0.12 em below the lowest vowel; minimum 0.03 em)"
+          ],
+          "letterName": "zayin",
+          "letterKey": "zayin"
+        },
+        {
+          "kind": "position",
           "text": "חﬞ",
           "letter": 1495,
           "mark": 64286,
@@ -34942,6 +34615,18 @@
         },
         {
           "kind": "position",
+          "text": "חׅ",
+          "letter": 1495,
+          "mark": 1477,
+          "sin": false,
+          "why": [
+            "not low enough to clear the vowels below letters (-0.12 em below the lowest vowel; minimum 0.03 em)"
+          ],
+          "letterName": "ḥet",
+          "letterKey": "ḥet"
+        },
+        {
+          "kind": "position",
           "text": "טﬞ",
           "letter": 1496,
           "mark": 64286,
@@ -34960,6 +34645,18 @@
           "sin": false,
           "why": [
             "among the vowels above letters, not above them (its bottom is 0.09 em below the top of the highest of holam, rafe and varika in FreeMono)"
+          ],
+          "letterName": "tet",
+          "letterKey": "tet"
+        },
+        {
+          "kind": "position",
+          "text": "טׅ",
+          "letter": 1496,
+          "mark": 1477,
+          "sin": false,
+          "why": [
+            "not low enough to clear the vowels below letters (-0.12 em below the lowest vowel; minimum 0.03 em)"
           ],
           "letterName": "tet",
           "letterKey": "tet"
@@ -35014,6 +34711,18 @@
         },
         {
           "kind": "position",
+          "text": "יׅ",
+          "letter": 1497,
+          "mark": 1477,
+          "sin": false,
+          "why": [
+            "not low enough to clear the vowels below letters (-0.12 em below the lowest vowel; minimum 0.03 em)"
+          ],
+          "letterName": "yud",
+          "letterKey": "yud"
+        },
+        {
+          "kind": "position",
           "text": "כﬞ",
           "letter": 1499,
           "mark": 64286,
@@ -35038,6 +34747,18 @@
         },
         {
           "kind": "position",
+          "text": "כׅ",
+          "letter": 1499,
+          "mark": 1477,
+          "sin": false,
+          "why": [
+            "not low enough to clear the vowels below letters (-0.12 em below the lowest vowel; minimum 0.03 em)"
+          ],
+          "letterName": "kaf",
+          "letterKey": "kaf"
+        },
+        {
+          "kind": "position",
           "text": "ךׄ",
           "letter": 1498,
           "mark": 1476,
@@ -35050,12 +34771,36 @@
         },
         {
           "kind": "position",
+          "text": "ךׅ",
+          "letter": 1498,
+          "mark": 1477,
+          "sin": false,
+          "why": [
+            "not low enough to clear the vowels below letters (-0.12 em below the lowest vowel; minimum 0.03 em)"
+          ],
+          "letterName": "khaf sofit",
+          "letterKey": "khaf sofit"
+        },
+        {
+          "kind": "position",
           "text": "לׄ",
           "letter": 1500,
           "mark": 1476,
           "sin": false,
           "why": [
             "among the vowels above letters, not above them (its bottom is 0.09 em below the top of the highest of holam, rafe and varika in FreeMono)"
+          ],
+          "letterName": "lamed",
+          "letterKey": "lamed"
+        },
+        {
+          "kind": "position",
+          "text": "לׅ",
+          "letter": 1500,
+          "mark": 1477,
+          "sin": false,
+          "why": [
+            "not low enough to clear the vowels below letters (-0.12 em below the lowest vowel; minimum 0.03 em)"
           ],
           "letterName": "lamed",
           "letterKey": "lamed"
@@ -35086,12 +34831,36 @@
         },
         {
           "kind": "position",
+          "text": "מׅ",
+          "letter": 1502,
+          "mark": 1477,
+          "sin": false,
+          "why": [
+            "not low enough to clear the vowels below letters (-0.12 em below the lowest vowel; minimum 0.03 em)"
+          ],
+          "letterName": "mem",
+          "letterKey": "mem"
+        },
+        {
+          "kind": "position",
           "text": "םׄ",
           "letter": 1501,
           "mark": 1476,
           "sin": false,
           "why": [
             "among the vowels above letters, not above them (its bottom is 0.09 em below the top of the highest of holam, rafe and varika in FreeMono)"
+          ],
+          "letterName": "mem sofit",
+          "letterKey": "mem sofit"
+        },
+        {
+          "kind": "position",
+          "text": "םׅ",
+          "letter": 1501,
+          "mark": 1477,
+          "sin": false,
+          "why": [
+            "not low enough to clear the vowels below letters (-0.12 em below the lowest vowel; minimum 0.03 em)"
           ],
           "letterName": "mem sofit",
           "letterKey": "mem sofit"
@@ -35122,6 +34891,18 @@
         },
         {
           "kind": "position",
+          "text": "נׅ",
+          "letter": 1504,
+          "mark": 1477,
+          "sin": false,
+          "why": [
+            "not low enough to clear the vowels below letters (-0.12 em below the lowest vowel; minimum 0.03 em)"
+          ],
+          "letterName": "nun",
+          "letterKey": "nun"
+        },
+        {
+          "kind": "position",
           "text": "ןָ",
           "letter": 1503,
           "mark": 1464,
@@ -35140,6 +34921,18 @@
           "sin": false,
           "why": [
             "among the vowels above letters, not above them (its bottom is 0.09 em below the top of the highest of holam, rafe and varika in FreeMono)"
+          ],
+          "letterName": "nun sofit",
+          "letterKey": "nun sofit"
+        },
+        {
+          "kind": "position",
+          "text": "ןׅ",
+          "letter": 1503,
+          "mark": 1477,
+          "sin": false,
+          "why": [
+            "the mark is drawn over the letter and can’t be seen"
           ],
           "letterName": "nun sofit",
           "letterKey": "nun sofit"
@@ -35170,6 +34963,18 @@
         },
         {
           "kind": "position",
+          "text": "סׅ",
+          "letter": 1505,
+          "mark": 1477,
+          "sin": false,
+          "why": [
+            "not low enough to clear the vowels below letters (-0.12 em below the lowest vowel; minimum 0.03 em)"
+          ],
+          "letterName": "samekh",
+          "letterKey": "samekh"
+        },
+        {
+          "kind": "position",
           "text": "עﬞ",
           "letter": 1506,
           "mark": 64286,
@@ -35188,6 +34993,18 @@
           "sin": false,
           "why": [
             "among the vowels above letters, not above them (its bottom is 0.09 em below the top of the highest of holam, rafe and varika in FreeMono)"
+          ],
+          "letterName": "ayin",
+          "letterKey": "ayin"
+        },
+        {
+          "kind": "position",
+          "text": "עׅ",
+          "letter": 1506,
+          "mark": 1477,
+          "sin": false,
+          "why": [
+            "not low enough to clear the vowels below letters (-0.12 em below the lowest vowel; minimum 0.03 em)"
           ],
           "letterName": "ayin",
           "letterKey": "ayin"
@@ -35230,6 +35047,18 @@
         },
         {
           "kind": "position",
+          "text": "פׅ",
+          "letter": 1508,
+          "mark": 1477,
+          "sin": false,
+          "why": [
+            "not low enough to clear the vowels below letters (-0.12 em below the lowest vowel; minimum 0.03 em)"
+          ],
+          "letterName": "pe",
+          "letterKey": "pe"
+        },
+        {
+          "kind": "position",
           "text": "ףּ",
           "letter": 1507,
           "mark": 1468,
@@ -35248,6 +35077,18 @@
           "sin": false,
           "why": [
             "among the vowels above letters, not above them (its bottom is 0.09 em below the top of the highest of holam, rafe and varika in FreeMono)"
+          ],
+          "letterName": "pe sofit",
+          "letterKey": "pe sofit"
+        },
+        {
+          "kind": "position",
+          "text": "ףׅ",
+          "letter": 1507,
+          "mark": 1477,
+          "sin": false,
+          "why": [
+            "not low enough to clear the vowels below letters (-0.12 em below the lowest vowel; minimum 0.03 em)"
           ],
           "letterName": "pe sofit",
           "letterKey": "pe sofit"
@@ -35278,12 +35119,36 @@
         },
         {
           "kind": "position",
+          "text": "צׅ",
+          "letter": 1510,
+          "mark": 1477,
+          "sin": false,
+          "why": [
+            "not low enough to clear the vowels below letters (-0.12 em below the lowest vowel; minimum 0.03 em)"
+          ],
+          "letterName": "tsadi",
+          "letterKey": "tsadi"
+        },
+        {
+          "kind": "position",
           "text": "ץׄ",
           "letter": 1509,
           "mark": 1476,
           "sin": false,
           "why": [
             "among the vowels above letters, not above them (its bottom is 0.09 em below the top of the highest of holam, rafe and varika in FreeMono)"
+          ],
+          "letterName": "tsadi sofit",
+          "letterKey": "tsadi sofit"
+        },
+        {
+          "kind": "position",
+          "text": "ץׅ",
+          "letter": 1509,
+          "mark": 1477,
+          "sin": false,
+          "why": [
+            "the mark is drawn over the letter and can’t be seen"
           ],
           "letterName": "tsadi sofit",
           "letterKey": "tsadi sofit"
@@ -35362,6 +35227,18 @@
         },
         {
           "kind": "position",
+          "text": "קׅ",
+          "letter": 1511,
+          "mark": 1477,
+          "sin": false,
+          "why": [
+            "not low enough to clear the vowels below letters (-0.12 em below the lowest vowel; minimum 0.03 em)"
+          ],
+          "letterName": "qof",
+          "letterKey": "qof"
+        },
+        {
+          "kind": "position",
           "text": "רְ",
           "letter": 1512,
           "mark": 1456,
@@ -35434,6 +35311,18 @@
         },
         {
           "kind": "position",
+          "text": "רׇ",
+          "letter": 1512,
+          "mark": 1479,
+          "sin": false,
+          "why": [
+            "not centered under the stem (off by 0.22 em, limit 0.12 em)"
+          ],
+          "letterName": "resh",
+          "letterKey": "resh"
+        },
+        {
+          "kind": "position",
           "text": "רֻ",
           "letter": 1512,
           "mark": 1467,
@@ -35482,6 +35371,18 @@
         },
         {
           "kind": "position",
+          "text": "רׅ",
+          "letter": 1512,
+          "mark": 1477,
+          "sin": false,
+          "why": [
+            "not low enough to clear the vowels below letters (-0.12 em below the lowest vowel; minimum 0.03 em)"
+          ],
+          "letterName": "resh",
+          "letterKey": "resh"
+        },
+        {
+          "kind": "position",
           "text": "שׁﬞ",
           "letter": 1513,
           "mark": 64286,
@@ -35500,6 +35401,18 @@
           "sin": false,
           "why": [
             "among the vowels above letters, not above them (its bottom is 0.09 em below the top of the highest of holam, rafe and varika in FreeMono)"
+          ],
+          "letterName": "shin",
+          "letterKey": "shin/sin"
+        },
+        {
+          "kind": "position",
+          "text": "שׁׅ",
+          "letter": 1513,
+          "mark": 1477,
+          "sin": false,
+          "why": [
+            "not low enough to clear the vowels below letters (-0.12 em below the lowest vowel; minimum 0.03 em)"
           ],
           "letterName": "shin",
           "letterKey": "shin/sin"
@@ -35530,6 +35443,18 @@
         },
         {
           "kind": "position",
+          "text": "שׂׅ",
+          "letter": 1513,
+          "mark": 1477,
+          "sin": true,
+          "why": [
+            "not low enough to clear the vowels below letters (-0.12 em below the lowest vowel; minimum 0.03 em)"
+          ],
+          "letterName": "sin",
+          "letterKey": "shin/sin"
+        },
+        {
+          "kind": "position",
           "text": "תﬞ",
           "letter": 1514,
           "mark": 64286,
@@ -35551,10 +35476,22 @@
           ],
           "letterName": "tav",
           "letterKey": "tav"
+        },
+        {
+          "kind": "position",
+          "text": "תׅ",
+          "letter": 1514,
+          "mark": 1477,
+          "sin": false,
+          "why": [
+            "not low enough to clear the vowels below letters (-0.12 em below the lowest vowel; minimum 0.03 em)"
+          ],
+          "letterName": "tav",
+          "letterKey": "tav"
         }
       ],
       "font": "FreeMono",
-      "checkedAt": "2026-12-28T05:15:02.332Z",
+      "checkedAt": "2026-12-28T06:33:07.649Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -35933,7 +35870,7 @@
           "sin": false,
           "why": [
             "not low enough to clear the vowels below letters (-0.06 em below the lowest vowel; minimum 0.03 em)",
-            "not centered under the letter (off by 0.14 em, limit 0.12 em)"
+            "not centered under the letter (off by 0.13 em, limit 0.12 em)"
           ],
           "letterName": "dalet",
           "letterKey": "dalet"
@@ -36300,7 +36237,7 @@
         }
       ],
       "font": "Cousine",
-      "checkedAt": "2026-12-28T05:15:07.245Z",
+      "checkedAt": "2026-12-28T06:33:12.839Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -37337,7 +37274,7 @@
         }
       ],
       "font": "OpenSansHebrew",
-      "checkedAt": "2026-12-28T05:15:11.160Z",
+      "checkedAt": "2026-12-28T06:33:16.851Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -38475,7 +38412,7 @@
         }
       ],
       "font": "AharoniCLM",
-      "checkedAt": "2026-12-28T05:15:16.243Z",
+      "checkedAt": "2026-12-28T06:33:21.121Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -39690,7 +39627,7 @@
         }
       ],
       "font": "DavidCLM",
-      "checkedAt": "2026-12-28T05:15:24.379Z",
+      "checkedAt": "2026-12-28T06:33:28.390Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -40847,7 +40784,7 @@
         }
       ],
       "font": "DavidLibre",
-      "checkedAt": "2026-12-28T05:15:28.831Z",
+      "checkedAt": "2026-12-28T06:33:32.756Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -41546,7 +41483,7 @@
         }
       ],
       "font": "Arimo",
-      "checkedAt": "2026-12-28T05:15:33.599Z",
+      "checkedAt": "2026-12-28T06:33:37.583Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -42516,33 +42453,29 @@
         }
       ],
       "font": "Heebo",
-      "checkedAt": "2026-12-28T05:58:46.105Z",
+      "checkedAt": "2026-12-28T06:33:41.582Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
     },
     "VarelaRound": {
       "counts": {
-        "missing": 246,
-        "position": 3,
+        "missing": 220,
+        "position": 2,
         "uncheckedUnicode18": 0,
         "uncheckedShape": 0,
         "ownPrecomposed": 0
       },
       "summary": [
         "nun sofit w/ qamats",
-        "shin/sin w/ ḥolam"
+        "vav w/ ḥolam ḥaser for vav",
+        "qamats qatan shape"
       ],
       "findings": [
         {
           "kind": "missing",
           "text": "א׈",
           "why": "HEBREW POINT SHEVA NA MUDGASH (U+05C8)"
-        },
-        {
-          "kind": "missing",
-          "text": "אׇ",
-          "why": "HEBREW POINT QAMATS QATAN (U+05C7)"
         },
         {
           "kind": "missing",
@@ -42563,16 +42496,6 @@
           "kind": "missing",
           "text": "אﬞ",
           "why": "HEBREW POINT JUDEO-SPANISH VARIKA (U+FB1E)"
-        },
-        {
-          "kind": "missing",
-          "text": "אַ",
-          "why": "HEBREW LETTER ALEF WITH PATAH (U+FB2E)"
-        },
-        {
-          "kind": "missing",
-          "text": "אָ",
-          "why": "HEBREW LETTER ALEF WITH QAMATS (U+FB2F)"
         },
         {
           "kind": "missing",
@@ -42603,11 +42526,6 @@
           "kind": "missing",
           "text": "ב׈",
           "why": "HEBREW POINT SHEVA NA MUDGASH (U+05C8)"
-        },
-        {
-          "kind": "missing",
-          "text": "בׇ",
-          "why": "HEBREW POINT QAMATS QATAN (U+05C7)"
         },
         {
           "kind": "missing",
@@ -42651,11 +42569,6 @@
         },
         {
           "kind": "missing",
-          "text": "גׇ",
-          "why": "HEBREW POINT QAMATS QATAN (U+05C7)"
-        },
-        {
-          "kind": "missing",
           "text": "ג׉",
           "why": "HEBREW POINT DAGESH HAZAQ MUDGASH (U+05C9)"
         },
@@ -42693,11 +42606,6 @@
           "kind": "missing",
           "text": "ד׈",
           "why": "HEBREW POINT SHEVA NA MUDGASH (U+05C8)"
-        },
-        {
-          "kind": "missing",
-          "text": "דׇ",
-          "why": "HEBREW POINT QAMATS QATAN (U+05C7)"
         },
         {
           "kind": "missing",
@@ -42746,11 +42654,6 @@
         },
         {
           "kind": "missing",
-          "text": "הׇ",
-          "why": "HEBREW POINT QAMATS QATAN (U+05C7)"
-        },
-        {
-          "kind": "missing",
           "text": "ה׉",
           "why": "HEBREW POINT DAGESH HAZAQ MUDGASH (U+05C9)"
         },
@@ -42793,16 +42696,6 @@
           "kind": "missing",
           "text": "ו׈",
           "why": "HEBREW POINT SHEVA NA MUDGASH (U+05C8)"
-        },
-        {
-          "kind": "missing",
-          "text": "וׇ",
-          "why": "HEBREW POINT QAMATS QATAN (U+05C7)"
-        },
-        {
-          "kind": "missing",
-          "text": "וֺ",
-          "why": "HEBREW POINT HOLAM HASER FOR VAV (U+05BA)"
         },
         {
           "kind": "missing",
@@ -42856,11 +42749,6 @@
         },
         {
           "kind": "missing",
-          "text": "זׇ",
-          "why": "HEBREW POINT QAMATS QATAN (U+05C7)"
-        },
-        {
-          "kind": "missing",
           "text": "ז׉",
           "why": "HEBREW POINT DAGESH HAZAQ MUDGASH (U+05C9)"
         },
@@ -42898,11 +42786,6 @@
           "kind": "missing",
           "text": "ח׈",
           "why": "HEBREW POINT SHEVA NA MUDGASH (U+05C8)"
-        },
-        {
-          "kind": "missing",
-          "text": "חׇ",
-          "why": "HEBREW POINT QAMATS QATAN (U+05C7)"
         },
         {
           "kind": "missing",
@@ -42946,11 +42829,6 @@
         },
         {
           "kind": "missing",
-          "text": "טׇ",
-          "why": "HEBREW POINT QAMATS QATAN (U+05C7)"
-        },
-        {
-          "kind": "missing",
           "text": "ט׉",
           "why": "HEBREW POINT DAGESH HAZAQ MUDGASH (U+05C9)"
         },
@@ -42988,11 +42866,6 @@
           "kind": "missing",
           "text": "י׈",
           "why": "HEBREW POINT SHEVA NA MUDGASH (U+05C8)"
-        },
-        {
-          "kind": "missing",
-          "text": "יׇ",
-          "why": "HEBREW POINT QAMATS QATAN (U+05C7)"
         },
         {
           "kind": "missing",
@@ -43053,11 +42926,6 @@
           "kind": "missing",
           "text": "כ׈",
           "why": "HEBREW POINT SHEVA NA MUDGASH (U+05C8)"
-        },
-        {
-          "kind": "missing",
-          "text": "כׇּ",
-          "why": "HEBREW POINT QAMATS QATAN (U+05C7)"
         },
         {
           "kind": "missing",
@@ -43131,11 +42999,6 @@
         },
         {
           "kind": "missing",
-          "text": "לׇ",
-          "why": "HEBREW POINT QAMATS QATAN (U+05C7)"
-        },
-        {
-          "kind": "missing",
           "text": "ל׉",
           "why": "HEBREW POINT DAGESH HAZAQ MUDGASH (U+05C9)"
         },
@@ -43178,11 +43041,6 @@
           "kind": "missing",
           "text": "מ׈",
           "why": "HEBREW POINT SHEVA NA MUDGASH (U+05C8)"
-        },
-        {
-          "kind": "missing",
-          "text": "מׇ",
-          "why": "HEBREW POINT QAMATS QATAN (U+05C7)"
         },
         {
           "kind": "missing",
@@ -43246,11 +43104,6 @@
         },
         {
           "kind": "missing",
-          "text": "נׇ",
-          "why": "HEBREW POINT QAMATS QATAN (U+05C7)"
-        },
-        {
-          "kind": "missing",
           "text": "נ׉",
           "why": "HEBREW POINT DAGESH HAZAQ MUDGASH (U+05C9)"
         },
@@ -43311,11 +43164,6 @@
         },
         {
           "kind": "missing",
-          "text": "סׇ",
-          "why": "HEBREW POINT QAMATS QATAN (U+05C7)"
-        },
-        {
-          "kind": "missing",
           "text": "ס׉",
           "why": "HEBREW POINT DAGESH HAZAQ MUDGASH (U+05C9)"
         },
@@ -43353,11 +43201,6 @@
           "kind": "missing",
           "text": "ע׈",
           "why": "HEBREW POINT SHEVA NA MUDGASH (U+05C8)"
-        },
-        {
-          "kind": "missing",
-          "text": "עׇ",
-          "why": "HEBREW POINT QAMATS QATAN (U+05C7)"
         },
         {
           "kind": "missing",
@@ -43403,11 +43246,6 @@
           "kind": "missing",
           "text": "פ׈",
           "why": "HEBREW POINT SHEVA NA MUDGASH (U+05C8)"
-        },
-        {
-          "kind": "missing",
-          "text": "פׇ",
-          "why": "HEBREW POINT QAMATS QATAN (U+05C7)"
         },
         {
           "kind": "missing",
@@ -43476,11 +43314,6 @@
         },
         {
           "kind": "missing",
-          "text": "צׇ",
-          "why": "HEBREW POINT QAMATS QATAN (U+05C7)"
-        },
-        {
-          "kind": "missing",
           "text": "צ׉",
           "why": "HEBREW POINT DAGESH HAZAQ MUDGASH (U+05C9)"
         },
@@ -43536,11 +43369,6 @@
         },
         {
           "kind": "missing",
-          "text": "קׇ",
-          "why": "HEBREW POINT QAMATS QATAN (U+05C7)"
-        },
-        {
-          "kind": "missing",
           "text": "ק׉",
           "why": "HEBREW POINT DAGESH HAZAQ MUDGASH (U+05C9)"
         },
@@ -43578,11 +43406,6 @@
           "kind": "missing",
           "text": "ר׈",
           "why": "HEBREW POINT SHEVA NA MUDGASH (U+05C8)"
-        },
-        {
-          "kind": "missing",
-          "text": "רׇ",
-          "why": "HEBREW POINT QAMATS QATAN (U+05C7)"
         },
         {
           "kind": "missing",
@@ -43631,11 +43454,6 @@
         },
         {
           "kind": "missing",
-          "text": "שׇׁ",
-          "why": "HEBREW POINT QAMATS QATAN (U+05C7)"
-        },
-        {
-          "kind": "missing",
           "text": "שׁ׉",
           "why": "HEBREW POINT DAGESH HAZAQ MUDGASH (U+05C9)"
         },
@@ -43673,11 +43491,6 @@
           "kind": "missing",
           "text": "שׂ׈",
           "why": "HEBREW POINT SHEVA NA MUDGASH (U+05C8)"
-        },
-        {
-          "kind": "missing",
-          "text": "שׇׂ",
-          "why": "HEBREW POINT QAMATS QATAN (U+05C7)"
         },
         {
           "kind": "missing",
@@ -43721,11 +43534,6 @@
         },
         {
           "kind": "missing",
-          "text": "תׇ",
-          "why": "HEBREW POINT QAMATS QATAN (U+05C7)"
-        },
-        {
-          "kind": "missing",
           "text": "ת׉",
           "why": "HEBREW POINT DAGESH HAZAQ MUDGASH (U+05C9)"
         },
@@ -43765,6 +43573,25 @@
           "why": "HEBREW MARK LOWER DOT (U+05C5)"
         },
         {
+          "kind": "shape",
+          "special": "qamats qatan shape",
+          "why": [
+            "qamats qatan’s stem is no longer than qamats’s (0.12 em tall; qamats 0.17 em)"
+          ]
+        },
+        {
+          "kind": "position",
+          "text": "וֺ",
+          "letter": 1493,
+          "mark": 1466,
+          "sin": false,
+          "why": [
+            "the holam haser sits 0.00 em left of the vav’s stem; it belongs to the left of the stem, at least 0.05 em, so it isn’t read as a holam male (mitsvot, not mitsot)"
+          ],
+          "letterName": "vav",
+          "letterKey": "vav"
+        },
+        {
           "kind": "position",
           "text": "ןָ",
           "letter": 1503,
@@ -43775,34 +43602,10 @@
           ],
           "letterName": "nun sofit",
           "letterKey": "nun sofit"
-        },
-        {
-          "kind": "position",
-          "text": "שֹׁ",
-          "letter": 1513,
-          "mark": 1465,
-          "sin": false,
-          "why": [
-            "the mark is drawn over the letter and can’t be seen"
-          ],
-          "letterName": "shin",
-          "letterKey": "shin/sin"
-        },
-        {
-          "kind": "position",
-          "text": "שֹׂ",
-          "letter": 1513,
-          "mark": 1465,
-          "sin": true,
-          "why": [
-            "the mark is drawn over the letter and can’t be seen"
-          ],
-          "letterName": "sin",
-          "letterKey": "shin/sin"
         }
       ],
       "font": "VarelaRound",
-      "checkedAt": "2026-12-28T05:15:40.817Z",
+      "checkedAt": "2026-12-28T06:33:45.199Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -45023,7 +44826,7 @@
         }
       ],
       "font": "MiriamCLM",
-      "checkedAt": "2026-12-28T05:15:45.392Z",
+      "checkedAt": "2026-12-28T06:33:49.610Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -46227,7 +46030,7 @@
         }
       ],
       "font": "MiriamLibre",
-      "checkedAt": "2026-12-28T05:15:49.515Z",
+      "checkedAt": "2026-12-28T06:33:53.346Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -47236,7 +47039,7 @@
           "kind": "shape",
           "special": "qamats qatan shape",
           "why": [
-            "qamats qatan’s stem is no longer than qamats’s (0.14 em tall; qamats 0.14 em)"
+            "qamats qatan’s stem is no longer than qamats’s (0.13 em tall; qamats 0.13 em)"
           ]
         },
         {
@@ -47277,7 +47080,7 @@
         }
       ],
       "font": "Assistant",
-      "checkedAt": "2026-12-28T05:15:52.822Z",
+      "checkedAt": "2026-12-28T06:33:56.808Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -48647,7 +48450,7 @@
         }
       ],
       "font": "IBMPlexSansHebrew",
-      "checkedAt": "2026-12-28T05:15:56.907Z",
+      "checkedAt": "2026-12-28T06:34:00.229Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -49328,7 +49131,7 @@
         }
       ],
       "font": "SimpleCLM",
-      "checkedAt": "2026-12-28T05:16:04.606Z",
+      "checkedAt": "2026-12-28T06:34:07.012Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -50480,7 +50283,7 @@
         }
       ],
       "font": "Alef",
-      "checkedAt": "2026-12-28T05:16:08.108Z",
+      "checkedAt": "2026-12-28T06:34:10.661Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -51637,7 +51440,7 @@
         }
       ],
       "font": "Bellefair",
-      "checkedAt": "2026-12-28T05:16:11.812Z",
+      "checkedAt": "2026-12-28T06:34:13.995Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -52814,7 +52617,7 @@
         }
       ],
       "font": "Carmela",
-      "checkedAt": "2026-12-28T05:16:15.451Z",
+      "checkedAt": "2026-12-28T06:34:17.967Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -53876,14 +53679,14 @@
         }
       ],
       "font": "DejaVuSans",
-      "checkedAt": "2026-12-28T05:16:22.912Z",
+      "checkedAt": "2026-12-28T06:34:26.349Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
     },
     "Rubik": {
       "counts": {
-        "missing": 242,
+        "missing": 219,
         "position": 2,
         "uncheckedUnicode18": 0,
         "uncheckedShape": 0,
@@ -53891,18 +53694,14 @@
       },
       "summary": [
         "nun sofit w/ qamats",
-        "vav w/ ḥolam ḥaser for vav"
+        "vav w/ ḥolam ḥaser for vav",
+        "qamats qatan shape"
       ],
       "findings": [
         {
           "kind": "missing",
           "text": "א׈",
           "why": "HEBREW POINT SHEVA NA MUDGASH (U+05C8)"
-        },
-        {
-          "kind": "missing",
-          "text": "אׇ",
-          "why": "HEBREW POINT QAMATS QATAN (U+05C7)"
         },
         {
           "kind": "missing",
@@ -53956,11 +53755,6 @@
         },
         {
           "kind": "missing",
-          "text": "בׇ",
-          "why": "HEBREW POINT QAMATS QATAN (U+05C7)"
-        },
-        {
-          "kind": "missing",
           "text": "ב׉",
           "why": "HEBREW POINT DAGESH HAZAQ MUDGASH (U+05C9)"
         },
@@ -54001,11 +53795,6 @@
         },
         {
           "kind": "missing",
-          "text": "גׇ",
-          "why": "HEBREW POINT QAMATS QATAN (U+05C7)"
-        },
-        {
-          "kind": "missing",
           "text": "ג׉",
           "why": "HEBREW POINT DAGESH HAZAQ MUDGASH (U+05C9)"
         },
@@ -54043,11 +53832,6 @@
           "kind": "missing",
           "text": "ד׈",
           "why": "HEBREW POINT SHEVA NA MUDGASH (U+05C8)"
-        },
-        {
-          "kind": "missing",
-          "text": "דׇ",
-          "why": "HEBREW POINT QAMATS QATAN (U+05C7)"
         },
         {
           "kind": "missing",
@@ -54096,11 +53880,6 @@
         },
         {
           "kind": "missing",
-          "text": "הׇ",
-          "why": "HEBREW POINT QAMATS QATAN (U+05C7)"
-        },
-        {
-          "kind": "missing",
           "text": "ה׉",
           "why": "HEBREW POINT DAGESH HAZAQ MUDGASH (U+05C9)"
         },
@@ -54143,11 +53922,6 @@
           "kind": "missing",
           "text": "ו׈",
           "why": "HEBREW POINT SHEVA NA MUDGASH (U+05C8)"
-        },
-        {
-          "kind": "missing",
-          "text": "וׇ",
-          "why": "HEBREW POINT QAMATS QATAN (U+05C7)"
         },
         {
           "kind": "missing",
@@ -54201,11 +53975,6 @@
         },
         {
           "kind": "missing",
-          "text": "זׇ",
-          "why": "HEBREW POINT QAMATS QATAN (U+05C7)"
-        },
-        {
-          "kind": "missing",
           "text": "ז׉",
           "why": "HEBREW POINT DAGESH HAZAQ MUDGASH (U+05C9)"
         },
@@ -54243,11 +54012,6 @@
           "kind": "missing",
           "text": "ח׈",
           "why": "HEBREW POINT SHEVA NA MUDGASH (U+05C8)"
-        },
-        {
-          "kind": "missing",
-          "text": "חׇ",
-          "why": "HEBREW POINT QAMATS QATAN (U+05C7)"
         },
         {
           "kind": "missing",
@@ -54291,11 +54055,6 @@
         },
         {
           "kind": "missing",
-          "text": "טׇ",
-          "why": "HEBREW POINT QAMATS QATAN (U+05C7)"
-        },
-        {
-          "kind": "missing",
           "text": "ט׉",
           "why": "HEBREW POINT DAGESH HAZAQ MUDGASH (U+05C9)"
         },
@@ -54333,11 +54092,6 @@
           "kind": "missing",
           "text": "י׈",
           "why": "HEBREW POINT SHEVA NA MUDGASH (U+05C8)"
-        },
-        {
-          "kind": "missing",
-          "text": "יׇ",
-          "why": "HEBREW POINT QAMATS QATAN (U+05C7)"
         },
         {
           "kind": "missing",
@@ -54393,11 +54147,6 @@
           "kind": "missing",
           "text": "כ׈",
           "why": "HEBREW POINT SHEVA NA MUDGASH (U+05C8)"
-        },
-        {
-          "kind": "missing",
-          "text": "כׇּ",
-          "why": "HEBREW POINT QAMATS QATAN (U+05C7)"
         },
         {
           "kind": "missing",
@@ -54471,11 +54220,6 @@
         },
         {
           "kind": "missing",
-          "text": "לׇ",
-          "why": "HEBREW POINT QAMATS QATAN (U+05C7)"
-        },
-        {
-          "kind": "missing",
           "text": "ל׉",
           "why": "HEBREW POINT DAGESH HAZAQ MUDGASH (U+05C9)"
         },
@@ -54518,11 +54262,6 @@
           "kind": "missing",
           "text": "מ׈",
           "why": "HEBREW POINT SHEVA NA MUDGASH (U+05C8)"
-        },
-        {
-          "kind": "missing",
-          "text": "מׇ",
-          "why": "HEBREW POINT QAMATS QATAN (U+05C7)"
         },
         {
           "kind": "missing",
@@ -54586,11 +54325,6 @@
         },
         {
           "kind": "missing",
-          "text": "נׇ",
-          "why": "HEBREW POINT QAMATS QATAN (U+05C7)"
-        },
-        {
-          "kind": "missing",
           "text": "נ׉",
           "why": "HEBREW POINT DAGESH HAZAQ MUDGASH (U+05C9)"
         },
@@ -54651,11 +54385,6 @@
         },
         {
           "kind": "missing",
-          "text": "סׇ",
-          "why": "HEBREW POINT QAMATS QATAN (U+05C7)"
-        },
-        {
-          "kind": "missing",
           "text": "ס׉",
           "why": "HEBREW POINT DAGESH HAZAQ MUDGASH (U+05C9)"
         },
@@ -54693,11 +54422,6 @@
           "kind": "missing",
           "text": "ע׈",
           "why": "HEBREW POINT SHEVA NA MUDGASH (U+05C8)"
-        },
-        {
-          "kind": "missing",
-          "text": "עׇ",
-          "why": "HEBREW POINT QAMATS QATAN (U+05C7)"
         },
         {
           "kind": "missing",
@@ -54743,11 +54467,6 @@
           "kind": "missing",
           "text": "פ׈",
           "why": "HEBREW POINT SHEVA NA MUDGASH (U+05C8)"
-        },
-        {
-          "kind": "missing",
-          "text": "פׇ",
-          "why": "HEBREW POINT QAMATS QATAN (U+05C7)"
         },
         {
           "kind": "missing",
@@ -54816,11 +54535,6 @@
         },
         {
           "kind": "missing",
-          "text": "צׇ",
-          "why": "HEBREW POINT QAMATS QATAN (U+05C7)"
-        },
-        {
-          "kind": "missing",
           "text": "צ׉",
           "why": "HEBREW POINT DAGESH HAZAQ MUDGASH (U+05C9)"
         },
@@ -54876,11 +54590,6 @@
         },
         {
           "kind": "missing",
-          "text": "קׇ",
-          "why": "HEBREW POINT QAMATS QATAN (U+05C7)"
-        },
-        {
-          "kind": "missing",
           "text": "ק׉",
           "why": "HEBREW POINT DAGESH HAZAQ MUDGASH (U+05C9)"
         },
@@ -54918,11 +54627,6 @@
           "kind": "missing",
           "text": "ר׈",
           "why": "HEBREW POINT SHEVA NA MUDGASH (U+05C8)"
-        },
-        {
-          "kind": "missing",
-          "text": "רׇ",
-          "why": "HEBREW POINT QAMATS QATAN (U+05C7)"
         },
         {
           "kind": "missing",
@@ -54971,11 +54675,6 @@
         },
         {
           "kind": "missing",
-          "text": "שׇׁ",
-          "why": "HEBREW POINT QAMATS QATAN (U+05C7)"
-        },
-        {
-          "kind": "missing",
           "text": "שׁ׉",
           "why": "HEBREW POINT DAGESH HAZAQ MUDGASH (U+05C9)"
         },
@@ -55013,11 +54712,6 @@
           "kind": "missing",
           "text": "שׂ׈",
           "why": "HEBREW POINT SHEVA NA MUDGASH (U+05C8)"
-        },
-        {
-          "kind": "missing",
-          "text": "שׇׂ",
-          "why": "HEBREW POINT QAMATS QATAN (U+05C7)"
         },
         {
           "kind": "missing",
@@ -55061,11 +54755,6 @@
         },
         {
           "kind": "missing",
-          "text": "תׇ",
-          "why": "HEBREW POINT QAMATS QATAN (U+05C7)"
-        },
-        {
-          "kind": "missing",
           "text": "ת׉",
           "why": "HEBREW POINT DAGESH HAZAQ MUDGASH (U+05C9)"
         },
@@ -55105,6 +54794,13 @@
           "why": "HEBREW MARK LOWER DOT (U+05C5)"
         },
         {
+          "kind": "shape",
+          "special": "qamats qatan shape",
+          "why": [
+            "qamats qatan is drawn exactly like qamats"
+          ]
+        },
+        {
           "kind": "position",
           "text": "וֺ",
           "letter": 1493,
@@ -55130,7 +54826,7 @@
         }
       ],
       "font": "Rubik",
-      "checkedAt": "2026-12-28T05:16:26.576Z",
+      "checkedAt": "2026-12-28T06:34:30.355Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -56730,7 +56426,7 @@
         }
       ],
       "font": "FreeSans",
-      "checkedAt": "2026-12-28T05:16:30.732Z",
+      "checkedAt": "2026-12-28T06:34:34.673Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -57429,7 +57125,7 @@
         }
       ],
       "font": "LiberationSans",
-      "checkedAt": "2026-12-28T05:16:34.660Z",
+      "checkedAt": "2026-12-28T06:34:39.521Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -59886,7 +59582,7 @@
         }
       ],
       "font": "PtilWide",
-      "checkedAt": "2026-12-28T05:16:39.755Z",
+      "checkedAt": "2026-12-28T06:34:44.720Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -61514,7 +61210,7 @@
         }
       ],
       "font": "PtilNarrow",
-      "checkedAt": "2026-12-28T05:16:45.623Z",
+      "checkedAt": "2026-12-28T06:34:50.801Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -61522,12 +61218,13 @@
     "AmaticSC": {
       "counts": {
         "missing": 197,
-        "position": 3,
+        "position": 4,
         "uncheckedUnicode18": 0,
         "uncheckedShape": 0,
         "ownPrecomposed": 0
       },
       "summary": [
+        "mem sofit w/ ḥiriq",
         "nun sofit w/ qamats",
         "vav w/ ḥolam",
         "sin w/ ḥolam",
@@ -62540,6 +62237,18 @@
         },
         {
           "kind": "position",
+          "text": "םִ",
+          "letter": 1501,
+          "mark": 1460,
+          "sin": false,
+          "why": [
+            "the mark touches the letter (1 of its 1 piece joins the letter’s ink)"
+          ],
+          "letterName": "mem sofit",
+          "letterKey": "mem sofit"
+        },
+        {
+          "kind": "position",
           "text": "ןָ",
           "letter": 1503,
           "mark": 1464,
@@ -62564,7 +62273,7 @@
         }
       ],
       "font": "AmaticSC",
-      "checkedAt": "2026-12-28T05:16:49.326Z",
+      "checkedAt": "2026-12-28T06:34:54.210Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -63627,7 +63336,7 @@
         }
       ],
       "font": "AmaticaSC",
-      "checkedAt": "2026-12-28T05:16:52.604Z",
+      "checkedAt": "2026-12-28T06:34:57.709Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -64977,7 +64686,7 @@
         }
       ],
       "font": "Shuneet_Classic_v2",
-      "checkedAt": "2026-12-28T05:16:57.156Z",
+      "checkedAt": "2026-12-28T06:35:02.534Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -66326,7 +66035,7 @@
         }
       ],
       "font": "Shuneet_Square_v2",
-      "checkedAt": "2026-12-28T05:17:01.579Z",
+      "checkedAt": "2026-12-28T06:35:07.224Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -67530,7 +67239,7 @@
         }
       ],
       "font": "SecularOne",
-      "checkedAt": "2026-12-28T05:17:04.842Z",
+      "checkedAt": "2026-12-28T06:35:11.599Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -68773,7 +68482,7 @@
         }
       ],
       "font": "SuezOne",
-      "checkedAt": "2026-12-28T05:17:08.854Z",
+      "checkedAt": "2026-12-28T06:35:15.192Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -70277,7 +69986,7 @@
         }
       ],
       "font": "Reuben",
-      "checkedAt": "2026-12-28T05:17:13.365Z",
+      "checkedAt": "2026-12-28T06:35:18.773Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -71366,7 +71075,7 @@
         }
       ],
       "font": "Hatkafa",
-      "checkedAt": "2026-12-28T05:17:17.735Z",
+      "checkedAt": "2026-12-28T06:35:23.182Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -72772,7 +72481,7 @@
         }
       ],
       "font": "Noot",
-      "checkedAt": "2026-12-28T05:17:22.665Z",
+      "checkedAt": "2026-12-28T06:35:27.669Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -73827,7 +73536,7 @@
         }
       ],
       "font": "FredokaOne",
-      "checkedAt": "2026-12-28T05:17:26.499Z",
+      "checkedAt": "2026-12-28T06:35:32.315Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -75863,7 +75572,7 @@
         }
       ],
       "font": "DorianCLM",
-      "checkedAt": "2026-12-28T05:17:30.992Z",
+      "checkedAt": "2026-12-28T06:35:36.570Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -76957,7 +76666,7 @@
         }
       ],
       "font": "MakabiYG",
-      "checkedAt": "2026-12-28T05:17:35.001Z",
+      "checkedAt": "2026-12-28T06:35:40.872Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -77663,7 +77372,7 @@
         }
       ],
       "font": "MekorotRashi",
-      "checkedAt": "2026-12-28T05:17:39.789Z",
+      "checkedAt": "2026-12-28T06:35:45.909Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -78827,7 +78536,7 @@
         }
       ],
       "font": "BenOrRashi",
-      "checkedAt": "2026-12-28T05:17:45.035Z",
+      "checkedAt": "2026-12-28T06:35:51.272Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -81560,15 +81269,15 @@
         }
       ],
       "font": "DorianCLM-Italic",
-      "checkedAt": "2026-12-28T05:17:51.600Z",
+      "checkedAt": "2026-12-28T06:35:56.380Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
     },
     "GveretLevinAlefAlefAlef": {
       "counts": {
-        "missing": 197,
-        "position": 68,
+        "missing": 167,
+        "position": 89,
         "uncheckedUnicode18": 0,
         "uncheckedShape": 0,
         "ownPrecomposed": 0
@@ -81591,10 +81300,10 @@
         "vav w/ ḥolam ḥaser for vav",
         "nun w/ qubutz",
         "tav w/ qubutz",
-        "yud w/ dagesh",
         "ayin w/ dagesh",
-        "tav w/ dagesh",
         "rafé",
+        "varika",
+        "Yiddish yud yud w/ pataḥ",
         "qamats qatan shape"
       ],
       "findings": [
@@ -81612,16 +81321,6 @@
           "kind": "missing",
           "text": "אֽ",
           "why": "HEBREW POINT METEG (U+05BD)"
-        },
-        {
-          "kind": "missing",
-          "text": "אﬞ",
-          "why": "HEBREW POINT JUDEO-SPANISH VARIKA (U+FB1E)"
-        },
-        {
-          "kind": "missing",
-          "text": "ﭏ",
-          "why": "HEBREW LIGATURE ALEF LAMED (U+FB4F)"
         },
         {
           "kind": "missing",
@@ -81660,11 +81359,6 @@
         },
         {
           "kind": "missing",
-          "text": "בﬞ",
-          "why": "HEBREW POINT JUDEO-SPANISH VARIKA (U+FB1E)"
-        },
-        {
-          "kind": "missing",
           "text": "ב֯",
           "why": "HEBREW MARK MASORA CIRCLE (U+05AF)"
         },
@@ -81695,11 +81389,6 @@
         },
         {
           "kind": "missing",
-          "text": "גﬞ",
-          "why": "HEBREW POINT JUDEO-SPANISH VARIKA (U+FB1E)"
-        },
-        {
-          "kind": "missing",
           "text": "ג֯",
           "why": "HEBREW MARK MASORA CIRCLE (U+05AF)"
         },
@@ -81727,11 +81416,6 @@
           "kind": "missing",
           "text": "דֽ",
           "why": "HEBREW POINT METEG (U+05BD)"
-        },
-        {
-          "kind": "missing",
-          "text": "דﬞ",
-          "why": "HEBREW POINT JUDEO-SPANISH VARIKA (U+FB1E)"
         },
         {
           "kind": "missing",
@@ -81770,11 +81454,6 @@
         },
         {
           "kind": "missing",
-          "text": "הﬞ",
-          "why": "HEBREW POINT JUDEO-SPANISH VARIKA (U+FB1E)"
-        },
-        {
-          "kind": "missing",
           "text": "ﬣ",
           "why": "HEBREW LETTER WIDE HE (U+FB23)"
         },
@@ -81810,21 +81489,6 @@
         },
         {
           "kind": "missing",
-          "text": "וﬞ",
-          "why": "HEBREW POINT JUDEO-SPANISH VARIKA (U+FB1E)"
-        },
-        {
-          "kind": "missing",
-          "text": "װ",
-          "why": "HEBREW LIGATURE YIDDISH DOUBLE VAV (U+05F0)"
-        },
-        {
-          "kind": "missing",
-          "text": "ױ",
-          "why": "HEBREW LIGATURE YIDDISH VAV YOD (U+05F1)"
-        },
-        {
-          "kind": "missing",
           "text": "ו֯",
           "why": "HEBREW MARK MASORA CIRCLE (U+05AF)"
         },
@@ -81852,11 +81516,6 @@
           "kind": "missing",
           "text": "זֽ",
           "why": "HEBREW POINT METEG (U+05BD)"
-        },
-        {
-          "kind": "missing",
-          "text": "זﬞ",
-          "why": "HEBREW POINT JUDEO-SPANISH VARIKA (U+FB1E)"
         },
         {
           "kind": "missing",
@@ -81890,11 +81549,6 @@
         },
         {
           "kind": "missing",
-          "text": "חﬞ",
-          "why": "HEBREW POINT JUDEO-SPANISH VARIKA (U+FB1E)"
-        },
-        {
-          "kind": "missing",
           "text": "ח֯",
           "why": "HEBREW MARK MASORA CIRCLE (U+05AF)"
         },
@@ -81922,11 +81576,6 @@
           "kind": "missing",
           "text": "טֽ",
           "why": "HEBREW POINT METEG (U+05BD)"
-        },
-        {
-          "kind": "missing",
-          "text": "טﬞ",
-          "why": "HEBREW POINT JUDEO-SPANISH VARIKA (U+FB1E)"
         },
         {
           "kind": "missing",
@@ -81959,24 +81608,13 @@
           "why": "HEBREW POINT METEG (U+05BD)"
         },
         {
-          "kind": "missing",
-          "text": "יﬞ",
-          "why": "HEBREW POINT JUDEO-SPANISH VARIKA (U+FB1E)"
-        },
-        {
-          "kind": "missing",
-          "text": "יִ",
-          "why": "HEBREW LETTER YOD WITH HIRIQ (U+FB1D)"
-        },
-        {
-          "kind": "missing",
+          "kind": "position",
           "text": "ײַ",
-          "why": "HEBREW LIGATURE YIDDISH YOD YOD PATAH (U+FB1F)"
-        },
-        {
-          "kind": "missing",
-          "text": "ײ",
-          "why": "HEBREW LIGATURE YIDDISH DOUBLE YOD (U+05F2)"
+          "special": "Yiddish yud yud w/ pataḥ",
+          "why": [
+            "the patah is 0.09 em left of center under the two yods",
+            "the patah is too short to reach from the leg of one yod to the leg of the other (0.21 em wide; the legs are 0.20 em apart)"
+          ]
         },
         {
           "kind": "missing",
@@ -82012,11 +81650,6 @@
           "kind": "missing",
           "text": "כֽ",
           "why": "HEBREW POINT METEG (U+05BD)"
-        },
-        {
-          "kind": "missing",
-          "text": "כﬞ",
-          "why": "HEBREW POINT JUDEO-SPANISH VARIKA (U+FB1E)"
         },
         {
           "kind": "missing",
@@ -82080,11 +81713,6 @@
         },
         {
           "kind": "missing",
-          "text": "לﬞ",
-          "why": "HEBREW POINT JUDEO-SPANISH VARIKA (U+FB1E)"
-        },
-        {
-          "kind": "missing",
           "text": "ﬥ",
           "why": "HEBREW LETTER WIDE LAMED (U+FB25)"
         },
@@ -82117,11 +81745,6 @@
           "kind": "missing",
           "text": "מֽ",
           "why": "HEBREW POINT METEG (U+05BD)"
-        },
-        {
-          "kind": "missing",
-          "text": "מﬞ",
-          "why": "HEBREW POINT JUDEO-SPANISH VARIKA (U+FB1E)"
         },
         {
           "kind": "missing",
@@ -82175,16 +81798,6 @@
         },
         {
           "kind": "missing",
-          "text": "נﬞ",
-          "why": "HEBREW POINT JUDEO-SPANISH VARIKA (U+FB1E)"
-        },
-        {
-          "kind": "missing",
-          "text": "׆",
-          "why": "HEBREW PUNCTUATION NUN HAFUKHA (U+05C6)"
-        },
-        {
-          "kind": "missing",
           "text": "נ֯",
           "why": "HEBREW MARK MASORA CIRCLE (U+05AF)"
         },
@@ -82230,11 +81843,6 @@
         },
         {
           "kind": "missing",
-          "text": "סﬞ",
-          "why": "HEBREW POINT JUDEO-SPANISH VARIKA (U+FB1E)"
-        },
-        {
-          "kind": "missing",
           "text": "ס֯",
           "why": "HEBREW MARK MASORA CIRCLE (U+05AF)"
         },
@@ -82264,14 +81872,9 @@
           "why": "HEBREW POINT METEG (U+05BD)"
         },
         {
-          "kind": "missing",
-          "text": "עﬞ",
-          "why": "HEBREW POINT JUDEO-SPANISH VARIKA (U+FB1E)"
-        },
-        {
-          "kind": "missing",
+          "kind": "form",
           "text": "ﬠ",
-          "why": "HEBREW LETTER ALTERNATIVE AYIN (U+FB20)"
+          "why": "HEBREW LETTER ALTERNATIVE AYIN (U+FB20) is drawn the same as (U+05E2)"
         },
         {
           "kind": "missing",
@@ -82302,11 +81905,6 @@
           "kind": "missing",
           "text": "פֽ",
           "why": "HEBREW POINT METEG (U+05BD)"
-        },
-        {
-          "kind": "missing",
-          "text": "פﬞ",
-          "why": "HEBREW POINT JUDEO-SPANISH VARIKA (U+FB1E)"
         },
         {
           "kind": "missing",
@@ -82365,11 +81963,6 @@
         },
         {
           "kind": "missing",
-          "text": "צﬞ",
-          "why": "HEBREW POINT JUDEO-SPANISH VARIKA (U+FB1E)"
-        },
-        {
-          "kind": "missing",
           "text": "צ֯",
           "why": "HEBREW MARK MASORA CIRCLE (U+05AF)"
         },
@@ -82415,11 +82008,6 @@
         },
         {
           "kind": "missing",
-          "text": "קﬞ",
-          "why": "HEBREW POINT JUDEO-SPANISH VARIKA (U+FB1E)"
-        },
-        {
-          "kind": "missing",
           "text": "ק֯",
           "why": "HEBREW MARK MASORA CIRCLE (U+05AF)"
         },
@@ -82447,11 +82035,6 @@
           "kind": "missing",
           "text": "רֽ",
           "why": "HEBREW POINT METEG (U+05BD)"
-        },
-        {
-          "kind": "missing",
-          "text": "רﬞ",
-          "why": "HEBREW POINT JUDEO-SPANISH VARIKA (U+FB1E)"
         },
         {
           "kind": "missing",
@@ -82490,11 +82073,6 @@
         },
         {
           "kind": "missing",
-          "text": "שׁﬞ",
-          "why": "HEBREW POINT JUDEO-SPANISH VARIKA (U+FB1E)"
-        },
-        {
-          "kind": "missing",
           "text": "שׁ֯",
           "why": "HEBREW MARK MASORA CIRCLE (U+05AF)"
         },
@@ -82525,11 +82103,6 @@
         },
         {
           "kind": "missing",
-          "text": "שׂﬞ",
-          "why": "HEBREW POINT JUDEO-SPANISH VARIKA (U+FB1E)"
-        },
-        {
-          "kind": "missing",
           "text": "שׂ֯",
           "why": "HEBREW MARK MASORA CIRCLE (U+05AF)"
         },
@@ -82557,11 +82130,6 @@
           "kind": "missing",
           "text": "תֽ",
           "why": "HEBREW POINT METEG (U+05BD)"
-        },
-        {
-          "kind": "missing",
-          "text": "תﬞ",
-          "why": "HEBREW POINT JUDEO-SPANISH VARIKA (U+FB1E)"
         },
         {
           "kind": "missing",
@@ -82604,6 +82172,18 @@
         },
         {
           "kind": "position",
+          "text": "אﬞ",
+          "letter": 1488,
+          "mark": 64286,
+          "sin": false,
+          "why": [
+            "the mark touches the letter (1 of its 1 piece joins the letter’s ink)"
+          ],
+          "letterName": "alef",
+          "letterKey": "alef"
+        },
+        {
+          "kind": "position",
           "text": "גֿ",
           "letter": 1490,
           "mark": 1471,
@@ -82613,6 +82193,30 @@
           ],
           "letterName": "gimel",
           "letterKey": "gimel"
+        },
+        {
+          "kind": "position",
+          "text": "גﬞ",
+          "letter": 1490,
+          "mark": 64286,
+          "sin": false,
+          "why": [
+            "the mark touches the letter (1 of its 1 piece joins the letter’s ink)"
+          ],
+          "letterName": "gimel",
+          "letterKey": "gimel"
+        },
+        {
+          "kind": "position",
+          "text": "דﬞ",
+          "letter": 1491,
+          "mark": 64286,
+          "sin": false,
+          "why": [
+            "the mark is drawn over the letter and can’t be seen"
+          ],
+          "letterName": "dalet",
+          "letterKey": "dalet"
         },
         {
           "kind": "position",
@@ -82657,7 +82261,7 @@
           "mark": 1462,
           "sin": false,
           "why": [
-            "not centered under the letter (off by 0.15 em, limit 0.12 em)"
+            "not centered under the letter (off by 0.14 em, limit 0.12 em)"
           ],
           "letterName": "he",
           "letterKey": "he"
@@ -82700,6 +82304,18 @@
         },
         {
           "kind": "position",
+          "text": "הﬞ",
+          "letter": 1492,
+          "mark": 64286,
+          "sin": false,
+          "why": [
+            "the mark is drawn over the letter and can’t be seen"
+          ],
+          "letterName": "he",
+          "letterKey": "he"
+        },
+        {
+          "kind": "position",
           "text": "וֺ",
           "letter": 1493,
           "mark": 1466,
@@ -82709,6 +82325,31 @@
           ],
           "letterName": "vav",
           "letterKey": "vav"
+        },
+        {
+          "kind": "position",
+          "text": "וﬞ",
+          "letter": 1493,
+          "mark": 64286,
+          "sin": false,
+          "why": [
+            "the mark touches the letter (1 of its 1 piece joins the letter’s ink)",
+            "not centered over the top of the letter (off by 0.14 em)"
+          ],
+          "letterName": "vav",
+          "letterKey": "vav"
+        },
+        {
+          "kind": "position",
+          "text": "זﬞ",
+          "letter": 1494,
+          "mark": 64286,
+          "sin": false,
+          "why": [
+            "the mark touches the letter (1 of its 1 piece joins the letter’s ink)"
+          ],
+          "letterName": "zayin",
+          "letterKey": "zayin"
         },
         {
           "kind": "position",
@@ -82796,9 +82437,45 @@
         },
         {
           "kind": "position",
+          "text": "חֿ",
+          "letter": 1495,
+          "mark": 1471,
+          "sin": false,
+          "why": [
+            "the mark touches the letter (1 of its 1 piece joins the letter’s ink)"
+          ],
+          "letterName": "ḥet",
+          "letterKey": "ḥet"
+        },
+        {
+          "kind": "position",
+          "text": "חﬞ",
+          "letter": 1495,
+          "mark": 64286,
+          "sin": false,
+          "why": [
+            "the mark touches the letter (1 of its 1 piece joins the letter’s ink)"
+          ],
+          "letterName": "ḥet",
+          "letterKey": "ḥet"
+        },
+        {
+          "kind": "position",
           "text": "טֿ",
           "letter": 1496,
           "mark": 1471,
+          "sin": false,
+          "why": [
+            "the mark is drawn over the letter and can’t be seen"
+          ],
+          "letterName": "tet",
+          "letterKey": "tet"
+        },
+        {
+          "kind": "position",
+          "text": "טﬞ",
+          "letter": 1496,
+          "mark": 64286,
           "sin": false,
           "why": [
             "the mark is drawn over the letter and can’t be seen"
@@ -82880,15 +82557,28 @@
         },
         {
           "kind": "position",
-          "text": "יּ",
+          "text": "יﬞ",
           "letter": 1497,
-          "mark": 1468,
+          "mark": 64286,
           "sin": false,
           "why": [
-            "the dot falls outside the letter"
+            "the mark touches the letter (1 of its 1 piece joins the letter’s ink)",
+            "not centered over the top of the letter (off by 0.16 em)"
           ],
           "letterName": "yud",
           "letterKey": "yud"
+        },
+        {
+          "kind": "position",
+          "text": "כﬞ",
+          "letter": 1499,
+          "mark": 64286,
+          "sin": false,
+          "why": [
+            "the mark touches the letter (1 of its 1 piece joins the letter’s ink)"
+          ],
+          "letterName": "kaf",
+          "letterKey": "kaf"
         },
         {
           "kind": "position",
@@ -82901,6 +82591,42 @@
           ],
           "letterName": "lamed",
           "letterKey": "lamed"
+        },
+        {
+          "kind": "position",
+          "text": "לﬞ",
+          "letter": 1500,
+          "mark": 64286,
+          "sin": false,
+          "why": [
+            "the mark touches the letter (1 of its 1 piece joins the letter’s ink)"
+          ],
+          "letterName": "lamed",
+          "letterKey": "lamed"
+        },
+        {
+          "kind": "position",
+          "text": "מֿ",
+          "letter": 1502,
+          "mark": 1471,
+          "sin": false,
+          "why": [
+            "the mark touches the letter (1 of its 1 piece joins the letter’s ink)"
+          ],
+          "letterName": "mem",
+          "letterKey": "mem"
+        },
+        {
+          "kind": "position",
+          "text": "מﬞ",
+          "letter": 1502,
+          "mark": 64286,
+          "sin": false,
+          "why": [
+            "the mark touches the letter (1 of its 1 piece joins the letter’s ink)"
+          ],
+          "letterName": "mem",
+          "letterKey": "mem"
         },
         {
           "kind": "position",
@@ -83042,6 +82768,19 @@
         },
         {
           "kind": "position",
+          "text": "נﬞ",
+          "letter": 1504,
+          "mark": 64286,
+          "sin": false,
+          "why": [
+            "the mark touches the letter (1 of its 1 piece joins the letter’s ink)",
+            "not centered over the top of the letter (off by 0.17 em)"
+          ],
+          "letterName": "nun",
+          "letterKey": "nun"
+        },
+        {
+          "kind": "position",
           "text": "ןָ",
           "letter": 1503,
           "mark": 1464,
@@ -83051,6 +82790,18 @@
           ],
           "letterName": "nun sofit",
           "letterKey": "nun sofit"
+        },
+        {
+          "kind": "position",
+          "text": "סﬞ",
+          "letter": 1505,
+          "mark": 64286,
+          "sin": false,
+          "why": [
+            "the mark touches the letter (1 of its 1 piece joins the letter’s ink)"
+          ],
+          "letterName": "samekh",
+          "letterKey": "samekh"
         },
         {
           "kind": "position",
@@ -83162,15 +82913,15 @@
         },
         {
           "kind": "position",
-          "text": "פְ",
-          "letter": 1508,
-          "mark": 1456,
+          "text": "עﬞ",
+          "letter": 1506,
+          "mark": 64286,
           "sin": false,
           "why": [
-            "not centered under the letter (off by 0.13 em, limit 0.12 em)"
+            "the mark touches the letter (1 of its 1 piece joins the letter’s ink)"
           ],
-          "letterName": "pe",
-          "letterKey": "pe"
+          "letterName": "ayin",
+          "letterKey": "ayin"
         },
         {
           "kind": "position",
@@ -83179,7 +82930,7 @@
           "mark": 1460,
           "sin": false,
           "why": [
-            "not centered under the letter (off by 0.14 em, limit 0.12 em)"
+            "not centered under the letter (off by 0.13 em, limit 0.12 em)"
           ],
           "letterName": "pe",
           "letterKey": "pe"
@@ -83189,30 +82940,6 @@
           "text": "פֶ",
           "letter": 1508,
           "mark": 1462,
-          "sin": false,
-          "why": [
-            "not centered under the letter (off by 0.14 em, limit 0.12 em)"
-          ],
-          "letterName": "pe",
-          "letterKey": "pe"
-        },
-        {
-          "kind": "position",
-          "text": "פַ",
-          "letter": 1508,
-          "mark": 1463,
-          "sin": false,
-          "why": [
-            "not centered under the letter (off by 0.13 em, limit 0.12 em)"
-          ],
-          "letterName": "pe",
-          "letterKey": "pe"
-        },
-        {
-          "kind": "position",
-          "text": "פָ",
-          "letter": 1508,
-          "mark": 1464,
           "sin": false,
           "why": [
             "not centered under the letter (off by 0.13 em, limit 0.12 em)"
@@ -83234,6 +82961,42 @@
         },
         {
           "kind": "position",
+          "text": "פﬞ",
+          "letter": 1508,
+          "mark": 64286,
+          "sin": false,
+          "why": [
+            "the mark is drawn over the letter and can’t be seen"
+          ],
+          "letterName": "pe",
+          "letterKey": "pe"
+        },
+        {
+          "kind": "position",
+          "text": "צֿ",
+          "letter": 1510,
+          "mark": 1471,
+          "sin": false,
+          "why": [
+            "the mark touches the letter (1 of its 1 piece joins the letter’s ink)"
+          ],
+          "letterName": "tsadi",
+          "letterKey": "tsadi"
+        },
+        {
+          "kind": "position",
+          "text": "צﬞ",
+          "letter": 1510,
+          "mark": 64286,
+          "sin": false,
+          "why": [
+            "the mark is drawn over the letter and can’t be seen"
+          ],
+          "letterName": "tsadi",
+          "letterKey": "tsadi"
+        },
+        {
+          "kind": "position",
           "text": "קֲ",
           "letter": 1511,
           "mark": 1458,
@@ -83246,12 +83009,48 @@
         },
         {
           "kind": "position",
+          "text": "קﬞ",
+          "letter": 1511,
+          "mark": 64286,
+          "sin": false,
+          "why": [
+            "the mark is drawn over the letter and can’t be seen"
+          ],
+          "letterName": "qof",
+          "letterKey": "qof"
+        },
+        {
+          "kind": "position",
+          "text": "רﬞ",
+          "letter": 1512,
+          "mark": 64286,
+          "sin": false,
+          "why": [
+            "the mark touches the letter (1 of its 1 piece joins the letter’s ink)"
+          ],
+          "letterName": "resh",
+          "letterKey": "resh"
+        },
+        {
+          "kind": "position",
           "text": "שֿׁ",
           "letter": 1513,
           "mark": 1471,
           "sin": false,
           "why": [
-            "the mark touches the letter (1 of its 1 piece joins the letter’s ink)"
+            "the mark is drawn over the letter and can’t be seen"
+          ],
+          "letterName": "shin",
+          "letterKey": "shin/sin"
+        },
+        {
+          "kind": "position",
+          "text": "שׁﬞ",
+          "letter": 1513,
+          "mark": 64286,
+          "sin": false,
+          "why": [
+            "the mark is drawn over the letter and can’t be seen"
           ],
           "letterName": "shin",
           "letterKey": "shin/sin"
@@ -83263,7 +83062,19 @@
           "mark": 1471,
           "sin": true,
           "why": [
-            "the mark touches the letter (1 of its 1 piece joins the letter’s ink)"
+            "the mark is drawn over the letter and can’t be seen"
+          ],
+          "letterName": "sin",
+          "letterKey": "shin/sin"
+        },
+        {
+          "kind": "position",
+          "text": "שׂﬞ",
+          "letter": 1513,
+          "mark": 64286,
+          "sin": true,
+          "why": [
+            "the mark is drawn over the letter and can’t be seen"
           ],
           "letterName": "sin",
           "letterKey": "shin/sin"
@@ -83275,7 +83086,7 @@
           "mark": 1456,
           "sin": false,
           "why": [
-            "not centered under the letter (off by 0.20 em, limit 0.12 em)"
+            "not centered under the letter (off by 0.22 em, limit 0.12 em)"
           ],
           "letterName": "tav",
           "letterKey": "tav"
@@ -83288,7 +83099,7 @@
           "sin": false,
           "why": [
             "the mark touches the letter (1 of its 5 pieces join the letter’s ink)",
-            "not centered under the letter (off by 0.18 em, limit 0.12 em)",
+            "not centered under the letter (off by 0.20 em, limit 0.12 em)",
             "too close to the letter (gap 0.00 em, minimum 0.010 em)"
           ],
           "letterName": "tav",
@@ -83302,7 +83113,7 @@
           "sin": false,
           "why": [
             "the mark touches the letter (1 of its 3 pieces join the letter’s ink)",
-            "not centered under the letter (off by 0.17 em, limit 0.12 em)",
+            "not centered under the letter (off by 0.20 em, limit 0.12 em)",
             "too close to the letter (gap 0.00 em, minimum 0.010 em)"
           ],
           "letterName": "tav",
@@ -83316,7 +83127,7 @@
           "sin": false,
           "why": [
             "the mark touches the letter (1 of its 3 pieces join the letter’s ink)",
-            "not centered under the letter (off by 0.17 em, limit 0.12 em)",
+            "not centered under the letter (off by 0.20 em, limit 0.12 em)",
             "too close to the letter (gap 0.00 em, minimum 0.010 em)"
           ],
           "letterName": "tav",
@@ -83329,7 +83140,7 @@
           "mark": 1460,
           "sin": false,
           "why": [
-            "not centered under the letter (off by 0.20 em, limit 0.12 em)"
+            "not centered under the letter (off by 0.21 em, limit 0.12 em)"
           ],
           "letterName": "tav",
           "letterKey": "tav"
@@ -83341,7 +83152,7 @@
           "mark": 1461,
           "sin": false,
           "why": [
-            "not centered under the letter (off by 0.22 em, limit 0.12 em)"
+            "not centered under the letter (off by 0.24 em, limit 0.12 em)"
           ],
           "letterName": "tav",
           "letterKey": "tav"
@@ -83353,7 +83164,7 @@
           "mark": 1462,
           "sin": false,
           "why": [
-            "not centered under the letter (off by 0.20 em, limit 0.12 em)"
+            "not centered under the letter (off by 0.21 em, limit 0.12 em)"
           ],
           "letterName": "tav",
           "letterKey": "tav"
@@ -83365,7 +83176,7 @@
           "mark": 1463,
           "sin": false,
           "why": [
-            "not centered under the letter (off by 0.20 em, limit 0.12 em)"
+            "not centered under the letter (off by 0.22 em, limit 0.12 em)"
           ],
           "letterName": "tav",
           "letterKey": "tav"
@@ -83377,7 +83188,7 @@
           "mark": 1464,
           "sin": false,
           "why": [
-            "not centered under the letter (off by 0.20 em, limit 0.12 em)"
+            "not centered under the letter (off by 0.23 em, limit 0.12 em)"
           ],
           "letterName": "tav",
           "letterKey": "tav"
@@ -83389,7 +83200,7 @@
           "mark": 1479,
           "sin": false,
           "why": [
-            "not centered under the letter (off by 0.20 em, limit 0.12 em)"
+            "not centered under the letter (off by 0.21 em, limit 0.12 em)"
           ],
           "letterName": "tav",
           "letterKey": "tav"
@@ -83401,16 +83212,16 @@
           "mark": 1467,
           "sin": false,
           "why": [
-            "not centered under the letter (off by 0.29 em, limit 0.15 em)"
+            "not centered under the letter (off by 0.30 em, limit 0.15 em)"
           ],
           "letterName": "tav",
           "letterKey": "tav"
         },
         {
           "kind": "position",
-          "text": "תּ",
+          "text": "תﬞ",
           "letter": 1514,
-          "mark": 1468,
+          "mark": 64286,
           "sin": false,
           "why": [
             "the mark touches the letter (1 of its 1 piece joins the letter’s ink)"
@@ -83420,7 +83231,7 @@
         }
       ],
       "font": "GveretLevinAlefAlefAlef",
-      "checkedAt": "2026-12-28T05:17:55.895Z",
+      "checkedAt": "2026-12-28T06:36:00.177Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -84532,7 +84343,7 @@
         }
       ],
       "font": "Mashkit",
-      "checkedAt": "2026-12-28T05:18:00.273Z",
+      "checkedAt": "2026-12-28T06:36:03.683Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -85979,7 +85790,7 @@
         }
       ],
       "font": "MeldoRashi",
-      "checkedAt": "2026-12-28T05:18:04.941Z",
+      "checkedAt": "2026-12-28T06:36:08.495Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -87596,7 +87407,7 @@
         }
       ],
       "font": "Solitreo",
-      "checkedAt": "2026-12-28T05:18:08.918Z",
+      "checkedAt": "2026-12-28T06:36:12.238Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -88901,7 +88712,7 @@
         }
       ],
       "font": "MeldoSolitreo",
-      "checkedAt": "2026-12-28T05:18:14.090Z",
+      "checkedAt": "2026-12-28T06:36:16.865Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -90411,7 +90222,7 @@
         }
       ],
       "font": "Linux-Biolinum",
-      "checkedAt": "2026-12-28T05:18:18.431Z",
+      "checkedAt": "2026-12-28T06:36:20.785Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -91848,7 +91659,7 @@
         }
       ],
       "font": "Linux-Biolinum-Outline",
-      "checkedAt": "2026-12-28T05:18:22.421Z",
+      "checkedAt": "2026-12-28T06:36:24.438Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -94882,7 +94693,7 @@
         }
       ],
       "font": "Linux-Biolinum-Shadow",
-      "checkedAt": "2026-12-28T05:18:26.873Z",
+      "checkedAt": "2026-12-28T06:36:28.378Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -96345,26 +96156,27 @@
         }
       ],
       "font": "RommVilna",
-      "checkedAt": "2026-12-28T05:18:32.239Z",
+      "checkedAt": "2026-12-28T06:36:33.891Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
     },
     "NotoSansHebrew": {
       "counts": {
-        "missing": 51,
-        "position": 134,
+        "missing": 50,
+        "position": 107,
         "uncheckedUnicode18": 0,
         "uncheckedShape": 0,
         "ownPrecomposed": 0
       },
       "summary": [
+        "nun sofit w/ qamats",
+        "sin w/ ḥolam",
         "vav w/ ḥolam ḥaser for vav",
         "meteg",
         "masora circle",
         "upper dot",
         "lower dot",
-        "niqqud w/ shin/sin",
         "Yiddish yud yud w/ pataḥ",
         "qamats qatan shape"
       ],
@@ -96474,13 +96286,8 @@
           "text": "ײַ",
           "special": "Yiddish yud yud w/ pataḥ",
           "why": [
-            "the patah is too short to reach from the leg of one yod to the leg of the other (0.17 em wide; the legs are 0.23 em apart)"
+            "the patah is too short to reach from the leg of one yod to the leg of the other (0.17 em wide; the legs are 0.30 em apart)"
           ]
-        },
-        {
-          "kind": "missing",
-          "text": "ׯ",
-          "why": "HEBREW YOD TRIANGLE (U+05EF)"
         },
         {
           "kind": "missing",
@@ -96636,7 +96443,7 @@
           "kind": "shape",
           "special": "qamats qatan shape",
           "why": [
-            "qamats qatan’s stem is no longer than qamats’s (0.11 em tall; qamats 0.13 em)"
+            "qamats qatan’s stem is no longer than qamats’s (0.10 em tall; qamats 0.13 em)"
           ]
         },
         {
@@ -96646,7 +96453,7 @@
           "mark": 1469,
           "sin": false,
           "why": [
-            "not centered under the letter (off by 0.20 em, limit 0.12 em)"
+            "not centered under the letter (off by 0.17 em, limit 0.12 em)"
           ],
           "letterName": "alef",
           "letterKey": "alef"
@@ -96658,7 +96465,7 @@
           "mark": 1455,
           "sin": false,
           "why": [
-            "the masora circle belongs about 0.15 em below the upper dot (its bottom 0.51 em above the baseline in NotoSansHebrew); this one is 0.14 em higher"
+            "the masora circle belongs about 0.15 em below the upper dot (its bottom 0.51 em above the baseline in NotoSansHebrew); this one is 0.13 em higher"
           ],
           "letterName": "alef",
           "letterKey": "alef"
@@ -96670,7 +96477,7 @@
           "mark": 1476,
           "sin": false,
           "why": [
-            "among the vowels above letters, not above them (its bottom is 0.11 em below the top of the highest of holam, rafe and varika in NotoSansHebrew)"
+            "among the vowels above letters, not above them (its bottom is 0.10 em below the top of the highest of holam, rafe and varika in NotoSansHebrew)"
           ],
           "letterName": "alef",
           "letterKey": "alef"
@@ -96682,7 +96489,7 @@
           "mark": 1477,
           "sin": false,
           "why": [
-            "not low enough to clear the vowels below letters (-0.19 em below the lowest vowel; minimum 0.03 em)"
+            "not low enough to clear the vowels below letters (-0.15 em below the lowest vowel; minimum 0.03 em)"
           ],
           "letterName": "alef",
           "letterKey": "alef"
@@ -96694,7 +96501,7 @@
           "mark": 1469,
           "sin": false,
           "why": [
-            "not centered under the letter (off by 0.24 em, limit 0.12 em)"
+            "not centered under the letter (off by 0.26 em, limit 0.12 em)"
           ],
           "letterName": "bet",
           "letterKey": "bet"
@@ -96706,7 +96513,7 @@
           "mark": 1455,
           "sin": false,
           "why": [
-            "the masora circle belongs about 0.15 em below the upper dot (its bottom 0.51 em above the baseline in NotoSansHebrew); this one is 0.14 em higher"
+            "the masora circle belongs about 0.15 em below the upper dot (its bottom 0.51 em above the baseline in NotoSansHebrew); this one is 0.13 em higher"
           ],
           "letterName": "bet",
           "letterKey": "bet"
@@ -96718,7 +96525,7 @@
           "mark": 1476,
           "sin": false,
           "why": [
-            "among the vowels above letters, not above them (its bottom is 0.11 em below the top of the highest of holam, rafe and varika in NotoSansHebrew)"
+            "among the vowels above letters, not above them (its bottom is 0.10 em below the top of the highest of holam, rafe and varika in NotoSansHebrew)"
           ],
           "letterName": "bet",
           "letterKey": "bet"
@@ -96730,7 +96537,7 @@
           "mark": 1477,
           "sin": false,
           "why": [
-            "not low enough to clear the vowels below letters (-0.19 em below the lowest vowel; minimum 0.03 em)"
+            "not low enough to clear the vowels below letters (-0.15 em below the lowest vowel; minimum 0.03 em)"
           ],
           "letterName": "bet",
           "letterKey": "bet"
@@ -96742,7 +96549,7 @@
           "mark": 1469,
           "sin": false,
           "why": [
-            "not centered under the letter (off by 0.15 em, limit 0.12 em)"
+            "not centered under the letter (off by 0.17 em, limit 0.12 em)"
           ],
           "letterName": "gimel",
           "letterKey": "gimel"
@@ -96754,7 +96561,7 @@
           "mark": 1455,
           "sin": false,
           "why": [
-            "the masora circle belongs about 0.15 em below the upper dot (its bottom 0.51 em above the baseline in NotoSansHebrew); this one is 0.14 em higher"
+            "the masora circle belongs about 0.15 em below the upper dot (its bottom 0.51 em above the baseline in NotoSansHebrew); this one is 0.13 em higher"
           ],
           "letterName": "gimel",
           "letterKey": "gimel"
@@ -96766,7 +96573,7 @@
           "mark": 1476,
           "sin": false,
           "why": [
-            "among the vowels above letters, not above them (its bottom is 0.11 em below the top of the highest of holam, rafe and varika in NotoSansHebrew)"
+            "among the vowels above letters, not above them (its bottom is 0.10 em below the top of the highest of holam, rafe and varika in NotoSansHebrew)"
           ],
           "letterName": "gimel",
           "letterKey": "gimel"
@@ -96778,7 +96585,7 @@
           "mark": 1477,
           "sin": false,
           "why": [
-            "not low enough to clear the vowels below letters (-0.19 em below the lowest vowel; minimum 0.03 em)"
+            "not low enough to clear the vowels below letters (-0.15 em below the lowest vowel; minimum 0.03 em)"
           ],
           "letterName": "gimel",
           "letterKey": "gimel"
@@ -96790,7 +96597,7 @@
           "mark": 1469,
           "sin": false,
           "why": [
-            "not centered under the stem (off by 0.20 em, limit 0.12 em)"
+            "not centered under the stem (off by 0.26 em, limit 0.12 em)"
           ],
           "letterName": "dalet",
           "letterKey": "dalet"
@@ -96802,7 +96609,7 @@
           "mark": 1455,
           "sin": false,
           "why": [
-            "the masora circle belongs about 0.15 em below the upper dot (its bottom 0.51 em above the baseline in NotoSansHebrew); this one is 0.14 em higher"
+            "the masora circle belongs about 0.15 em below the upper dot (its bottom 0.51 em above the baseline in NotoSansHebrew); this one is 0.13 em higher"
           ],
           "letterName": "dalet",
           "letterKey": "dalet"
@@ -96814,7 +96621,7 @@
           "mark": 1476,
           "sin": false,
           "why": [
-            "among the vowels above letters, not above them (its bottom is 0.11 em below the top of the highest of holam, rafe and varika in NotoSansHebrew)"
+            "among the vowels above letters, not above them (its bottom is 0.10 em below the top of the highest of holam, rafe and varika in NotoSansHebrew)"
           ],
           "letterName": "dalet",
           "letterKey": "dalet"
@@ -96826,7 +96633,7 @@
           "mark": 1477,
           "sin": false,
           "why": [
-            "not low enough to clear the vowels below letters (-0.19 em below the lowest vowel; minimum 0.03 em)"
+            "not low enough to clear the vowels below letters (-0.15 em below the lowest vowel; minimum 0.03 em)"
           ],
           "letterName": "dalet",
           "letterKey": "dalet"
@@ -96838,7 +96645,7 @@
           "mark": 1469,
           "sin": false,
           "why": [
-            "not centered under the letter (off by 0.24 em, limit 0.12 em)"
+            "not centered under the letter (off by 0.27 em, limit 0.12 em)"
           ],
           "letterName": "he",
           "letterKey": "he"
@@ -96850,7 +96657,7 @@
           "mark": 1455,
           "sin": false,
           "why": [
-            "the masora circle belongs about 0.15 em below the upper dot (its bottom 0.51 em above the baseline in NotoSansHebrew); this one is 0.14 em higher"
+            "the masora circle belongs about 0.15 em below the upper dot (its bottom 0.51 em above the baseline in NotoSansHebrew); this one is 0.13 em higher"
           ],
           "letterName": "he",
           "letterKey": "he"
@@ -96862,7 +96669,7 @@
           "mark": 1476,
           "sin": false,
           "why": [
-            "among the vowels above letters, not above them (its bottom is 0.11 em below the top of the highest of holam, rafe and varika in NotoSansHebrew)"
+            "among the vowels above letters, not above them (its bottom is 0.10 em below the top of the highest of holam, rafe and varika in NotoSansHebrew)"
           ],
           "letterName": "he",
           "letterKey": "he"
@@ -96874,7 +96681,7 @@
           "mark": 1477,
           "sin": false,
           "why": [
-            "not low enough to clear the vowels below letters (-0.19 em below the lowest vowel; minimum 0.03 em)"
+            "not low enough to clear the vowels below letters (-0.15 em below the lowest vowel; minimum 0.03 em)"
           ],
           "letterName": "he",
           "letterKey": "he"
@@ -96898,7 +96705,7 @@
           "mark": 1455,
           "sin": false,
           "why": [
-            "the masora circle belongs about 0.15 em below the upper dot (its bottom 0.51 em above the baseline in NotoSansHebrew); this one is 0.14 em higher"
+            "the masora circle belongs about 0.15 em below the upper dot (its bottom 0.51 em above the baseline in NotoSansHebrew); this one is 0.13 em higher"
           ],
           "letterName": "vav",
           "letterKey": "vav"
@@ -96910,7 +96717,7 @@
           "mark": 1476,
           "sin": false,
           "why": [
-            "among the vowels above letters, not above them (its bottom is 0.11 em below the top of the highest of holam, rafe and varika in NotoSansHebrew)"
+            "among the vowels above letters, not above them (its bottom is 0.10 em below the top of the highest of holam, rafe and varika in NotoSansHebrew)"
           ],
           "letterName": "vav",
           "letterKey": "vav"
@@ -96922,7 +96729,7 @@
           "mark": 1477,
           "sin": false,
           "why": [
-            "not low enough to clear the vowels below letters (-0.19 em below the lowest vowel; minimum 0.03 em)"
+            "not low enough to clear the vowels below letters (-0.15 em below the lowest vowel; minimum 0.03 em)"
           ],
           "letterName": "vav",
           "letterKey": "vav"
@@ -96934,7 +96741,7 @@
           "mark": 1469,
           "sin": false,
           "why": [
-            "not centered under the letter (off by 0.15 em, limit 0.12 em)"
+            "not centered under the letter (off by 0.14 em, limit 0.12 em)"
           ],
           "letterName": "zayin",
           "letterKey": "zayin"
@@ -96946,7 +96753,7 @@
           "mark": 1455,
           "sin": false,
           "why": [
-            "the masora circle belongs about 0.15 em below the upper dot (its bottom 0.51 em above the baseline in NotoSansHebrew); this one is 0.14 em higher"
+            "the masora circle belongs about 0.15 em below the upper dot (its bottom 0.51 em above the baseline in NotoSansHebrew); this one is 0.13 em higher"
           ],
           "letterName": "zayin",
           "letterKey": "zayin"
@@ -96958,7 +96765,7 @@
           "mark": 1476,
           "sin": false,
           "why": [
-            "among the vowels above letters, not above them (its bottom is 0.11 em below the top of the highest of holam, rafe and varika in NotoSansHebrew)"
+            "among the vowels above letters, not above them (its bottom is 0.10 em below the top of the highest of holam, rafe and varika in NotoSansHebrew)"
           ],
           "letterName": "zayin",
           "letterKey": "zayin"
@@ -96970,7 +96777,7 @@
           "mark": 1477,
           "sin": false,
           "why": [
-            "not low enough to clear the vowels below letters (-0.19 em below the lowest vowel; minimum 0.03 em)"
+            "not low enough to clear the vowels below letters (-0.15 em below the lowest vowel; minimum 0.03 em)"
           ],
           "letterName": "zayin",
           "letterKey": "zayin"
@@ -96982,7 +96789,7 @@
           "mark": 1469,
           "sin": false,
           "why": [
-            "not centered under the letter (off by 0.25 em, limit 0.12 em)"
+            "not centered under the letter (off by 0.26 em, limit 0.12 em)"
           ],
           "letterName": "ḥet",
           "letterKey": "ḥet"
@@ -96994,7 +96801,7 @@
           "mark": 1455,
           "sin": false,
           "why": [
-            "the masora circle belongs about 0.15 em below the upper dot (its bottom 0.51 em above the baseline in NotoSansHebrew); this one is 0.14 em higher"
+            "the masora circle belongs about 0.15 em below the upper dot (its bottom 0.51 em above the baseline in NotoSansHebrew); this one is 0.13 em higher"
           ],
           "letterName": "ḥet",
           "letterKey": "ḥet"
@@ -97006,7 +96813,7 @@
           "mark": 1476,
           "sin": false,
           "why": [
-            "among the vowels above letters, not above them (its bottom is 0.11 em below the top of the highest of holam, rafe and varika in NotoSansHebrew)"
+            "among the vowels above letters, not above them (its bottom is 0.10 em below the top of the highest of holam, rafe and varika in NotoSansHebrew)"
           ],
           "letterName": "ḥet",
           "letterKey": "ḥet"
@@ -97018,7 +96825,7 @@
           "mark": 1477,
           "sin": false,
           "why": [
-            "not low enough to clear the vowels below letters (-0.19 em below the lowest vowel; minimum 0.03 em)"
+            "not low enough to clear the vowels below letters (-0.15 em below the lowest vowel; minimum 0.03 em)"
           ],
           "letterName": "ḥet",
           "letterKey": "ḥet"
@@ -97030,7 +96837,7 @@
           "mark": 1469,
           "sin": false,
           "why": [
-            "not centered under the letter (off by 0.27 em, limit 0.12 em)"
+            "not centered under the letter (off by 0.32 em, limit 0.12 em)"
           ],
           "letterName": "tet",
           "letterKey": "tet"
@@ -97042,7 +96849,7 @@
           "mark": 1455,
           "sin": false,
           "why": [
-            "the masora circle belongs about 0.15 em below the upper dot (its bottom 0.51 em above the baseline in NotoSansHebrew); this one is 0.14 em higher"
+            "the masora circle belongs about 0.15 em below the upper dot (its bottom 0.51 em above the baseline in NotoSansHebrew); this one is 0.13 em higher"
           ],
           "letterName": "tet",
           "letterKey": "tet"
@@ -97054,7 +96861,7 @@
           "mark": 1476,
           "sin": false,
           "why": [
-            "among the vowels above letters, not above them (its bottom is 0.11 em below the top of the highest of holam, rafe and varika in NotoSansHebrew)"
+            "among the vowels above letters, not above them (its bottom is 0.10 em below the top of the highest of holam, rafe and varika in NotoSansHebrew)"
           ],
           "letterName": "tet",
           "letterKey": "tet"
@@ -97066,22 +96873,10 @@
           "mark": 1477,
           "sin": false,
           "why": [
-            "not low enough to clear the vowels below letters (-0.19 em below the lowest vowel; minimum 0.03 em)"
+            "not low enough to clear the vowels below letters (-0.15 em below the lowest vowel; minimum 0.03 em)"
           ],
           "letterName": "tet",
           "letterKey": "tet"
-        },
-        {
-          "kind": "position",
-          "text": "יֽ",
-          "letter": 1497,
-          "mark": 1469,
-          "sin": false,
-          "why": [
-            "not centered under the letter (off by 0.13 em, limit 0.12 em)"
-          ],
-          "letterName": "yud",
-          "letterKey": "yud"
         },
         {
           "kind": "position",
@@ -97090,7 +96885,7 @@
           "mark": 1455,
           "sin": false,
           "why": [
-            "the masora circle belongs about 0.15 em below the upper dot (its bottom 0.51 em above the baseline in NotoSansHebrew); this one is 0.14 em higher"
+            "the masora circle belongs about 0.15 em below the upper dot (its bottom 0.51 em above the baseline in NotoSansHebrew); this one is 0.13 em higher"
           ],
           "letterName": "yud",
           "letterKey": "yud"
@@ -97102,7 +96897,7 @@
           "mark": 1476,
           "sin": false,
           "why": [
-            "among the vowels above letters, not above them (its bottom is 0.11 em below the top of the highest of holam, rafe and varika in NotoSansHebrew)"
+            "among the vowels above letters, not above them (its bottom is 0.10 em below the top of the highest of holam, rafe and varika in NotoSansHebrew)"
           ],
           "letterName": "yud",
           "letterKey": "yud"
@@ -97114,7 +96909,7 @@
           "mark": 1477,
           "sin": false,
           "why": [
-            "not low enough to clear the vowels below letters (-0.19 em below the lowest vowel; minimum 0.03 em)"
+            "not low enough to clear the vowels below letters (-0.15 em below the lowest vowel; minimum 0.03 em)"
           ],
           "letterName": "yud",
           "letterKey": "yud"
@@ -97126,7 +96921,7 @@
           "mark": 1469,
           "sin": false,
           "why": [
-            "not centered under the letter (off by 0.22 em, limit 0.12 em)"
+            "not centered under the letter (off by 0.26 em, limit 0.12 em)"
           ],
           "letterName": "kaf",
           "letterKey": "kaf"
@@ -97138,7 +96933,7 @@
           "mark": 1455,
           "sin": false,
           "why": [
-            "the masora circle belongs about 0.15 em below the upper dot (its bottom 0.51 em above the baseline in NotoSansHebrew); this one is 0.14 em higher"
+            "the masora circle belongs about 0.15 em below the upper dot (its bottom 0.51 em above the baseline in NotoSansHebrew); this one is 0.13 em higher"
           ],
           "letterName": "kaf",
           "letterKey": "kaf"
@@ -97150,7 +96945,7 @@
           "mark": 1476,
           "sin": false,
           "why": [
-            "among the vowels above letters, not above them (its bottom is 0.11 em below the top of the highest of holam, rafe and varika in NotoSansHebrew)"
+            "among the vowels above letters, not above them (its bottom is 0.10 em below the top of the highest of holam, rafe and varika in NotoSansHebrew)"
           ],
           "letterName": "kaf",
           "letterKey": "kaf"
@@ -97162,7 +96957,7 @@
           "mark": 1477,
           "sin": false,
           "why": [
-            "not low enough to clear the vowels below letters (-0.19 em below the lowest vowel; minimum 0.03 em)"
+            "not low enough to clear the vowels below letters (-0.15 em below the lowest vowel; minimum 0.03 em)"
           ],
           "letterName": "kaf",
           "letterKey": "kaf"
@@ -97174,7 +96969,7 @@
           "mark": 1455,
           "sin": false,
           "why": [
-            "the masora circle belongs about 0.15 em below the upper dot (its bottom 0.51 em above the baseline in NotoSansHebrew); this one is 0.14 em higher"
+            "the masora circle belongs about 0.15 em below the upper dot (its bottom 0.51 em above the baseline in NotoSansHebrew); this one is 0.13 em higher"
           ],
           "letterName": "khaf sofit",
           "letterKey": "khaf sofit"
@@ -97186,7 +96981,7 @@
           "mark": 1476,
           "sin": false,
           "why": [
-            "among the vowels above letters, not above them (its bottom is 0.11 em below the top of the highest of holam, rafe and varika in NotoSansHebrew)"
+            "among the vowels above letters, not above them (its bottom is 0.10 em below the top of the highest of holam, rafe and varika in NotoSansHebrew)"
           ],
           "letterName": "khaf sofit",
           "letterKey": "khaf sofit"
@@ -97198,8 +96993,8 @@
           "mark": 1477,
           "sin": false,
           "why": [
-            "higher than the lower dot under the other letters (top -0.18 em below the baseline; usual 0.06 em)",
-            "not low enough to clear the vowels below letters (-0.43 em below the lowest vowel; minimum 0.03 em)"
+            "higher than the lower dot under the other letters (top -0.16 em below the baseline; usual 0.07 em)",
+            "not low enough to clear the vowels below letters (-0.38 em below the lowest vowel; minimum 0.03 em)"
           ],
           "letterName": "khaf sofit",
           "letterKey": "khaf sofit"
@@ -97211,7 +97006,7 @@
           "mark": 1476,
           "sin": false,
           "why": [
-            "among the vowels above letters, not above them (its bottom is 0.11 em below the top of the highest of holam, rafe and varika in NotoSansHebrew)"
+            "among the vowels above letters, not above them (its bottom is 0.10 em below the top of the highest of holam, rafe and varika in NotoSansHebrew)"
           ],
           "letterName": "lamed",
           "letterKey": "lamed"
@@ -97223,7 +97018,7 @@
           "mark": 1477,
           "sin": false,
           "why": [
-            "not low enough to clear the vowels below letters (-0.19 em below the lowest vowel; minimum 0.03 em)"
+            "not low enough to clear the vowels below letters (-0.15 em below the lowest vowel; minimum 0.03 em)"
           ],
           "letterName": "lamed",
           "letterKey": "lamed"
@@ -97235,7 +97030,7 @@
           "mark": 1469,
           "sin": false,
           "why": [
-            "not centered under the letter (off by 0.21 em, limit 0.12 em)"
+            "not centered under the letter (off by 0.24 em, limit 0.12 em)"
           ],
           "letterName": "mem",
           "letterKey": "mem"
@@ -97247,7 +97042,7 @@
           "mark": 1455,
           "sin": false,
           "why": [
-            "the masora circle belongs about 0.15 em below the upper dot (its bottom 0.51 em above the baseline in NotoSansHebrew); this one is 0.14 em higher"
+            "the masora circle belongs about 0.15 em below the upper dot (its bottom 0.51 em above the baseline in NotoSansHebrew); this one is 0.13 em higher"
           ],
           "letterName": "mem",
           "letterKey": "mem"
@@ -97259,7 +97054,7 @@
           "mark": 1476,
           "sin": false,
           "why": [
-            "among the vowels above letters, not above them (its bottom is 0.11 em below the top of the highest of holam, rafe and varika in NotoSansHebrew)"
+            "among the vowels above letters, not above them (its bottom is 0.10 em below the top of the highest of holam, rafe and varika in NotoSansHebrew)"
           ],
           "letterName": "mem",
           "letterKey": "mem"
@@ -97271,7 +97066,7 @@
           "mark": 1477,
           "sin": false,
           "why": [
-            "not low enough to clear the vowels below letters (-0.19 em below the lowest vowel; minimum 0.03 em)"
+            "not low enough to clear the vowels below letters (-0.15 em below the lowest vowel; minimum 0.03 em)"
           ],
           "letterName": "mem",
           "letterKey": "mem"
@@ -97283,7 +97078,7 @@
           "mark": 1455,
           "sin": false,
           "why": [
-            "the masora circle belongs about 0.15 em below the upper dot (its bottom 0.51 em above the baseline in NotoSansHebrew); this one is 0.14 em higher"
+            "the masora circle belongs about 0.15 em below the upper dot (its bottom 0.51 em above the baseline in NotoSansHebrew); this one is 0.13 em higher"
           ],
           "letterName": "mem sofit",
           "letterKey": "mem sofit"
@@ -97295,7 +97090,7 @@
           "mark": 1476,
           "sin": false,
           "why": [
-            "among the vowels above letters, not above them (its bottom is 0.11 em below the top of the highest of holam, rafe and varika in NotoSansHebrew)"
+            "among the vowels above letters, not above them (its bottom is 0.10 em below the top of the highest of holam, rafe and varika in NotoSansHebrew)"
           ],
           "letterName": "mem sofit",
           "letterKey": "mem sofit"
@@ -97307,7 +97102,7 @@
           "mark": 1477,
           "sin": false,
           "why": [
-            "not low enough to clear the vowels below letters (-0.19 em below the lowest vowel; minimum 0.03 em)"
+            "not low enough to clear the vowels below letters (-0.15 em below the lowest vowel; minimum 0.03 em)"
           ],
           "letterName": "mem sofit",
           "letterKey": "mem sofit"
@@ -97319,7 +97114,7 @@
           "mark": 1469,
           "sin": false,
           "why": [
-            "not centered under the letter (off by 0.17 em, limit 0.12 em)"
+            "not centered under the letter (off by 0.18 em, limit 0.12 em)"
           ],
           "letterName": "nun",
           "letterKey": "nun"
@@ -97331,7 +97126,7 @@
           "mark": 1455,
           "sin": false,
           "why": [
-            "the masora circle belongs about 0.15 em below the upper dot (its bottom 0.51 em above the baseline in NotoSansHebrew); this one is 0.14 em higher"
+            "the masora circle belongs about 0.15 em below the upper dot (its bottom 0.51 em above the baseline in NotoSansHebrew); this one is 0.13 em higher"
           ],
           "letterName": "nun",
           "letterKey": "nun"
@@ -97343,7 +97138,7 @@
           "mark": 1476,
           "sin": false,
           "why": [
-            "among the vowels above letters, not above them (its bottom is 0.11 em below the top of the highest of holam, rafe and varika in NotoSansHebrew)"
+            "among the vowels above letters, not above them (its bottom is 0.10 em below the top of the highest of holam, rafe and varika in NotoSansHebrew)"
           ],
           "letterName": "nun",
           "letterKey": "nun"
@@ -97355,10 +97150,22 @@
           "mark": 1477,
           "sin": false,
           "why": [
-            "not low enough to clear the vowels below letters (-0.19 em below the lowest vowel; minimum 0.03 em)"
+            "not low enough to clear the vowels below letters (-0.15 em below the lowest vowel; minimum 0.03 em)"
           ],
           "letterName": "nun",
           "letterKey": "nun"
+        },
+        {
+          "kind": "position",
+          "text": "ןָ",
+          "letter": 1503,
+          "mark": 1464,
+          "sin": false,
+          "why": [
+            "the mark touches the letter (1 of its 1 piece joins the letter’s ink)"
+          ],
+          "letterName": "nun sofit",
+          "letterKey": "nun sofit"
         },
         {
           "kind": "position",
@@ -97367,7 +97174,7 @@
           "mark": 1455,
           "sin": false,
           "why": [
-            "the masora circle belongs about 0.15 em below the upper dot (its bottom 0.51 em above the baseline in NotoSansHebrew); this one is 0.14 em higher"
+            "the masora circle belongs about 0.15 em below the upper dot (its bottom 0.51 em above the baseline in NotoSansHebrew); this one is 0.13 em higher"
           ],
           "letterName": "nun sofit",
           "letterKey": "nun sofit"
@@ -97379,7 +97186,7 @@
           "mark": 1476,
           "sin": false,
           "why": [
-            "among the vowels above letters, not above them (its bottom is 0.11 em below the top of the highest of holam, rafe and varika in NotoSansHebrew)"
+            "among the vowels above letters, not above them (its bottom is 0.10 em below the top of the highest of holam, rafe and varika in NotoSansHebrew)"
           ],
           "letterName": "nun sofit",
           "letterKey": "nun sofit"
@@ -97391,7 +97198,7 @@
           "mark": 1477,
           "sin": false,
           "why": [
-            "not low enough to clear the vowels below letters (-0.19 em below the lowest vowel; minimum 0.03 em)"
+            "not low enough to clear the vowels below letters (-0.15 em below the lowest vowel; minimum 0.03 em)"
           ],
           "letterName": "nun sofit",
           "letterKey": "nun sofit"
@@ -97415,7 +97222,7 @@
           "mark": 1455,
           "sin": false,
           "why": [
-            "the masora circle belongs about 0.15 em below the upper dot (its bottom 0.51 em above the baseline in NotoSansHebrew); this one is 0.14 em higher"
+            "the masora circle belongs about 0.15 em below the upper dot (its bottom 0.51 em above the baseline in NotoSansHebrew); this one is 0.13 em higher"
           ],
           "letterName": "samekh",
           "letterKey": "samekh"
@@ -97427,7 +97234,7 @@
           "mark": 1476,
           "sin": false,
           "why": [
-            "among the vowels above letters, not above them (its bottom is 0.11 em below the top of the highest of holam, rafe and varika in NotoSansHebrew)"
+            "among the vowels above letters, not above them (its bottom is 0.10 em below the top of the highest of holam, rafe and varika in NotoSansHebrew)"
           ],
           "letterName": "samekh",
           "letterKey": "samekh"
@@ -97439,7 +97246,7 @@
           "mark": 1477,
           "sin": false,
           "why": [
-            "not low enough to clear the vowels below letters (-0.19 em below the lowest vowel; minimum 0.03 em)"
+            "not low enough to clear the vowels below letters (-0.15 em below the lowest vowel; minimum 0.03 em)"
           ],
           "letterName": "samekh",
           "letterKey": "samekh"
@@ -97451,7 +97258,7 @@
           "mark": 1469,
           "sin": false,
           "why": [
-            "under ayin a vowel sits from the center of the letter to its right edge, clear of the leg; this one is 0.28 em left of center"
+            "under ayin a vowel sits from the center of the letter to its right edge, clear of the leg; this one is 0.29 em left of center"
           ],
           "letterName": "ayin",
           "letterKey": "ayin"
@@ -97463,7 +97270,7 @@
           "mark": 1455,
           "sin": false,
           "why": [
-            "the masora circle belongs about 0.15 em below the upper dot (its bottom 0.51 em above the baseline in NotoSansHebrew); this one is 0.14 em higher"
+            "the masora circle belongs about 0.15 em below the upper dot (its bottom 0.51 em above the baseline in NotoSansHebrew); this one is 0.13 em higher"
           ],
           "letterName": "ayin",
           "letterKey": "ayin"
@@ -97475,7 +97282,7 @@
           "mark": 1476,
           "sin": false,
           "why": [
-            "among the vowels above letters, not above them (its bottom is 0.11 em below the top of the highest of holam, rafe and varika in NotoSansHebrew)"
+            "among the vowels above letters, not above them (its bottom is 0.10 em below the top of the highest of holam, rafe and varika in NotoSansHebrew)"
           ],
           "letterName": "ayin",
           "letterKey": "ayin"
@@ -97487,7 +97294,7 @@
           "mark": 1477,
           "sin": false,
           "why": [
-            "not low enough to clear the vowels below letters (-0.19 em below the lowest vowel; minimum 0.03 em)"
+            "not low enough to clear the vowels below letters (-0.15 em below the lowest vowel; minimum 0.03 em)"
           ],
           "letterName": "ayin",
           "letterKey": "ayin"
@@ -97511,7 +97318,7 @@
           "mark": 1455,
           "sin": false,
           "why": [
-            "the masora circle belongs about 0.15 em below the upper dot (its bottom 0.51 em above the baseline in NotoSansHebrew); this one is 0.14 em higher"
+            "the masora circle belongs about 0.15 em below the upper dot (its bottom 0.51 em above the baseline in NotoSansHebrew); this one is 0.13 em higher"
           ],
           "letterName": "pe",
           "letterKey": "pe"
@@ -97523,7 +97330,7 @@
           "mark": 1476,
           "sin": false,
           "why": [
-            "among the vowels above letters, not above them (its bottom is 0.11 em below the top of the highest of holam, rafe and varika in NotoSansHebrew)"
+            "among the vowels above letters, not above them (its bottom is 0.10 em below the top of the highest of holam, rafe and varika in NotoSansHebrew)"
           ],
           "letterName": "pe",
           "letterKey": "pe"
@@ -97535,7 +97342,7 @@
           "mark": 1477,
           "sin": false,
           "why": [
-            "not low enough to clear the vowels below letters (-0.19 em below the lowest vowel; minimum 0.03 em)"
+            "not low enough to clear the vowels below letters (-0.15 em below the lowest vowel; minimum 0.03 em)"
           ],
           "letterName": "pe",
           "letterKey": "pe"
@@ -97547,7 +97354,7 @@
           "mark": 1455,
           "sin": false,
           "why": [
-            "the masora circle belongs about 0.15 em below the upper dot (its bottom 0.51 em above the baseline in NotoSansHebrew); this one is 0.14 em higher"
+            "the masora circle belongs about 0.15 em below the upper dot (its bottom 0.51 em above the baseline in NotoSansHebrew); this one is 0.13 em higher"
           ],
           "letterName": "pe sofit",
           "letterKey": "pe sofit"
@@ -97559,7 +97366,7 @@
           "mark": 1476,
           "sin": false,
           "why": [
-            "among the vowels above letters, not above them (its bottom is 0.11 em below the top of the highest of holam, rafe and varika in NotoSansHebrew)"
+            "among the vowels above letters, not above them (its bottom is 0.10 em below the top of the highest of holam, rafe and varika in NotoSansHebrew)"
           ],
           "letterName": "pe sofit",
           "letterKey": "pe sofit"
@@ -97571,7 +97378,8 @@
           "mark": 1477,
           "sin": false,
           "why": [
-            "not low enough to clear the vowels below letters (-0.19 em below the lowest vowel; minimum 0.03 em)"
+            "higher than the lower dot under the other letters (top -0.15 em below the baseline; usual 0.07 em)",
+            "not low enough to clear the vowels below letters (-0.37 em below the lowest vowel; minimum 0.03 em)"
           ],
           "letterName": "pe sofit",
           "letterKey": "pe sofit"
@@ -97583,7 +97391,7 @@
           "mark": 1469,
           "sin": false,
           "why": [
-            "not centered under the letter (off by 0.23 em, limit 0.12 em)"
+            "not centered under the letter (off by 0.27 em, limit 0.12 em)"
           ],
           "letterName": "tsadi",
           "letterKey": "tsadi"
@@ -97595,7 +97403,7 @@
           "mark": 1455,
           "sin": false,
           "why": [
-            "the masora circle belongs about 0.15 em below the upper dot (its bottom 0.51 em above the baseline in NotoSansHebrew); this one is 0.14 em higher"
+            "the masora circle belongs about 0.15 em below the upper dot (its bottom 0.51 em above the baseline in NotoSansHebrew); this one is 0.13 em higher"
           ],
           "letterName": "tsadi",
           "letterKey": "tsadi"
@@ -97607,7 +97415,7 @@
           "mark": 1476,
           "sin": false,
           "why": [
-            "among the vowels above letters, not above them (its bottom is 0.11 em below the top of the highest of holam, rafe and varika in NotoSansHebrew)"
+            "among the vowels above letters, not above them (its bottom is 0.10 em below the top of the highest of holam, rafe and varika in NotoSansHebrew)"
           ],
           "letterName": "tsadi",
           "letterKey": "tsadi"
@@ -97619,7 +97427,7 @@
           "mark": 1477,
           "sin": false,
           "why": [
-            "not low enough to clear the vowels below letters (-0.19 em below the lowest vowel; minimum 0.03 em)"
+            "not low enough to clear the vowels below letters (-0.15 em below the lowest vowel; minimum 0.03 em)"
           ],
           "letterName": "tsadi",
           "letterKey": "tsadi"
@@ -97631,7 +97439,7 @@
           "mark": 1455,
           "sin": false,
           "why": [
-            "the masora circle belongs about 0.15 em below the upper dot (its bottom 0.51 em above the baseline in NotoSansHebrew); this one is 0.14 em higher"
+            "the masora circle belongs about 0.15 em below the upper dot (its bottom 0.51 em above the baseline in NotoSansHebrew); this one is 0.13 em higher"
           ],
           "letterName": "tsadi sofit",
           "letterKey": "tsadi sofit"
@@ -97643,7 +97451,7 @@
           "mark": 1476,
           "sin": false,
           "why": [
-            "among the vowels above letters, not above them (its bottom is 0.11 em below the top of the highest of holam, rafe and varika in NotoSansHebrew)"
+            "among the vowels above letters, not above them (its bottom is 0.10 em below the top of the highest of holam, rafe and varika in NotoSansHebrew)"
           ],
           "letterName": "tsadi sofit",
           "letterKey": "tsadi sofit"
@@ -97655,7 +97463,7 @@
           "mark": 1477,
           "sin": false,
           "why": [
-            "not low enough to clear the vowels below letters (-0.19 em below the lowest vowel; minimum 0.03 em)"
+            "not low enough to clear the vowels below letters (-0.15 em below the lowest vowel; minimum 0.03 em)"
           ],
           "letterName": "tsadi sofit",
           "letterKey": "tsadi sofit"
@@ -97667,7 +97475,7 @@
           "mark": 1469,
           "sin": false,
           "why": [
-            "not centered under the bowl (off by 0.30 em, limit 0.12 em)"
+            "not centered under the bowl (off by 0.33 em, limit 0.12 em)"
           ],
           "letterName": "qof",
           "letterKey": "qof"
@@ -97679,7 +97487,7 @@
           "mark": 1455,
           "sin": false,
           "why": [
-            "the masora circle belongs about 0.15 em below the upper dot (its bottom 0.51 em above the baseline in NotoSansHebrew); this one is 0.14 em higher"
+            "the masora circle belongs about 0.15 em below the upper dot (its bottom 0.51 em above the baseline in NotoSansHebrew); this one is 0.13 em higher"
           ],
           "letterName": "qof",
           "letterKey": "qof"
@@ -97691,7 +97499,7 @@
           "mark": 1476,
           "sin": false,
           "why": [
-            "among the vowels above letters, not above them (its bottom is 0.11 em below the top of the highest of holam, rafe and varika in NotoSansHebrew)"
+            "among the vowels above letters, not above them (its bottom is 0.10 em below the top of the highest of holam, rafe and varika in NotoSansHebrew)"
           ],
           "letterName": "qof",
           "letterKey": "qof"
@@ -97703,7 +97511,7 @@
           "mark": 1477,
           "sin": false,
           "why": [
-            "not low enough to clear the vowels below letters (-0.19 em below the lowest vowel; minimum 0.03 em)"
+            "not low enough to clear the vowels below letters (-0.15 em below the lowest vowel; minimum 0.03 em)"
           ],
           "letterName": "qof",
           "letterKey": "qof"
@@ -97715,7 +97523,7 @@
           "mark": 1469,
           "sin": false,
           "why": [
-            "not centered under the stem (off by 0.23 em, limit 0.12 em)"
+            "not centered under the stem (off by 0.22 em, limit 0.12 em)"
           ],
           "letterName": "resh",
           "letterKey": "resh"
@@ -97727,7 +97535,7 @@
           "mark": 1455,
           "sin": false,
           "why": [
-            "the masora circle belongs about 0.15 em below the upper dot (its bottom 0.51 em above the baseline in NotoSansHebrew); this one is 0.14 em higher"
+            "the masora circle belongs about 0.15 em below the upper dot (its bottom 0.51 em above the baseline in NotoSansHebrew); this one is 0.13 em higher"
           ],
           "letterName": "resh",
           "letterKey": "resh"
@@ -97739,7 +97547,7 @@
           "mark": 1476,
           "sin": false,
           "why": [
-            "among the vowels above letters, not above them (its bottom is 0.11 em below the top of the highest of holam, rafe and varika in NotoSansHebrew)"
+            "among the vowels above letters, not above them (its bottom is 0.10 em below the top of the highest of holam, rafe and varika in NotoSansHebrew)"
           ],
           "letterName": "resh",
           "letterKey": "resh"
@@ -97751,155 +97559,11 @@
           "mark": 1477,
           "sin": false,
           "why": [
-            "not low enough to clear the vowels below letters (-0.19 em below the lowest vowel; minimum 0.03 em)",
-            "not centered under the letter (off by 0.18 em, limit 0.12 em)"
+            "not low enough to clear the vowels below letters (-0.15 em below the lowest vowel; minimum 0.03 em)",
+            "not centered under the letter (off by 0.15 em, limit 0.12 em)"
           ],
           "letterName": "resh",
           "letterKey": "resh"
-        },
-        {
-          "kind": "position",
-          "text": "שְׁ",
-          "letter": 1513,
-          "mark": 1456,
-          "sin": false,
-          "why": [
-            "not centered under the letter (off by 0.60 em, limit 0.12 em)"
-          ],
-          "letterName": "shin",
-          "letterKey": "shin/sin"
-        },
-        {
-          "kind": "position",
-          "text": "שֱׁ",
-          "letter": 1513,
-          "mark": 1457,
-          "sin": false,
-          "why": [
-            "not centered under the letter (off by 0.60 em, limit 0.12 em)"
-          ],
-          "letterName": "shin",
-          "letterKey": "shin/sin"
-        },
-        {
-          "kind": "position",
-          "text": "שֲׁ",
-          "letter": 1513,
-          "mark": 1458,
-          "sin": false,
-          "why": [
-            "not centered under the letter (off by 0.60 em, limit 0.12 em)"
-          ],
-          "letterName": "shin",
-          "letterKey": "shin/sin"
-        },
-        {
-          "kind": "position",
-          "text": "שֳׁ",
-          "letter": 1513,
-          "mark": 1459,
-          "sin": false,
-          "why": [
-            "not centered under the letter (off by 0.60 em, limit 0.12 em)"
-          ],
-          "letterName": "shin",
-          "letterKey": "shin/sin"
-        },
-        {
-          "kind": "position",
-          "text": "שִׁ",
-          "letter": 1513,
-          "mark": 1460,
-          "sin": false,
-          "why": [
-            "not centered under the letter (off by 0.60 em, limit 0.12 em)"
-          ],
-          "letterName": "shin",
-          "letterKey": "shin/sin"
-        },
-        {
-          "kind": "position",
-          "text": "שֵׁ",
-          "letter": 1513,
-          "mark": 1461,
-          "sin": false,
-          "why": [
-            "not centered under the letter (off by 0.67 em, limit 0.12 em)"
-          ],
-          "letterName": "shin",
-          "letterKey": "shin/sin"
-        },
-        {
-          "kind": "position",
-          "text": "שֶׁ",
-          "letter": 1513,
-          "mark": 1462,
-          "sin": false,
-          "why": [
-            "not centered under the letter (off by 0.67 em, limit 0.12 em)"
-          ],
-          "letterName": "shin",
-          "letterKey": "shin/sin"
-        },
-        {
-          "kind": "position",
-          "text": "שַׁ",
-          "letter": 1513,
-          "mark": 1463,
-          "sin": false,
-          "why": [
-            "not centered under the letter (off by 0.66 em, limit 0.12 em)"
-          ],
-          "letterName": "shin",
-          "letterKey": "shin/sin"
-        },
-        {
-          "kind": "position",
-          "text": "שָׁ",
-          "letter": 1513,
-          "mark": 1464,
-          "sin": false,
-          "why": [
-            "not centered under the letter (off by 0.66 em, limit 0.12 em)"
-          ],
-          "letterName": "shin",
-          "letterKey": "shin/sin"
-        },
-        {
-          "kind": "position",
-          "text": "שׇׁ",
-          "letter": 1513,
-          "mark": 1479,
-          "sin": false,
-          "why": [
-            "not centered under the letter (off by 0.64 em, limit 0.12 em)"
-          ],
-          "letterName": "shin",
-          "letterKey": "shin/sin"
-        },
-        {
-          "kind": "position",
-          "text": "שֻׁ",
-          "letter": 1513,
-          "mark": 1467,
-          "sin": false,
-          "why": [
-            "not centered under the letter (off by 0.69 em, limit 0.15 em)"
-          ],
-          "letterName": "shin",
-          "letterKey": "shin/sin"
-        },
-        {
-          "kind": "position",
-          "text": "שּׁ",
-          "letter": 1513,
-          "mark": 1468,
-          "sin": false,
-          "why": [
-            "the dot falls outside the letter"
-          ],
-          "letterName": "shin",
-          "letterKey": "shin/sin"
         },
         {
           "kind": "position",
@@ -97908,31 +97572,7 @@
           "mark": 1469,
           "sin": false,
           "why": [
-            "not centered under the letter (off by 0.59 em, limit 0.12 em)"
-          ],
-          "letterName": "shin",
-          "letterKey": "shin/sin"
-        },
-        {
-          "kind": "position",
-          "text": "שֿׁ",
-          "letter": 1513,
-          "mark": 1471,
-          "sin": false,
-          "why": [
-            "not centered over the top of the letter (off by 0.68 em)"
-          ],
-          "letterName": "shin",
-          "letterKey": "shin/sin"
-        },
-        {
-          "kind": "position",
-          "text": "שׁﬞ",
-          "letter": 1513,
-          "mark": 64286,
-          "sin": false,
-          "why": [
-            "not centered over the top of the letter (off by 0.68 em)"
+            "not centered under the letter (off by 0.23 em, limit 0.12 em)"
           ],
           "letterName": "shin",
           "letterKey": "shin/sin"
@@ -97944,8 +97584,7 @@
           "mark": 1455,
           "sin": false,
           "why": [
-            "not centered over the top of the letter (off by 0.67 em)",
-            "the masora circle belongs about 0.15 em below the upper dot (its bottom 0.51 em above the baseline in NotoSansHebrew); this one is 0.14 em higher"
+            "the masora circle belongs about 0.15 em below the upper dot (its bottom 0.51 em above the baseline in NotoSansHebrew); this one is 0.13 em higher"
           ],
           "letterName": "shin",
           "letterKey": "shin/sin"
@@ -97957,8 +97596,7 @@
           "mark": 1476,
           "sin": false,
           "why": [
-            "not centered over the top of the letter (off by 0.61 em)",
-            "among the vowels above letters, not above them (its bottom is 0.11 em below the top of the highest of holam, rafe and varika in NotoSansHebrew)"
+            "among the vowels above letters, not above them (its bottom is 0.10 em below the top of the highest of holam, rafe and varika in NotoSansHebrew)"
           ],
           "letterName": "shin",
           "letterKey": "shin/sin"
@@ -97970,152 +97608,19 @@
           "mark": 1477,
           "sin": false,
           "why": [
-            "not low enough to clear the vowels below letters (-0.19 em below the lowest vowel; minimum 0.03 em)",
-            "not centered under the letter (off by 0.61 em, limit 0.12 em)"
+            "not low enough to clear the vowels below letters (-0.15 em below the lowest vowel; minimum 0.03 em)"
           ],
           "letterName": "shin",
           "letterKey": "shin/sin"
         },
         {
           "kind": "position",
-          "text": "שְׂ",
+          "text": "שֹׂ",
           "letter": 1513,
-          "mark": 1456,
+          "mark": 1465,
           "sin": true,
           "why": [
-            "not centered under the letter (off by 0.60 em, limit 0.12 em)"
-          ],
-          "letterName": "sin",
-          "letterKey": "shin/sin"
-        },
-        {
-          "kind": "position",
-          "text": "שֱׂ",
-          "letter": 1513,
-          "mark": 1457,
-          "sin": true,
-          "why": [
-            "not centered under the letter (off by 0.60 em, limit 0.12 em)"
-          ],
-          "letterName": "sin",
-          "letterKey": "shin/sin"
-        },
-        {
-          "kind": "position",
-          "text": "שֲׂ",
-          "letter": 1513,
-          "mark": 1458,
-          "sin": true,
-          "why": [
-            "not centered under the letter (off by 0.60 em, limit 0.12 em)"
-          ],
-          "letterName": "sin",
-          "letterKey": "shin/sin"
-        },
-        {
-          "kind": "position",
-          "text": "שֳׂ",
-          "letter": 1513,
-          "mark": 1459,
-          "sin": true,
-          "why": [
-            "not centered under the letter (off by 0.60 em, limit 0.12 em)"
-          ],
-          "letterName": "sin",
-          "letterKey": "shin/sin"
-        },
-        {
-          "kind": "position",
-          "text": "שִׂ",
-          "letter": 1513,
-          "mark": 1460,
-          "sin": true,
-          "why": [
-            "not centered under the letter (off by 0.60 em, limit 0.12 em)"
-          ],
-          "letterName": "sin",
-          "letterKey": "shin/sin"
-        },
-        {
-          "kind": "position",
-          "text": "שֵׂ",
-          "letter": 1513,
-          "mark": 1461,
-          "sin": true,
-          "why": [
-            "not centered under the letter (off by 0.67 em, limit 0.12 em)"
-          ],
-          "letterName": "sin",
-          "letterKey": "shin/sin"
-        },
-        {
-          "kind": "position",
-          "text": "שֶׂ",
-          "letter": 1513,
-          "mark": 1462,
-          "sin": true,
-          "why": [
-            "not centered under the letter (off by 0.67 em, limit 0.12 em)"
-          ],
-          "letterName": "sin",
-          "letterKey": "shin/sin"
-        },
-        {
-          "kind": "position",
-          "text": "שַׂ",
-          "letter": 1513,
-          "mark": 1463,
-          "sin": true,
-          "why": [
-            "not centered under the letter (off by 0.66 em, limit 0.12 em)"
-          ],
-          "letterName": "sin",
-          "letterKey": "shin/sin"
-        },
-        {
-          "kind": "position",
-          "text": "שָׂ",
-          "letter": 1513,
-          "mark": 1464,
-          "sin": true,
-          "why": [
-            "not centered under the letter (off by 0.66 em, limit 0.12 em)"
-          ],
-          "letterName": "sin",
-          "letterKey": "shin/sin"
-        },
-        {
-          "kind": "position",
-          "text": "שׇׂ",
-          "letter": 1513,
-          "mark": 1479,
-          "sin": true,
-          "why": [
-            "not centered under the letter (off by 0.64 em, limit 0.12 em)"
-          ],
-          "letterName": "sin",
-          "letterKey": "shin/sin"
-        },
-        {
-          "kind": "position",
-          "text": "שֻׂ",
-          "letter": 1513,
-          "mark": 1467,
-          "sin": true,
-          "why": [
-            "not centered under the letter (off by 0.69 em, limit 0.15 em)"
-          ],
-          "letterName": "sin",
-          "letterKey": "shin/sin"
-        },
-        {
-          "kind": "position",
-          "text": "שּׂ",
-          "letter": 1513,
-          "mark": 1468,
-          "sin": true,
-          "why": [
-            "the dot falls outside the letter"
+            "the mark is drawn over the letter and can’t be seen"
           ],
           "letterName": "sin",
           "letterKey": "shin/sin"
@@ -98127,31 +97632,7 @@
           "mark": 1469,
           "sin": true,
           "why": [
-            "not centered under the letter (off by 0.59 em, limit 0.12 em)"
-          ],
-          "letterName": "sin",
-          "letterKey": "shin/sin"
-        },
-        {
-          "kind": "position",
-          "text": "שֿׂ",
-          "letter": 1513,
-          "mark": 1471,
-          "sin": true,
-          "why": [
-            "not centered over the top of the letter (off by 0.68 em)"
-          ],
-          "letterName": "sin",
-          "letterKey": "shin/sin"
-        },
-        {
-          "kind": "position",
-          "text": "שׂﬞ",
-          "letter": 1513,
-          "mark": 64286,
-          "sin": true,
-          "why": [
-            "not centered over the top of the letter (off by 0.68 em)"
+            "not centered under the letter (off by 0.23 em, limit 0.12 em)"
           ],
           "letterName": "sin",
           "letterKey": "shin/sin"
@@ -98163,8 +97644,7 @@
           "mark": 1455,
           "sin": true,
           "why": [
-            "not centered over the top of the letter (off by 0.67 em)",
-            "the masora circle belongs about 0.15 em below the upper dot (its bottom 0.51 em above the baseline in NotoSansHebrew); this one is 0.14 em higher"
+            "the masora circle belongs about 0.15 em below the upper dot (its bottom 0.51 em above the baseline in NotoSansHebrew); this one is 0.13 em higher"
           ],
           "letterName": "sin",
           "letterKey": "shin/sin"
@@ -98176,8 +97656,7 @@
           "mark": 1476,
           "sin": true,
           "why": [
-            "not centered over the top of the letter (off by 0.61 em)",
-            "among the vowels above letters, not above them (its bottom is 0.11 em below the top of the highest of holam, rafe and varika in NotoSansHebrew)"
+            "among the vowels above letters, not above them (its bottom is 0.10 em below the top of the highest of holam, rafe and varika in NotoSansHebrew)"
           ],
           "letterName": "sin",
           "letterKey": "shin/sin"
@@ -98189,8 +97668,7 @@
           "mark": 1477,
           "sin": true,
           "why": [
-            "not low enough to clear the vowels below letters (-0.19 em below the lowest vowel; minimum 0.03 em)",
-            "not centered under the letter (off by 0.61 em, limit 0.12 em)"
+            "not low enough to clear the vowels below letters (-0.15 em below the lowest vowel; minimum 0.03 em)"
           ],
           "letterName": "sin",
           "letterKey": "shin/sin"
@@ -98214,7 +97692,7 @@
           "mark": 1455,
           "sin": false,
           "why": [
-            "the masora circle belongs about 0.15 em below the upper dot (its bottom 0.51 em above the baseline in NotoSansHebrew); this one is 0.14 em higher"
+            "the masora circle belongs about 0.15 em below the upper dot (its bottom 0.51 em above the baseline in NotoSansHebrew); this one is 0.12 em higher"
           ],
           "letterName": "tav",
           "letterKey": "tav"
@@ -98238,14 +97716,14 @@
           "mark": 1477,
           "sin": false,
           "why": [
-            "not low enough to clear the vowels below letters (-0.19 em below the lowest vowel; minimum 0.03 em)"
+            "not low enough to clear the vowels below letters (-0.15 em below the lowest vowel; minimum 0.03 em)"
           ],
           "letterName": "tav",
           "letterKey": "tav"
         }
       ],
       "font": "NotoSansHebrew",
-      "checkedAt": "2026-12-28T05:18:37.663Z",
+      "checkedAt": "2026-12-28T06:36:39.033Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -99837,7 +99315,7 @@
         }
       ],
       "font": "MPlus1p",
-      "checkedAt": "2026-12-28T05:18:41.277Z",
+      "checkedAt": "2026-12-28T06:36:43.439Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -101205,7 +100683,7 @@
         }
       ],
       "font": "Felix007",
-      "checkedAt": "2026-12-28T05:18:44.832Z",
+      "checkedAt": "2026-12-28T06:36:47.030Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -105836,7 +105314,7 @@
         }
       ],
       "font": "OSP_Le-patin-helvete",
-      "checkedAt": "2026-12-28T05:18:49.084Z",
+      "checkedAt": "2026-12-28T06:36:51.629Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -107978,7 +107456,7 @@
         }
       ],
       "font": "Carmelit",
-      "checkedAt": "2026-12-28T05:18:52.290Z",
+      "checkedAt": "2026-12-28T06:36:55.354Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -110455,7 +109933,7 @@
         }
       ],
       "font": "Nachlaot",
-      "checkedAt": "2026-12-28T05:18:55.019Z",
+      "checkedAt": "2026-12-28T06:36:58.136Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -113454,7 +112932,7 @@
         }
       ],
       "font": "Refoyl",
-      "checkedAt": "2026-12-28T05:18:57.970Z",
+      "checkedAt": "2026-12-28T06:37:00.989Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"
@@ -116345,7 +115823,7 @@
         }
       ],
       "font": "E_Yehoash_Esther",
-      "checkedAt": "2026-12-28T05:19:00.425Z",
+      "checkedAt": "2026-12-28T06:37:03.722Z",
       "browser": "Firefox 164",
       "browserUnicode": "17.0",
       "checkerVersion": "2026.11.29h"

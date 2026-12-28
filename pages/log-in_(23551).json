@@ -21,9 +21,9 @@
         }
     ],
     "date": "2019-01-28",
-    "last_updated": "2026-08-17",
+    "last_updated": "2026-12-27",
     "excerpt": "[wppb-login] If you&#8217;ve lost it, you can also recover your password. [oa_social_login] Account registration is available to all project contributors. (To become a project contributor, please share your work.) &nbsp;",
-    "content": "<p>[wppb-login]</p>\n<p>If you&#8217;ve lost it, you can also <a href=\"https://opensiddur.org/help/recover-password/\">recover your password</a>.</p>\n<p>[oa_social_login]</p>\n<hr />\n<p><!--\n[wppb-register]\n--></p>\n<p>Account registration is available to all project contributors. (To become a project contributor, please <a href=\"/contributing/upload/\">share your work</a>.)</p>\n<p>&nbsp;</p>\n",
+    "content": "<p>[wppb-login]</p>\n<p>If you&#8217;ve lost it, you can also <a href=\"https://opensiddur.org/help/recover-password/\">recover your password</a>.</p>\n<p>[oa_social_login]</p>\n<hr />\n<p><!--\n[wppb-register]\n--></p>\n<p>Account registration is available to all project contributors. (To become a project contributor, please <a href=\"/upload/\">share your work</a>.)</p>\n<p>&nbsp;</p>\n",
     "categories": [],
     "tags": [],
     "custom_fields": [],
@@ -34,6 +34,6 @@
     "author_id": 131,
     "category_terms": [],
     "tag_terms": [],
-    "content_raw": "[wppb-login]\r\n\r\n\r\n\r\nIf you've lost it, you can also <a href=\"https://opensiddur.org/help/recover-password/\">recover your password</a>.\r\n\r\n[oa_social_login]\r\n\r\n<hr />\r\n<!--\r\n[wppb-register]\r\n-->\r\n\r\nAccount registration is available to all project contributors. (To become a project contributor, please <a href=\"/contributing/upload/\">share your work</a>.)\r\n\r\n&nbsp;\r\n",
+    "content_raw": "[wppb-login]\r\n\r\n\r\n\r\nIf you've lost it, you can also <a href=\"https://opensiddur.org/help/recover-password/\">recover your password</a>.\r\n\r\n[oa_social_login]\r\n\r\n<hr />\r\n<!--\r\n[wppb-register]\r\n-->\r\n\r\nAccount registration is available to all project contributors. (To become a project contributor, please <a href=\"/upload/\">share your work</a>.)\r\n\r\n&nbsp;\r\n",
     "resource_type": null
 }
