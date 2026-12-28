@@ -8,7 +8,7 @@ Every week a GitHub job compares this folder with the projects below and, if som
 
 | Fonts | Upstream | Upstream activity | Here / upstream version | Notes |
 |---|---|---|---|---|
-| Vilna Sofer, Vilna Classic, Frank Sofer, Hadassah, Mekorot Rashi, Sofer Stam Ashkenaz, Sofer Stam Sefarad, and the Sofer versions of Keter Aram Tsova, Keter YG, Shofar, Taamey Ashkenaz, Taamey David, Frank Ruehl, David Libre, Noto Serif Hebrew, Noto Rashi Hebrew and DejaVu Sans | [soferbooks/sofer-fonts](https://github.com/soferbooks/sofer-fonts) | Active (Dec 2026) | version numbers are not raised; compared by file | Maintained by Mordechai Shaliehsaboo. Names are sometimes reused for new letters, so look at the fonts before merging. Fonts under "skip" are ones this folder does not carry: Sofer Stam Sefarad Classic, and the Sofer versions of Simple CLM (merged by hand into the Open Siddur build). |
+| Vilna Sofer, Vilna Classic, Frank Sofer, Hadassah, Mekorot Rashi, Sofer Stam Ashkenaz, Sofer Stam Sefarad, Sofer Stam Sefarad Classic, and the Sofer versions of Keter Aram Tsova, Keter YG, Shofar, Taamey Ashkenaz, Taamey David, Frank Ruehl, David Libre, Noto Serif Hebrew, Noto Rashi Hebrew and DejaVu Sans | [soferbooks/sofer-fonts](https://github.com/soferbooks/sofer-fonts) | Active (Dec 2026) | version numbers are not raised; compared by file | Maintained by Mordechai Shaliehsaboo. Names are sometimes reused for new letters, so look at the fonts before merging. Fonts under "skip" are ones this folder does not carry: the Sofer versions of Simple CLM (merged by hand into the Open Siddur build). |
 
 ## Ready to add
 

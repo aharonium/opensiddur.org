@@ -115,6 +115,29 @@
       ]
     },
     {
+      "slug": "sofer-stam-sefarad-classic",
+      "name": "Sofer Stam Sefarad Classic",
+      "family": "SoferStamSefaradClassic",
+      "categories": [
+        "full-diacritic-support"
+      ],
+      "diacriticSupport": "t’amim and niqqud",
+      "style": "Scribal / Sepharadi",
+      "foundry": "SoferBooks",
+      "foundryUrl": "https://github.com/soferbooks/sofer-fonts/",
+      "typographer": "Yoram Gnat (modified by Mordechai Shaliehsaboo/soferbooks.com)",
+      "version": "0.931",
+      "versionDate": null,
+      "license": "GPL+FE",
+      "licenseUrl": "http://en.wikipedia.org/wiki/GNU_GPL_font_exception",
+      "notes": "Stam Sefarad CLM, modified with improvements by soferbooks.com",
+      "scriptTags": [
+        "hebrew-latin",
+        "yiddish",
+        "ladino"
+      ]
+    },
+    {
       "slug": "keter-aram-sova",
       "name": "Keter Aram Sova (Aleppo Codex, 10th cen. CE)",
       "family": "KeterAramTsova",
