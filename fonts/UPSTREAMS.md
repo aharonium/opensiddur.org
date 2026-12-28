@@ -29,7 +29,7 @@ Every week a GitHub job compares this folder with the projects below and, if som
 | Cousine | [googlefonts/cousine](https://github.com/googlefonts/cousine) | Active (Jun 2026) | 1.21 / 1.241 |  |
 | Frank Ruhl Libre | [Fontef/frankruhllibre](https://github.com/Fontef/frankruhllibre) | Quiet (Feb 2024) | 5.000 / 6.004 |  |
 | David Libre | [meirsadan/david-hofshi](https://github.com/meirsadan/david-hofshi) | Quiet (Feb 2024) | 1.100 / 1.100 | Here in the Sofer version. |
-| Heebo | [OdedEzer/heebo](https://github.com/OdedEzer/heebo) | Quiet (Nov 2023) | 2.001 / 3.100 |  |
+| Heebo | [OdedEzer/heebo](https://github.com/OdedEzer/heebo) | Quiet (Nov 2023) | 3.100 / 3.100 |  |
 | Miriam Libre | [simoncozens/miriam-libre](https://github.com/simoncozens/miriam-libre) | Quiet (Apr 2024) | 1.000 / 2.000 | The version Google Fonts uses. Michal Sahar's original (MichalSahar/Miriam-Libre) stopped at 1.000. |
 | Rubik | [googlefonts/rubik](https://github.com/googlefonts/rubik) | Quiet (Jun 2023) | 2.000 / 2.300 | Now one variable font instead of ten files. |
 | IBM Plex Sans Hebrew | [IBM/plex](https://github.com/IBM/plex) | Active; Hebrew unchanged since Jun 2024 | 1.1 / 1.3 |  |
