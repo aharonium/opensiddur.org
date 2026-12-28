@@ -22,7 +22,7 @@ from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib import TTFont
 
 BASE, OUT = sys.argv[1:3]
-VERSION = '1.200'
+VERSION = '1.300'
 UNIT = 2048 / 11.5
 BACK = -450 / UNIT           # browsers shape the marks apart from the Latin letters and pass over the anchors: this alone puts them
                              # over the middle of an average vowel
@@ -108,6 +108,8 @@ MAHPAKH = [line(0.75, (-2.84, -4.05), (2.84, -5.82), (-2.84, -7.7))]
 # Qadma keeps the long curve, since it is the mirror image of its partner, azla (geresh).
 SHORT_MAHPAKH = [line(0.9, (-1.36, -4.05), (1.36, -5.875), (-1.36, -7.7))]
 HOOK_PASHTA = [line(1, (1.27, 14.21), (-0.33, 13.9, -1.02, 12.85, -1.02, 11.4), (-1.02, 10.6, -0.87, 9.92, -0.79, 9.21))]
+# A geresh without a qadma before it: pashta in the mirror. Azla, after a qadma, keeps the long curve. Both are U+059C.
+LONE_GERESH = flip(HOOK_PASHTA)
 TELISHA = [ring(-0.37, 12.35, 1.77, 1.023), line(1.075, (0.5, 11.1), (2.14, 8.5))]                     # gedolah
 TRIPLE = [(-1.75, 10.31), (1.75, 10.31), (0, 13.4)]
 Z = [(0.35, -4.79), (-1.96, -4.79), (-1.95, -3.98), (2.06, -4.01), (-0.3, -7.38), (2.09, -7.38), (2.03, -8.19), (-2.09, -8.19)]
@@ -217,10 +219,17 @@ for cp, paths in MARKS.items():
 for cp, (paths, width) in SPACING.items():
     add(cp, f'uni{cp:04X}', glyph(paths), round(width * UNIT))
 
+name = 'geresh.alone'
+f.setGlyphOrder(f.getGlyphOrder() + [name])
+f['glyf'][name] = lone = glyph(move(LONE_GERESH, BACK))
+lone.recalcBounds(f['glyf'])
+f['hmtx'][name] = (0, lone.xMin)
+
 # Each mark is centred on the letter it follows, at the same height for all; only a very tall or deep letter pushes it away.
 fea = ['languagesystem DFLT dflt;', 'languagesystem latn dflt;', 'languagesystem hebr dflt;']
 fea += [f'markClass trop_{cp:04X} <anchor -450 0> @{"UP" if paths_y > 0 else "DOWN"};'
         for cp in MARKS for paths_y in [f['glyf'][f'trop_{cp:04X}'].yMin]]
+fea.append('markClass geresh.alone <anchor -450 0> @UP;')
 fea.append('feature mark { lookup L {')
 done = set()
 for cp, g in f.getBestCmap().items():
@@ -233,6 +242,20 @@ for cp, g in f.getBestCmap().items():
     c = (gl.xMin + gl.xMax) // 2
     fea.append(f'pos base {g} <anchor {c} {max(0, gl.yMax - 1480)}> mark @UP <anchor {c} {min(0, gl.yMin + 480)}> mark @DOWN;')
 fea.append('} L; } mark;')
+
+# The lone geresh, in two ways:
+# ss01  whoever sets the text asks for it (on opensiddur.org, includes/trop.php of the plugin opensiddur-site)
+# calt  the font finds it: the mark before it, up to 60 letters back, is not a qadma. In December 2026 Chrome and LibreOffice shape the
+#       text after each mark on its own, so that they never see the mark before and the curve stays. That is why the rule looks for
+#       another mark, not for the lack of a qadma: where it can't work, nothing is drawn wrongly.
+marks = [f'trop_{cp:04X}' for cp in MARKS] + ['geresh.alone', 'uni05C3']
+fea.append('@NOT_QADMA = [' + ' '.join(g for g in marks if g != 'trop_05A8') + '];')
+fea.append('@LETTER = [' + ' '.join(g for g in f.getGlyphOrder() if g not in marks and g != '.notdef') + '];')
+fea.append('lookup ALONE { sub trop_059C by geresh.alone; } ALONE;')
+fea.append('feature calt {')
+fea += ['sub @NOT_QADMA ' + '@LETTER ' * n + "trop_059C' lookup ALONE;" for n in range(61)]
+fea.append('} calt;')
+fea.append('feature ss01 { featureNames { name "Geresh without qadma"; }; lookup ALONE; } ss01;')
 addOpenTypeFeaturesFromString(f, '\n'.join(fea))
 
 names = {
@@ -245,7 +268,7 @@ names = {
     11: 'https://opensiddur.org',
     13: 'This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org',
     14: 'https://openfontlicense.org'}
-f['name'].names = []
+f['name'].names = [n for n in f['name'].names if n.nameID > 255]                                    # keep the name of ss01
 for i, v in names.items():
     f['name'].setName(v, i, 3, 1, 0x409)
 f['OS/2'].achVendID = 'OSPJ'
