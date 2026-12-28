@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Custom Lightbox2 Integration
  * Description: Adds Lightbox2 support for linked images in posts, including optional captions from alt attributes.
- * Version: 1.2
+ * Version: 1.3
  * Author: Aharon Varady
  */
 
@@ -27,7 +27,8 @@ function custom_lightbox2_enqueue_scripts() {
     wp_add_inline_script('lightbox2', <<<JS
     document.addEventListener('DOMContentLoaded', function() {
         document.querySelectorAll('a').forEach(function(a) {
-            if (!a.href.match(/\\.(jpe?g|png|gif)$/i)) return;
+            // Only the path: W3 Total Cache may end the address with ?x12345
+            if (!a.pathname.match(/\\.(jpe?g|png|gif|webp)$/i)) return;
             if (!a.querySelector('img')) return;
 
             a.setAttribute('data-lightbox', 'post-images');
