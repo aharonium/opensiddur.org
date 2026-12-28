@@ -88,11 +88,6 @@
 	font-display: swap;
 }
 
-@font-face { font-family: 'LatinTrop';
-	src: url('/wp-content/uploads/fonts/LatinTrop/LatinTrop.woff2') format('woff2'), 
-	     url('/wp-content/uploads/fonts/LatinTrop/LatinTrop.woff') format('woff');
-	}
-
 @font-face { font-family: 'TransTrop';
 	src: url('/wp-content/uploads/fonts/TransTrop/TransTrop.woff2?v=1.400') format('woff2'), 
 	     url('/wp-content/uploads/fonts/TransTrop/TransTrop.woff?v=1.400') format('woff');
@@ -421,7 +416,6 @@ tr:has(.transtrop) .liturgy { line-height: 2.5em; }
 	print-color-adjust: exact;
 }
 /* the dark mode colors are in the plugin custom-atahualpa-dark-mode, css/dark-mode.css */
-
 
 /* RTL Languages */
 
