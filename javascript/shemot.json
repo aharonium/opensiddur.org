@@ -1,0 +1,251 @@
+{
+  "about": [
+    "The menus of divine names in the toolbar above tables (toolbar.js).",
+    "names: one menu for each. label is its first line, which shows the text as published.",
+    "alternates: the ways to write the name that the menu offers. All of them are offered wherever the name is found; one with onlyIfNeeded: true only if a name in the table is written another way.",
+    "text: what is put in the text. T'amim and meteg are carried over from the word it replaces.",
+    "forms: how that same alternate may already be written in our posts. Vowels count, t'amim and meteg don't. Every form listed anywhere here is replaced by the other alternates; a vocalisation that isn't listed (such as those of kavvanot) is left alone.",
+    "afterPatah: used instead of text after a prefix such as la- or ba-, where the first letter is silent.",
+    "label: what the menu shows, if not text. className: a CSS class for the name, such as one that sets a font.",
+    "withoutTeamim: true for a way of writing that can't carry t'amim. The menu offers it only in a text without them, or once they have been hidden.",
+    "qere: forms that are vocalised to be read as another word. The alternate chosen is then shown in brackets in the qetiv style, and this word after it, carrying the t'amim. An alternate's own qetiv, if it has one, is used in the brackets instead of its text.",
+    "otherForms: a list, beside alternates, of forms to replace that the menu doesn't offer.",
+    "onlyIn: a form that is the name only in these languages.",
+    "notWords: words that look like the name with a prefix, but aren't.",
+    "numbers: forms that can also be a number, and the words after or before which they are one.",
+    "root: for names that share their first letters, such as those from El. Only the root is written another way, and the rest of the word stays. The ligature leaves a word as it is where both its letters have a vowel below.",
+    "words: with a root, the words that are names whatever their vowels. forms: words that are names only with these vowels, since other words have the same letters.",
+    "notWhen: phrases in which the word between stars isn't the Name, such as other gods, or Bethel. onlyWhen: words that are the Name only in these phrases.",
+    "eitherWay: phrases in which some read the word as God and others don't. Once a way of writing is chosen in the menu, the word gets a dotted underline: it stays as published, and clicking it changes it too. readings is what is shown when pointing at it.",
+    "marked: a menu for the translation, after the buttons in the toolbar. It changes only the words that a post marks with this data-name: <span class=\"divine-referent\" data-name=\"yhvh\">the Lord</span>. alternatesFrom: after its own, it offers all the alternates of that Hebrew menu. stress: the letter that carries the t'amim in cantillated English, counting from 0.",
+    "hebrew: for tags that also say which Hebrew word stands opposite: <span class=\"divine-referent\" data-name=\"el\" data-hebrew=\"אֱלֹהֵינוּ\">our God</span>. For each of those words: latin is how it is romanized, whose is the possessive in it, of is true if it means 'God of', elohim is true for the names from El.",
+    "as: how such a phrase is changed. guide follows the style guide of the Open Siddur Project: Elohim, but our Elo'ah and Elo'ah of Israel, and in lowercase your elo'ah. hebrew: the Hebrew word, its root written as in text. word: only the word God is replaced.",
+    "words, in a menu for the translation: the words in English that such a phrase is known by."
+  ],
+  "names": [
+    {
+      "id": "yhvh",
+      "label": "♻︎ שם הוי״ה",
+      "title": "Choose how the four-letter Name is written",
+      "alternates": [
+        {
+          "text": "יְהֹוָה",
+          "afterPatah": "יהֹוָה",
+          "forms": ["יְהֹוָה", "יְהוָה", "יהֹוָה", "יהוָה", "יְּהֹוָה", "יְהֹוה", "יהֹוה", "יְהוָֹה", "יהוָֹה", "יְהֹוָֹה", "יֱהֹוִה", "יֱהוִה"]
+        },
+        {
+          "text": "יהוה",
+          "forms": ["יהוה"]
+        },
+        {
+          "text": "יהוה",
+          "label": "𐤉𐤄𐤅𐤄 (כתב עברי)",
+          "className": "HebrewPaleoMesha",
+          "forms": [],
+          "withoutTeamim": true
+        },
+        {
+          "text": "יהוה",
+          "label": "𐤉𐤄𐤅𐤄 (כתב כנעני)",
+          "className": "ProtoCanaanite",
+          "forms": [],
+          "withoutTeamim": true
+        },
+        {
+          "text": "יְיָ",
+          "afterPatah": "ייָ",
+          "forms": ["יְיָ", "ייָ", "יָיָ", "יי"],
+          "qetiv": "יֱיִ"
+        },
+        {
+          "text": "ייי",
+          "forms": ["ייי", "יְיָי"]
+        },
+        {
+          "text": "יייי",
+          "forms": ["יייי", "יְיֹיָי"]
+        },
+        {
+          "text": "····",
+          "forms": ["····"],
+          "withoutTeamim": true
+        },
+        {
+          "text": "ה׳",
+          "forms": ["ה׳", "הָ׳"]
+        },
+        {
+          "text": "י-ה-ו-ה",
+          "forms": ["י-ה-ו-ה"]
+        }
+      ],
+      "qere": {
+        "יֱהֹוִה": "אֱלֹהִים",
+        "יֱהוִה": "אֱלֹהִים"
+      },
+      "onlyIn": {
+        "יי": ["heb", "he", "arc", "jpa"]
+      },
+      "notWords": ["היי", "שהיי"],
+      "numbers": {
+        "forms": ["ה׳"],
+        "after": ["פרק", "יום", "ביום", "ליל", "בליל", "מזמור", "סימן", "סעיף", "דף", "משנה", "ובמשנה", "ניסן", "אייר", "סיון", "א׳", "ב׳", "ג׳", "ד׳"],
+        "before": ["ניסן", "אייר", "באייר", "סיון", "בסיון", "תמוז", "אלול", "תשרי", "חשון", "כסלו", "טבת", "שבט", "אדר", "חומשי", "אלפים", "פעמים", "ימים", "כוסות", "תש״ף"]
+      }
+    },
+    {
+      "id": "el",
+      "label": "♻︎ שמות אל",
+      "title": "Choose how the names from El are written",
+      "root": "אל",
+      "alternates": [
+        { "text": "אל", "onlyIfNeeded": true },
+        { "text": "א-ל" },
+        { "text": "ﭏ" }
+      ],
+      "words": [
+        "אלהים", "אלהי", "אלהינו", "אלהנו", "אלהיך", "אלהך", "אלהיכם", "אלהיכן", "אלהיו",
+        "אלהיה", "אלהיהם", "אלהיהן", "אלהא", "אלהנא", "אלהכון", "אלההון", "אלהתינו", "אלהותינו",
+        "אלוהים", "אלוהי", "אלוהינו", "אלוהנו", "אלוהיך", "אלוהך", "אלוהיכם", "אלוהיכן", "אלוהיו",
+        "אלוהיה", "אלוהיהם", "אלוהיהן", "אלוהא", "אלוהנא", "אלוהכון", "אלוההון", "אלוהתינו",
+        "אלוהותינו", "אלוה", "אלהה"
+      ],
+      "forms": ["אֵל", "אֵלִי", "אֱלֹהַּ", "אֱלֹהּ", "אֱלָהּ", "אֱלָהִין", "אלהין"],
+      "onlyIn": {
+        "אֵל": ["heb", "he", "arc", "jpa"],
+        "אֵלִי": ["heb", "he", "arc", "jpa"],
+        "אלהין": ["heb", "he", "arc", "jpa"]
+      },
+      "eitherWay": [
+        { "phrase": "מעט *אלהים*", "readings": "God, or the angels (Rashi)" },
+        { "phrase": "בקרב *אלהים* ישפט", "readings": "God, or judges" },
+        { "phrase": "אמרתי *אלהים* אתם", "readings": "divine beings, or judges" },
+        { "phrase": "נגד *אלהים* אזמרך", "readings": "God, or the judges (Targum, Rashi)" },
+        { "phrase": "בני *האלהים*", "readings": "God, or as angels or princes" },
+        { "phrase": "*כאלהים* ידעי", "readings": "God, or angels (Rashi)" },
+        { "phrase": "*אלהים* ותרצני", "readings": "God, or an angel (Rashi)" },
+        { "phrase": "*האלהים* והגישו", "readings": "God, or the judges (Onkelos, Rashi)" },
+        { "phrase": "*האלהים* אם לא", "readings": "God, or the judges (Onkelos, Rashi)" },
+        { "phrase": "עד *האלהים*", "readings": "God, or the judges (Onkelos, Rashi)" },
+        { "phrase": "ירשיען *אלהים*", "readings": "God, or the judges (Onkelos, Rashi)" },
+        { "phrase": "*אלהים* לא תקלל", "readings": "God, or the judges (Onkelos, Rashi)" },
+        { "phrase": "ופללו *אלהים*", "readings": "God, or the judge (Targum, Rashi)" },
+        { "phrase": "שרה את *אלהים*", "readings": "God, or an angel (Rashi)" },
+        { "phrase": "הררי *אל*", "readings": "God, or “mighty”" },
+        { "phrase": "ארזי *אל*", "readings": "God, or “mighty”" }
+      ],
+      "notWhen": [
+        "*אלהים* אחרים", "*אלהים* אחר", "*אלהי* העמים", "*אלהי* הגוים", "*אלהי* נכר",
+        "*אלהי* הנכר", "*אלהי* מצרים", "*אלהי* מסכה", "*אלהי* כסף", "*אלהי* זהב",
+        "*אלהי* נחור", "*אלהי* אביהם", "*אל* זר", "*אל* נכר", "*אל* אחר",
+        "*אל* לא יושיע", "בית *אל*", "יפתח *אל*", "*אל* פארן", "*לאל* ידי",
+        "*לאל* ידך", "*לאל* ידו", "*לאל* ידם", "*לאל* ידנו", "*לאל* ידכם",
+        "הערים *האל*", "הארצת *האל*", "הארצות *האל*", "לאנשים *האל*", "התועבת *האל*",
+        "התועבות *האל*", "בשם *אלהיו*", "כל *אלהים*", "כל *האלהים*", "אלהי *האלהים*",
+        "אלהי *אלהים*", "*אלהים* לפרעה", "לו *לאלהים*", "גנבת את *אלהי*", "תמצא את *אלהיך*",
+        "הדיוט *אלהין*", "*אלהי* צדנים", "*אלהי* צדנין", "*אלהי* מואב", "*אלהי* בני עמון",
+        "*אלהי* בני שעיר", "הנה *אלהיך* ישראל", "בשם *אלהיכם* ואני", "*אלהיכם* ואש", "כי *אלהים* הוא כי",
+        "יעשון *אלהים*", "*אלהים* וכה יוספו", "*אלהי* עקרון", "*אלהיו* ויניחו", "*אלהי* ספרוים",
+        "*אלהי* חמת", "*אלהי* הארצות", "*אלהים* המה כי", "*אלהיו* ואדרמלך", "בן *לאל*",
+        "*אלהי* עמי", "*אל* נולדו", "ירבעם *לאלהים*", "ללא *אלהים*", "*אלהי* העם אשר לא",
+        "*אלהי* אדום", "*אלהי* דרמשק", "*אלהי* מלכי ארם", "*אלהי* גוי הארצות", "*אלהי* גויי",
+        "*אלהיו* ומיציאי", "בית *אלהיו* ואת הכלים", "אוצר *אלהיו*", "*אלהי* לא איתיכון", "ומן הוא *אלה*",
+        "לכל *אלה*", "*אלה* אחרן", "כשם *אלהי*", "*אלהי* דהבא", "*אלהי* כספא",
+        "*אלה* ואנש", "כל *אל* ועל", "*אלהי* אבתיו לא", "כל *אלוה*", "*אלה* מעזים",
+        "*אלוה* אשר לא", "*אלוה* נכר", "*אל* גדול כאלהים", "*אלהים* אדני ואין", "*אלהינו* למעשה",
+        "כוכב *אלהיכם*", "*אלהיו* ויטלו", "*אלהיך* אכרית", "כל *אלהי* הארץ", "*כאלהים* כמלאך",
+        "דגון *אלהינו*", "*אלהיכם* ומעל", "דוד *באלהיו*", "*אלהים* ראיתי עלים", "גוים *ואלהיו*",
+        "ותאמר *אל* אני", "*אל* אלם", "*אלהיה* שובי", "*אל* בשמים ובארץ", "*אלהים* מעשה ידי",
+        "להם *אלהים* אשר לא", "לא *אלה* אלהים", "אלה *אלהים* לא ידעום", "*אל* כעסוני", "*אלהים* עמדי אני",
+        "*אלהים* יחרם", "עשה לנו *אלהים*", "אלה *אלהיך*", "*אלהיה* שבר", "כי *אלהים* אתם",
+        "למסכה אתם *אלהינו*", "*אל* ופסל", "*אל* וישתחו", "*אל* עשה לפסלו", "הצילני כי *אלי*",
+        "*אל* יסגדו", "*אל* חרם", "*אלהים* אשר עבדו", "*אלהי* האמרי", "ויתנם בבית *אלהיו*",
+        "זה *אלהיך* אשר העלך", "*אלהים* חדשים", "אם *אלהים* הוא", "בעל ברית *אלהים*", "*אלהי* ארם",
+        "*אלהי* צידון", "*אלהי* פלשתים", "*האלהים* אשר בחרתם", "כמוש *אלהיך*", "נתן *אלהינו* בידנו",
+        "*אלהי* אשר עשיתי", "גוי *אלהים* והמה", "*אלהים* ועמי", "ואיה *אלהיך* אשר עשית", "*אלהיך* יהודה",
+        "*אלהים* ואשבע", "*האלהים* אשר הם", "*אלהים* והמה לא", "והמה לא *אלהים*", "מצרים ועל *אלהיה*",
+        "ומקטיר *אלהיו*", "*אלהי* נכרי"
+      ],
+      "onlyWhen": {
+        "אלהיהם": [
+          "יהוה *אלהיהם*", "יי *אלהיהם*", "ה׳ *אלהיהם*", "לחם *אלהיהם*",
+          "יחללו שם *אלהיהם*", "*לאלהיהם* ולא יחללו", "להם *אלהיהם* שבת", "חרבן בית *אלהיהם*",
+          "איה *אלהיהם*", "איה נא *אלהיהם*", "צבאות *אלהיהם*", "משמרת *אלהיהם*",
+          "משפט *אלהיהם*", "לשוב אל *אלהיהם*", "מתחת *אלהיהם*", "לפני *אלהיהם* יהוה"
+        ],
+        "אלהיהן": ["יהוה *אלהיהן*", "יי *אלהיהן*", "ה׳ *אלהיהן*"]
+      }
+    },
+    {
+      "id": "yhvh-translation",
+      "label": "♻︎ Shem Havayah",
+      "title": "Choose how the four-letter Name is written in the translation",
+      "marked": "yhvh",
+      "alternates": [
+        { "text": "YHVH" },
+        { "text": "YHWH" },
+        { "text": "Hashem", "stress": 4 },
+        { "text": "Adonai", "stress": 4 },
+        { "text": "Yahʰ", "stress": 1 }
+      ],
+      "alternatesFrom": "yhvh"
+    },
+    {
+      "id": "el-translation",
+      "label": "♻︎ Shemot El",
+      "title": "Choose how Elohim, Eloheinu, El, Elyon, Shadai and the like are written in the translation",
+      "marked": "el",
+      "rootOf": "אל",
+      "alternates": [
+        { "text": "guide", "label": "Elohim, our Elo'ahʰ", "as": "guide" },
+        { "text": "God", "as": "word", "stress": 1 },
+        { "text": "G♕D", "as": "word" },
+        { "text": "G!D", "as": "word" },
+        { "text": "G‽Δ", "as": "word" },
+        { "text": "אל", "label": "אֱלֹהִים, אֱלֹהֵינוּ", "as": "hebrew" },
+        { "text": "א-ל", "label": "אֱ-לֹהִים, אֱ-לֹהֵינוּ", "as": "hebrew" },
+        { "text": "ﭏ", "label": "ﭏֱֹהִים, ﭏֱֹהֵינוּ", "as": "hebrew" }
+      ],
+      "words": [
+        "elo'ahʰ", "elo’ahʰ", "God", "G-d", "G!d", "G*d", "G’d", "G'd", "G–d", "Gd", "G♕D", "G‽Δ", "elo'ah",
+        "elo’ah", "eloʾah", "eloʼah", "eloah", "eloha", "èlōăhʰ", "elōăh", "Deity", "Elohim", "Elokim",
+        "Elohīm", "Elo-him", "Elo'him", "Elo’him", "Elohym", "El", "Eil", "Ēl", "Eloheinu", "Elohenu",
+        "Elohinu", "Elokeinu", "Elokenu", "Elohaynu", "Eloheynu", "Elohai", "Elohay", "Elokai", "Eli", "Eili",
+        "Elohei", "Elohey", "Elokei", "v'elohei", "v’elohei", "Elohekha", "Elohecha", "Eloheicha", "Eloheikha", "Eloheikhem",
+        "Eloheichem", "Elohechem", "Elohekhem", "Elohayikh", "Elyon", "Elyōn", "‘Elyōn", "Most High", "Highest One", "Highest",
+        "Shaddai", "Shaddei", "Shadai", "Shadei", "Shaddi", "Shadday", "Shaday", "Sha-ddai", "Almighty One", "Almighty"
+      ],
+      "hebrew": {
+        "אֱלֹהִים": {"latin": "Elohim", "elohim": true},
+        "אֵל": {"latin": "El", "elohim": true},
+        "אֱלוֹהַּ": {"latin": "Elo'ahʰ", "stress": 2, "elohim": true},
+        "אֱלֹהֵי": {"latin": "Elohei", "of": true, "elohim": true},
+        "אֱלֹהַי": {"latin": "Elohai", "whose": "my", "elohim": true},
+        "אֵלִי": {"latin": "Eli", "whose": "my", "elohim": true},
+        "אֱלֹהֵינוּ": {"latin": "Eloheinu", "whose": "our", "stress": 4, "elohim": true},
+        "אֱלֹהֶיךָ": {"latin": "Elohekha", "whose": "your", "stress": 4, "elohim": true},
+        "אֱלֹהַיִךְ": {"latin": "Elohayikh", "whose": "your", "stress": 4, "elohim": true},
+        "אֱלֹהֵיכֶם": {"latin": "Eloheikhem", "whose": "your", "elohim": true},
+        "אֱלֹהֵיכֶן": {"latin": "Eloheikhen", "whose": "your", "elohim": true},
+        "אֱלֹהָיו": {"latin": "Elohav", "whose": "his", "elohim": true},
+        "אֱלֹהֶיהָ": {"latin": "Eloheha", "whose": "her", "stress": 4, "elohim": true},
+        "אֱלֹהֵיהֶם": {"latin": "Eloheihem", "whose": "their", "elohim": true},
+        "אֱלֹהֵיהֶן": {"latin": "Eloheihen", "whose": "their", "elohim": true},
+        "אֱלָהָא": {"latin": "Elaha", "elohim": true},
+        "אֱלָהּ": {"latin": "Elah", "elohim": true},
+        "אֱלָהִין": {"latin": "Elahin", "elohim": true},
+        "אֱלָהֵי": {"latin": "Elahei", "of": true, "elohim": true},
+        "אֱלָהָנָא": {"latin": "Elahana", "whose": "our", "elohim": true},
+        "אֱלָהָךְ": {"latin": "Elahakh", "whose": "your", "elohim": true},
+        "אֱלָהֲכוֹן": {"latin": "Elahakhon", "whose": "your", "elohim": true},
+        "אֱלָהֲהוֹן": {"latin": "Elahahon", "whose": "their", "elohim": true},
+        "אֱלָהֵיהּ": {"latin": "Elaheih", "whose": "his", "elohim": true},
+        "אֱלָהָהּ": {"latin": "Elahah", "whose": "her", "elohim": true},
+        "אֱלֹהָתֵינוּ": {"latin": "Elohateinu", "whose": "our", "stress": 6, "elohim": true},
+        "אֱלֹהוֹתֵינוּ": {"latin": "Elohoteinu", "whose": "our", "stress": 6, "elohim": true},
+        "עֶלְיוֹן": {"latin": "Elyon"},
+        "שַׁדַּי": {"latin": "Shadai"}
+      }
+    }
+  ]
+}
