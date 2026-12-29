@@ -416,12 +416,32 @@ em {
         font-variant-caps: unicase; 
 }
 
+/* The small capitals are for Latin letters: Hebrew keeps the size of the text around it */
+[lang$="-Hebr"] .divine-referent {
+        text-transform: none;
+        font-variant: normal;
+        font-size: inherit;
+}
+
 .entity {
         text-decoration: overline;
         /* text-decoration-style: wavy; */
         /* text-decoration-thickness: 1px; */
         /* text-underline-offset: -25px; */
         text-decoration-color: dodgerblue;
+}
+
+/* The Masorah's marks in the text of the TaNaKh, set apart from the words that are read.
+   Opacity, not a color, so they turn grey in the light and dark themes alike.
+   qetiv: a word as written, before the word as read:  <span class="qetiv">[לא]</span> ל֥וֹ
+   parashah: an open or closed paragraph:              <span class="parashah">{פ}</span> */
+.qetiv,
+.parashah {
+        opacity: 0.65;
+}
+
+.parashah {
+        font-size: 0.7em;
 }
 
 .instruction { font-family: 'Simple';
@@ -793,6 +813,124 @@ img.avatar {
 
 .table-toolbar span {
   white-space: nowrap;
+}
+
+@font-face {
+  font-family: 'HebrewPaleoMesha Menu';
+  src: url('/wp-content/uploads/fonts/Hebrew-Paleo-Mesha/Hebrew-Paleo-Mesha.woff2') format('woff2');
+  unicode-range: U+10900-1091F;
+}
+
+@font-face {
+  font-family: 'ProtoCanaanite Menu';
+  src: url('/wp-content/uploads/fonts/Proto-Canaanite/Proto-Canaanite.woff2') format('woff2');
+  unicode-range: U+10900-1091F;
+}
+
+/* The menus of divine names (toolbar.js, shemot.json) */
+.table-toolbar select {
+  padding: 0.3em 0.5em;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  font-family: sans-serif;
+  background-color: #ddd;
+  border: 1px solid #fff;
+  border-radius: 4px;
+}
+
+/* The Name in Hebrew letters within a translation */
+.shem-hebrew,
+.divine-referent .shem-hebrew {
+  text-transform: none;
+  font-variant: normal;
+}
+
+/* Invisible marks that keep what is around a Hebrew phrase in its place */
+.shem-hebrew.shem-first::before,
+.shem-hebrew.shem-last::after {
+  content: "\200E";
+}
+
+.shem-hebrew:not(.HebrewPaleoMesha):not(.ProtoCanaanite) {
+  font-family: 'Shofar', serif;
+}
+
+/* Divine names are set apart by this style, not by italics, also within words in italics */
+.divine-referent em,
+.divine-referent i,
+.transtrop .divine-referent em,
+.transtrop .divine-referent i {
+  font-style: normal !important;
+  font-family: inherit !important;
+  font-size: inherit !important;
+}
+em .divine-referent,
+i .divine-referent {
+  font-style: normal;
+  font-family: 'FreeSerif', serif;
+}
+.transtrop em .divine-referent,
+.transtrop i .divine-referent {
+  font-family: 'TransTrop';
+}
+
+/* In cantillated English small capitals would make the t'amim too small to read */
+.transtrop .divine-referent {
+  text-transform: none;
+  font-variant: normal;
+}
+
+/* A word that can be read as the Name or not: clicking it chooses */
+.shem-either {
+  cursor: pointer;
+  text-decoration: underline dotted 1px;
+  text-underline-offset: 0.45em;
+}
+
+.shem-either:hover,
+.shem-either:focus-visible {
+  background-color: rgba(128, 128, 128, 0.25);
+  border-radius: 3px;
+}
+
+/* Early letters in their own font, the words beside them in the usual one */
+.table-toolbar select.HebrewPaleoMesha,
+.table-toolbar option.HebrewPaleoMesha {
+  font-family: 'HebrewPaleoMesha Menu', sans-serif;
+}
+
+.table-toolbar select.ProtoCanaanite,
+.table-toolbar option.ProtoCanaanite {
+  font-family: 'ProtoCanaanite Menu', sans-serif;
+}
+
+html[data-theme="dark"] .table-toolbar select,
+html[data-theme="dark"] .table-toolbar select option {
+  color: #ECECEC;
+  background-color: #222222;
+}
+
+@font-face {
+  font-family: 'HebrewPaleoMesha';
+  src: url('/wp-content/uploads/fonts/Hebrew-Paleo-Mesha/Hebrew-Paleo-Mesha.woff2') format('woff2'),
+       url('/wp-content/uploads/fonts/Hebrew-Paleo-Mesha/Hebrew-Paleo-Mesha.woff') format('woff');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'ProtoCanaanite';
+  src: url('/wp-content/uploads/fonts/Proto-Canaanite/Proto-Canaanite.woff2') format('woff2'),
+       url('/wp-content/uploads/fonts/Proto-Canaanite/Proto-Canaanite.woff') format('woff');
+  font-display: swap;
+}
+
+.HebrewPaleoMesha {
+  font-family: 'HebrewPaleoMesha';
+}
+
+.ProtoCanaanite {
+  font-family: 'ProtoCanaanite';
 }
 
 .table-toolbar button {
