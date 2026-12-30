@@ -18,14 +18,23 @@
     "notWhen: phrases in which the word between stars isn't the Name, such as other gods, or Bethel. onlyWhen: words that are the Name only in these phrases.",
     "eitherWay: phrases in which some read the word as God and others don't. Once a way of writing is chosen in the menu, the word gets a dotted underline: it stays as published, and clicking it changes it too. readings is what is shown when pointing at it.",
     "marked: a menu for the translation, after the buttons in the toolbar. It changes only the words that a post marks with this data-name: <span class=\"divine-referent\" data-name=\"yhvh\">the Lord</span>. alternatesFrom: after its own, it offers all the alternates of that Hebrew menu. stress: the letter that carries the t'amim in cantillated English, counting from 0.",
-    "hebrew: for tags that also say which Hebrew word stands opposite: <span class=\"divine-referent\" data-name=\"el\" data-hebrew=\"אֱלֹהֵינוּ\">our God</span>. For each of those words: latin is how it is romanized, whose is the possessive in it, of is true if it means 'God of', elohim is true for the names from El.",
-    "as: how such a phrase is changed. guide follows the style guide of the Open Siddur Project: Elohim, but our Elo'ah and Elo'ah of Israel, and in lowercase your elo'ah. hebrew: the Hebrew word, its root written as in text. word: only the word God is replaced.",
+    "hebrew: for tags that also say which Hebrew word stands opposite: <span class=\"divine-referent\" data-name=\"el\" data-hebrew=\"אֱלֹהֵינוּ\">our God</span>. For each of those words: latin is how it is romanized, whose is the possessive in it, of is true if it means 'God of', elohim is true for the names from El. A menu takes only the tags whose Hebrew word it lists: Shadai is tagged data-name=\"el\" too, and Adonai data-name=\"adonai\". Adon (lord, master) is a title and not one of the names, so its menu offers only translations, and the Hebrew text has none for it.",
+    "geniza: the button for writing the names that may not be erased (Shulhan Arukh, Yoreh De'ah 276:9, and Yah and Ehyeh) with a hyphen. genizaWay: the alternate that does so. It isn't offered in a menu. safe: an alternate that needs no geniza, which the button leaves as it is. In geniza, labelBack is what the button says once it is pressed, and note is the text that opens beside it. joinedTo: a word that the name can be written together with, as in Halleluyah. menu: false for a name that has no menu and only follows the button.",
+    "unpointed: for words without vowels, the phrases in which such a word is the name. Without vowels the same letters can be another word. The word between the stars is given with its prefix.",
+    "whole: true for a menu that replaces all that is in the tag, as for Tseva'ot: the Lord of <span class=\"divine-referent\" data-name=\"tsevaot\" data-hebrew=\"צְבָאוֹת\">Hosts</span>. The word of before the tag goes where the name before it is written as a name.",
+    "standIns: words that translate one of these names only where they are tagged for it, such as Lord. They count only if none of the words listed is in the tag.",
+    "as: how such a phrase is changed. latin: the Hebrew word in Latin letters. guide follows the style guide of the Open Siddur Project: Èlōhím, but our Èlōăhʰ and Èlōăhʰ of Israel, and in lowercase your èlōăhʰ. In these spellings a qamats is left unmarked before another marked vowel. hebrew: the Hebrew word, its root written as in text. word: only the word God is replaced. title: the same for a title such as Lord, and a name that had no article gets one (Adonai has done, the Lord has done), unless it is called upon (Adonai, hear).",
     "words, in a menu for the translation: the words in English that such a phrase is known by."
   ],
+  "geniza": {
+    "label": "Hyphenate Shémōt",
+    "labelBack": "Unhyphenate Shémōt",
+    "note": "Certain divine names: יהוה, אדני, אל, אלוה, אלהים, שדי, צבאות, יה [here including הללו־יה], and אהיה־אשר־אהיה require hyphenation so that a printed copy need not be treated as containing utterly sacred text, a circumstance that necessitates burial in a genizah according to rabbinic Jewish halakhah. For sources, find Deuteronomy 12:3–4; Talmud Bavli, Shevuot 35a; Rambam, Mishneh Torah, Yesodei haTorah 6:1–4; Shulḥan Arukh, Yoreh De'ah 276:9–10. For הללו־יה: Talmud Bavli, Pesaḥim 117a. Note that only the text of this table changes, not footnotes or the rest of the page."
+  },
   "names": [
     {
       "id": "yhvh",
-      "label": "♻︎ שם הוי״ה",
+      "label": "♻︎ שֵׁם הוי״ה",
       "title": "Choose how the four-letter Name is written",
       "alternates": [
         {
@@ -53,29 +62,35 @@
         },
         {
           "text": "יְיָ",
+          "safe": true,
           "afterPatah": "ייָ",
           "forms": ["יְיָ", "ייָ", "יָיָ", "יי"],
           "qetiv": "יֱיִ"
         },
         {
           "text": "ייי",
+          "safe": true,
           "forms": ["ייי", "יְיָי"]
         },
         {
           "text": "יייי",
+          "safe": true,
           "forms": ["יייי", "יְיֹיָי"]
         },
         {
           "text": "····",
+          "safe": true,
           "forms": ["····"],
           "withoutTeamim": true
         },
         {
           "text": "ה׳",
+          "safe": true,
           "forms": ["ה׳", "הָ׳"]
         },
         {
           "text": "י-ה-ו-ה",
+          "genizaWay": true,
           "forms": ["י-ה-ו-ה"]
         }
       ],
@@ -95,12 +110,12 @@
     },
     {
       "id": "el",
-      "label": "♻︎ שמות אל",
+      "label": "♻︎ שֵׁמוֹת אֵל",
       "title": "Choose how the names from El are written",
       "root": "אל",
       "alternates": [
         { "text": "אל", "onlyIfNeeded": true },
-        { "text": "א-ל" },
+        { "text": "א-ל", "genizaWay": true },
         { "text": "ﭏ" }
       ],
       "words": [
@@ -110,6 +125,7 @@
         "אלוהיה", "אלוהיהם", "אלוהיהן", "אלוהא", "אלוהנא", "אלוהכון", "אלוההון", "אלוהתינו",
         "אלוהותינו", "אלוה", "אלהה"
       ],
+      "unpointed": ["*האל*", "*אל* מלא רחמים", "*אל* שדי", "*אל* עליון", "*אל* רחום", "*אל* חנון", "שבח *לאל*", "תודות *לאל*"],
       "forms": ["אֵל", "אֵלִי", "אֱלֹהַּ", "אֱלֹהּ", "אֱלָהּ", "אֱלָהִין", "אלהין"],
       "onlyIn": {
         "אֵל": ["heb", "he", "arc", "jpa"],
@@ -177,74 +193,194 @@
       }
     },
     {
+      "id": "shadai",
+      "menu": false,
+      "root": "ש",
+      "alternates": [{ "text": "ש" }, { "text": "ש-", "genizaWay": true }],
+      "forms": ["שַׁדַּי", "שַׁדָּי", "שָׁדַּי", "שדי", "שׁדי"],
+      "notWhen": ["זיז *שדי*", "חלב *שדי*", "שחלב *שדי*"]
+    },
+    {
+      "id": "adonai",
+      "menu": false,
+      "root": "א",
+      "alternates": [{ "text": "א" }, { "text": "א-", "genizaWay": true }],
+      "forms": ["אֲדֹנָי", "אֲדוֹנָי", "אֲדוֺנָי", "אדֹנָי", "אדוֹנָי", "אֲדֹנׇי"],
+      "unpointed": ["*אדני* אלהינו", "אתה *אדני*", "*אדני* צבאות", "*אדני* שפתי"]
+    },
+    {
+      "id": "tsevaot",
+      "menu": false,
+      "root": "צב",
+      "alternates": [{ "text": "צב" }, { "text": "צב-", "genizaWay": true }],
+      "words": ["צבאות"],
+      "onlyWhen": {
+        "צבאות": [
+          "יהוה *צבאות*", "ה׳ *צבאות*", "יי *צבאות*", "ייי *צבאות*", "יייי *צבאות*", "י״י *צבאות*", "יי׳ *צבאות*", "יוי *צבאות*",
+          "ידוד *צבאות*", "אדני *צבאות*", "אלהי *צבאות*", "אלוהי *צבאות*", "אלהים *צבאות*", "אלוהים *צבאות*", "אל *צבאות*", "שדי *צבאות*",
+          "אלהי *הצבאות*", "אלוהי *הצבאות*", "יהוה *הצבאות*", "צור *צבאות*"
+        ]
+      }
+    },
+    {
+      "id": "yah",
+      "menu": false,
+      "root": "י",
+      "alternates": [{ "text": "י" }, { "text": "י-", "genizaWay": true }],
+      "forms": ["יָהּ", "יָּהּ", "יׇהּ"],
+      "joinedTo": "הללו",
+      "unpointed": ["*יה*"],
+      "notWords": ["שביה", "משביה", "בשביה", "בכיה"]
+    },
+    {
+      "id": "ehyeh",
+      "menu": false,
+      "root": "אה",
+      "alternates": [{ "text": "אה" }, { "text": "א-ה", "genizaWay": true }],
+      "words": ["אהיה"],
+      "onlyWhen": {
+        "אהיה": ["*אהיה* אשר אהיה", "אהיה אשר *אהיה*", "*אהיה* שלחני"]
+      }
+    },
+    {
       "id": "yhvh-translation",
-      "label": "♻︎ Shem Havayah",
+      "label": "♻︎ Shém Havayah",
       "title": "Choose how the four-letter Name is written in the translation",
       "marked": "yhvh",
       "alternates": [
         { "text": "YHVH" },
         { "text": "YHWH" },
         { "text": "Hashem", "stress": 4 },
-        { "text": "Adonai", "stress": 4 },
-        { "text": "Yahʰ", "stress": 1 }
+        { "text": "Ădōnai", "stress": 4 },
+        { "text": "Yâhʰ", "stress": 1 }
       ],
       "alternatesFrom": "yhvh"
     },
     {
       "id": "el-translation",
-      "label": "♻︎ Shemot El",
-      "title": "Choose how Elohim, Eloheinu, El, Elyon, Shadai and the like are written in the translation",
+      "label": "♻︎ Shémōt Él",
+      "title": "Choose how Èlōhím, Èlōheinu, Él and the like are written in the translation",
       "marked": "el",
       "rootOf": "אל",
       "alternates": [
-        { "text": "guide", "label": "Elohim, our Elo'ahʰ", "as": "guide" },
+        { "text": "guide", "label": "Èlōhím, our Èlōăhʰ", "as": "guide" },
+        { "text": "latin", "label": "Èlōhím, Èlōheinu", "as": "latin" },
         { "text": "God", "as": "word", "stress": 1 },
+        { "text": "Deity", "as": "title" },
         { "text": "G♕D", "as": "word" },
         { "text": "G!D", "as": "word" },
         { "text": "G‽Δ", "as": "word" },
         { "text": "אל", "label": "אֱלֹהִים, אֱלֹהֵינוּ", "as": "hebrew" },
-        { "text": "א-ל", "label": "אֱ-לֹהִים, אֱ-לֹהֵינוּ", "as": "hebrew" },
         { "text": "ﭏ", "label": "ﭏֱֹהִים, ﭏֱֹהֵינוּ", "as": "hebrew" }
       ],
+      "standIns": ["Lord", "Hashem", "Ha-Shem", "Adonai", "Adonay", "Yah", "Cause", "Eternal One", "Eternal", "One", "Divine", "Most High", "Highest One", "Highest", "Almighty One", "Almighty"],
       "words": [
-        "elo'ahʰ", "elo’ahʰ", "God", "G-d", "G!d", "G*d", "G’d", "G'd", "G–d", "Gd", "G♕D", "G‽Δ", "elo'ah",
-        "elo’ah", "eloʾah", "eloʼah", "eloah", "eloha", "èlōăhʰ", "elōăh", "Deity", "Elohim", "Elokim",
+        "elo'ahʰ", "elo’ahʰ", "Èlōhím", "Èlōheinu", "Èlōhei", "Èlōhai", "God", "G-d", "G!d", "G*d", "G’d", "G'd", "G–d", "Gd", "G♕D", "G‽Δ", "elo'ah",
+        "elo’ah", "eloʾah", "eloʼah", "eloah", "eloha", "èlōăhʰ", "èlōăhʰ", "elōăh", "Deity", "Elohim", "Elokim",
         "Elohīm", "Elo-him", "Elo'him", "Elo’him", "Elohym", "El", "Eil", "Ēl", "Eloheinu", "Elohenu",
         "Elohinu", "Elokeinu", "Elokenu", "Elohaynu", "Eloheynu", "Elohai", "Elohay", "Elokai", "Eli", "Eili",
         "Elohei", "Elohey", "Elokei", "v'elohei", "v’elohei", "Elohekha", "Elohecha", "Eloheicha", "Eloheikha", "Eloheikhem",
-        "Eloheichem", "Elohechem", "Elohekhem", "Elohayikh", "Elyon", "Elyōn", "‘Elyōn", "Most High", "Highest One", "Highest",
-        "Shaddai", "Shaddei", "Shadai", "Shadei", "Shaddi", "Shadday", "Shaday", "Sha-ddai", "Almighty One", "Almighty"
+        "Eloheichem", "Elohechem", "Elohekhem", "Elohayikh"
       ],
       "hebrew": {
-        "אֱלֹהִים": {"latin": "Elohim", "elohim": true},
-        "אֵל": {"latin": "El", "elohim": true},
-        "אֱלוֹהַּ": {"latin": "Elo'ahʰ", "stress": 2, "elohim": true},
-        "אֱלֹהֵי": {"latin": "Elohei", "of": true, "elohim": true},
-        "אֱלֹהַי": {"latin": "Elohai", "whose": "my", "elohim": true},
-        "אֵלִי": {"latin": "Eli", "whose": "my", "elohim": true},
-        "אֱלֹהֵינוּ": {"latin": "Eloheinu", "whose": "our", "stress": 4, "elohim": true},
-        "אֱלֹהֶיךָ": {"latin": "Elohekha", "whose": "your", "stress": 4, "elohim": true},
-        "אֱלֹהַיִךְ": {"latin": "Elohayikh", "whose": "your", "stress": 4, "elohim": true},
-        "אֱלֹהֵיכֶם": {"latin": "Eloheikhem", "whose": "your", "elohim": true},
-        "אֱלֹהֵיכֶן": {"latin": "Eloheikhen", "whose": "your", "elohim": true},
-        "אֱלֹהָיו": {"latin": "Elohav", "whose": "his", "elohim": true},
-        "אֱלֹהֶיהָ": {"latin": "Eloheha", "whose": "her", "stress": 4, "elohim": true},
-        "אֱלֹהֵיהֶם": {"latin": "Eloheihem", "whose": "their", "elohim": true},
-        "אֱלֹהֵיהֶן": {"latin": "Eloheihen", "whose": "their", "elohim": true},
-        "אֱלָהָא": {"latin": "Elaha", "elohim": true},
-        "אֱלָהּ": {"latin": "Elah", "elohim": true},
-        "אֱלָהִין": {"latin": "Elahin", "elohim": true},
-        "אֱלָהֵי": {"latin": "Elahei", "of": true, "elohim": true},
-        "אֱלָהָנָא": {"latin": "Elahana", "whose": "our", "elohim": true},
-        "אֱלָהָךְ": {"latin": "Elahakh", "whose": "your", "elohim": true},
-        "אֱלָהֲכוֹן": {"latin": "Elahakhon", "whose": "your", "elohim": true},
-        "אֱלָהֲהוֹן": {"latin": "Elahahon", "whose": "their", "elohim": true},
-        "אֱלָהֵיהּ": {"latin": "Elaheih", "whose": "his", "elohim": true},
-        "אֱלָהָהּ": {"latin": "Elahah", "whose": "her", "elohim": true},
-        "אֱלֹהָתֵינוּ": {"latin": "Elohateinu", "whose": "our", "stress": 6, "elohim": true},
-        "אֱלֹהוֹתֵינוּ": {"latin": "Elohoteinu", "whose": "our", "stress": 6, "elohim": true},
-        "עֶלְיוֹן": {"latin": "Elyon"},
-        "שַׁדַּי": {"latin": "Shadai"}
+        "אֱלֹהִים": {"latin": "Èlōhím", "elohim": true},
+        "אֵל": {"latin": "Él", "elohim": true},
+        "אֱלוֹהַּ": {"latin": "Èlōăhʰ", "stress": 2, "elohim": true},
+        "אֱלֹהֵי": {"latin": "Èlōhei", "of": true, "elohim": true},
+        "אֱלֹהַי": {"latin": "Èlōhai", "whose": "my", "elohim": true},
+        "אֵלִי": {"latin": "Élí", "whose": "my", "elohim": true},
+        "אֱלֹהֵינוּ": {"latin": "Èlōheinu", "whose": "our", "stress": 4, "elohim": true},
+        "אֱלֹהֶיךָ": {"latin": "Èlōhèkhâ", "whose": "your", "stress": 4, "elohim": true},
+        "אֱלֹהַיִךְ": {"latin": "Èlōhăyíkh", "whose": "your", "stress": 4, "elohim": true},
+        "אֱלֹהֵיכֶם": {"latin": "Èlōheikhèm", "whose": "your", "elohim": true},
+        "אֱלֹהֵיכֶן": {"latin": "Èlōheikhèn", "whose": "your", "elohim": true},
+        "אֱלֹהָיו": {"latin": "Èlōhâv", "whose": "his", "elohim": true},
+        "אֱלֹהֶיהָ": {"latin": "Èlōhèhâ", "whose": "her", "stress": 4, "elohim": true},
+        "אֱלֹהֵיהֶם": {"latin": "Èlōheihèm", "whose": "their", "elohim": true},
+        "אֱלֹהֵיהֶן": {"latin": "Èlōheihèn", "whose": "their", "elohim": true},
+        "אֱלָהָא": {"latin": "Èlahâ", "elohim": true},
+        "אֱלָהּ": {"latin": "Èlâhʰ", "elohim": true},
+        "אֱלָהִין": {"latin": "Èlahín", "elohim": true},
+        "אֱלָהֵי": {"latin": "Èlâhei", "of": true, "elohim": true},
+        "אֱלָהָנָא": {"latin": "Èlahanâ", "whose": "our", "elohim": true},
+        "אֱלָהָךְ": {"latin": "Èlahâkh", "whose": "your", "elohim": true},
+        "אֱלָהֲכוֹן": {"latin": "Èlahăkhōn", "whose": "your", "elohim": true},
+        "אֱלָהֲהוֹן": {"latin": "Èlahăhōn", "whose": "their", "elohim": true},
+        "אֱלָהֵיהּ": {"latin": "Èlâheihʰ", "whose": "his", "elohim": true},
+        "אֱלָהָהּ": {"latin": "Èlahâhʰ", "whose": "her", "elohim": true},
+        "אֱלֹהָתֵינוּ": {"latin": "Èlōhâteinu", "whose": "our", "stress": 6, "elohim": true},
+        "אֱלֹהוֹתֵינוּ": {"latin": "Èlōhōteinu", "whose": "our", "stress": 6, "elohim": true}
+      }
+    },
+    {
+      "id": "shadai-translation",
+      "label": "♻︎ Shăddai",
+      "title": "Choose how the name Shăddai is written in the translation",
+      "marked": "el",
+      "rootOf": "ש",
+      "alternates": [
+        { "text": "Shăddai", "as": "latin" },
+        { "text": "ש", "label": "שַׁדַּי", "as": "hebrew" }
+      ],
+      "standIns": ["Lord", "God", "Cause", "One"],
+      "words": [
+        "Shăddai", "Shaddai", "Shaddei", "Shadai", "Shadei", "Shaddi", "Shadday", "Shaday", "Sha-ddai",
+        "Almighty God", "Almighty One", "Almighty", "Surveyor", "Delimiter", "Delineator", "Boundary-Setter"
+      ],
+      "hebrew": {
+        "שַׁדַּי": {"latin": "Shăddai"}
+      }
+    },
+    {
+      "id": "adonai-translation",
+      "label": "♻︎ Ădōnai",
+      "title": "Choose how the name Ădōnai is written in the translation",
+      "marked": "adonai",
+      "rootOf": "א",
+      "alternates": [
+        { "text": "Ădōnai", "as": "latin" },
+        { "text": "א", "label": "אֲדֹנָי", "as": "hebrew" }
+      ],
+      "standIns": ["God", "Hashem", "Cause", "One"],
+      "words": [
+        "Adonai", "Adonay", "Adonoi", "Adoshem", "Lord", "L~rd", "L-rd", "Master", "Sovereign", "Suzerain", "Ruler"
+      ],
+      "hebrew": {
+        "אֲדֹנָי": {"latin": "Ădōnai", "whose": "my", "stress": 4}
+      }
+    },
+    {
+      "id": "tsevaot-translation",
+      "label": "♻︎ Tsəvaōt",
+      "title": "Choose how the name Tsəvaōt is written in the translation",
+      "marked": "tsevaot",
+      "rootOf": "צב",
+      "whole": true,
+      "alternates": [
+        { "text": "Tsəvaōt", "as": "latin" },
+        { "text": "צב", "label": "צְבָאוֹת", "as": "hebrew" }
+      ],
+      "hebrew": {
+        "צְבָאוֹת": {"latin": "Tsəvaōt", "stress": 5}
+      }
+    },
+    {
+      "id": "adon-translation",
+      "label": "♻︎ Ădōn",
+      "title": "Choose how the title Adon is translated",
+      "marked": "adon",
+      "alternates": [
+        { "text": "Lord", "as": "title" },
+        { "text": "Master", "as": "title" }
+      ],
+      "words": [
+        "Lord", "Master", "Sovereign", "Suzerain", "Ruler", "Adon"
+      ],
+      "hebrew": {
+        "אָדוֹן": {},
+        "אֲדוֹן": {},
+        "אֲדוֹנֵי": {},
+        "אֲדוֹנֵינוּ": {}
       }
     }
   ]
