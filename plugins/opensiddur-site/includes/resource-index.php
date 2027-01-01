@@ -188,6 +188,7 @@ function opensiddur_update_indexes( $log = null ) {
                 $found[ $entry['post'] ]    = true;
                 $places[ $entry['post'] ][] = array(
                     'book'     => $book,
+                    'by'       => 'index',
                     'previous' => opensiddur_index_neighbour( $entries, $at, -1 ),
                     'next'     => opensiddur_index_neighbour( $entries, $at, 1 ),
                 );
@@ -206,7 +207,7 @@ function opensiddur_update_indexes( $log = null ) {
                 // Not when two resource pages share one scan: there is no telling which
                 if ( isset( $of_scan[ $scan ] ) && 1 === count( $of_scan[ $scan ] ) && ! in_array( $of_scan[ $scan ][0], $known, true ) ) {
                     $known[]               = $of_scan[ $scan ][0];
-                    $places[ $post->ID ][] = array( 'book' => $of_scan[ $scan ][0], 'previous' => null, 'next' => null );
+                    $places[ $post->ID ][] = array( 'book' => $of_scan[ $scan ][0], 'by' => 'scan', 'previous' => null, 'next' => null );
                     $by_scan++;
                 }
             }
@@ -225,8 +226,14 @@ function opensiddur_update_indexes( $log = null ) {
     $log( sprintf( '%d indexes read. %d posts now name their book; %d links to a book come from a shared scan only.', $indexes, count( $places ), $by_scan ) );
     if ( count( $changed ) > 60 ) {
         $log( count( $changed ) . ' posts changed: purge the page cache once (Performance > Purge All Caches).' );
-    } elseif ( $changed && function_exists( 'w3tc_flush_post' ) ) {
-        array_map( 'w3tc_flush_post', $changed );
+        $log( 'Their JSON files on GitHub need a full export pass (sync-json-to-github.sh --all).' );
+    } elseif ( $changed ) {
+        if ( function_exists( 'w3tc_flush_post' ) ) {
+            array_map( 'w3tc_flush_post', $changed );
+        }
+        // Have the nightly JSON export check them, though the posts weren't edited
+        $pending = (array) get_option( 'opensiddur_export_json_pending', array() );
+        update_option( 'opensiddur_export_json_pending', array_values( array_unique( array_map( 'intval', array_merge( $pending, $changed ) ) ) ), false );
     }
 }
 
@@ -250,6 +257,38 @@ function opensiddur_index_places( $post_id ) {
     return array_filter( isset( $all[ $post_id ] ) ? $all[ $post_id ] : array(), function ( $place ) {
         return 'publish' === get_post_status( $place['book'] );
     } );
+}
+
+/**
+ * The same for the post's JSON file ("found_in"): a list of the books on this
+ * site that hold it. matched_by is "index" (the book's index lists it, so what
+ * precedes and follows is known) or "scan" (it only shows the same scan). It
+ * says where the text is found, not that the book is where it first appeared.
+ */
+function opensiddur_index_export( $post_id ) {
+    $name = function ( $id ) {
+        return array(
+            'post_id'   => (int) $id,
+            'title'     => html_entity_decode( wp_strip_all_tags( get_the_title( $id ) ), ENT_QUOTES, 'UTF-8' ),
+            'permalink' => get_permalink( $id ),
+        );
+    };
+    $out = array();
+    foreach ( opensiddur_index_places( $post_id ) as $place ) {
+        $row = $name( $place['book'] ) + array( 'matched_by' => $place['by'] );
+        foreach ( array( 'previous' => 'preceding', 'next' => 'following' ) as $which => $key ) {
+            $n = $place[ $which ];
+            if ( ! $n ) {
+                $row[ $key ] = null;
+            } elseif ( $n['post'] && 'publish' === get_post_status( $n['post'] ) ) {
+                $row[ $key ] = array( 'name_in_index' => $n['text'] ) + $name( $n['post'] );
+            } else {
+                $row[ $key ] = array( 'name_in_index' => $n['text'] );
+            }
+        }
+        $out[] = $row;
+    }
+    return $out;
 }
 
 /** The "Found in:" line of the post footer, or ''. */

@@ -1,0 +1,3476 @@
+{
+ "post": 14900,
+ "edition": "hasiddur_hashalem-birnbaum-1949-he",
+ "release": "v20261222",
+ "items": [
+  {
+   "en": "Acknowledgments"
+  },
+  {
+   "en": "Introduction",
+   "items": [
+    {
+     "en": "I"
+    },
+    {
+     "en": "II"
+    },
+    {
+     "en": "III"
+    }
+   ]
+  },
+  {
+   "he": "שַׁחֲרִית לִילָדִים",
+   "en": "Morning Prayer for Children",
+   "items": [
+    {
+     "he": "מוֹדֶה אֲנִי",
+     "en": "Modeh Ani",
+     "posts": [
+      4211,
+      5924,
+      29385
+     ]
+    },
+    {
+     "he": "",
+     "en": "Al Netilat Yadayim"
+    },
+    {
+     "he": "בִּרְכַּת צִיצִת",
+     "en": "Blessing on the precept of tsitsith"
+    },
+    {
+     "he": "תּוֹרָה צִוָּה לָֽנוּ מֹשֶׁה",
+     "en": "Torah Tzivvah"
+    },
+    {
+     "he": "שְׁמַע",
+     "en": "The Shema"
+    },
+    {
+     "he": "לִילָדִים",
+     "en": "Yeladim"
+    }
+   ]
+  },
+  {
+   "he": "תְּפִלַּת שַׁחֲרִית לְיוֹם חוֹל",
+   "en": "Weekday Shacharit",
+   "items": [
+    {
+     "he": "בִּרְכוֹת הַשַּֽׁחַר",
+     "en": "Preliminary Morning Service",
+     "posts": [
+      15799,
+      31327,
+      31341,
+      46020
+     ]
+    },
+    {
+     "he": "סֵֽדֶר עֲטִיפַת טַלִּית",
+     "en": "Putting on the Tallith"
+    },
+    {
+     "he": "תהלים לו, ח–יא",
+     "en": "Psalm 36:8–11"
+    },
+    {
+     "he": "סֵֽדֶר הַנָּחַת תְּפִלִּין",
+     "en": "Putting on the Tefillin",
+     "posts": [
+      22870
+     ]
+    },
+    {
+     "he": "שמות יג, א–טז",
+     "en": "Exodus 13:1–16"
+    },
+    {
+     "en": "Adon Olam",
+     "posts": [
+      29287,
+      36073,
+      39317,
+      46032,
+      48130,
+      51273,
+      52323
+     ]
+    },
+    {
+     "en": "Yigdal",
+     "posts": [
+      1409
+     ]
+    },
+    {
+     "he": "מסכת ברכות יא, א; ס, ב",
+     "en": "Talmud Berakhoth 11a; 60b",
+     "items": [
+      {
+       "he": "אֲשֶׁר יָצַר",
+       "en": "Asher Yatzar",
+       "posts": [
+        10348,
+        31371
+       ]
+      },
+      {
+       "he": "בִּרְכוֹת הַתּוֹרָה",
+       "en": "The blessings over the Torah",
+       "posts": [
+        31384
+       ]
+      }
+     ]
+    },
+    {
+     "he": "במדבר ו, כד–כו",
+     "en": "Numbers 6:24–26"
+    },
+    {
+     "he": "פאה א, משנה א; מסכת שבת קכז, א",
+     "en": "Mishnah Peah 1:1; Talmud Shabbath 127a"
+    },
+    {
+     "he": "מסכת ברכות ס, ב",
+     "en": "Talmud Berakhoth 60b",
+     "items": [
+      {
+       "he": "אֱלֹהַי נְשָׁמָה",
+       "en": "Elohai Neshamah",
+       "posts": [
+        31380,
+        33222,
+        36146
+       ]
+      },
+      {
+       "he": "בִּרְכוֹת הַשַּֽׁחַר",
+       "en": "The morning blessings",
+       "posts": [
+        20929,
+        31352,
+        32585,
+        63554
+       ]
+      }
+     ]
+    },
+    {
+     "he": "בראשית כב, א–יט",
+     "en": "Genesis 22:1–19",
+     "items": [
+      {
+       "he": "פָּרָשַׁת הָעֲקֵדָה",
+       "en": "The binding of Isaac"
+      },
+      {
+       "he": "לְעוֹלָם יְהֵא אָדָם",
+       "en": "Man should ever be God-fearing"
+      },
+      {
+       "he": "רִבּוֹן כָּל הָעוֹלָמִים",
+       "en": "Master of all worlds",
+       "posts": [
+        15137,
+        44004
+       ]
+      },
+      {
+       "he": "אֲבָל אֲנַֽחְנוּ עַמְּךָ",
+       "en": "However, we are thy people"
+      },
+      {
+       "he": "לְפִיכָךְ אֲנַֽחְנוּ חַיָּבִים",
+       "en": "Therefore it is our duty to give thanks"
+      },
+      {
+       "he": "",
+       "en": "Attah Hu"
+      }
+     ]
+    },
+    {
+     "he": "שמות ל, יז–כא",
+     "en": "Exodus 30:17–21"
+    },
+    {
+     "he": "במדבר כח, א–ח",
+     "en": "Numbers 28:1–8"
+    },
+    {
+     "he": "ויקרא א, יא",
+     "en": "Leviticus 1:11"
+    },
+    {
+     "he": "שמות ל, לד–לו; ל ז–ח",
+     "en": "Exodus 30:34–36; 30:7–8"
+    },
+    {
+     "he": "תלמוד בבלי, כריתות ו, א; תלמוד ירושלמי, יומא ד, ה",
+     "en": "Babylonian Talmud, Kerithoth 6a; Palestinian Talmud, Yoma 4:5"
+    },
+    {
+     "he": "מסכת יומא לג, א",
+     "en": "Talmud Yoma 33a",
+     "items": [
+      {
+       "he": "",
+       "en": "Qorbanot"
+      },
+      {
+       "he": "אָנָּא בְּכֹֽחַ",
+       "en": "Anna Bekhoach",
+       "posts": [
+        17798,
+        24302
+       ]
+      }
+     ]
+    },
+    {
+     "he": "במדבר כח, יא–טו",
+     "en": "Numbers 28:11–15"
+    },
+    {
+     "he": "משנה זבחים, פרק ה",
+     "en": "Mishnah Zebaḥim, Chapter 5"
+    },
+    {
+     "en": "Talmudic Exposition of the Scriptures"
+    },
+    {
+     "he": "ספרא, פתיחה",
+     "en": "Sifra, Introduction",
+     "posts": [
+      32573
+     ]
+    },
+    {
+     "he": "אבות ה, כג; מלאכי ג, ד",
+     "en": "Mishnah Avoth 5:23; Malachi 3:4"
+    },
+    {
+     "he": "קַדִּישׁ דְּרַבָּנָן",
+     "en": "Kaddish D’rabbanan",
+     "posts": [
+      38428,
+      38494,
+      51815,
+      51818,
+      63691
+     ]
+    },
+    {
+     "he": "תְּפִלַּת שַׁחֲרִית",
+     "en": "Morning Service",
+     "items": [
+      {
+       "he": "תהלים ל",
+       "en": "Psalm 30",
+       "posts": [
+        16071
+       ]
+      }
+     ]
+    },
+    {
+     "en": "Mourners’ Kaddish"
+    },
+    {
+     "he": "פְּסוּקֵי דְזִמְרָה",
+     "en": "Verses of praise",
+     "posts": [
+      17825
+     ],
+     "items": [
+      {
+       "he": "הֲרֵינִי מְזַמֵּן",
+       "en": "Preparation for the verses of praise"
+      },
+      {
+       "he": "דברי הימים א טז, ח–לו",
+       "en": "I Chronicles 16:8–36"
+      },
+      {
+       "he": "תהלים ק",
+       "en": "Psalm 100",
+       "posts": [
+        16555
+       ],
+       "items": [
+        {
+         "he": "יְהִי כְבוֹד יְהֹוָה לְעוֹלָם…",
+         "en": "Yehi Khevod",
+         "posts": [
+          18119
+         ]
+        },
+        {
+         "he": "",
+         "en": "Ashrei"
+        }
+       ]
+      },
+      {
+       "he": "תהלים קמה",
+       "en": "Psalm 145",
+       "posts": [
+        16515,
+        20948,
+        25627,
+        28806,
+        30240,
+        39536
+       ]
+      },
+      {
+       "he": "תהלים קמו",
+       "en": "Psalm 146",
+       "posts": [
+        20962
+       ]
+      },
+      {
+       "he": "תהלים קמז",
+       "en": "Psalm 147",
+       "posts": [
+        20969
+       ]
+      },
+      {
+       "he": "תהלים קמח",
+       "en": "Psalm 148",
+       "posts": [
+        20977,
+        38178
+       ]
+      },
+      {
+       "he": "תהלים קמט",
+       "en": "Psalm 149",
+       "posts": [
+        20984,
+        25631
+       ]
+      },
+      {
+       "he": "תהלים קנ",
+       "en": "Psalm 150",
+       "posts": [
+        20989,
+        23673,
+        25633,
+        40162
+       ]
+      },
+      {
+       "he": "דברי הימים א כט, י–יג",
+       "en": "I Chronicles 29:10–13"
+      },
+      {
+       "he": "נחמיה ט, ו–יא",
+       "en": "Nehemiah 9:6–11"
+      },
+      {
+       "he": "שמות יד, ל–לא",
+       "en": "Exodus 14:30–31"
+      },
+      {
+       "he": "שמות טו, א–יח",
+       "en": "Exodus 15:1–18",
+       "items": [
+        {
+         "he": "שירת הים",
+         "en": "Shirat Hayam"
+        },
+        {
+         "he": "",
+         "en": "Verses of Praise"
+        },
+        {
+         "he": "",
+         "en": "Yishtabbach"
+        },
+        {
+         "he": "קַדִּישׁ",
+         "en": "Kaddish"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "he": "קְרִיאַת שְׁמַע וּבִרְכוֹתֶיהָ",
+     "en": "Shema and its blessings",
+     "items": [
+      {
+       "he": "",
+       "en": "Barekhu"
+      },
+      {
+       "he": "",
+       "en": "Yotzer or",
+       "posts": [
+        21412
+       ]
+      },
+      {
+       "he": "",
+       "en": "Ahavah Rabbah",
+       "posts": [
+        21403,
+        58250
+       ]
+      },
+      {
+       "he": "שְׁמַע",
+       "en": "Shema",
+       "posts": [
+        3580,
+        10563,
+        20907,
+        31930,
+        35700
+       ],
+       "items": [
+        {
+         "he": "דברים ו, ד–ט",
+         "en": "Deuteronomy 6:4–9"
+        },
+        {
+         "he": "דברים יא, יג–כא",
+         "en": "Deuteronomy 11:13–21"
+        },
+        {
+         "he": "במדבר טו, לז–מא",
+         "en": "Numbers 15:37–41",
+         "items": [
+          {
+           "he": "",
+           "en": "Emet Veyatziv",
+           "posts": [
+            35705,
+            51919
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "en": "Shemoneh Esreh"
+    },
+    {
+     "en": "Kedushah",
+     "items": [
+      {
+       "he": "",
+       "en": "Amidah",
+       "posts": [
+        30340,
+        35719
+       ]
+      },
+      {
+       "he": "",
+       "en": "Yaaleh Veyavo"
+      },
+      {
+       "he": "עַל הַנִּסִּים",
+       "en": "Al ha-Nissim"
+      },
+      {
+       "en": "Abridged Shemoneh Esreh",
+       "items": [
+        {
+         "he": "",
+         "en": "Amidah"
+        },
+        {
+         "he": "אבינו מלכנו",
+         "en": "Avinu Malkenu"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "he": "תַּחֲנוּן",
+     "en": "Taḥanun",
+     "items": [
+      {
+       "he": "תהלים ו",
+       "en": "Psalm 6",
+       "posts": [
+        20900
+       ]
+      }
+     ]
+    },
+    {
+     "en": "Taḥanun for Mondays and Thursdays",
+     "items": [
+      {
+       "he": "תהלים ו",
+       "en": "Psalm 6",
+       "posts": [
+        20900
+       ],
+       "items": [
+        {
+         "he": "",
+         "en": "Tachanun"
+        },
+        {
+         "he": "",
+         "en": "El erekh apayim"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "he": "קְרִיאַת הַתּוֹרָה",
+     "en": "Reading of the Torah",
+     "items": [
+      {
+       "he": "זוהר, ויקהל",
+       "en": "Zohar, Wayyakhel",
+       "items": [
+        {
+         "he": "",
+         "en": "Berikh shemeh"
+        },
+        {
+         "he": "גַּדְּ֒לוּ לַיהוָֹה אִתִּי וּנְ֒רוֹמְ֒מָה…",
+         "en": "Gaddelu Ladonai Itti"
+        },
+        {
+         "he": "",
+         "en": "Lekha Adonai Hatsedaqah"
+        },
+        {
+         "he": "",
+         "en": "Av harachamim"
+        },
+        {
+         "he": "וְתִגָּלֶה וְתֵרָאֶה מַלְכוּתוֹ עָלֵֽינוּ…",
+         "en": "Vetiggaleh Veteraeh Malkhuto"
+        },
+        {
+         "he": "",
+         "en": "Qeriat Hatorah"
+        },
+        {
+         "he": "בִּרְכוֹת הַתּוֹרָה",
+         "en": "The blessings over the Torah"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "he": "בִּרְכַת הַגּוֹמֵל",
+     "en": "Thanksgiving",
+     "items": [
+      {
+       "he": "",
+       "en": "Birkat hagomel"
+      },
+      {
+       "he": "וְזֹאת הַתּוֹרָה אֲשֶׁר שָׂם…",
+       "en": "Vezot Hatorah"
+      },
+      {
+       "he": "",
+       "en": "Yehi ratzon milifnei avinu"
+      },
+      {
+       "he": "יְהַלְ֒לוּ אֶת־שֵׁם יְהֹוָה כִּי־נִשְׂגָּב…",
+       "en": "Yehalelu Et Shem"
+      },
+      {
+       "he": "תהלים כד",
+       "en": "Psalm 24",
+       "posts": [
+        16164
+       ]
+      }
+     ]
+    },
+    {
+     "he": "סיום תפילת שחרית",
+     "en": "Conclusion of the morning service",
+     "items": [
+      {
+       "he": "תהלים קמה",
+       "en": "Psalm 145",
+       "posts": [
+        16515,
+        20948,
+        25627,
+        28806,
+        30240,
+        39536
+       ]
+      },
+      {
+       "he": "תהלים כ",
+       "en": "Psalm 20",
+       "items": [
+        {
+         "he": "",
+         "en": "Shir Shel Yom"
+        },
+        {
+         "he": "וּבָא לְצִיּוֹן גּוֹאֵל וּלְ֒שָׁבֵי…",
+         "en": "Uva Letziyon"
+        },
+        {
+         "he": "קַדִּישׁ",
+         "en": "Kaddish"
+        }
+       ]
+      },
+      {
+       "en": "Alenu",
+       "posts": [
+        7692,
+        35658,
+        38501,
+        46285
+       ]
+      }
+     ]
+    },
+    {
+     "he": "מזמורים לימים ולמועדים",
+     "en": "Psalms for days and occasions",
+     "items": [
+      {
+       "he": "שִׁיר שֶׁל יוֹם",
+       "en": "Psalm of the Day",
+       "items": [
+        {
+         "he": "תהלים כד",
+         "en": "Psalm 24",
+         "posts": [
+          16164
+         ]
+        },
+        {
+         "he": "תהלים מח",
+         "en": "Psalm 48",
+         "posts": [
+          16235
+         ]
+        },
+        {
+         "he": "תהלים פב",
+         "en": "Psalm 82",
+         "posts": [
+          16241
+         ]
+        },
+        {
+         "he": "תהלים צד; צה, א–ג",
+         "en": "Psalms 94; 95:1–3",
+         "posts": [
+          16119
+         ]
+        },
+        {
+         "he": "תהלים פא",
+         "en": "Psalm 81",
+         "posts": [
+          16128
+         ]
+        },
+        {
+         "he": "תהלים צג",
+         "en": "Psalm 93",
+         "posts": [
+          16137,
+          30024
+         ]
+        }
+       ]
+      },
+      {
+       "he": "תהלים כז",
+       "en": "Psalm 27",
+       "posts": [
+        21482
+       ]
+      },
+      {
+       "he": "תהלים מט",
+       "en": "Psalm 49",
+       "posts": [
+        66970
+       ]
+      }
+     ]
+    },
+    {
+     "he": "קריאות לסיום שחרית",
+     "en": "Final readings",
+     "items": [
+      {
+       "he": "עֲשֶׂרֶת הַדִּבְּרוֹת",
+       "en": "The Ten Commandments"
+      },
+      {
+       "he": "שְׁלֹשָׁה עָשָׂר עִקָּרִים",
+       "en": "Thirteen Principles of Faith",
+       "items": [
+        {
+         "he": "לִישׁוּעָתְ֒ךָ קִוִּיתִי יְהֹוָה קִוִּיתִי…",
+         "en": "Lishuatekha Qivviti Adonai"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "he": "תְּפִלַּת מִנְחָה",
+   "en": "Afternoon Service",
+   "items": [
+    {
+     "he": "אַשְׁרֵי וַחֲצִי קַדִּישׁ",
+     "en": "Ashrei and Half Kaddish",
+     "items": [
+      {
+       "he": "תהלים קמה",
+       "en": "Psalm 145",
+       "posts": [
+        16515,
+        20948,
+        25627,
+        28806,
+        30240,
+        39536
+       ]
+      }
+     ]
+    },
+    {
+     "he": "תפילת העמידה",
+     "en": "Shemoneh Esreh",
+     "items": [
+      {
+       "he": "קְדֻשָּׁה",
+       "en": "Kedushah"
+      }
+     ]
+    },
+    {
+     "he": "אָבִֽינוּ מַלְכֵּֽנוּ",
+     "en": "Avinu Malkenu"
+    },
+    {
+     "he": "תַּחֲנוּן",
+     "en": "Taḥanun",
+     "items": [
+      {
+       "he": "תהלים ו",
+       "en": "Psalm 6",
+       "posts": [
+        20900
+       ]
+      }
+     ]
+    },
+    {
+     "he": "קדיש תתקבל",
+     "en": "Full Kaddish"
+    },
+    {
+     "en": "Alenu and conclusion"
+    },
+    {
+     "he": "עלינו וסיום התפילה",
+     "en": "Alenu",
+     "items": [
+      {
+       "he": "קדיש יתום",
+       "en": "Mourners’ Kaddish"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "he": "תְּפִלַּת עַרְבִית",
+   "en": "Evening Service",
+   "items": [
+    {
+     "he": "פתיחה לערבית",
+     "en": "Opening of the evening service",
+     "items": [
+      {
+       "he": "תהלים קלד",
+       "en": "Psalm 134"
+      }
+     ]
+    },
+    {
+     "he": "ברכות לפני קריאת שמע",
+     "en": "Blessings before Shema",
+     "items": [
+      {
+       "he": "וְהוּא רַחוּם יְכַפֵּר עָוֹן…",
+       "en": "Vehu Rachum"
+      },
+      {
+       "he": "",
+       "en": "Maariv Aravim",
+       "posts": [
+        30111
+       ]
+      },
+      {
+       "he": "",
+       "en": "Ahavat Olam Arvit"
+      }
+     ]
+    },
+    {
+     "he": "קריאת שמע",
+     "en": "Shema",
+     "items": [
+      {
+       "he": "שְׁמַע",
+       "en": "Shema",
+       "posts": [
+        3580,
+        10563,
+        20907,
+        31930,
+        35700
+       ],
+       "items": [
+        {
+         "he": "דברים ו, ד–ט",
+         "en": "Deuteronomy 6:4–9"
+        },
+        {
+         "he": "דברים יא, יג–כא",
+         "en": "Deuteronomy 11:13–21"
+        },
+        {
+         "he": "במדבר טו, לז–מא",
+         "en": "Numbers 15:37–41"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "he": "ברכות לאחר קריאת שמע",
+     "en": "Blessings after Shema",
+     "items": [
+      {
+       "he": "",
+       "en": "Emet Veemunah"
+      },
+      {
+       "he": "",
+       "en": "Hashkivenu"
+      },
+      {
+       "he": "בָּרוּךְ יְהֹוָה לְעוֹלָם אָמֵן…",
+       "en": "Barukh Adonai Leolam"
+      }
+     ]
+    },
+    {
+     "he": "תפילת העמידה",
+     "en": "Shemoneh Esreh"
+    },
+    {
+     "he": "קדיש לאחר העמידה",
+     "en": "Kaddish after the Amidah"
+    },
+    {
+     "en": "Alenu and conclusion"
+    },
+    {
+     "he": "עלינו וסיום התפילה",
+     "en": "Alenu",
+     "items": [
+      {
+       "he": "קדיש יתום",
+       "en": "Mourners’ Kaddish"
+      }
+     ]
+    },
+    {
+     "he": "לדוד יי אורי",
+     "en": "Psalm 27 for the season of repentance",
+     "posts": [
+      21482
+     ],
+     "items": [
+      {
+       "he": "תהלים כז",
+       "en": "Psalm 27",
+       "posts": [
+        21482
+       ]
+      }
+     ]
+    },
+    {
+     "he": "מזמור בבית האבל",
+     "en": "Psalm in the house of mourning",
+     "items": [
+      {
+       "he": "תהלים מט",
+       "en": "Psalm 49",
+       "posts": [
+        66970
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "he": "הכנות לשבת",
+   "en": "Before the Sabbath service",
+   "items": [
+    {
+     "he": "הַדְלָקַת נֵר שֶׁל שַׁבָּת",
+     "en": "Lighting of the Sabbath Lights"
+    },
+    {
+     "he": "בִּרְכַּת הוֹרִים",
+     "en": "Parental Blessing"
+    },
+    {
+     "he": "שִׁיר הַשִּׁירִים",
+     "en": "The Song of Songs",
+     "items": [
+      {
+       "he": "[ א ]",
+       "en": "I"
+      },
+      {
+       "he": "[ ב ]",
+       "en": "II"
+      },
+      {
+       "he": "[ ג ]",
+       "en": "III"
+      },
+      {
+       "he": "[ ד ]",
+       "en": "IV"
+      },
+      {
+       "he": "[ ה ]",
+       "en": "V"
+      },
+      {
+       "he": "[ ו ]",
+       "en": "VI"
+      },
+      {
+       "he": "[ ז ]",
+       "en": "Vii"
+      },
+      {
+       "he": "[ ח ]",
+       "en": "Viii"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "he": "קַבָּלַת שַׁבָּת",
+   "en": "Welcoming the Sabbath",
+   "items": [
+    {
+     "he": "תהלים צה",
+     "en": "Psalm 95",
+     "posts": [
+      29994
+     ]
+    },
+    {
+     "he": "תהלים צו",
+     "en": "Psalm 96",
+     "posts": [
+      30000
+     ]
+    },
+    {
+     "he": "תהלים צז",
+     "en": "Psalm 97",
+     "posts": [
+      30003
+     ]
+    },
+    {
+     "he": "תהלים צח",
+     "en": "Psalm 98",
+     "posts": [
+      30009
+     ]
+    },
+    {
+     "he": "תהלים צט",
+     "en": "Psalm 99",
+     "posts": [
+      30011
+     ]
+    },
+    {
+     "he": "תהלים כט",
+     "en": "Psalm 29",
+     "posts": [
+      3199,
+      30015,
+      45438
+     ]
+    },
+    {
+     "he": "אנא בכח",
+     "en": "Ana Bekoach",
+     "posts": [
+      30075
+     ]
+    },
+    {
+     "he": "לכה דודי",
+     "en": "Lecha Dodi",
+     "posts": [
+      30075
+     ],
+     "items": [
+      {
+       "he": "",
+       "en": "Comforting mourners"
+      }
+     ]
+    },
+    {
+     "he": "תהלים צב",
+     "en": "Psalm 92",
+     "posts": [
+      24347,
+      30020,
+      37530
+     ]
+    },
+    {
+     "he": "תהלים צג",
+     "en": "Psalm 93",
+     "posts": [
+      16137,
+      30024
+     ]
+    },
+    {
+     "he": "קדיש יתום",
+     "en": "Mourners’ Kaddish"
+    },
+    {
+     "he": "במה מדליקין",
+     "en": "Bameh Madlikin"
+    },
+    {
+     "he": "קַדִּישׁ דְּרַבָּנָן",
+     "en": "Kaddish D’rabbanan",
+     "posts": [
+      38428,
+      38494,
+      51815,
+      51818,
+      63691
+     ]
+    }
+   ]
+  },
+  {
+   "he": "עַרְבִית לְשַׁבָּת וְיוֹם טוֹב",
+   "en": "Evening Service for Sabbaths and Festivals",
+   "items": [
+    {
+     "he": "ברכות לפני קריאת שמע",
+     "en": "Blessings before Shema"
+    },
+    {
+     "he": "שְׁמַע",
+     "en": "Shema",
+     "posts": [
+      3580,
+      10563,
+      20907,
+      31930,
+      35700
+     ],
+     "items": [
+      {
+       "he": "דברים ו, ד–ט",
+       "en": "Deuteronomy 6:4–9"
+      },
+      {
+       "he": "דברים יא, יג–כא",
+       "en": "Deuteronomy 11:13–21"
+      },
+      {
+       "he": "במדבר טו, לז–מא",
+       "en": "Numbers 15:37–41"
+      }
+     ]
+    },
+    {
+     "he": "ברכות לאחר קריאת שמע",
+     "en": "Blessings after Shema",
+     "items": [
+      {
+       "he": "",
+       "en": "Emet Veemunah"
+      },
+      {
+       "he": "",
+       "en": "Hashkivenu"
+      },
+      {
+       "he": "",
+       "en": "Tiqu Vachodesh"
+      }
+     ]
+    },
+    {
+     "he": "תפילת העמידה לשבת",
+     "en": "Amidah for the Sabbath"
+    },
+    {
+     "he": "עֲמִידָה לְשָׁלֹשׁ רְגָלִים",
+     "en": "Amidah for Festivals",
+     "items": [
+      {
+       "he": "קדושת היום",
+       "en": "Sanctification of the festival"
+      }
+     ]
+    },
+    {
+     "he": "ויכלו וברכה מעין שבע",
+     "en": "Vaykhullu and Me‘ein Sheva",
+     "items": [
+      {
+       "he": "",
+       "en": "Blessing embodying the seven blessings"
+      },
+      {
+       "he": "",
+       "en": "Amidah"
+      }
+     ]
+    },
+    {
+     "he": "קדיש שלם",
+     "en": "Full Kaddish"
+    },
+    {
+     "he": "קידוש בבית הכנסת",
+     "en": "Kiddush in the synagogue",
+     "items": [
+      {
+       "he": "",
+       "en": "Kiddush"
+      },
+      {
+       "he": "",
+       "en": "Borei Peri Hagafen"
+      }
+     ]
+    },
+    {
+     "en": "Alenu and conclusion"
+    },
+    {
+     "he": "עלינו וסיום התפילה",
+     "en": "Alenu",
+     "items": [
+      {
+       "he": "קדיש יתום",
+       "en": "Mourners’ Kaddish"
+      }
+     ]
+    },
+    {
+     "he": "לדוד יי אורי",
+     "en": "Psalm 27 for the season of repentance",
+     "posts": [
+      21482
+     ],
+     "items": [
+      {
+       "he": "תהלים כז",
+       "en": "Psalm 27",
+       "posts": [
+        21482
+       ]
+      }
+     ]
+    },
+    {
+     "he": "אדון עולם",
+     "en": "Adon Olam"
+    }
+   ]
+  },
+  {
+   "he": "לליל שבת",
+   "en": "For Sabbath Eve",
+   "items": [
+    {
+     "he": "שלום עליכם",
+     "en": "Shalom Aleichem",
+     "posts": [
+      34137,
+      38471
+     ],
+     "items": [
+      {
+       "he": "",
+       "en": "Shalom Alekhem"
+      }
+     ]
+    },
+    {
+     "he": "רבון כל העולמים",
+     "en": "Meditation"
+    },
+    {
+     "he": "אשת חיל",
+     "en": "Eshet Ḥayil"
+    },
+    {
+     "he": "קִדּוּשׁ",
+     "en": "Kiddush"
+    },
+    {
+     "he": "זְמִירוֹת לְלֵיל שַׁבָּת",
+     "en": "Sabbath Eve Hymns",
+     "items": [
+      {
+       "he": "כל מקדש",
+       "en": "Kol Mekadesh"
+      },
+      {
+       "he": "מנוחה ושמחה",
+       "en": "Menuḥah Vesimḥah"
+      },
+      {
+       "he": "יה רבון",
+       "en": "Yah Ribbon",
+       "posts": [
+        36091,
+        36097,
+        37737,
+        39054,
+        41995
+       ]
+      },
+      {
+       "he": "צור משלו",
+       "en": "Tzur Mishelo",
+       "posts": [
+        36169,
+        37732,
+        39059
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "he": "שַׁחֲרִית לְשַׁבָּת וְיוֹם טוֹב",
+   "en": "Morning Service for Sabbaths and Festivals",
+   "items": [
+    {
+     "he": "בִּרְכוֹת הַשַּֽׁחַר",
+     "en": "Preliminary Morning Service",
+     "posts": [
+      15799,
+      31327,
+      31341,
+      46020
+     ]
+    },
+    {
+     "he": "סֵֽדֶר עֲטִיפַת טַלִּית",
+     "en": "Putting on the Tallith"
+    },
+    {
+     "he": "תהלים לו, ח–יא",
+     "en": "Psalm 36:8–11"
+    },
+    {
+     "he": "סֵֽדֶר הַנָּחַת תְּפִלִּין",
+     "en": "Putting on the Tefillin",
+     "posts": [
+      22870
+     ]
+    },
+    {
+     "en": "Exodus 13:1–16"
+    },
+    {
+     "en": "Adon Olam",
+     "posts": [
+      29287,
+      36073,
+      39317,
+      46032,
+      48130,
+      51273,
+      52323
+     ]
+    },
+    {
+     "he": "שמות יג, א–טז",
+     "en": "Yigdal"
+    },
+    {
+     "he": "מסכת ברכות יא, א; ס, ב",
+     "en": "Talmud Berakhoth 11a; 60b"
+    },
+    {
+     "he": "במדבר ו, כד–כו",
+     "en": "Numbers 6:24–26"
+    },
+    {
+     "he": "פאה א, משנה א; מסכת שבת קכז, א",
+     "en": "Mishnah Peah 1:1; Talmud Shabbath 127a"
+    },
+    {
+     "he": "מסכת ברכות ס, ב",
+     "en": "Talmud Berakhoth 60b"
+    },
+    {
+     "he": "בראשית כב, א–יט",
+     "en": "Genesis 22:1–19"
+    },
+    {
+     "he": "שמות ל, יז–כא",
+     "en": "Exodus 30:17–21"
+    },
+    {
+     "he": "במדבר כח, א–ח",
+     "en": "Numbers 28:1–8"
+    },
+    {
+     "he": "ויקרא א, יא",
+     "en": "Leviticus 1:11"
+    },
+    {
+     "he": "שמות ל, לד–לו; ל ז–ח",
+     "en": "Exodus 30:34–36; 30:7–8"
+    },
+    {
+     "he": "תלמוד בבלי, כריתות ו, א; תלמוד ירושלמי, יומא ד, ה",
+     "en": "Babylonian Talmud, Kerithoth 6a; Palestinian Talmud, Yoma 4:5"
+    },
+    {
+     "he": "מסכת יומא לג, א",
+     "en": "Talmud Yoma 33a"
+    },
+    {
+     "he": "במדבר כח, ט–י",
+     "en": "Numbers 28:9–10"
+    },
+    {
+     "he": "במדבר כח, יא–טו",
+     "en": "Numbers 28:11–15"
+    },
+    {
+     "he": "משנה זבחים, פרק ה",
+     "en": "Mishnah Zebaḥim, Chapter 5"
+    },
+    {
+     "en": "Talmudic Exposition of the Scriptures"
+    },
+    {
+     "he": "ספרא, פתיחה",
+     "en": "Sifra, Introduction",
+     "posts": [
+      32573
+     ]
+    },
+    {
+     "he": "אבות ה, כג; מלאכי ג, ד",
+     "en": "Mishnah Avoth 5:23; Malachi 3:4"
+    },
+    {
+     "he": "קַדִּישׁ דְּרַבָּנָן",
+     "en": "Kaddish D’rabbanan",
+     "posts": [
+      38428,
+      38494,
+      51815,
+      51818,
+      63691
+     ]
+    },
+    {
+     "he": "פתיחת שחרית",
+     "en": "Morning service opening",
+     "items": [
+      {
+       "he": "תהלים ל",
+       "en": "Psalm 30",
+       "posts": [
+        16071
+       ]
+      },
+      {
+       "he": "קדיש יתום",
+       "en": "Mourners’ Kaddish"
+      }
+     ]
+    },
+    {
+     "he": "פסוקי דזמרה",
+     "en": "Pesukei Dezimrah",
+     "items": [
+      {
+       "he": "דברי הימים א טז, ח–לו",
+       "en": "I Chronicles 16:8–36"
+      },
+      {
+       "he": "תהלים יט",
+       "en": "Psalm 19",
+       "posts": [
+        66980,
+        67009
+       ]
+      },
+      {
+       "he": "תהלים לד",
+       "en": "Psalm 34"
+      },
+      {
+       "he": "תהלים צ",
+       "en": "Psalm 90"
+      },
+      {
+       "he": "תהלים צא",
+       "en": "Psalm 91"
+      },
+      {
+       "he": "תהלים קלה",
+       "en": "Psalm 135"
+      },
+      {
+       "he": "תהלים קלו",
+       "en": "Psalm 136",
+       "posts": [
+        25133
+       ]
+      },
+      {
+       "he": "תהלים לג",
+       "en": "Psalm 33"
+      },
+      {
+       "he": "תהלים צב",
+       "en": "Psalm 92",
+       "posts": [
+        24347,
+        30020,
+        37530
+       ]
+      },
+      {
+       "he": "תהלים צג",
+       "en": "Psalm 93",
+       "posts": [
+        16137,
+        30024
+       ]
+      },
+      {
+       "he": "תהלים קמה",
+       "en": "Psalm 145",
+       "posts": [
+        16515,
+        20948,
+        25627,
+        28806,
+        30240,
+        39536
+       ]
+      },
+      {
+       "he": "תהלים קמו",
+       "en": "Psalm 146",
+       "posts": [
+        20962
+       ]
+      },
+      {
+       "he": "תהלים קמז",
+       "en": "Psalm 147",
+       "posts": [
+        20969
+       ]
+      },
+      {
+       "he": "תהלים קמח",
+       "en": "Psalm 148",
+       "posts": [
+        20977,
+        38178
+       ]
+      },
+      {
+       "he": "תהלים קמט",
+       "en": "Psalm 149",
+       "posts": [
+        20984,
+        25631
+       ]
+      },
+      {
+       "he": "תהלים קנ",
+       "en": "Psalm 150",
+       "posts": [
+        20989,
+        23673,
+        25633,
+        40162
+       ]
+      },
+      {
+       "he": "דברי הימים א כט, י–יג",
+       "en": "I Chronicles 29:10–13"
+      },
+      {
+       "he": "נחמיה ט, ו–יא",
+       "en": "Nehemiah 9:6–11"
+      },
+      {
+       "he": "שמות יד, ל–לא",
+       "en": "Exodus 14:30–31"
+      },
+      {
+       "he": "שמות טו, א–יח",
+       "en": "Exodus 15:1–18"
+      },
+      {
+       "he": "נשמת",
+       "en": "Nishmath",
+       "items": [
+        {
+         "he": "",
+         "en": "Nishmat"
+        },
+        {
+         "he": "",
+         "en": "Hael Betaatzumot"
+        },
+        {
+         "he": "",
+         "en": "Shokhen Ad"
+        },
+        {
+         "he": "",
+         "en": "Befi Yesharim"
+        },
+        {
+         "he": "",
+         "en": "Uvemaqhalot"
+        }
+       ]
+      },
+      {
+       "he": "חצי קדיש",
+       "en": "Half Kaddish"
+      }
+     ]
+    },
+    {
+     "he": "קריאת שמע וברכותיה",
+     "en": "Shema and its blessings",
+     "items": [
+      {
+       "he": "ברכות לפני קריאת שמע",
+       "en": "Blessings before Shema",
+       "items": [
+        {
+         "he": "יוצר אור",
+         "en": "Yotzer Or",
+         "items": [
+          {
+           "he": "",
+           "en": "El Adon",
+           "posts": [
+            29274,
+            37708,
+            51855,
+            53397
+           ]
+          },
+          {
+           "he": "",
+           "en": "Ahavah Rabbah"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "he": "שְׁמַע",
+       "en": "Shema",
+       "posts": [
+        3580,
+        10563,
+        20907,
+        31930,
+        35700
+       ],
+       "items": [
+        {
+         "he": "דברים ו, ד–ט",
+         "en": "Deuteronomy 6:4–9"
+        },
+        {
+         "he": "דברים יא, יג–כא",
+         "en": "Deuteronomy 11:13–21"
+        },
+        {
+         "he": "במדבר טו, לז–מא",
+         "en": "Numbers 15:37–41"
+        }
+       ]
+      },
+      {
+       "he": "אמת ויציב",
+       "en": "Emet Veyatziv"
+      }
+     ]
+    },
+    {
+     "he": "תפילת העמידה לשבת",
+     "en": "Amidah",
+     "items": [
+      {
+       "he": "קדושה",
+       "en": "Kedushah"
+      }
+     ]
+    },
+    {
+     "he": "עֲמִידָה לְשָׁלֹשׁ רְגָלִים",
+     "en": "Amidah for Festivals",
+     "items": [
+      {
+       "en": "Kedushah for Shaḥarith"
+      },
+      {
+       "he": "קדושת היום",
+       "en": "Sanctification of the festival"
+      }
+     ]
+    },
+    {
+     "he": "קדיש שלם",
+     "en": "Full Kaddish"
+    },
+    {
+     "he": "קריאת התורה",
+     "en": "Reading of the Torah",
+     "items": [
+      {
+       "he": "הוצאת ספר תורה",
+       "en": "Taking out the Torah",
+       "items": [
+        {
+         "he": "",
+         "en": "Ein Kamokha"
+        },
+        {
+         "he": "",
+         "en": "Av harachamim"
+        },
+        {
+         "he": "",
+         "en": "Shelosh Esreh Middot"
+        },
+        {
+         "he": "",
+         "en": "Ribbono Shel Olam"
+        },
+        {
+         "he": "זוהר, ויקהל",
+         "en": "Zohar, Wayyakhel",
+         "items": [
+          {
+           "he": "שְׁמַע",
+           "en": "The Shema"
+          },
+          {
+           "he": "",
+           "en": "Echad Elohenu"
+          },
+          {
+           "he": "",
+           "en": "Al Hakol"
+          },
+          {
+           "he": "",
+           "en": "Vayaazor"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "he": "קריאת התורה וברכותיה",
+       "en": "Torah reading and blessings",
+       "items": [
+        {
+         "he": "בִּרְכַת הַגּוֹמֵל",
+         "en": "Thanksgiving",
+         "items": [
+          {
+           "he": "",
+           "en": "Barukh Shepetrani"
+          },
+          {
+           "he": "",
+           "en": "Mi Sheberakh"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "he": "ברכות ההפטרה",
+       "en": "Haftarah blessings"
+      },
+      {
+       "he": "יקום פורקן",
+       "en": "Yekum Purkan",
+       "items": [
+        {
+         "he": "",
+         "en": "Mi Sheberakh"
+        }
+       ]
+      },
+      {
+       "he": "תפילה בשלומה של מלכות",
+       "en": "Prayer for the Government"
+      },
+      {
+       "he": "ברכת החודש",
+       "en": "Blessing of the New Month"
+      },
+      {
+       "he": "הזכרת נשמות הקדושים",
+       "en": "Commemoration of Martyrs",
+       "items": [
+        {
+         "he": "",
+         "en": "Av harachamim"
+        },
+        {
+         "he": "",
+         "en": "Yizkor: yizkor"
+        }
+       ]
+      },
+      {
+       "he": "הַזְכָּרַת נְשָׁמוֹת",
+       "en": "Memorial Service",
+       "items": [
+        {
+         "he": "פסוקי פתיחה",
+         "en": "Opening verses"
+        },
+        {
+         "he": "תהלים צא",
+         "en": "Psalm 91",
+         "items": [
+          {
+           "he": "",
+           "en": "Yizkor: yizkor"
+          },
+          {
+           "he": "",
+           "en": "El Male Rachamim"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "he": "אשרי",
+       "en": "Ashrei",
+       "items": [
+        {
+         "he": "תהלים קמה",
+         "en": "Psalm 145",
+         "posts": [
+          16515,
+          20948,
+          25627,
+          28806,
+          30240,
+          39536
+         ]
+        }
+       ]
+      },
+      {
+       "he": "הכנסת ספר תורה",
+       "en": "Returning the Torah",
+       "items": [
+        {
+         "he": "תהלים כט",
+         "en": "Psalm 29",
+         "posts": [
+          3199,
+          30015,
+          45438
+         ]
+        },
+        {
+         "he": "תהלים כד",
+         "en": "Psalm 24",
+         "posts": [
+          16164
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "he": "חצי קדיש",
+     "en": "Half Kaddish"
+    }
+   ]
+  },
+  {
+   "he": "מוּסָף לְשַׁבָּת",
+   "en": "Musaf Service for Sabbaths",
+   "items": [
+    {
+     "he": "עמידה למוסף",
+     "en": "Musaf Amidah",
+     "items": [
+      {
+       "he": "קדושה",
+       "en": "Kedushah"
+      },
+      {
+       "he": "תכנת שבת",
+       "en": "Ordinary Sabbath blessing"
+      },
+      {
+       "he": "אתה יצרת",
+       "en": "Sabbath–Rosh Hodesh blessing"
+      }
+     ]
+    },
+    {
+     "he": "קדיש שלם",
+     "en": "Full Kaddish"
+    },
+    {
+     "he": "אין כאלהינו",
+     "en": "En Kelohenu",
+     "items": [
+      {
+       "he": "",
+       "en": "Ein Keloheinu"
+      },
+      {
+       "he": "",
+       "en": "Ein kelohenu",
+       "posts": [
+        35560,
+        58873
+       ]
+      }
+     ]
+    },
+    {
+     "he": "פיטום הקטורת ולימוד",
+     "en": "Incense and study readings",
+     "items": [
+      {
+       "he": "אמר רבי אלעזר",
+       "en": "Rabbi Elazar"
+      }
+     ]
+    },
+    {
+     "he": "קדיש דרבנן",
+     "en": "Kaddish D’rabbanan"
+    },
+    {
+     "en": "Alenu",
+     "posts": [
+      7692,
+      35658,
+      38501,
+      46285
+     ]
+    },
+    {
+     "he": "עלינו",
+     "en": "Alenu"
+    },
+    {
+     "he": "קדיש יתום",
+     "en": "Mourners’ Kaddish"
+    },
+    {
+     "he": "שִׁיר הַכָּבוֹד",
+     "en": "Hymn of Glory",
+     "items": [
+      {
+       "he": "",
+       "en": "Anim zemirot",
+       "posts": [
+        29318,
+        29506,
+        65702
+       ]
+      },
+      {
+       "he": "",
+       "en": "Anim Zemirot Conclusion"
+      }
+     ]
+    },
+    {
+     "he": "קדיש יתום",
+     "en": "Mourners’ Kaddish"
+    },
+    {
+     "he": "שיר של יום",
+     "en": "Psalm for the Sabbath",
+     "items": [
+      {
+       "he": "תהלים צב",
+       "en": "Psalm 92",
+       "posts": [
+        24347,
+        30020,
+        37530
+       ]
+      }
+     ]
+    },
+    {
+     "he": "קדיש יתום",
+     "en": "Mourners’ Kaddish"
+    },
+    {
+     "he": "לדוד יי אורי",
+     "en": "Seasonal Psalm 27",
+     "items": [
+      {
+       "he": "תהלים כז",
+       "en": "Psalm 27",
+       "posts": [
+        21482
+       ]
+      }
+     ]
+    },
+    {
+     "he": "קדיש יתום",
+     "en": "Mourners’ Kaddish"
+    },
+    {
+     "he": "אדון עולם",
+     "en": "Adon Olam"
+    }
+   ]
+  },
+  {
+   "he": "סעודת יום השבת",
+   "en": "Sabbath daytime meal",
+   "items": [
+    {
+     "he": "קִדּוּשׁ לְיוֹם הַשַּׁבָּת",
+     "en": "Kiddush for Sabbath Morning"
+    },
+    {
+     "he": "זְמִירוֹת לְשַׁבָּת",
+     "en": "Sabbath Hymns",
+     "items": [
+      {
+       "he": "ברוך אדני יום יום",
+       "en": "Barukh Adonai Yom Yom"
+      },
+      {
+       "he": "ברוך אל עליון",
+       "en": "Barukh El Elyon",
+       "posts": [
+        37648
+       ]
+      },
+      {
+       "he": "יום זה מכבד",
+       "en": "Yom Zeh Mekhubad"
+      },
+      {
+       "he": "יה רבון",
+       "en": "Yah Ribbon",
+       "posts": [
+        36091,
+        36097,
+        37737,
+        39054,
+        41995
+       ]
+      },
+      {
+       "he": "צור משלו",
+       "en": "Tzur Mishelo",
+       "posts": [
+        36169,
+        37732,
+        39059
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "he": "מִנְחָה לְשַׁבָּת וְיוֹם טוֹב",
+   "en": "Afternoon Service for Sabbaths and Festivals",
+   "items": [
+    {
+     "he": "אשרי ובא לציון",
+     "en": "Ashrei and Uva Letzion",
+     "items": [
+      {
+       "he": "תהלים קמה",
+       "en": "Psalm 145",
+       "posts": [
+        16515,
+        20948,
+        25627,
+        28806,
+        30240,
+        39536
+       ]
+      },
+      {
+       "he": "ובא לציון",
+       "en": "Uva Letzion"
+      }
+     ]
+    },
+    {
+     "he": "חצי קדיש",
+     "en": "Half Kaddish"
+    },
+    {
+     "he": "קְרִיאַת הַתּוֹרָה",
+     "en": "Reading of the Torah",
+     "items": [
+      {
+       "he": "זוהר, ויקהל",
+       "en": "Zohar, Wayyakhel"
+      },
+      {
+       "he": "תהלים כד",
+       "en": "Psalm 24",
+       "posts": [
+        16164
+       ]
+      }
+     ]
+    },
+    {
+     "he": "חצי קדיש",
+     "en": "Half Kaddish"
+    },
+    {
+     "he": "תפילת העמידה לשבת במנחה",
+     "en": "Amidah",
+     "items": [
+      {
+       "he": "קדושה",
+       "en": "Kedushah"
+      }
+     ]
+    },
+    {
+     "he": "עֲמִידָה לְשָׁלֹשׁ רְגָלִים",
+     "en": "Amidah for Festivals",
+     "items": [
+      {
+       "en": "Kedushah for Minḥah"
+      },
+      {
+       "he": "קדושת היום",
+       "en": "Sanctification of the festival"
+      }
+     ]
+    },
+    {
+     "he": "קדיש שלם",
+     "en": "Full Kaddish"
+    },
+    {
+     "en": "Alenu",
+     "posts": [
+      7692,
+      35658,
+      38501,
+      46285
+     ]
+    },
+    {
+     "he": "עלינו",
+     "en": "Alenu"
+    },
+    {
+     "he": "קדיש יתום",
+     "en": "Mourners’ Kaddish"
+    },
+    {
+     "he": "אל תירא",
+     "en": "Be not afraid"
+    },
+    {
+     "he": "מזמורים לשבתות החורף",
+     "en": "Psalms for winter Sabbaths",
+     "items": [
+      {
+       "he": "תהלים קד",
+       "en": "Psalm 104",
+       "posts": [
+        20696,
+        20811,
+        22080,
+        66958
+       ]
+      },
+      {
+       "he": "תהלים קכ",
+       "en": "Psalm 120",
+       "posts": [
+        26901
+       ]
+      },
+      {
+       "he": "תהלים קכא",
+       "en": "Psalm 121",
+       "posts": [
+        39551
+       ]
+      },
+      {
+       "he": "תהלים קכב",
+       "en": "Psalm 122"
+      },
+      {
+       "he": "תהלים קכג",
+       "en": "Psalm 123"
+      },
+      {
+       "he": "תהלים קכד",
+       "en": "Psalm 124"
+      },
+      {
+       "he": "תהלים קכה",
+       "en": "Psalm 125"
+      },
+      {
+       "he": "תהלים קכו",
+       "en": "Psalm 126",
+       "posts": [
+        7731,
+        38564
+       ]
+      },
+      {
+       "he": "תהלים קכז",
+       "en": "Psalm 127",
+       "posts": [
+        39881
+       ]
+      },
+      {
+       "he": "תהלים קכח",
+       "en": "Psalm 128"
+      },
+      {
+       "he": "תהלים קכט",
+       "en": "Psalm 129"
+      },
+      {
+       "he": "תהלים קל",
+       "en": "Psalm 130"
+      },
+      {
+       "he": "תהלים קלא",
+       "en": "Psalm 131"
+      },
+      {
+       "he": "תהלים קלב",
+       "en": "Psalm 132"
+      },
+      {
+       "he": "תהלים קלג",
+       "en": "Psalm 133",
+       "posts": [
+        39417
+       ]
+      },
+      {
+       "he": "תהלים קלד",
+       "en": "Psalm 134"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "he": "פִּרְקֵי אָבוֹת",
+   "en": "Ethics of the Fathers",
+   "items": [
+    {
+     "he": "פֶּרֶק רִאשׁוֹן",
+     "en": "Chapter One",
+     "posts": [
+      23598
+     ]
+    },
+    {
+     "he": "פֶּרֶק שֵׁנִי",
+     "en": "Chapter Two",
+     "posts": [
+      32539
+     ]
+    },
+    {
+     "he": "פֶּרֶק שְׁלִישִׁי",
+     "en": "Chapter Three",
+     "posts": [
+      32541
+     ]
+    },
+    {
+     "he": "פֶּרֶק רְבִיעִי",
+     "en": "Chapter Four",
+     "posts": [
+      32551
+     ]
+    },
+    {
+     "he": "פֶּרֶק חֲמִישִׁי",
+     "en": "Chapter Five",
+     "posts": [
+      32553
+     ]
+    },
+    {
+     "he": "פֶּרֶק שִׁשִּׁי",
+     "en": "Chapter Six",
+     "posts": [
+      32543
+     ]
+    }
+   ]
+  },
+  {
+   "he": "לְמוֹצָאֵי שַׁבָּת",
+   "en": "For the Conclusion of Sabbath",
+   "items": [
+    {
+     "he": "למוצאי שבת",
+     "en": "Before the evening service",
+     "items": [
+      {
+       "he": "תהלים קמד",
+       "en": "Psalm 144",
+       "posts": [
+        39984
+       ]
+      },
+      {
+       "he": "תהלים סז",
+       "en": "Psalm 67"
+      }
+     ]
+    },
+    {
+     "he": "ברכות לפני קריאת שמע",
+     "en": "Blessings before Shema"
+    },
+    {
+     "he": "קריאת שמע",
+     "en": "Shema",
+     "items": [
+      {
+       "he": "שְׁמַע",
+       "en": "Shema",
+       "posts": [
+        3580,
+        10563,
+        20907,
+        31930,
+        35700
+       ],
+       "items": [
+        {
+         "he": "דברים ו, ד–ט",
+         "en": "Deuteronomy 6:4–9"
+        },
+        {
+         "he": "דברים יא, יג–כא",
+         "en": "Deuteronomy 11:13–21"
+        },
+        {
+         "he": "במדבר טו, לז–מא",
+         "en": "Numbers 15:37–41"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "he": "ברכות לאחר קריאת שמע",
+     "en": "Blessings after Shema"
+    },
+    {
+     "he": "תפילת העמידה",
+     "en": "Shemoneh Esreh"
+    },
+    {
+     "he": "תוספות לאחר העמידה",
+     "en": "Additions after the Amidah",
+     "items": [
+      {
+       "he": "ויהי נעם",
+       "en": "Vihi Noam",
+       "items": [
+        {
+         "he": "תהלים צא",
+         "en": "Psalm 91"
+        }
+       ]
+      },
+      {
+       "he": "ואתה קדוש",
+       "en": "Veatah Kadosh"
+      }
+     ]
+    },
+    {
+     "he": "קדיש שלם",
+     "en": "Full Kaddish"
+    },
+    {
+     "he": "ויתן לך",
+     "en": "Veyitten Lekha",
+     "items": [
+      {
+       "he": "תהלים קכח",
+       "en": "Psalm 128"
+      }
+     ]
+    },
+    {
+     "he": "הַבְדָּלָה",
+     "en": "Havdalah",
+     "items": [
+      {
+       "he": "פסוקי הבדלה",
+       "en": "Havdalah opening verses",
+       "items": [
+        {
+         "he": "",
+         "en": "Havdalah"
+        },
+        {
+         "he": "",
+         "en": "Borei Minei Vesamim"
+        },
+        {
+         "he": "",
+         "en": "Borei Meorei Haesh"
+        },
+        {
+         "he": "",
+         "en": "Hamavdil Bein Kodesh Lechol"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "en": "Alenu and conclusion"
+    },
+    {
+     "he": "עלינו וסיום התפילה",
+     "en": "Alenu",
+     "items": [
+      {
+       "he": "קדיש יתום",
+       "en": "Mourners’ Kaddish"
+      }
+     ]
+    },
+    {
+     "he": "לדוד יי אורי",
+     "en": "Psalm 27 for the season of repentance",
+     "posts": [
+      21482
+     ],
+     "items": [
+      {
+       "he": "תהלים כז",
+       "en": "Psalm 27",
+       "posts": [
+        21482
+       ]
+      }
+     ]
+    },
+    {
+     "he": "מזמור בבית האבל",
+     "en": "Psalm in the house of mourning",
+     "items": [
+      {
+       "he": "תהלים מט",
+       "en": "Psalm 49",
+       "posts": [
+        66970
+       ]
+      }
+     ]
+    },
+    {
+     "he": "זְמִירוֹת",
+     "en": "Hymns",
+     "items": [
+      {
+       "en": "Ha-Mavdil",
+       "items": [
+        {
+         "he": "",
+         "en": "Hamavdil Bein Kodesh Lechol",
+         "posts": [
+          36163,
+          37893,
+          38569
+         ]
+        },
+        {
+         "he": "",
+         "en": "Bemotzaei Yom Menuhah"
+        },
+        {
+         "he": "",
+         "en": "Bemotzaei Yom Gilah"
+        },
+        {
+         "he": "",
+         "en": "Amar Adonai Leyaakov"
+        },
+        {
+         "he": "",
+         "en": "Ribbon Haolamim"
+        },
+        {
+         "he": "",
+         "en": "Ufetah Lanu"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "he": "בִּרְכַּת הַלְּבָנָה",
+   "en": "New Moon Blessing",
+   "items": [
+    {
+     "he": "",
+     "en": "Birkat Halevanah"
+    },
+    {
+     "he": "",
+     "en": "Sefirat Haomer"
+    }
+   ]
+  },
+  {
+   "he": "סדר הלל",
+   "en": "Hallel service",
+   "items": [
+    {
+     "he": "הַלֵּל",
+     "en": "Hallel",
+     "items": [
+      {
+       "he": "תהלים 113",
+       "en": "Psalm 113",
+       "posts": [
+        23839,
+        61497
+       ]
+      },
+      {
+       "he": "תהלים 114",
+       "en": "Psalm 114",
+       "posts": [
+        23837,
+        61572
+       ]
+      },
+      {
+       "he": "תהלים 115",
+       "en": "Psalm 115",
+       "posts": [
+        23832,
+        61588
+       ]
+      },
+      {
+       "he": "תהלים 116",
+       "en": "Psalm 116",
+       "posts": [
+        23827,
+        61593
+       ]
+      },
+      {
+       "he": "תהלים 117",
+       "en": "Psalm 117",
+       "posts": [
+        23823,
+        61600
+       ]
+      },
+      {
+       "he": "תהלים 118",
+       "en": "Psalm 118",
+       "posts": [
+        23818,
+        61608
+       ]
+      }
+     ]
+    },
+    {
+     "he": "קדיש לאחר הלל",
+     "en": "Kaddish after Hallel"
+    }
+   ]
+  },
+  {
+   "he": "סדר מוסף לראש חודש",
+   "en": "Rosh Hodesh Musaf",
+   "items": [
+    {
+     "he": "מוּסָף לְרֹאשׁ חֹדֶשׁ",
+     "en": "Musaf for Rosh Ḥodesh",
+     "items": [
+      {
+       "he": "קדושה",
+       "en": "Kedushah"
+      },
+      {
+       "he": "ראשי חדשים",
+       "en": "Sanctification of Rosh Hodesh"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "he": "שלש רגלים",
+   "en": "Three Pilgrimage Festivals",
+   "items": [
+    {
+     "he": "עֵרוּב תַּבְשִׁילִין",
+     "en": "Eruv Tavshilin",
+     "items": [
+      {
+       "he": "",
+       "en": "Eruv"
+      }
+     ]
+    },
+    {
+     "he": "הַדְלָקַת נֵר שֶׁל יוֹם טוֹב",
+     "en": "Lighting the Festival Lights",
+     "items": [
+      {
+       "he": "",
+       "en": "Hadlakat Ner Yom Tov"
+      },
+      {
+       "he": "",
+       "en": "Shehecheyanu"
+      }
+     ]
+    },
+    {
+     "he": "עֲמִידָה לְשָׁלֹשׁ רְגָלִים",
+     "en": "Amidah for Festivals",
+     "items": [
+      {
+       "en": "Kedushah for Shaḥarith"
+      },
+      {
+       "en": "Kedushah for Minḥah"
+      },
+      {
+       "he": "קדושת היום",
+       "en": "Sanctification of the festival"
+      }
+     ]
+    },
+    {
+     "he": "קִדּוּשׁ לְשָׁלֹשׁ רְגָלִים",
+     "en": "Kiddush for Festivals",
+     "items": [
+      {
+       "he": "",
+       "en": "Kiddush Shalosh Regalim"
+      },
+      {
+       "he": "",
+       "en": "Kiddush"
+      },
+      {
+       "he": "",
+       "en": "Hamavdil Bein Kodesh Lekodesh"
+      },
+      {
+       "he": "",
+       "en": "Leshev Basukkah"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "he": "הַזְכָּרַת נְשָׁמוֹת",
+   "en": "Memorial Service",
+   "items": [
+    {
+     "he": "פסוקי פתיחה",
+     "en": "Opening verses"
+    },
+    {
+     "he": "תהלים צא",
+     "en": "Psalm 91"
+    }
+   ]
+  },
+  {
+   "he": "מוסף לשלש רגלים",
+   "en": "Festival Musaf",
+   "items": [
+    {
+     "he": "מוּסָף לְשָׁלֹשׁ רְגָלִים",
+     "en": "Musaf for Festivals",
+     "items": [
+      {
+       "he": "תְּפִלַּת טַל",
+       "en": "Prayer for Dew",
+       "items": [
+        {
+         "he": "",
+         "en": "Tefillat Geshem"
+        },
+        {
+         "he": "",
+         "en": "Festival Musaf: tefillat tal"
+        }
+       ]
+      },
+      {
+       "he": "תְּפִלַּת גֶּשֶׁם",
+       "en": "Prayer for Rain"
+      },
+      {
+       "he": "קדושה לימים טובים",
+       "en": "Kedushah for Major Festivals"
+      },
+      {
+       "he": "קדושה לחול המועד",
+       "en": "Kedushah for Ḥol Ha-Mo‘ed"
+      },
+      {
+       "he": "קדושת היום",
+       "en": "Sanctification of the festival",
+       "items": [
+        {
+         "he": "קרבנות המועדים",
+         "en": "Festival offerings"
+        }
+       ]
+      },
+      {
+       "he": "ותערב",
+       "en": "The priestly blessing: conclusion of Retzeh"
+      },
+      {
+       "he": "הודאה",
+       "en": "Thanksgiving"
+      },
+      {
+       "he": "בִּרְכַּת כֹּהֲנִים",
+       "en": "The Priestly Blessing"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "he": "קִדּוּשָׁא רַבָּה לְשָׁלֹשׁ רְגָלִים",
+   "en": "Morning Kiddush for Festivals"
+  },
+  {
+   "he": "סְפִירַת הָעֹמֶר",
+   "en": "Counting of the Omer",
+   "items": [
+    {
+     "he": "ספירת היום",
+     "en": "Counting the day"
+    },
+    {
+     "he": "תהלים סז",
+     "en": "Psalm 67"
+    }
+   ]
+  },
+  {
+   "he": "אַקְדָּמוּת",
+   "en": "Akdamuth",
+   "posts": [
+    31777
+   ]
+  },
+  {
+   "he": "ראש השנה וערב יום הכיפורים",
+   "en": "Rosh Hashanah and Erev Yom Kippur",
+   "items": [
+    {
+     "he": "מִנְחָה וְעַרְבִית לְרֹאשׁ הַשָּׁנָה",
+     "en": "Minḥah and Ma‘ariv for Rosh Hashanah",
+     "items": [
+      {
+       "he": "אבות",
+       "en": "Patriarchs"
+      },
+      {
+       "he": "גבורות",
+       "en": "Divine power"
+      },
+      {
+       "he": "קדושת השם",
+       "en": "Sanctification of God’s name",
+       "items": [
+        {
+         "he": "קדושה",
+         "en": "Kedushah"
+        }
+       ]
+      },
+      {
+       "he": "קדושת היום",
+       "en": "Sanctification of the day"
+      },
+      {
+       "he": "עבודה",
+       "en": "Temple service"
+      },
+      {
+       "he": "הודאה",
+       "en": "Thanksgiving"
+      },
+      {
+       "he": "שלום",
+       "en": "Peace"
+      }
+     ]
+    },
+    {
+     "he": "קִדּוּשׁ לְרֹאשׁ הַשָּׁנָה",
+     "en": "Kiddush for Rosh Hashanah",
+     "items": [
+      {
+       "he": "",
+       "en": "Kiddush Rosh Hashanah"
+      },
+      {
+       "he": "",
+       "en": "Shetechadesh Aleinu Shanah Tovah"
+      },
+      {
+       "he": "",
+       "en": "Tashlikh"
+      }
+     ]
+    },
+    {
+     "he": "תַּשְׁלִיךְ",
+     "en": "Tashlikh",
+     "items": [
+      {
+       "he": "תהלים לג",
+       "en": "Psalm 33"
+      },
+      {
+       "he": "תהלים קל",
+       "en": "Psalm 130",
+       "items": [
+        {
+         "he": "",
+         "en": "Tashlikh"
+        },
+        {
+         "he": "",
+         "en": "Kapparot"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "he": "כַּפָּרוֹת",
+     "en": "Kapparoth"
+    },
+    {
+     "he": "הַדְלָקַת נֵר שֶׁל יוֹם הַכִּפּוּרִים",
+     "en": "Blessing Over the Yom Kippur Lights"
+    }
+   ]
+  },
+  {
+   "he": "סוכות ושמיני עצרת",
+   "en": "Sukkot and Shemini Atzeret",
+   "items": [
+    {
+     "he": "אֻשְׁפִּיזִין",
+     "en": "Guests in the Sukkah",
+     "items": [
+      {
+       "he": "",
+       "en": "Ushpizin"
+      },
+      {
+       "he": "",
+       "en": "Netilat Lulav"
+      }
+     ]
+    },
+    {
+     "he": "נְטִילַת לוּלָב",
+     "en": "Waving the Lulav",
+     "items": [
+      {
+       "he": "",
+       "en": "Netilat Lulav"
+      },
+      {
+       "he": "",
+       "en": "Hoshanot"
+      }
+     ]
+    },
+    {
+     "he": "הוֹשַׁעְנוֹת",
+     "en": "Hoshanoth",
+     "items": [
+      {
+       "he": "א — למען אמתך",
+       "en": "א — Lema‘an amitekha"
+      },
+      {
+       "he": "ב — אבן שתיה",
+       "en": "ב — Even shetiyah"
+      },
+      {
+       "he": "ג — אם אני חומה",
+       "en": "ג — Om ani chomah"
+      },
+      {
+       "he": "ד — אדון המושיע",
+       "en": "ד — Adon hamoshia"
+      },
+      {
+       "he": "ה — אערוך שועי",
+       "en": "ה — E‘erokh shu‘i"
+      },
+      {
+       "he": "ו — אל למושעות",
+       "en": "ו — El lemosha‘ot"
+      },
+      {
+       "he": "ז — אני והו — לחול",
+       "en": "ז — Ani vaho — weekdays"
+      },
+      {
+       "he": "ח — אם נצורה — לשבת",
+       "en": "ח — Om netzurah — Sabbath"
+      },
+      {
+       "he": "הושענא רבה",
+       "en": "Hoshana Rabbah"
+      }
+     ]
+    },
+    {
+     "he": "תְּפִלַּת גֶּשֶׁם",
+     "en": "Prayer for Rain"
+    },
+    {
+     "he": "הַקָּפוֹת לְשִׂמְחַת תּוֹרָה",
+     "en": "Hakkafoth for Simḥath Torah",
+     "items": [
+      {
+       "he": "הקפה 1",
+       "en": "First Hakkafah"
+      },
+      {
+       "he": "הקפה 2",
+       "en": "Second Hakkafah"
+      },
+      {
+       "he": "הקפה 3",
+       "en": "Third Hakkafah"
+      },
+      {
+       "he": "הקפה 4",
+       "en": "Fourth Hakkafah"
+      },
+      {
+       "he": "הקפה 5",
+       "en": "Fifth Hakkafah"
+      },
+      {
+       "he": "הקפה 6",
+       "en": "Sixth Hakkafah"
+      },
+      {
+       "he": "הקפה 7",
+       "en": "Seventh Hakkafah"
+      },
+      {
+       "he": "שישו ושמחו",
+       "en": "Sisu Vesimchu",
+       "items": [
+        {
+         "he": "",
+         "en": "Hakafot Simchat Torah"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "he": "חֲנֻכָּה",
+   "en": "Ḥanukkah",
+   "items": [
+    {
+     "he": "הַדְלָקַת נֵר שֶׁל חֲנֻכָּה",
+     "en": "Lighting the Ḥanukkah Lights",
+     "items": [
+      {
+       "he": "",
+       "en": "Hadlakat Ner Chanukah"
+      },
+      {
+       "he": "",
+       "en": "Sheasah Nissim"
+      },
+      {
+       "he": "",
+       "en": "Hanerot Halalu"
+      },
+      {
+       "he": "",
+       "en": "Maoz Tzur",
+       "posts": [
+        12322,
+        18422,
+        41059,
+        41065,
+        48000,
+        50060,
+        58924
+       ]
+      }
+     ]
+    },
+    {
+     "he": "מָעוֹז צוּר",
+     "en": "Maoz Tsur",
+     "posts": [
+      12322,
+      18422,
+      41059,
+      41065,
+      48000,
+      50060,
+      58924
+     ]
+    },
+    {
+     "he": "מְגִלַּת הַחַשְׁמוֹנָאִים",
+     "en": "The Scroll of the Hasmoneans"
+    }
+   ]
+  },
+  {
+   "he": "לְפוּרִים",
+   "en": "For Purim",
+   "items": [
+    {
+     "he": "",
+     "en": "Al Mikra Megillah"
+    },
+    {
+     "he": "",
+     "en": "Harav Et Riveinu"
+    },
+    {
+     "he": "",
+     "en": "Asher Heni"
+    },
+    {
+     "he": "אֲשֶׁר הֵנִיא",
+     "en": "Asher Heni"
+    },
+    {
+     "he": "שׁוֹשַׁנַּת יַעֲקֹב",
+     "en": "Shoshanat Yaakov"
+    }
+   ]
+  },
+  {
+   "he": "תפילות וברכות למאורעות החיים",
+   "en": "Prayers and blessings for life events",
+   "items": [
+    {
+     "he": "תְּפִלַּת הַדֶּרֶךְ",
+     "en": "Before a Journey",
+     "items": [
+      {
+       "he": "תהלים צא",
+       "en": "Psalm 91"
+      }
+     ]
+    },
+    {
+     "he": "תְּפִלָּה לְחוֹלֶה",
+     "en": "Prayer for the Sick",
+     "items": [
+      {
+       "he": "תהלים כג",
+       "en": "Psalm 23",
+       "posts": [
+        7660,
+        39407,
+        43335
+       ]
+      }
+     ]
+    },
+    {
+     "he": "סדר קבורה",
+     "en": "Burial service",
+     "items": [
+      {
+       "he": "צִדּוּק הַדִּין",
+       "en": "Acknowledgment of Divine Justice",
+       "items": [
+        {
+         "he": "",
+         "en": "Tzidduk Hadin"
+        },
+        {
+         "he": "קַדִּישׁ",
+         "en": "Kaddish"
+        }
+       ]
+      },
+      {
+       "en": "Mourners’ Kaddish"
+      },
+      {
+       "en": "Funeral Service at the Chapel"
+      }
+     ]
+    },
+    {
+     "he": "בְּרִית מִילָה",
+     "en": "Brith Milah",
+     "items": [
+      {
+       "he": "",
+       "en": "Berit Milah"
+      },
+      {
+       "he": "",
+       "en": "Al Hamilah"
+      },
+      {
+       "he": "",
+       "en": "Lehachniso Bivrito"
+      },
+      {
+       "he": "",
+       "en": "Asher Kiddesh Yedid"
+      },
+      {
+       "he": "בִּרְכַּת הַמָּזוֹן לִבְרִית מִילָה",
+       "en": "Grace After the Brith Milah",
+       "items": [
+        {
+         "he": "",
+         "en": "Birkat Hamazon"
+        },
+        {
+         "he": "",
+         "en": "Birshut El Ayom"
+        },
+        {
+         "he": "ברשות אל איום",
+         "en": "Birshut El Ayom",
+         "items": [
+          {
+           "he": "",
+           "en": "Birkat Hamazon"
+          }
+         ]
+        },
+        {
+         "he": "יעלה ויבא",
+         "en": "Ya’aleh Veyavo",
+         "items": [
+          {
+           "he": "",
+           "en": "Birkat Hamazon"
+          },
+          {
+           "he": "",
+           "en": "Harachaman Brit Milah"
+          }
+         ]
+        },
+        {
+         "he": "הרחמן לברית מילה",
+         "en": "Harachaman for Brit Milah",
+         "items": [
+          {
+           "he": "",
+           "en": "Harachaman Brit Milah"
+          },
+          {
+           "he": "",
+           "en": "Birkat Hamazon"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "he": "פִּדְיוֹן הַבֵּן",
+     "en": "Redemption of the First-Born Son",
+     "items": [
+      {
+       "he": "",
+       "en": "Pidyon Haben"
+      },
+      {
+       "he": "",
+       "en": "Al Pidyon Haben"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "he": "תפילות וברכות",
+   "en": "Concluding prayers and blessings",
+   "items": [
+    {
+     "he": "נשואין",
+     "en": "Marriage Service",
+     "items": [
+      {
+       "he": "",
+       "en": "Mi Adir"
+      },
+      {
+       "he": "",
+       "en": "Birkat Erusin"
+      },
+      {
+       "he": "",
+       "en": "Harei at Mekudeshet"
+      },
+      {
+       "he": "",
+       "en": "Sheva Berakhot",
+       "posts": [
+        11906
+       ]
+      },
+      {
+       "he": "שבע ברכות",
+       "en": "Seven wedding blessings",
+       "posts": [
+        11906
+       ]
+      },
+      {
+       "he": "ברכת המזון לנשואין",
+       "en": "Grace After the Wedding Meal",
+       "items": [
+        {
+         "he": "",
+         "en": "Devai Haser"
+        },
+        {
+         "he": "",
+         "en": "Birkat Hamazon"
+        },
+        {
+         "he": "יעלה ויבא",
+         "en": "Ya’aleh Veyavo"
+        },
+        {
+         "he": "הרחמן",
+         "en": "Harachaman"
+        },
+        {
+         "he": "שבע ברכות אחרי הסעודה",
+         "en": "Wedding blessings after the meal"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "he": "ברכות הסעודה",
+     "en": "Meal blessings",
+     "items": [
+      {
+       "he": "ברכות לפני הסעודה",
+       "en": "Before meals"
+      },
+      {
+       "he": "לפני ברכת המזון",
+       "en": "Before grace",
+       "items": [
+        {
+         "he": "תהלים קלז",
+         "en": "Psalm 137",
+         "posts": [
+          26340
+         ]
+        },
+        {
+         "he": "תהלים קכו",
+         "en": "Psalm 126",
+         "posts": [
+          7731,
+          38564
+         ]
+        }
+       ]
+      },
+      {
+       "he": "בִּרְכַּת הַמָּזוֹן",
+       "en": "Grace After Meals",
+       "items": [
+        {
+         "he": "זימון",
+         "en": "Zimmun"
+        },
+        {
+         "he": "יעלה ויבא",
+         "en": "Ya’aleh Veyavo"
+        },
+        {
+         "he": "הרחמן",
+         "en": "Harachaman"
+        }
+       ]
+      },
+      {
+       "he": "ברכה מעין שלוש",
+       "en": "Abridged Grace"
+      },
+      {
+       "he": "בורא נפשות",
+       "en": "After other foods"
+      }
+     ]
+    },
+    {
+     "he": "בְּרָכוֹת שׁוֹנוֹת",
+     "en": "Blessings",
+     "items": [
+      {
+       "he": "",
+       "en": "Borei Minei Mezonot"
+      },
+      {
+       "he": "",
+       "en": "Shehakol Nihyeh Bidvaro"
+      },
+      {
+       "he": "",
+       "en": "Borei Pri Haetz"
+      },
+      {
+       "he": "",
+       "en": "Borei Pri Haadamah"
+      },
+      {
+       "he": "",
+       "en": "Likboa Mezuzah"
+      },
+      {
+       "he": "",
+       "en": "Oseh Maaseh Vereshit"
+      },
+      {
+       "he": "",
+       "en": "Shekocho Ugevurato"
+      },
+      {
+       "he": "",
+       "en": "Zokher Haberit"
+      },
+      {
+       "he": "",
+       "en": "Sheasah Et Hayam Hagadol"
+      },
+      {
+       "he": "",
+       "en": "Shekakhah Lo Beolamo"
+      },
+      {
+       "he": "",
+       "en": "Shelo Chisar Beolamo"
+      },
+      {
+       "he": "",
+       "en": "Shenatan Mikevodo"
+      },
+      {
+       "he": "",
+       "en": "Meshaneh Haberiyot"
+      },
+      {
+       "he": "",
+       "en": "Shechalak Mechokhmato"
+      },
+      {
+       "he": "",
+       "en": "Shenatan Mechokhmato"
+      },
+      {
+       "he": "",
+       "en": "Dayan Haemet"
+      },
+      {
+       "he": "",
+       "en": "Hatov Vehametiv"
+      }
+     ]
+    },
+    {
+     "he": "קְרִיאַת שְׁמַע עַל הַמִּטָּה",
+     "en": "Bedtime Prayers",
+     "items": [
+      {
+       "he": "",
+       "en": "Hamapil"
+      },
+      {
+       "he": "",
+       "en": "Qeriat Shema Al Hamittah"
+      },
+      {
+       "he": "תהלים צא",
+       "en": "Psalm 91"
+      },
+      {
+       "he": "תהלים ג",
+       "en": "Psalm 3"
+      },
+      {
+       "he": "תהלים קכח",
+       "en": "Psalm 128"
+      },
+      {
+       "he": "אֲדוֹן עוֹלָם",
+       "en": "Adon Olam"
+      }
+     ]
+    },
+    {
+     "he": "קריאת שמע לילדים",
+     "en": "Bedtime Prayers for Children",
+     "items": [
+      {
+       "he": "",
+       "en": "Qeriat Shema Al Hamittah"
+      },
+      {
+       "he": "",
+       "en": "Tefillah Lishlom Medinat Yisrael",
+       "posts": [
+        17652
+       ]
+      }
+     ]
+    },
+    {
+     "he": "תְּפִלָּה לִשְׁלוֹם מְדִינַת יִשְׂרָאֵל",
+     "en": "Prayer for the State of Israel",
+     "posts": [
+      17652
+     ]
+    }
+   ]
+  }
+ ]
+}
