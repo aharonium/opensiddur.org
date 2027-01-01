@@ -81,16 +81,18 @@ function opensiddur_json_backup_url( $post, $kind = 'blob' ) {
 }
 
 /**
- * The post footer's "Data:" line (the %json-backup-link% placeholder): the whole
- * line, styled like the footer's other lines, or nothing at all until the
- * post's file is on GitHub.
+ * The post footer's download lines (the %json-backup-link% placeholder): the
+ * "Original scan:" and "Digital edition:" lines where a post has them (see
+ * editions.php), then the "Data:" line, once the post's file is on GitHub.
+ * Whole lines, styled like the footer's other lines.
  */
 function opensiddur_json_backup_link_html( $post = null ) {
+    $editions = opensiddur_editions_footer_html( $post );
     $url = opensiddur_json_backup_url( $post, 'blob' );
     if ( '' === $url ) {
-        return '';
+        return $editions;
     }
-    return '<div style="padding: 0px 10px 10px 10px;">'
+    return $editions . '<div style="padding: 0px 10px 10px 10px;">'
         . '<span><strong>Data:</strong>&nbsp;&nbsp;&nbsp;</span>'
         . '<span><a class="json-backup-link" href="' . esc_url( $url ) . '" rel="alternate" type="application/json" title="Opens the file in the Open Siddur Project&#8217;s GitHub repository">Download a JSON file of the contents of this page and its metadata</a></span>'
         . '</div>';
