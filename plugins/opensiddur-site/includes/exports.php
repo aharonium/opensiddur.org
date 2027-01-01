@@ -186,7 +186,8 @@ function opensiddur_post_export_data($post_id) {
         'tag_terms' => $term_list('post_tag'),
         'content_raw' => $post->post_content,
         'resource_type' => function_exists('opensiddur_resource_type_export') ? opensiddur_resource_type_export($post_id) : null,
-        'found_in' => opensiddur_index_export($post_id)
+        'found_in' => opensiddur_index_export($post_id),
+        'original_source' => opensiddur_original_source_export($post_id)
     );
 }
 
