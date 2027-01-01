@@ -8,10 +8,16 @@ and writes the outline that the opensiddur-site plugin shows:
     plugins/opensiddur-site/data/outlines/<post ID of the resource page>.json
 
 Usage:
-    python3 scripts/build_book_outline.py BOOK.html PROJECTS_DIR PROCESSOR_DIR POST_ID --edition NAME --release TAG
+    python3 scripts/build_book_outline.py BOOK.html PROJECTS_DIR PROCESSOR_DIR POST_ID --edition NAME --release TAG --by SLUG
+
+--by is whose book it is: the last part of their profile address on
+opensiddur.org (opensiddur.org/profile/paltiel-birnbaum), which is also how
+opensiddur-projects names them (urn:x-opensiddur:contributor:opensiddur.org/
+paltiel-birnbaum). The page links only to posts that credit them.
 
 Each item has he and/or en (its names), and maybe posts (opensiddur.org posts of
-the same text, in any version) and items (what is nested in it). Needs only
+the same text, in any version; the plugin shows those crediting the book's
+author) and items (what is nested in it). Needs only
 Python's standard library.
 """
 import argparse, collections, html, json, os, re
@@ -21,8 +27,16 @@ TEXT = 'urn:x-opensiddur:text:'
 # Posts whose text has a name of its own there, though it is a text with a common name
 SAME_TEXT = {
     'mishnah:avot/1': [23598], 'mishnah:avot/2': [32539], 'mishnah:avot/3': [32541],
+    'siddur:shabbat/shacharit/shema/yotzer_or/festival/el_barukh': [12337],
+    'prayer:ribbon_kol_haolamim_adon_kol_haneshamot': [15137],
     'mishnah:avot/4': [32551], 'mishnah:avot/5': [32553], 'mishnah:avot/6': [32543],
 }
+
+# Posts filed there under the name of a different text
+NOT_TEXT = {'prayer:ribbon_kol_haolamim': {15137}}
+
+# Posts of a whole section, by its English heading, for each book's resource page
+SECTIONS = {14900: {'The Song of Songs': 15069, 'Shemoneh Esreh': 20304}}
 
 
 def clean(fragment):
@@ -53,7 +67,22 @@ def posts_by_text(projects):
         if post:
             for target in re.findall(r'<j:transclude[^>]*\btarget="(%s[^"@]+)' % TEXT, xml):
                 out[target[len(TEXT):]].add(int(post.group(1)))
+    for name, wrong in NOT_TEXT.items():
+        out[name] -= wrong
     return out
+
+
+def accounts(slug):
+    """opensiddur.org user IDs of a person: some have one more for each role, such as translation."""
+    with open(os.path.join(os.path.dirname(__file__), '..', 'contributors', 'contributors_by_id.json'), encoding='utf8') as f:
+        people = json.load(f)
+    own = [p for p in people.values() if p['author_slug'] == slug]
+    if not own:
+        raise SystemExit('No profile on opensiddur.org is called ' + slug)
+    same = [p for p in people.values() if p['base_name'] == own[0]['base_name']]
+    return {'urn': 'urn:x-opensiddur:contributor:opensiddur.org/' + slug,
+            'name': re.sub(r'\s*\([^)]*\)$', '', own[0]['display_name']),
+            'user_ids': sorted(int(p['author_id']) for p in same)}
 
 
 def labels(processor):
@@ -110,7 +139,7 @@ def events(book):
     yield from early
 
 
-def build(book, posts, names):
+def build(book, posts, names, sections):
     root = {'items': []}
     stack = [(0, root)]
     most = collections.Counter()  # text -> most parts of it printed in one place
@@ -137,6 +166,8 @@ def build(book, posts, names):
                 text['posts'] |= posts.get(e[1], set())
                 text['parts'].add(rest.split('/')[1] if '/' in rest else '')
                 most[work] = max(most[work], len(text['parts']))
+            elif e[1] in SAME_TEXT:
+                node['own'] = node.get('own', set()) | posts[e[1]]
             elif kind == 'mishnah':
                 # Posts of a whole chapter
                 node['own'] = node.get('own', set()) | posts.get(kind + ':' + '/'.join(rest.split('/')[:2]), set())
@@ -145,6 +176,8 @@ def build(book, posts, names):
 
     def finish(node):
         own = node.pop('own', set())
+        if node['en'] in sections:
+            own |= {sections[node['en']]}
         psalm = re.match(r'Psalms? (\d+)(?![\d:])', node['en'])
         if psalm:
             own |= posts.get('bible:psalms/' + psalm.group(1), set())
@@ -194,11 +227,12 @@ def main():
     a.add_argument('post', type=int)
     a.add_argument('--edition', required=True)
     a.add_argument('--release', required=True)
+    a.add_argument('--by', required=True)
     a = a.parse_args()
-    items = build(open(a.book, encoding='utf8').read(), posts_by_text(a.projects), labels(a.processor))
+    items = build(open(a.book, encoding='utf8').read(), posts_by_text(a.projects), labels(a.processor), SECTIONS.get(a.post, {}))
     out = os.path.join(os.path.dirname(__file__), '..', 'plugins', 'opensiddur-site', 'data', 'outlines', '%d.json' % a.post)
     with open(out, 'w', encoding='utf8') as f:
-        json.dump({'post': a.post, 'edition': a.edition, 'release': a.release, 'items': items}, f, ensure_ascii=False, indent=1)
+        json.dump({'post': a.post, 'edition': a.edition, 'release': a.release, 'by': accounts(a.by), 'items': items}, f, ensure_ascii=False, indent=1)
         f.write('\n')
 
     def count(nodes):

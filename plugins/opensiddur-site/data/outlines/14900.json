@@ -2,6 +2,13 @@
  "post": 14900,
  "edition": "hasiddur_hashalem-birnbaum-1949-he",
  "release": "v20261222",
+ "by": {
+  "urn": "urn:x-opensiddur:contributor:opensiddur.org/paltiel-birnbaum",
+  "name": "Paltiel Birnbaum",
+  "user_ids": [
+   324
+  ]
+ },
  "items": [
   {
    "en": "Acknowledgments"
@@ -176,7 +183,6 @@
        "he": "רִבּוֹן כָּל הָעוֹלָמִים",
        "en": "Master of all worlds",
        "posts": [
-        15137,
         44004
        ]
       },
@@ -465,7 +471,10 @@
      ]
     },
     {
-     "en": "Shemoneh Esreh"
+     "en": "Shemoneh Esreh",
+     "posts": [
+      20304
+     ]
     },
     {
      "en": "Kedushah",
@@ -766,6 +775,9 @@
     {
      "he": "תפילת העמידה",
      "en": "Shemoneh Esreh",
+     "posts": [
+      20304
+     ],
      "items": [
       {
        "he": "קְדֻשָּׁה",
@@ -895,7 +907,10 @@
     },
     {
      "he": "תפילת העמידה",
-     "en": "Shemoneh Esreh"
+     "en": "Shemoneh Esreh",
+     "posts": [
+      20304
+     ]
     },
     {
      "he": "קדיש לאחר העמידה",
@@ -960,6 +975,9 @@
     {
      "he": "שִׁיר הַשִּׁירִים",
      "en": "The Song of Songs",
+     "posts": [
+      15069
+     ],
      "items": [
       {
        "he": "[ א ]",
@@ -1255,7 +1273,10 @@
     },
     {
      "he": "רבון כל העולמים",
-     "en": "Meditation"
+     "en": "Meditation",
+     "posts": [
+      15137
+     ]
     },
     {
      "he": "אשת חיל",
@@ -1618,6 +1639,9 @@
         {
          "he": "יוצר אור",
          "en": "Yotzer Or",
+         "posts": [
+          12337
+         ],
          "items": [
           {
            "he": "",
@@ -2365,7 +2389,10 @@
     },
     {
      "he": "תפילת העמידה",
-     "en": "Shemoneh Esreh"
+     "en": "Shemoneh Esreh",
+     "posts": [
+      20304
+     ]
     },
     {
      "he": "תוספות לאחר העמידה",
