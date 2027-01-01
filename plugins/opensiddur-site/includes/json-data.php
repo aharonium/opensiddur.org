@@ -322,6 +322,16 @@ function export_contributors_by_id_json() {
         $birth_date = get_user_meta($author_id, 'birth_date', true);
         $death_date = get_user_meta($author_id, 'death_date', true);
         $website = $author->user_url;
+        // From the Custom Contributor Fields plugin. Someone with several accounts
+        // needs these filled in on only one of them.
+        $same_person = array_merge([$author_id], array_diff($base_name_map[$base_name], [$author_id]));
+        $aliases = [];
+        $donation_link = '';
+        foreach ($same_person as $id) {
+            $aliases = array_merge($aliases, preg_split('/\R/u', (string) get_user_meta($id, 'aliases', true), -1, PREG_SPLIT_NO_EMPTY));
+            $donation_link = $donation_link ?: (string) get_user_meta($id, 'donation_link', true);
+        }
+        $aliases = array_values(array_unique($aliases));
         $author_slug = $author->user_nicename;
         $profile_page_link = home_url('/profile/' . $author_slug);
 
@@ -350,6 +360,8 @@ function export_contributors_by_id_json() {
             'birth_date' => $birth_date,
             'death_date' => $death_date,
             'website' => $website,
+            'aliases' => $aliases,
+            'donation_link' => $donation_link,
             'author_slug' => $author_slug,
             'author_id' => $author_id,
             'profile_page_link' => $profile_page_link,
