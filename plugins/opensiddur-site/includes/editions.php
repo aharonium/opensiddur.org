@@ -4,7 +4,8 @@
  *
  * Adds up to two lines to the post footer, above the "Data:" line:
  *
- *   Original scan:    the PDF of the printed book, at the Internet Archive
+ *   Original scan:    the printed book's page at the Internet Archive, by title,
+ *                     then the PDF uploaded there and the IIIF manifest of its pages
  *   Digital edition:  the PDF and HTML editions made from encoded texts in
  *                     github.com/opensiddur/opensiddur-projects
  *
@@ -17,7 +18,8 @@
  *   opensiddur_editions_post_overrides().
  * - Scans: the Internet Archive viewer in posts whose Resource type is
  *   "scanned-print-book", plus any scan a matched book cites. The PDF's name
- *   and size come from the Internet Archive's metadata.
+ *   is taken from the viewer's address where that gives it, and otherwise from
+ *   the Internet Archive's metadata, as are the title and the PDF's size.
  *
  * All of it is fetched once a day by WP-Cron (or by "wp opensiddur
  * update-editions") and stored in two options. Showing a page never waits for
@@ -34,14 +36,16 @@ const OPENSIDDUR_EDITIONS_CRON   = 'opensiddur_update_editions';
 const OPENSIDDUR_EDITIONS_REPO   = 'opensiddur/opensiddur-projects';
 // Raise this when the way books are read changes, so that they are read again
 const OPENSIDDUR_EDITIONS_FORMAT = 1;
+// Raise this when the choice of a scan's PDF changes, so that all are looked up again
+const OPENSIDDUR_SCANS_FORMAT    = 2;
 
 /** The wording of the footer lines, all in one place. */
 function opensiddur_editions_labels() {
     return apply_filters( 'opensiddur_editions_labels', array(
         'scan_row'     => 'Original scan:',
-        'scan_pdf'     => 'PDF (original scan)',
-        'scan_page'    => 'Original scan at %s',        // %s: Internet Archive, HebrewBooks.org
-        'scan_more'    => 'all formats at the Internet Archive',
+        'scan_page'    => 'Original scan at %s',        // where a title isn't known; %s: the Internet Archive, HebrewBooks.org
+        'scan_pdf'     => 'PDF',
+        'scan_iiif'    => 'IIIF manifest',
         'edition_row'  => 'Digital edition:',
         'edition_pdf'  => 'PDF (derived edition)',
         'edition_html' => 'HTML (derived edition)',
@@ -246,10 +250,12 @@ function opensiddur_editions_read_release( $markdown ) {
  */
 function opensiddur_editions_embedded_scans( $content ) {
     $items = array();
-    if ( preg_match_all( '~\bsrc=["\'](?:https?:)?//(?:www\.)?archive\.org/(?:stream|details|embed)/([^/"\'#?\s]+)(?:/([^/"\'#?]+))?~i', $content, $m, PREG_SET_ORDER ) ) {
-        foreach ( $m as $x ) {
-            if ( ! isset( $items[ $x[1] ] ) ) {
-                $items[ $x[1] ] = isset( $x[2] ) ? rawurldecode( html_entity_decode( $x[2], ENT_QUOTES, 'UTF-8' ) ) : '';
+    // The address ends at the quotation mark that opened it: file names can hold the other kind
+    if ( preg_match_all( '~\bsrc=(["\'])((?:https?:)?//(?:www\.)?archive\.org/(?:stream|details|embed)/.*?)\1~is', $content, $m ) ) {
+        foreach ( $m[2] as $address ) {
+            $address = html_entity_decode( $address, ENT_QUOTES, 'UTF-8' );
+            if ( preg_match( '~archive\.org/(?:stream|details|embed)/([^/#?\s]+)(?:/([^/#?]+))?~i', $address, $x ) && ! isset( $items[ $x[1] ] ) ) {
+                $items[ $x[1] ] = isset( $x[2] ) ? rawurldecode( $x[2] ) : '';
             }
         }
     }
@@ -270,10 +276,11 @@ function opensiddur_editions_scan_posts() {
 }
 
 /**
- * Choose an item's PDF from its metadata: the smallest version of the one book
- * in it (the Internet Archive often keeps a very large PDF of page images and
- * a smaller one with searchable text). Nothing is chosen when the item holds
- * several different PDFs and the viewer doesn't say which.
+ * Choose an item's PDF from its metadata: the one that was uploaded, not those
+ * the Internet Archive makes from it with its own OCR ("..._text.pdf") or in
+ * black and white ("..._bw.pdf"). Where no PDF was uploaded (only page images,
+ * say), its plain PDF. Nothing is chosen when the item holds several different
+ * PDFs and the viewer doesn't say which.
  */
 function opensiddur_editions_choose_pdf( $files, $viewer_file ) {
     $by_book = array();
@@ -284,22 +291,38 @@ function opensiddur_editions_choose_pdf( $files, $viewer_file ) {
             || ( isset( $f['format'] ) && false !== stripos( $f['format'], 'encrypted' ) ) ) {
             continue;
         }
-        $by_book[ $m[1] ][] = array( 'pdf' => $name, 'size' => isset( $f['size'] ) ? (int) $f['size'] : 0 );
+        if ( isset( $f['source'] ) && 'original' === $f['source'] ) {
+            $rank = 0;
+        } else {
+            $rank = preg_match( '/_(?:text|bw)\.pdf$/i', $name ) ? 2 : 1;
+        }
+        $by_book[ $m[1] ][] = array( 'pdf' => $name, 'size' => isset( $f['size'] ) ? (int) $f['size'] : 0, 'rank' => $rank );
     }
     if ( '' !== $viewer_file && isset( $by_book[ $viewer_file ] ) ) {
         $versions = $by_book[ $viewer_file ];
     } elseif ( 1 === count( $by_book ) ) {
         $versions = reset( $by_book );
     } else {
-        return array( 'pdf' => '', 'size' => 0 );
+        // Several different PDFs: clear only if just one of them was uploaded
+        $versions = array_values( array_filter( array_merge( array(), ...array_values( $by_book ) ), function ( $v ) {
+            return 0 === $v['rank'];
+        } ) );
+        if ( 1 !== count( $versions ) ) {
+            return array( 'pdf' => '', 'size' => 0 );
+        }
     }
     usort( $versions, function ( $a, $b ) {
-        return ( $a['size'] ? $a['size'] : PHP_INT_MAX ) <=> ( $b['size'] ? $b['size'] : PHP_INT_MAX );
+        return $a['rank'] <=> $b['rank'];
     } );
     return $versions[0];
 }
 
-/** Look one item up: array( title, pdf, size, checked, gone ), or a WP_Error. */
+/** Whether a scan has been looked up, and by the present rules. */
+function opensiddur_editions_scan_is_current( $scans, $id ) {
+    return isset( $scans[ $id ]['format'] ) && OPENSIDDUR_SCANS_FORMAT === $scans[ $id ]['format'];
+}
+
+/** Look one item up: array( title, pdf, size, checked, gone, format ), or a WP_Error. */
 function opensiddur_editions_look_up_scan( $id, $viewer_file ) {
     $body = opensiddur_editions_fetch( 'https://archive.org/metadata/' . rawurlencode( $id ) );
     if ( is_wp_error( $body ) ) {
@@ -310,7 +333,7 @@ function opensiddur_editions_look_up_scan( $id, $viewer_file ) {
         return new WP_Error( 'opensiddur_editions', "$id: the Internet Archive's answer couldn't be read" );
     }
     if ( ! $data || ! empty( $data['is_dark'] ) || empty( $data['files'] ) ) {
-        return array( 'title' => '', 'pdf' => '', 'size' => 0, 'checked' => time(), 'gone' => true );
+        return array( 'title' => '', 'pdf' => '', 'size' => 0, 'checked' => time(), 'gone' => true, 'format' => OPENSIDDUR_SCANS_FORMAT );
     }
     $title = isset( $data['metadata']['title'] ) ? $data['metadata']['title'] : '';
     $pdf   = opensiddur_editions_choose_pdf( $data['files'], $viewer_file );
@@ -320,6 +343,7 @@ function opensiddur_editions_look_up_scan( $id, $viewer_file ) {
         'size'    => $pdf['size'],
         'checked' => time(),
         'gone'    => false,
+        'format'  => OPENSIDDUR_SCANS_FORMAT,
     );
 }
 
@@ -428,7 +452,7 @@ function opensiddur_update_editions( $args = array() ) {
     $scans = array_intersect_key( $scans, $viewers );
     $todo  = array();
     foreach ( array_keys( $viewers ) as $id ) {
-        $checked = isset( $scans[ $id ] ) ? (int) $scans[ $id ]['checked'] : 0;
+        $checked = opensiddur_editions_scan_is_current( $scans, $id ) ? (int) $scans[ $id ]['checked'] : 0;
         if ( $checked < time() - 90 * DAY_IN_SECONDS ) {
             $todo[ $id ] = $checked;
         }
@@ -515,8 +539,8 @@ function opensiddur_editions_row( $label, $html ) {
     return '<div style="padding: 0px 10px 10px 10px;"><span><strong>' . esc_html( $label ) . '</strong>&nbsp;&nbsp;&nbsp;</span>' . $html . '</div>';
 }
 
-function opensiddur_editions_link( $url, $text, $class, $type = '' ) {
-    return '<a class="' . esc_attr( $class ) . '" href="' . esc_url( $url ) . '"' . ( $type ? ' type="' . esc_attr( $type ) . '"' : '' ) . '>' . esc_html( $text ) . '</a>';
+function opensiddur_editions_link( $url, $text, $class, $type = '', $hint = '' ) {
+    return '<a class="' . esc_attr( $class ) . '" href="' . esc_url( $url ) . '"' . ( $type ? ' type="' . esc_attr( $type ) . '"' : '' ) . ( $hint ? ' title="' . esc_attr( $hint ) . '"' : '' ) . '>' . esc_html( $text ) . '</a>';
 }
 
 /** One entry stands on the label's own line; several make a list, each with its title. */
@@ -536,35 +560,50 @@ function opensiddur_editions_scan_line( $post, $books ) {
     $labels = opensiddur_editions_labels();
     $items  = array();
     if ( 'scanned-print-book' === opensiddur_get_resource_type( $post->ID ) ) {
-        $items = array_keys( opensiddur_editions_embedded_scans( $post->post_content ) );
+        $items = opensiddur_editions_embedded_scans( $post->post_content );
     }
     $hebrewbooks = array();
     foreach ( $books as $book ) {
         // A compiled book also cites the volumes it borrows from; only a book's
         // own scan belongs here
         if ( false === strpos( $book['project'], '_expanded-' ) ) {
-            $items       = array_merge( $items, $book['source']['ia'] );
+            $items      += array_fill_keys( $book['source']['ia'], '' );
             $hebrewbooks = array_merge( $hebrewbooks, $book['source']['hebrewbooks'] );
         }
     }
 
     $scans   = $items ? (array) get_option( OPENSIDDUR_SCANS_OPTION, array() ) : array();
     $entries = array();
-    foreach ( array_unique( array_map( 'strval', $items ) ) as $id ) {
+    foreach ( $items as $id => $file ) {
+        $id   = (string) $id;
         $scan = isset( $scans[ $id ] ) ? $scans[ $id ] : array( 'title' => '', 'pdf' => '', 'size' => 0, 'gone' => false );
+        // A viewer address like /stream/<id>/<file> names the PDF itself (two posts can
+        // show different files of one item), and its file name serves as a title until
+        // the item is looked up. Otherwise the PDF is the one found by the lookup.
+        $current = opensiddur_editions_scan_is_current( $scans, $id );
+        $pdf     = '' !== $file ? $file . '.pdf' : ( $current ? $scan['pdf'] : '' );
+        $size    = $current && $pdf === $scan['pdf'] ? $scan['size'] : 0;
+        if ( '' === $scan['title'] ) {
+            $scan['title'] = $file;
+        }
         if ( $scan['gone'] ) {
             continue;
         }
         $page = 'https://archive.org/details/' . rawurlencode( $id );
-        if ( '' !== $scan['pdf'] ) {
-            $pdf  = 'https://archive.org/download/' . rawurlencode( $id ) . '/' . implode( '/', array_map( 'rawurlencode', explode( '/', $scan['pdf'] ) ) );
-            $html = opensiddur_editions_link( $pdf, $labels['scan_pdf'], 'scan-pdf-link', 'application/pdf' )
-                . ( $scan['size'] ? ', ' . esc_html( size_format( $scan['size'] ) ) : '' )
-                . ' &middot; ' . opensiddur_editions_link( $page, $labels['scan_more'], 'scan-page-link' );
-        } else {
-            $html = opensiddur_editions_link( $page, sprintf( $labels['scan_page'], 'the Internet Archive' ), 'scan-page-link' );
+        // The title, linked to the item's page; then, in parentheses, the uploaded
+        // PDF and the IIIF manifest of the page images, which the Internet Archive
+        // generates for each item
+        $title = '' !== $scan['title'] ? $scan['title'] : sprintf( $labels['scan_page'], 'the Internet Archive' );
+        $files = array();
+        if ( '' !== $pdf ) {
+            $address = 'https://archive.org/download/' . rawurlencode( $id ) . '/' . implode( '/', array_map( 'rawurlencode', explode( '/', $pdf ) ) );
+            $files[] = opensiddur_editions_link( $address, $labels['scan_pdf'], 'scan-pdf-link', 'application/pdf', $size ? size_format( $size ) : '' );
         }
-        $entries[] = array( 'title' => $scan['title'], 'html' => $html );
+        $files[]   = opensiddur_editions_link( 'https://iiif.archive.org/iiif/' . rawurlencode( $id ) . '/manifest.json', $labels['scan_iiif'], 'scan-iiif-link', 'application/ld+json' );
+        $entries[] = array(
+            'title' => '',
+            'html'  => '<bdi dir="ltr">' . opensiddur_editions_link( $page, $title, 'scan-page-link' ) . '</bdi> (' . implode( ' | ', $files ) . ')',
+        );
     }
     foreach ( array_unique( $hebrewbooks ) as $n ) {
         $entries[] = array( 'title' => '', 'html' => opensiddur_editions_link( 'https://www.hebrewbooks.org/' . (int) $n, sprintf( $labels['scan_page'], 'HebrewBooks.org' ), 'scan-page-link' ) );
