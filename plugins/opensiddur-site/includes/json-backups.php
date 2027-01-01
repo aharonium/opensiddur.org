@@ -87,7 +87,7 @@ function opensiddur_json_backup_url( $post, $kind = 'blob' ) {
  * Whole lines, styled like the footer's other lines.
  */
 function opensiddur_json_backup_link_html( $post = null ) {
-    $editions = opensiddur_editions_footer_html( $post );
+    $editions = opensiddur_original_source_footer_html( $post ) . opensiddur_index_footer_html( $post ) . opensiddur_editions_footer_html( $post );
     $url = opensiddur_json_backup_url( $post, 'blob' );
     if ( '' === $url ) {
         return $editions;

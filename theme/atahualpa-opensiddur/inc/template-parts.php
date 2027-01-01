@@ -368,3 +368,36 @@ function atahualpa_opensiddur_not_found() {
     echo '<h2>' . esc_html__( 'Not Found', 'atahualpa' ) . '</h2>';
     echo '<p>' . esc_html__( "Sorry, but you are looking for something that isn't here.", 'atahualpa' ) . '</p>';
 }
+
+/**
+ * The links under a contributor's biography: "Off-site link" (the Website field
+ * of their profile) and "Donations link" (the Donation Link field, from the
+ * Custom Contributor Fields plugin). Each opens on hover or keyboard focus to
+ * show its address, which is part of the link; screens without a mouse show
+ * the addresses at once. Styles: .author-links in css/custom-styles.css.
+ */
+function atahualpa_opensiddur_author_links( $user ) {
+    $donation = (string) get_user_meta( $user->ID, 'donation_link', true );
+    if ( '' === $donation ) {
+        // Someone with several accounts (transcription, translation…) may have it on another one
+        foreach ( get_sibling_accounts( $user->ID ) as $sibling ) {
+            $donation = (string) get_user_meta( $sibling->ID, 'donation_link', true );
+            if ( '' !== $donation ) {
+                break;
+            }
+        }
+    }
+    $html = '';
+    foreach ( array( 'Off-site link' => $user->user_url, 'Donations link' => $donation ) as $label => $url ) {
+        $href = esc_url( $url );
+        if ( '' === $href ) {
+            continue;
+        }
+        // Show addresses in Hebrew and other scripts as people read them
+        $shown = rawurldecode( $url );
+        $shown = preg_match( '//u', $shown ) && ! preg_match( '/[\s\p{C}]/u', $shown ) ? $shown : $url;
+        $html .= '<a class="author-link" href="' . $href . '" target="_blank" rel="noopener"><span class="author-link-label">' . $label . '</span>'
+            . '<span class="author-link-url"><bdi dir="ltr">' . esc_html( $shown ) . '</bdi></span></a>';
+    }
+    return '' === $html ? '' : '<div class="author-links">' . $html . '</div>';
+}

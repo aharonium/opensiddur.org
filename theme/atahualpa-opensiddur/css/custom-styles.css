@@ -603,16 +603,94 @@ img.avatar {
     line-height: 1.6;
 }
 
-/* Ensure the website link appears properly */
-.author-website {
-    display: block;
+/* "Off-site link" and "Donations link": one line; each opens to show its address */
+.author-links {
+    display: flex;
+    gap: 14px;
     margin-bottom: 20px;
-    color: #0073aa;
+    width: 0; /* with min-width: as wide as the column, which an opened address can't stretch */
+    min-width: 100%;
+}
+
+.author-link {
+    display: flex;
+    flex: none;
+    min-width: 0;
+    padding: 4px 10px;
+    border: 1px dotted currentColor;
+    border-radius: 4px;
     text-decoration: none;
 }
 
-.author-website:hover {
+/* Only the opened link gives way when its address is too long for the line */
+.author-link:hover,
+.author-link:focus-visible {
+    flex: 0 1 auto;
+}
+
+.author-link-label {
+    flex: none;
+    font-weight: normal;
+    white-space: nowrap;
+}
+
+.author-link-url {
+    max-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-weight: normal;
+    transition: max-width 0.3s ease;
+}
+
+.author-link-url::before {
+    content: "\00a0\2192\00a0"; /* → */
+}
+
+.author-link:hover .author-link-url,
+.author-link:focus-visible .author-link-url {
+    max-width: 640px;
     text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .author-link-url {
+        transition: none;
+    }
+}
+
+/* Touch screens have no hover: show the addresses, one link to a line */
+@media (hover: none) {
+    .author-links {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .author-link {
+        flex-wrap: wrap;
+    }
+
+    .author-link-url,
+    .author-link:hover .author-link-url {
+        max-width: 100%;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+}
+
+@media (max-width: 768px) {
+    .author-links,
+    .author-link {
+        justify-content: center;
+    }
+}
+
+/* Profile pages: names in "Contributed by:" aren't bold */
+p.posted-on a:link,
+p.posted-on a:visited,
+p.posted-on a:hover,
+p.posted-on a:active {
+    font-weight: normal;
 }
 
 
