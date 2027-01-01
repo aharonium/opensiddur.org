@@ -90,7 +90,7 @@
 			: el('p', '', 'W3TC hasn’t emptied Cloudflare since then.'));
 
 		if (c.spared.count) {
-			box.append(el('p', 'os-small', `Unneeded purges prevented: ${c.spared.count.toLocaleString()}, the last one `, when(c.spared.time), '. Co-Authors Plus had only updated its own search notes on a contributor.'));
+			box.append(el('p', 'os-small', `Unneeded purges prevented: ${c.spared.count.toLocaleString()}, the last one `, when(c.spared.time), '. Co-Authors Plus or Yoast SEO had only updated its own notes, which readers never see.'));
 		}
 		const days = Object.entries(c.edits);
 		if (c.entries.length || days.length) {
