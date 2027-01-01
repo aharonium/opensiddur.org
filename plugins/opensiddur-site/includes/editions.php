@@ -5,7 +5,7 @@
  * Adds up to two lines to the post footer, above the "Data:" line:
  *
  *   Original scan:    the printed book's page at the Internet Archive, by title,
- *                     then the PDF uploaded there and the list of all its files
+ *                     then the PDF uploaded there and the IIIF manifest of its pages
  *   Digital edition:  the PDF and HTML editions made from encoded texts in
  *                     github.com/opensiddur/opensiddur-projects
  *
@@ -44,7 +44,7 @@ function opensiddur_editions_labels() {
         'scan_row'     => 'Original scan:',
         'scan_page'    => 'Original scan at %s',        // where a title isn't known; %s: the Internet Archive, HebrewBooks.org
         'scan_pdf'     => 'PDF',
-        'scan_files'   => 'all files',
+        'scan_iiif'    => 'IIIF manifest',
         'edition_row'  => 'Digital edition:',
         'edition_pdf'  => 'PDF (derived edition)',
         'edition_html' => 'HTML (derived edition)',
@@ -578,14 +578,15 @@ function opensiddur_editions_scan_line( $post, $books ) {
         }
         $page = 'https://archive.org/details/' . rawurlencode( $id );
         // The title, linked to the item's page; then, in parentheses, the uploaded
-        // PDF and the list of the item's files
+        // PDF and the IIIF manifest of the page images, which the Internet Archive
+        // generates for each item
         $title = '' !== $scan['title'] ? $scan['title'] : sprintf( $labels['scan_page'], 'the Internet Archive' );
         $files = array();
         if ( '' !== $scan['pdf'] && opensiddur_editions_scan_is_current( $scans, $id ) ) {
             $pdf     = 'https://archive.org/download/' . rawurlencode( $id ) . '/' . implode( '/', array_map( 'rawurlencode', explode( '/', $scan['pdf'] ) ) );
             $files[] = opensiddur_editions_link( $pdf, $labels['scan_pdf'], 'scan-pdf-link', 'application/pdf', $scan['size'] ? size_format( $scan['size'] ) : '' );
         }
-        $files[]   = opensiddur_editions_link( 'https://archive.org/download/' . rawurlencode( $id ) . '/', $labels['scan_files'], 'scan-files-link' );
+        $files[]   = opensiddur_editions_link( 'https://iiif.archive.org/iiif/' . rawurlencode( $id ) . '/manifest.json', $labels['scan_iiif'], 'scan-iiif-link', 'application/ld+json' );
         $entries[] = array(
             'title' => '',
             'html'  => '<bdi dir="ltr">' . opensiddur_editions_link( $page, $title, 'scan-page-link' ) . '</bdi> (' . implode( ' | ', $files ) . ')',
