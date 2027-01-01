@@ -16,8 +16,8 @@ opensiddur-projects names them (urn:x-opensiddur:contributor:opensiddur.org/
 paltiel-birnbaum). The page links only to posts that credit them.
 
 Each item has he and/or en (its names), and maybe posts (opensiddur.org posts of
-the same text, in any version; the plugin shows those crediting the book's
-author) and items (what is nested in it). Needs only
+the same text, in any version; the plugin shows those that credit the book's
+author and don't show the scan of another book) and items (what is nested in it). Needs only
 Python's standard library.
 """
 import argparse, collections, html, json, os, re

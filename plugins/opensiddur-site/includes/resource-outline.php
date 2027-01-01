@@ -6,7 +6,9 @@
  * page and its footer, closed at first. Each item can open to show what is
  * nested in it and the posts on this site of the same text that credit the
  * book's author or translator ('by' in the outline file, as user IDs). Credits are
- * read from the posts themselves, so a changed credit changes the list.
+ * read from the posts themselves, so a changed credit changes the list. A post that
+ * shows the scan of another book and not this one is left out: the same author's
+ * books can differ in wording.
  *
  * It appears on a post when data/outlines/<post ID>.json exists. Those files are
  * made by scripts/build_book_outline.py (in the opensiddur.org repository) from
@@ -55,8 +57,8 @@ function opensiddur_outline_filter( $items, $keep ) {
     return $items;
 }
 
-/** A list of outline items as HTML. $elsewhere: post ID => true for posts that show the scan of another book only. */
-function opensiddur_outline_list( $items, $elsewhere ) {
+/** A list of outline items as HTML. */
+function opensiddur_outline_list( $items ) {
     $html = '<ul>';
     foreach ( $items as $item ) {
         $names = array();
@@ -73,12 +75,12 @@ function opensiddur_outline_list( $items, $elsewhere ) {
         if ( $posts ) {
             $inside .= '<ul class="os-outline-posts">';
             foreach ( $posts as $id ) {
-                $inside .= '<li><a href="' . esc_url( get_permalink( $id ) ) . '">' . wp_kses_post( get_the_title( $id ) ) . '</a>' . ( isset( $elsewhere[ $id ] ) ? ' <small>(from another book)</small>' : '' ) . '</li>';
+                $inside .= '<li><a href="' . esc_url( get_permalink( $id ) ) . '">' . wp_kses_post( get_the_title( $id ) ) . '</a>' . '</li>';
             }
             $inside .= '</ul>';
         }
         if ( ! empty( $item['items'] ) ) {
-            $inside .= opensiddur_outline_list( $item['items'], $elsewhere );
+            $inside .= opensiddur_outline_list( $item['items'] );
         }
         if ( '' === $inside ) {
             $html .= '<li class="os-outline-plain">' . $name . '</li>';
@@ -109,15 +111,14 @@ function opensiddur_outline_html( $post_id ) {
     $by  = isset( $data['by'] ) ? $data['by'] : array( 'name' => '', 'user_ids' => array() );
     $ids = opensiddur_outline_posts( $data['items'] );
     _prime_post_caches( $ids, true, false );
-    $keep = $elsewhere = array();
+    $keep = array();
     foreach ( $ids as $id ) {
         if ( 'publish' !== get_post_status( $id ) || ! opensiddur_outline_credits( $id, $by['user_ids'] ) ) {
             continue;
         }
-        $keep[ $id ] = true;
         $books = array_column( opensiddur_index_places( $id ), 'book' );
-        if ( $books && ! in_array( (int) $post_id, $books, true ) ) {
-            $elsewhere[ $id ] = true;
+        if ( ! $books || in_array( (int) $post_id, $books, true ) ) {
+            $keep[ $id ] = true;
         }
     }
     $style = '<style>'
@@ -133,7 +134,7 @@ function opensiddur_outline_html( $post_id ) {
     $release = 'https://github.com/' . OPENSIDDUR_EDITIONS_REPO . '/releases/tag/' . $data['release'];
     return $style . '<section class="os-outline" aria-labelledby="os-outline-title"><h3 id="os-outline-title">Contents of this book</h3>'
         . '<p><small>Open a section to see what it holds. ' . ( $keep ? 'Links go to posts on this site that credit ' . esc_html( $by['name'] ) . '. ' : '' ) . 'Made from the <a href="' . esc_url( $release ) . '">Open Siddur digital edition</a>.</small></p>'
-        . opensiddur_outline_list( opensiddur_outline_filter( $data['items'], $keep ), $elsewhere ) . '</section>';
+        . opensiddur_outline_list( opensiddur_outline_filter( $data['items'], $keep ) ) . '</section>';
 }
 
 add_filter( 'the_content', function ( $content ) {
