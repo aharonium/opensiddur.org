@@ -35,6 +35,9 @@ final class OpenSiddur_Purge_Log {
 		add_action( 'edit_terms', array( __CLASS__, 'before_term' ), 10, 2 );
 		add_action( 'edited_term', array( __CLASS__, 'term' ), PHP_INT_MIN, 3 );
 		add_action( 'edited_term', array( __CLASS__, 'after_term' ), PHP_INT_MAX );
+		// Yoast SEO asks W3TC to empty every page whenever its settings are saved (at priority 10)
+		add_action( 'update_option_wpseo', array( __CLASS__, 'yoast' ), PHP_INT_MIN, 2 );
+		add_action( 'update_option_wpseo', array( __CLASS__, 'after_yoast' ), PHP_INT_MAX );
 		add_filter( 'w3tc_preflush_posts', array( __CLASS__, 'allow' ) );
 		// Any request WordPress makes to Cloudflare's purge address, with its answer
 		add_action( 'http_api_debug', array( __CLASS__, 'request' ), 10, 5 );
@@ -81,6 +84,31 @@ final class OpenSiddur_Purge_Log {
 	}
 
 	public static function after_term(): void {
+		self::$spare = false;
+	}
+
+	/**
+	 * Among its settings, Yoast SEO keeps a list of recent posts that have no SEO
+	 * title or description of their own, for a reminder it gives to editors. A
+	 * daily WP-Cron job renews it, and saving a post may clear it. Readers never
+	 * see it, so if nothing else in the settings has changed, no page needs to be
+	 * emptied for it. Every other change of the settings still counts.
+	 */
+	public static function yoast( $before, $after ): void {
+		if ( ! is_array( $before ) || ! is_array( $after ) ) {
+			return;
+		}
+		$notes = array( 'default_seo_title' => true, 'default_seo_meta_desc' => true );
+		self::$spare = $before !== $after && self::same( array_diff_key( $before, $notes ), array_diff_key( $after, $notes ) );
+	}
+
+	private static function same( array $one, array $other ): bool {
+		ksort( $one );
+		ksort( $other );
+		return $one === $other;
+	}
+
+	public static function after_yoast(): void {
 		self::$spare = false;
 	}
 
