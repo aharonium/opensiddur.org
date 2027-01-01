@@ -370,7 +370,7 @@ function atahualpa_opensiddur_not_found() {
 }
 
 /**
- * The links under a contributor's biography: "Offsite link" (the Website field
+ * The links under a contributor's biography: "Off-site link" (the Website field
  * of their profile) and "Donations link" (the Donation Link field, from the
  * Custom Contributor Fields plugin). Each opens on hover or keyboard focus to
  * show its address, which is part of the link; screens without a mouse show
@@ -388,7 +388,7 @@ function atahualpa_opensiddur_author_links( $user ) {
         }
     }
     $html = '';
-    foreach ( array( 'Offsite link' => $user->user_url, 'Donations link' => $donation ) as $label => $url ) {
+    foreach ( array( 'Off-site link' => $user->user_url, 'Donations link' => $donation ) as $label => $url ) {
         $href = esc_url( $url );
         if ( '' === $href ) {
             continue;

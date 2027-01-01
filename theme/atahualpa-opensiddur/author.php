@@ -103,7 +103,7 @@ global $bfa_ata_postcount;
         
         <div class="author-description"><?php echo wpautop($curauth->user_description); ?></div>
 
-        <?php echo atahualpa_opensiddur_author_links($curauth); // "Offsite link" and "Donations link", see inc/template-parts.php ?>
+        <?php echo atahualpa_opensiddur_author_links($curauth); // "Off-site link" and "Donations link", see inc/template-parts.php ?>
 
         <div class="author-contributions">
             <?php echo do_shortcode('[author_contributions]'); ?>

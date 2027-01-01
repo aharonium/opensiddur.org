@@ -603,10 +603,10 @@ img.avatar {
     line-height: 1.6;
 }
 
-/* "Offsite link" and "Donations link": one line; each opens to show its address */
+/* "Off-site link" and "Donations link": one line; each opens to show its address */
 .author-links {
     display: flex;
-    gap: 24px;
+    gap: 14px;
     margin-bottom: 20px;
     width: 0; /* with min-width: as wide as the column, which an opened address can't stretch */
     min-width: 100%;
@@ -616,6 +616,9 @@ img.avatar {
     display: flex;
     flex: none;
     min-width: 0;
+    padding: 4px 10px;
+    border: 1px dotted currentColor;
+    border-radius: 4px;
     text-decoration: none;
 }
 
@@ -627,6 +630,7 @@ img.avatar {
 
 .author-link-label {
     flex: none;
+    font-weight: normal;
     white-space: nowrap;
 }
 
